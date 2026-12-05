@@ -1,0 +1,201 @@
+{
+  "card_version": "hormuz-card-0.1",
+  "id": "hormuz-nitrogen-fertilizer",
+  "version": 1,
+  "previous_version": null,
+  "title": "Hormuz: nitrogen fertilizer shipped from the Persian Gulf",
+  "anchor": {
+    "id": "unctad-hormuz-2026-03-10",
+    "kind": "report"
+  },
+  "prepared_by": "Claude (AI-prepared)",
+  "prepared_on": "2026-12-06",
+  "status": "proposed_by_ai",
+  "effect_state": "may_be_affected",
+  "research_use": "excluded",
+  "claim": "If shipping through the Strait of Hormuz stays disrupted, seaborne nitrogen fertilizer supply from the Persian Gulf region may be affected, and urea, the largest part of the fertilizer that region ships by sea, may become scarcer and dearer for buyers elsewhere.",
+  "conditional_reasoning": [
+    "If vessels avoid the strait or wait to pass it, fertilizer cargoes loaded in the Persian Gulf can be delayed or held back, and urea is the largest of those cargoes by tonnage.",
+    "When a large exporting region ships less urea, buyers can turn to producers elsewhere, and urea prices can be set by the higher-cost suppliers that fill the gap.",
+    "If the disruption also holds back liquefied natural gas shipped through the strait, gas can become dearer for nitrogen producers that rely on imported gas, since natural gas is the main input to ammonia and urea.",
+    "When fertilizer becomes scarcer or dearer close to planting, farmers can apply less nitrogen or shift toward crops that need less of it, which can weigh on yields."
+  ],
+  "falsifier": "The claim would not hold if fertilizer shipments from the Persian Gulf region keep their usual tonnage through the disruption, or if urea prices in importing regions show no move beyond what natural gas costs and the season account for.",
+  "transmission_refs": [
+    "agriculture"
+  ],
+  "sector_exposures": [
+    {
+      "id": "hormuz-nitrogen-sector-producers-elsewhere",
+      "sector": "Nitrogen fertilizer producers outside the Persian Gulf",
+      "role": "Alternative supplier",
+      "direction": "may gain",
+      "reason": "If Persian Gulf urea cargoes are held back, buyers can turn to producers elsewhere, and those producers can sell into a tighter, dearer urea market.",
+      "flip_condition": "If the same disruption makes their own natural gas dearer, as it can for producers that rely on imported liquefied natural gas, their costs can rise faster than urea prices and the gain can turn into a loss.",
+      "evidence": [
+        "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+        "hormuz-nitrogen-global-seaborne-share-via-hormuz",
+        "hormuz-nitrogen-passage-unctad-lng"
+      ]
+    },
+    {
+      "id": "hormuz-nitrogen-sector-import-dependent-farmers",
+      "sector": "Farmers in regions that import urea",
+      "role": "Buyer",
+      "direction": "may lose",
+      "reason": "If urea becomes scarcer or dearer, nitrogen fertilizer costs can rise faster than crop prices and squeeze farm margins.",
+      "flip_condition": "If crop prices rise at the same time, or farmers bought their fertilizer before the disruption, the squeeze can be offset or delayed.",
+      "evidence": [
+        "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+        "hormuz-nitrogen-global-seaborne-share-via-hormuz"
+      ]
+    }
+  ],
+  "company_exposures": [
+    {
+      "id": "hormuz-nitrogen-company-cf-industries",
+      "company": "CF Industries Holdings, Inc.",
+      "role": "Candidate producer outside the Persian Gulf",
+      "direction": "may gain",
+      "reason": "CF Industries sells granular urea, so if buyers turn away from Persian Gulf supply and urea prices rise, it can sell into a dearer market; its reported granular urea net sales describe the size of that business, not how much of it a disruption reaches.",
+      "flip_condition": "If the natural gas it uses becomes dearer at the same time, if urea prices do not move, or if the disruption ends before prices adjust, the gain may not appear and its margins can narrow instead.",
+      "evidence": [
+        "hormuz-nitrogen-cf-granular-urea-net-sales-2025"
+      ],
+      "exposure_figure": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+      "kind": "reported",
+      "label": "Fertilizer transported by sea from the Persian Gulf region",
+      "value": "16",
+      "unit": "million tonnes",
+      "period": "2024",
+      "scope": "All fertilizer types shipped by sea from the Persian Gulf region",
+      "basis": "descriptive",
+      "denominator": null,
+      "source": {
+        "publisher": "UN Trade and Development (UNCTAD)",
+        "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+        "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf#page=7",
+        "date": "2026-03-10",
+        "locator": "PDF page 7 (printed page 7), chart title: \"Types of fertilizers, 16 million tonnes, transported by sea from the Persian Gulf region in 2024\"",
+        "checked_on": "2026-12-06"
+      },
+      "calculation": null
+    },
+    {
+      "id": "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+      "kind": "reported",
+      "label": "Urea's share of the fertilizer transported by sea from the Persian Gulf region",
+      "value": "67",
+      "unit": "percent",
+      "period": "2024",
+      "scope": "Urea, one of the four fertilizer types in the chart",
+      "basis": "share",
+      "denominator": {
+        "figure": "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+        "label": "Fertilizer transported by sea from the Persian Gulf region in 2024"
+      },
+      "source": {
+        "publisher": "UN Trade and Development (UNCTAD)",
+        "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+        "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf#page=7",
+        "date": "2026-03-10",
+        "locator": "PDF page 7 (printed page 7), the same chart: the 67% slice, labelled \"Urea\"; chart source: UN Trade and Development, based on Kpler 2025 data and UNCTAD seaborne trade data",
+        "checked_on": "2026-12-06"
+      },
+      "calculation": null
+    },
+    {
+      "id": "hormuz-nitrogen-global-seaborne-share-via-hormuz",
+      "kind": "reported",
+      "label": "Share of global seaborne trade in fertilizers that passes through the Strait of Hormuz",
+      "value": "1/3",
+      "unit": "fraction",
+      "period": null,
+      "scope": "Global seaborne trade in fertilizers; the page states no year for this share",
+      "basis": "share",
+      "denominator": {
+        "figure": null,
+        "label": "Global seaborne trade in fertilizers, whose absolute tonnage the report does not give"
+      },
+      "source": {
+        "publisher": "UN Trade and Development (UNCTAD)",
+        "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+        "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf#page=7",
+        "date": "2026-03-10",
+        "locator": "PDF page 7 (printed page 7), headline: \"1/3 of global seaborne trade in fertilizers passes through the Strait.\"",
+        "checked_on": "2026-12-06"
+      },
+      "calculation": null
+    },
+    {
+      "id": "hormuz-nitrogen-cf-granular-urea-net-sales-2025",
+      "kind": "reported",
+      "label": "CF Industries Granular Urea net sales",
+      "value": "1781",
+      "unit": "US$ million",
+      "period": "Fiscal year 2025",
+      "scope": "CF Industries Holdings, Inc., Granular Urea segment",
+      "basis": "descriptive",
+      "denominator": null,
+      "source": {
+        "publisher": "CF Industries Holdings, Inc. (Form 10-K filed with the U.S. Securities and Exchange Commission)",
+        "title": "Annual report on Form 10-K for the fiscal year ended December 31, 2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+        "date": "2026-02-25",
+        "locator": "p. 49, Granular Urea net sales, 2025",
+        "checked_on": null
+      },
+      "calculation": null
+    }
+  ],
+  "passages": [
+    {
+      "id": "hormuz-nitrogen-passage-unctad-lng",
+      "states": "UNCTAD's report states that the Strait of Hormuz carries significant volumes of liquefied natural gas and fertilizers, besides a large part of global seaborne oil trade.",
+      "source": {
+        "publisher": "UN Trade and Development (UNCTAD)",
+        "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+        "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf#page=2",
+        "date": "2026-03-10",
+        "locator": "PDF page 2 (printed page 2), Introduction, first paragraph",
+        "checked_on": "2026-12-06"
+      }
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "hormuz-nitrogen-question-global-tonnage",
+      "question": "What absolute tonnage of global seaborne fertilizer trade does the one-third share rest on, and for which year? Page 7 gives neither, so the denominator stays blank.",
+      "about": [
+        "hormuz-nitrogen-global-seaborne-share-via-hormuz"
+      ]
+    },
+    {
+      "id": "hormuz-nitrogen-question-gulf-loading",
+      "question": "Does all of the 16 million tonnes shipped by sea from the Persian Gulf region pass through the strait, or do some cargoes load at ports outside it? The chart does not say.",
+      "about": [
+        "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+        "hormuz-nitrogen-urea-share-gulf-seaborne-2024"
+      ]
+    },
+    {
+      "id": "hormuz-nitrogen-question-cf-exposure",
+      "question": "How much of CF Industries' urea sales, volumes or margins would a Persian Gulf disruption reach? No cited figure measures it, so its exposure figure stays empty and the effect on the company stays conditional.",
+      "about": [
+        "hormuz-nitrogen-company-cf-industries"
+      ]
+    },
+    {
+      "id": "hormuz-nitrogen-question-cf-locator",
+      "question": "The CF Industries figure keeps the owner's locator, p. 49 of the 10-K, which this session could not reach: a text fetch of the SEC copy shows the same $1,781 million in the tables on pp. 6 and 38 and stops before p. 49. Confirm p. 49.",
+      "about": [
+        "hormuz-nitrogen-cf-granular-urea-net-sales-2025"
+      ]
+    }
+  ]
+}

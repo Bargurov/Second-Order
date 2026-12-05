@@ -1,0 +1,211 @@
+{
+  "card_version": "hormuz-card-0.1",
+  "id": "hormuz-helium",
+  "version": 1,
+  "previous_version": null,
+  "title": "Hormuz: helium supply from Qatar",
+  "anchor": {
+    "id": "unctad-hormuz-2026-03-10",
+    "kind": "report"
+  },
+  "prepared_by": "Claude (AI-prepared)",
+  "prepared_on": "2026-12-06",
+  "status": "proposed_by_ai",
+  "effect_state": "may_be_affected",
+  "research_use": "excluded",
+  "claim": "If shipping through the Strait of Hormuz stays disrupted, helium supply from Qatar, one of the largest producers, may be affected, and helium users elsewhere may face tighter and dearer supply; how much of Qatar's helium leaves through the strait stays open.",
+  "conditional_reasoning": [
+    "If ships carrying helium from Qatar cannot pass the strait, or pass it late, that helium can reach its buyers late or not at all.",
+    "When a large producer's helium is held back, suppliers can allocate what remains among their customers and raise prices, and buyers can turn to producers in the United States, Algeria and elsewhere.",
+    "If helium becomes scarce, users with no substitute, such as cryogenic cooling, can face higher costs or allocation rather than switch.",
+    "When users hold long-term contracts, stocks or recycling systems, a short disruption can pass them by, so the links to semiconductor fabs and MRI stay conditional."
+  ],
+  "falsifier": "The claim would not hold if helium from Qatar keeps reaching buyers on its usual schedule through the disruption, for example by routes that avoid the strait, or if helium prices and allocations outside the Gulf show no change.",
+  "transmission_refs": [],
+  "sector_exposures": [
+    {
+      "id": "hormuz-helium-sector-semiconductors",
+      "sector": "Semiconductor manufacturing",
+      "role": "Helium user",
+      "direction": "may lose",
+      "reason": "USGS lists semiconductors among the uses of helium; if supply tightens, chipmakers can face higher helium costs or allocation.",
+      "flip_condition": "If fabs hold long-term contracts, stocks or recycling systems, or their suppliers draw on helium from outside the Gulf, the effect can be small or absent.",
+      "evidence": [
+        "hormuz-helium-qatar-share-2025",
+        "hormuz-helium-passage-usgs-uses"
+      ]
+    },
+    {
+      "id": "hormuz-helium-sector-mri",
+      "sector": "Medical imaging (magnetic resonance imaging)",
+      "role": "Helium user",
+      "direction": "may lose",
+      "reason": "MRI magnets are cooled with helium; USGS states that nothing substitutes for helium in the coldest cryogenic uses and that nitrogen-cooled designs are still being developed. If supply tightens, operators can face higher costs or delayed refills.",
+      "flip_condition": "If scanners use sealed or low-helium magnets, or suppliers give medical users priority, the effect can be small.",
+      "evidence": [
+        "hormuz-helium-qatar-share-2025",
+        "hormuz-helium-passage-usgs-uses",
+        "hormuz-helium-passage-usgs-substitutes"
+      ]
+    },
+    {
+      "id": "hormuz-helium-sector-producers-elsewhere",
+      "sector": "Helium producers outside the Persian Gulf",
+      "role": "Alternative supplier",
+      "direction": "may gain",
+      "reason": "If helium from Qatar is held back, buyers can turn to producers in the United States, Algeria and elsewhere, who can sell at higher prices.",
+      "flip_condition": "If they cannot raise output or move helium quickly, or their sales are fixed under long-term contracts, the gain can be small.",
+      "evidence": [
+        "hormuz-helium-qatar-share-2025"
+      ]
+    }
+  ],
+  "company_exposures": [
+    {
+      "id": "hormuz-helium-company-air-products",
+      "company": "Air Products and Chemicals, Inc.",
+      "role": "Industrial gas supplier with helium processing in Qatar",
+      "direction": "may lose",
+      "reason": "Air Products' annual report states that helium is processed at its sites in the United States, Algeria and Qatar; if helium from Qatar cannot leave the Gulf, the part of its supply that comes from Qatar can be held back.",
+      "flip_condition": "If helium prices rise and its sources in the United States and Algeria can serve its customers, the disruption can work in its favour instead.",
+      "evidence": [
+        "hormuz-helium-passage-air-products"
+      ],
+      "exposure_figure": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "hormuz-helium-qatar-production-2025",
+      "kind": "reported",
+      "label": "Qatar helium production, estimated",
+      "value": "63",
+      "unit": "million cubic meters",
+      "period": "2025 (estimated)",
+      "scope": "Qatar",
+      "basis": "descriptive",
+      "denominator": null,
+      "source": {
+        "publisher": "U.S. Geological Survey",
+        "title": "Mineral Commodity Summaries 2026",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=101",
+        "date": "2026-02",
+        "locator": "Printed p. 97 (PDF page 101), World Production and Reserves, Helium table, production 2025e column, Qatar row; unit from the chapter heading on printed p. 96",
+        "checked_on": "2026-12-06"
+      },
+      "calculation": null
+    },
+    {
+      "id": "hormuz-helium-world-production-2025",
+      "kind": "reported",
+      "label": "World helium production, estimated and rounded",
+      "value": "190",
+      "unit": "million cubic meters",
+      "period": "2025 (estimated)",
+      "scope": "World total (rounded)",
+      "basis": "descriptive",
+      "denominator": null,
+      "source": {
+        "publisher": "U.S. Geological Survey",
+        "title": "Mineral Commodity Summaries 2026",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=101",
+        "date": "2026-02",
+        "locator": "Printed p. 97 (PDF page 101), World Production and Reserves, Helium table, production 2025e column, World total (rounded) row; unit from the chapter heading on printed p. 96",
+        "checked_on": "2026-12-06"
+      },
+      "calculation": null
+    },
+    {
+      "id": "hormuz-helium-qatar-share-2025",
+      "kind": "calculated",
+      "label": "Qatar's share of world helium production, estimated",
+      "value": "33",
+      "unit": "percent",
+      "period": "2025 (estimated)",
+      "scope": "Qatar against the rounded world total",
+      "basis": "share",
+      "denominator": {
+        "figure": "hormuz-helium-world-production-2025",
+        "label": "World helium production, estimated and rounded"
+      },
+      "source": null,
+      "calculation": {
+        "formula": "share_percent",
+        "numerator": "hormuz-helium-qatar-production-2025",
+        "places": 0,
+        "approximate": true,
+        "note": "Computed by this project from the two cited USGS figures and rounded half to even to a whole percent. USGS rounds the world total, so the share is approximate."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "hormuz-helium-passage-air-products",
+      "states": "Air Products' annual report states that helium is processed at multiple sites in the United States, Algeria and Qatar.",
+      "source": {
+        "publisher": "Air Products and Chemicals, Inc. (Form 10-K filed with the U.S. Securities and Exchange Commission)",
+        "title": "Annual report on Form 10-K for the fiscal year ended September 30, 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm",
+        "date": "2026-11-19",
+        "locator": "p. 23, Item 2. Properties",
+        "checked_on": "2026-12-06"
+      }
+    },
+    {
+      "id": "hormuz-helium-passage-usgs-uses",
+      "states": "USGS lists controlled atmospheres, fiber optics and semiconductors, and magnetic resonance imaging among the uses of helium in the United States.",
+      "source": {
+        "publisher": "U.S. Geological Survey",
+        "title": "Mineral Commodity Summaries 2026",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=100",
+        "date": "2026-02",
+        "locator": "Printed p. 96 (PDF page 100), Helium and Rare Gases, Domestic Production and Use",
+        "checked_on": "2026-12-06"
+      }
+    },
+    {
+      "id": "hormuz-helium-passage-usgs-substitutes",
+      "states": "USGS states that nothing substitutes for helium in cryogenic uses below a very low temperature, and that superconductors, including those in magnetic resonance imaging, are being developed to run at higher temperatures with nitrogen as the coolant.",
+      "source": {
+        "publisher": "U.S. Geological Survey",
+        "title": "Mineral Commodity Summaries 2026",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=101",
+        "date": "2026-02",
+        "locator": "Printed p. 97 (PDF page 101), Helium and Rare Gases, Substitutes",
+        "checked_on": "2026-12-06"
+      }
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "hormuz-helium-question-strait-share",
+      "question": "What share of Qatar's helium shipments passes through the Strait of Hormuz? No cited source gives it, so the share exposed to the strait stays open.",
+      "about": [
+        "hormuz-helium-qatar-production-2025",
+        "hormuz-helium-qatar-share-2025"
+      ]
+    },
+    {
+      "id": "hormuz-helium-question-air-products-exposure",
+      "question": "How much of Air Products' helium supply or sales comes from Qatar? The annual report names the processing sites, but no cited figure measures the share, so its company-specific exposure figure stays empty.",
+      "about": [
+        "hormuz-helium-company-air-products"
+      ]
+    },
+    {
+      "id": "hormuz-helium-question-users-outside-us",
+      "question": "How much do semiconductor fabs and MRI operators depend on helium from Qatar, and how far can contracts, stocks and recycling cushion them? The USGS list of uses describes the United States only.",
+      "about": [
+        "hormuz-helium-sector-semiconductors",
+        "hormuz-helium-sector-mri"
+      ]
+    },
+    {
+      "id": "hormuz-helium-question-air-products-wording",
+      "question": "The p. 23 passage was read through a text fetch of the SEC copy, which quoted it; the filing itself was not downloaded. Confirm the wording before it is quoted.",
+      "about": [
+        "hormuz-helium-passage-air-products"
+      ]
+    }
+  ]
+}
