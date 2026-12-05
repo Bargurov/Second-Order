@@ -30,13 +30,11 @@ class TercileTests(unittest.TestCase):
         self.assertEqual(bottom, ["d1", "d2", "d3"])
         self.assertEqual(top, ["d5", "d6"])
 
-    def test_terciles_refuse_overlap(self):
-        with self.assertRaises(ValueError):
-            s.tercile_groups({"d1": 1.0, "d2": 1.0, "d3": 1.0})
+    def test_terciles_overlap_returns_none(self):
+        self.assertIsNone(s.tercile_groups({"d1": 1.0, "d2": 1.0, "d3": 1.0}))
 
-    def test_terciles_refuse_too_few(self):
-        with self.assertRaises(ValueError):
-            s.tercile_groups({"d1": 1.0, "d2": 2.0})
+    def test_terciles_k_zero_returns_none(self):
+        self.assertIsNone(s.tercile_groups({"d1": 1.0, "d2": 2.0}))
 
 
 class StatTests(unittest.TestCase):
@@ -73,7 +71,8 @@ class SubsetTests(unittest.TestCase):
         abs_s, pct = _synthetic()
         out = s.cell_stats(abs_s, pct)
         self.assertEqual(set(out), {"n", "n_bottom", "n_top", "median_bottom",
-                                    "median_top", "gap", "rho"})
+                                    "median_top", "gap", "rho",
+                                    "terciles_overlap"})
         self.assertEqual(out["n"], 48)
         self.assertEqual(out["n_bottom"], 16)
 
@@ -83,6 +82,29 @@ class SubsetTests(unittest.TestCase):
         self.assertEqual(len(runs), 8)
         self.assertEqual([r["dropped"] for r in runs], list(range(2018, 2026)))
         self.assertTrue(all(r["n"] == 42 for r in runs))
+
+    def test_cell_stats_overlap_marks_gap_unavailable_keeps_spearman(self):
+        keys = [f"2018-01-0{i}" for i in range(1, 7)]
+        abs_s = {k: 1.0 for k in keys[:5]}
+        abs_s[keys[5]] = 2.0
+        pct = dict(zip(keys, [10, 20, 30, 40, 50, 60]))
+        out = s.cell_stats(abs_s, pct)
+        self.assertTrue(out["terciles_overlap"])
+        for name in ("n_bottom", "n_top", "median_bottom", "median_top", "gap"):
+            self.assertIsNone(out[name])
+        self.assertAlmostEqual(out["rho"], 0.654654, places=6)
+
+    def test_cell_stats_spearman_undefined_is_none(self):
+        keys = [f"2018-01-0{i}" for i in range(1, 7)]
+        abs_s = dict(zip(keys, [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]))
+        out = s.cell_stats(abs_s, {k: 50.0 for k in keys})
+        self.assertIsNone(out["rho"])
+        self.assertEqual(out["gap"], 0.0)
+        self.assertFalse(out["terciles_overlap"])
+
+    def test_permutation_none_when_gap_unavailable(self):
+        abs_s, pct = _synthetic()
+        self.assertIsNone(s.permutation_count(abs_s, pct, None, n_perm=5))
 
     def test_leave_one_decision_out(self):
         abs_s, pct = _synthetic()
@@ -120,6 +142,27 @@ class ClassifyTests(unittest.TestCase):
             self.assertFalse(out["coverage_ok"])
             self.assertEqual((out["h_a"], out["h_b"], out["combined"]),
                              ("not_classified",) * 3)
+
+    def test_classify_overlap_is_inconclusive(self):
+        full = _full(rho=0.3)
+        full.update(gap=None, median_bottom=None, median_top=None)
+        out = s.classify(full, [_lo(5, 0.1)], years_present=self.YEARS)
+        self.assertEqual((out["h_a"], out["h_b"], out["combined"]),
+                         ("inconclusive",) * 3)
+
+    def test_classify_leave_out_without_gap_blocks_support(self):
+        bad = _lo(5, 0.1)
+        bad["gap"] = None
+        out = s.classify(_full(), [_lo(5, 0.1), bad], years_present=self.YEARS)
+        self.assertEqual(out["h_a"], "inconclusive")
+        self.assertEqual(out["combined"], "inconclusive")
+
+    def test_classify_coverage_precedes_overlap(self):
+        full = _full(n=59)
+        full.update(gap=None, median_bottom=None, median_top=None)
+        out = s.classify(full, [], years_present=self.YEARS)
+        self.assertEqual((out["h_a"], out["h_b"], out["combined"]),
+                         ("not_classified",) * 3)
 
     def test_support_with_median_outside_band_is_inconclusive(self):
         out = s.classify(_full(median_bottom=30.0), [_lo(5, 0.1)], years_present=self.YEARS)

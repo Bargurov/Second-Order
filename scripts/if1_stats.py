@@ -19,17 +19,21 @@ YEARS = tuple(range(2018, 2026))
 TOL = 1e-9
 
 
-def tercile_groups(abs_surprise: Mapping[str, float]) -> tuple[list[str], list[str]]:
-    """Return (bottom, top) keys, each sorted; boundary ties stay in the group."""
+def tercile_groups(
+        abs_surprise: Mapping[str, float]) -> tuple[list[str], list[str]] | None:
+    """Return (bottom, top) keys, each sorted; boundary ties stay in the group.
+
+    Returns None when there are too few decisions or the groups overlap.
+    """
     k = len(abs_surprise) // 3
     if k == 0:
-        raise ValueError("too few decisions for terciles")
+        return None
     ordered = sorted(abs_surprise.values())
     low, high = ordered[k - 1], ordered[-k]
     bottom = sorted(key for key, v in abs_surprise.items() if v <= low)
     top = sorted(key for key, v in abs_surprise.items() if v >= high)
     if set(bottom) & set(top):
-        raise ValueError("bottom and top groups overlap")
+        return None
     return bottom, top
 
 
@@ -68,13 +72,26 @@ def spearman(xs: Sequence[float], ys: Sequence[float]) -> float:
 
 
 def cell_stats(abs_surprise: Mapping[str, float], pct: Mapping[str, float]) -> dict:
-    """Group medians, their gap and the rank correlation for one set of decisions."""
-    bottom, top = tercile_groups(abs_surprise)
-    mb, mt, gap = median_gap(pct, bottom, top)
+    """Group medians, their gap and the rank correlation for one set of decisions.
+
+    Overlapping terciles leave the group figures and gap as None; rho is None
+    when a series has no variation.
+    """
     keys = sorted(abs_surprise)
-    rho = spearman([abs_surprise[k] for k in keys], [pct[k] for k in keys])
+    try:
+        rho = spearman([abs_surprise[k] for k in keys], [pct[k] for k in keys])
+    except ValueError:
+        rho = None
+    groups = tercile_groups(abs_surprise)
+    if groups is None:
+        return {"n": len(keys), "n_bottom": None, "n_top": None,
+                "median_bottom": None, "median_top": None, "gap": None,
+                "rho": rho, "terciles_overlap": True}
+    bottom, top = groups
+    mb, mt, gap = median_gap(pct, bottom, top)
     return {"n": len(keys), "n_bottom": len(bottom), "n_top": len(top),
-            "median_bottom": mb, "median_top": mt, "gap": gap, "rho": rho}
+            "median_bottom": mb, "median_top": mt, "gap": gap, "rho": rho,
+            "terciles_overlap": False}
 
 
 def leave_one_decision_out(abs_surprise: Mapping[str, float],
@@ -98,16 +115,24 @@ def leave_one_year_out(abs_surprise: Mapping[str, float],
 
 
 def permutation_count(abs_surprise: Mapping[str, float], pct: Mapping[str, float],
-                      observed_gap: float, *, n_perm: int = N_PERMUTATIONS,
-                      seed: int = SEED) -> int:
-    """Count shuffles whose gap is at least the observed gap (within TOL)."""
+                      observed_gap: float | None, *,
+                      n_perm: int = N_PERMUTATIONS, seed: int = SEED) -> int | None:
+    """Count shuffles whose gap is at least the observed gap (within TOL).
+
+    Returns None when the observed gap is unavailable.
+    """
+    if observed_gap is None:
+        return None
     keys = sorted(abs_surprise)
     vals = [abs_surprise[k] for k in keys]
     rng = random.Random(seed)
     count = 0
     for _ in range(n_perm):
         rng.shuffle(vals)
-        _, _, g = median_gap(pct, *tercile_groups(dict(zip(keys, vals))))
+        groups = tercile_groups(dict(zip(keys, vals)))
+        if groups is None:
+            raise RuntimeError("terciles overlap under a shuffle; invariant broken")
+        _, _, g = median_gap(pct, *groups)
         count += g >= observed_gap - TOL
     return count
 
@@ -119,11 +144,18 @@ def classify(full: dict, leave_outs: Sequence[dict], *, years_present: set[int])
         return {"coverage_ok": False, "h_a": "not_classified",
                 "h_b": "not_classified", "combined": "not_classified"}
     gap, rho = full["gap"], full["rho"]
-    if (gap >= GAP_THRESHOLD - TOL and rho > 0
-            and all(x["gap"] > 0 and x["rho"] > 0 for x in leave_outs)):
+    if gap is None:
+        return {"coverage_ok": True, "h_a": "inconclusive",
+                "h_b": "inconclusive", "combined": "inconclusive"}
+
+    def known(x):
+        return x["gap"] is not None and x["rho"] is not None
+
+    if (rho is not None and gap >= GAP_THRESHOLD - TOL and rho > 0
+            and all(known(x) and x["gap"] > 0 and x["rho"] > 0 for x in leave_outs)):
         h_a = "support"
-    elif (gap <= -GAP_THRESHOLD + TOL and rho < 0
-            and all(x["gap"] < 0 and x["rho"] < 0 for x in leave_outs)):
+    elif (rho is not None and gap <= -GAP_THRESHOLD + TOL and rho < 0
+            and all(known(x) and x["gap"] < 0 and x["rho"] < 0 for x in leave_outs)):
         h_a = "contradict"
     else:
         h_a = "inconclusive"
