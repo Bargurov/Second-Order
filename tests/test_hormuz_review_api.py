@@ -250,6 +250,25 @@ class Owner(Api):
             self.assertEqual((reply.status_code, list(reply.json())), (500, ["detail"]))
         self.assertEqual(self.files(), ["000001.json"])
 
+    def test_a_lost_last_decision_is_shown_as_an_error_and_refuses_saves(self):
+        world = self.world()
+        with TestClient(world.app(**self.options()), base_url=account_fakes.BASE) as client:
+            headers = WRITE | {account_fakes.ACCOUNT: self.sign_in(client, "admin")}
+            for card, decision, reason in ((fakes.HYPOTHESIS, "evidence_checked", CHECKED),
+                                           (fakes.HYPOTHESIS, "rejected", REJECTED)):
+                saved = client.post(path(card=card), content=self.body(client, card, decision, reason),
+                                    headers=headers)
+                self.assertEqual(saved.status_code, 201)
+            body = self.body(client, fakes.SOURCED, "verified")
+            (self.records / fakes.ANCHOR_ID / "decisions" / "000002.json").unlink()
+            view = client.get(path()).json()
+            self.assertEqual((view["history"]["state"], view["history"]["decisions"]), ("invalid", 0))
+            self.assertIn("names 2 decisions but only 1 are saved", view["history"]["problem"])
+            self.assertTrue(all(card["decisions"] == [] for card in view["cards"]))
+            reply = client.post(path(card=fakes.SOURCED), content=body, headers=headers)
+            self.assertEqual((reply.status_code, list(reply.json())), (500, ["detail"]))
+        self.assertEqual(self.files(), ["000001.json"])
+
 
 class Export(Api):
     def history(self):
@@ -303,6 +322,24 @@ class Export(Api):
         self.assertTrue(errors.startswith("Failed: "), errors)
         self.assertEqual(out.read_bytes(), b"earlier export\n")
         self.assertEqual(self.run_cli()[:2], (1, b""))
+
+    def test_a_lost_last_or_only_decision_fails_the_export_and_writes_nothing(self):
+        out = self.root / "reviews.json"
+        self.history()
+        self.assertEqual(self.run_cli(out)[0], 0)
+        complete = out.read_bytes()
+        decisions = self.records / fakes.ANCHOR_ID / "decisions"
+        (decisions / "000003.json").unlink()  # The last decision, a verification of the other card.
+        code, printed, errors = self.run_cli(out)
+        self.assertEqual((code, printed), (1, b""))
+        self.assertIn("names 3 decisions but only 2 are saved", errors)
+        self.assertEqual(out.read_bytes(), complete)
+        for name in ("000001.json", "000002.json"):
+            (decisions / name).unlink()  # Every decision gone, the head still there.
+        code, printed, errors = self.run_cli(out)
+        self.assertEqual((code, printed), (1, b""))
+        self.assertIn("names 3 decisions but only 0 are saved", errors)
+        self.assertEqual(out.read_bytes(), complete)
 
     def test_main_dispatches_the_command(self):
         self.history()

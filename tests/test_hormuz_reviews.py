@@ -369,5 +369,118 @@ class View(World):
                             for card in view["cards"]))
 
 
+class Crash(BaseException):
+    """A save stopped from outside, as when the process is killed: no handler of the save runs."""
+
+
+class Completeness(World):
+    """The ledger head (head.json) names the last committed decision, so a lost last or only decision, a lost head and a
+    save interrupted between its record and its head are each detected, shown as an error and refused for saving and
+    export; a new, empty ledger stays valid."""
+
+    def head_path(self) -> Path:
+        return self.records / fakes.ANCHOR_ID / "head.json"
+
+    def refused_everywhere(self, body: bytes, *fragments: str) -> None:
+        """The view shows the error without decisions; history, a save and the export are refused with 500, and the
+        refused save writes nothing."""
+        before = self.files()
+        view = hr.view(self.report(), self.records, {"can_save": True, "public_name": None, "problem": None})
+        self.assertEqual(view["history"]["state"], "invalid")
+        self.assertTrue(all(card["decisions"] == [] for card in view["cards"]))
+        for fragment in fragments:
+            self.assertIn(fragment, view["history"]["problem"])
+        for call in (lambda: hr.history(self.records, self.report()),
+                     lambda: hr.export_bytes(self.content, self.records, fakes.ANCHOR_ID, fakes.TRANSMISSION),
+                     lambda: self.save(SOURCED, "rejected", REJECTED, body=body)):
+            with self.assertRaises(hr.ReviewRefused) as caught:
+                call()
+            self.assertEqual(caught.exception.status, 500)
+            for fragment in fragments:
+                self.assertIn(fragment, caught.exception.message)
+        self.assertEqual(self.files(), before)
+
+    def test_a_new_empty_ledger_is_valid_and_its_first_save_writes_the_head(self):
+        self.assertFalse((self.records / fakes.ANCHOR_ID).exists())
+        self.assertEqual(hr.history(self.records, self.report()), [])
+        self.assertEqual(hr.export(self.report(), self.records)["decision_count"], 0)
+        first = self.save(HYPOTHESIS, "evidence_checked", CHECKED)
+        self.assertEqual(json.loads(self.head_path().read_text(encoding="utf-8")),
+                         {"head_version": "hormuz-review-head-0.1", "anchor_id": fakes.ANCHOR_ID, "sequence": 1,
+                          "decision_id": first["decision_id"]})
+        second = self.save(HYPOTHESIS, "rejected", REJECTED)
+        self.assertEqual(json.loads(self.head_path().read_text(encoding="utf-8"))["decision_id"],
+                         second["decision_id"])
+
+    def test_the_loss_of_the_last_decision_is_detected(self):
+        self.save(HYPOTHESIS, "evidence_checked", CHECKED)
+        self.save(HYPOTHESIS, "rejected", REJECTED)
+        self.save(SOURCED, "verified", CHECKED)
+        body = self.body(SOURCED, "rejected", REJECTED)
+        self.record_path(3).unlink()
+        self.refused_everywhere(body, "names 3 decisions", "2 are saved")
+
+    def test_the_loss_of_the_only_decision_is_detected(self):
+        self.save(HYPOTHESIS, "rejected", REJECTED)
+        body = self.body(SOURCED, "rejected", REJECTED)
+        self.record_path(1).unlink()
+        self.refused_everywhere(body, "names 1 decisions", "0 are saved")
+        shutil.rmtree(self.records / fakes.ANCHOR_ID / "decisions")
+        self.refused_everywhere(body, "names 1 decisions", "0 are saved")
+
+    def test_a_lost_or_unreadable_head_is_detected(self):
+        self.save(HYPOTHESIS, "evidence_checked", CHECKED)
+        body = self.body(SOURCED, "rejected", REJECTED)
+        self.head_path().unlink()
+        self.refused_everywhere(body, "head.json is missing")
+        self.head_path().write_text("{", encoding="utf-8")
+        self.refused_everywhere(body, "head.json cannot be read")
+
+    def test_a_head_that_names_another_last_decision_is_detected(self):
+        first = self.save(HYPOTHESIS, "evidence_checked", CHECKED)
+        self.save(HYPOTHESIS, "rejected", REJECTED)
+        body = self.body(SOURCED, "rejected", REJECTED)
+        head = json.loads(self.head_path().read_text(encoding="utf-8"))
+        self.head_path().write_text(json.dumps(head | {"decision_id": first["decision_id"]}), encoding="utf-8")
+        self.refused_everywhere(body, "another last decision")
+
+    def test_a_save_interrupted_before_its_record_is_complete_saves_nothing(self):
+        self.save(HYPOTHESIS, "evidence_checked", CHECKED)
+        with mock.patch.object(hr, "write_exclusively", side_effect=Crash), self.assertRaises(Crash):
+            self.save(SOURCED, "verified", CHECKED)
+        # A half-written temporary file, as a killed writer leaves it, is never read as a decision.
+        (self.records / fakes.ANCHOR_ID / "decisions" / ".tmp-0123abcd").write_bytes(b'{"record_version": "hor')
+        self.assertEqual(len(hr.history(self.records, self.report())), 1)
+        self.assertEqual(hr.export(self.report(), self.records)["decision_count"], 1)
+        self.assertEqual(self.save(SOURCED, "verified", CHECKED)["sequence"], 2)
+
+    def test_a_save_interrupted_between_its_record_and_its_head_is_refused_everywhere(self):
+        self.save(HYPOTHESIS, "evidence_checked", CHECKED)
+        body = self.body(SOURCED, "rejected", REJECTED)
+        with mock.patch.object(hr, "_write_head", side_effect=Crash), self.assertRaises(Crash):
+            self.save(SOURCED, "verified", CHECKED)
+        self.assertEqual(self.files(), ["000001.json", "000002.json"])
+        self.refused_everywhere(body, "decision 2 is saved but not in the ledger head")
+
+    def test_a_head_that_cannot_be_written_takes_its_record_back(self):
+        self.save(HYPOTHESIS, "evidence_checked", CHECKED)
+        with mock.patch.object(hr, "_write_head", side_effect=PermissionError("synthetic")):
+            refusal = self.refused(500, SOURCED, self.body(SOURCED, "verified", CHECKED), "nothing was saved")
+        self.assertIsNone(refusal.latest)
+        self.assertEqual(self.files(), ["000001.json"])
+        self.assertEqual(len(hr.history(self.records, self.report())), 1)
+        self.assertEqual(self.save(SOURCED, "verified", CHECKED)["sequence"], 2)
+
+    def test_a_whole_ledger_still_exports_every_decision(self):
+        saved = [self.save(HYPOTHESIS, "evidence_checked", CHECKED), self.save(HYPOTHESIS, "rejected", REJECTED),
+                 self.save(SOURCED, "verified", CHECKED), self.save(HYPOTHESIS, "evidence_checked", "")]
+        data = hr.export(self.report(), self.records)
+        self.assertEqual([d["decision_id"] for d in data["decisions"]], [r["decision_id"] for r in saved])
+        self.assertEqual([d["decision"] for d in data["decisions"]],
+                         ["evidence_checked", "rejected", "verified", "evidence_checked"])
+        self.assertEqual([d["superseded_by"] for d in data["decisions"]],
+                         [saved[1]["decision_id"], saved[3]["decision_id"], None, None])
+
+
 if __name__ == "__main__":
     unittest.main()

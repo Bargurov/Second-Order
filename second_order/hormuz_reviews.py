@@ -10,6 +10,10 @@ never holds a decision. Decisions live here, below the records folder (data/link
   decision is a new file, written exclusively and never rewritten. It names the record before it
   (previous_decision_id) and the card's latest earlier decision (supersedes), and its id is the digest of the record
   without the id.
+- records/<anchor id>/head.json (hormuz-review-head-0.1): the ledger head, {"sequence", "decision_id"} of the last
+  committed decision. A save writes its decision first and then replaces the head atomically; the decision counts only
+  once the head names it. Because every decision's id covers the one before it, the head pins the whole chain: a lost
+  last or only decision, a lost head, and a save interrupted between its decision and its head are all detected.
 
 A decision is bound to the exact card revision (id, version and the SHA-256 the index lists) and to its evidence (every
 figure and passage of that revision, each by the SHA-256 of its canonical JSON). verified is allowed only on a card the
@@ -18,16 +22,21 @@ hypothesis card's cited evidence and keeps its label (may_be_affected); a reject
 revision, evidence and latest decision the page loaded: if any of them is no longer current, it is a 409 and nothing
 is written.
 
-The history is verified on every read, save and export: numbering, ids, the chain of records, each record's shape and
-its binding to a published revision. An unreadable history refuses saves and the export; nothing is repaired. The
+The history is verified on every read, save and export: numbering, ids, the chain of records, each record's shape, its
+binding to a published revision, and the head naming the last decision. A new ledger, with no decision and no head, is
+valid and empty. A history that cannot be verified in full is shown as an error and refuses saves and the export;
+nothing is repaired. The
 export holds every decision of the report, with each one's public reviewer name and none of the account details, and
 the same history always gives the same bytes.
 """
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
+import os
 import re
+import threading
 import unicodedata
+import uuid
 from pathlib import Path
 
 from . import bis_snapshot, hormuz_cards as hc
@@ -37,6 +46,9 @@ from .store import digest
 RECORDS_DIR = Path(__file__).resolve().parents[1] / "data" / "link-cards"
 OWNER_FILE = "owner.json"
 DECISIONS_DIR = "decisions"
+HEAD_FILE = "head.json"
+HEAD_VERSION = "hormuz-review-head-0.1"
+HEAD_FIELDS = {"head_version", "anchor_id", "sequence", "decision_id"}
 DECISION_VERSION = "hormuz-review-decision-0.1"
 VIEW_VERSION = "hormuz-review-view-0.1"
 EXPORT_VERSION = "hormuz-review-export-0.1"
@@ -54,6 +66,9 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 NO_OWNER = ("No owner is set for link-card reviews, so no decision can be saved. Write owner.json in the review "
             "records folder (data/link-cards by default) with your account's user_id and the public reviewer name you "
             "approve: {\"user_id\": \"...\", \"public_name\": \"...\"}")
+UNVERIFIED = "The saved decision history cannot be verified in full: "
+# One save at a time in this process, and no read between a save's decision and its head.
+_LEDGER = threading.RLock()
 
 
 class ReviewRefused(Exception):
@@ -188,8 +203,62 @@ def _shaped(record: object, report: dict) -> str | None:
     return None
 
 
+def _head(records: Path, report: dict) -> dict | None:
+    """The ledger head, or None when there is none; a head that is not the shape this code writes is a 500."""
+    path = _folder(records, report).parent / HEAD_FILE
+    if not path.exists():
+        return None
+    try:
+        head = bis_snapshot._strict_json(path.read_bytes().decode("utf-8"), HEAD_FILE)
+    except (OSError, UnicodeDecodeError, bis_snapshot.SnapshotRefused):
+        head = None
+    if not (isinstance(head, dict) and set(head) == HEAD_FIELDS and head["head_version"] == HEAD_VERSION
+            and head["anchor_id"] == report["index"]["anchor"]["id"] and type(head["sequence"]) is int
+            and head["sequence"] >= 1 and isinstance(head["decision_id"], str) and SHA256.fullmatch(head["decision_id"])):
+        raise ReviewRefused(500, f"{UNVERIFIED}the ledger head {HEAD_FILE} cannot be read")
+    return head
+
+
+def _write_head(records: Path, report: dict, record: dict) -> None:
+    """Replace the ledger head atomically with one naming ``record``: a complete file, renamed over the old one."""
+    folder = _folder(records, report).parent
+    data = json.dumps({"head_version": HEAD_VERSION, "anchor_id": record["anchor_id"], "sequence": record["sequence"],
+                       "decision_id": record["decision_id"]}, sort_keys=True, indent=1) + "\n"
+    temporary = folder / f".tmp-head-{uuid.uuid4().hex}"
+    try:
+        with open(temporary, "x", encoding="utf-8", newline="\n") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, folder / HEAD_FILE)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def history(records: Path, report: dict) -> list[dict]:
-    """Every saved decision of the report, oldest first, verified; any failure is a 500 and nothing is repaired."""
+    """Every saved decision of the report, oldest first, verified, up to the decision the ledger head names; any failure
+    is a 500 and nothing is repaired. No decision and no head is a new, empty ledger."""
+    with _LEDGER:
+        found = _records(records, report)
+        head = _head(records, report)
+    if head is None:
+        if found:
+            raise ReviewRefused(500, f"{UNVERIFIED}decisions are saved but the ledger head {HEAD_FILE} is missing, so a "
+                                     "lost decision could not be detected")
+        return found
+    if len(found) < head["sequence"]:
+        raise ReviewRefused(500, f"{UNVERIFIED}the ledger head names {head['sequence']} decisions but only "
+                                 f"{len(found)} are saved; a decision is missing")
+    if len(found) > head["sequence"]:
+        raise ReviewRefused(500, f"{UNVERIFIED}decision {head['sequence'] + 1} is saved but not in the ledger head; a "
+                                 "save was interrupted, or the head was put back")
+    if found[-1]["decision_id"] != head["decision_id"]:
+        raise ReviewRefused(500, f"{UNVERIFIED}the ledger head names another last decision")
+    return found
+
+
+def _records(records: Path, report: dict) -> list[dict]:
+    """Every decision file of the report, oldest first, each verified with the chain before it."""
     folder = _folder(records, report)
     if not folder.exists():
         return []
@@ -263,8 +332,7 @@ def _body(body: bytes) -> dict:
     return payload | {"reason": reason}
 
 
-def save_decision(records: Path, report: dict, card_id: str, body: bytes, owner: Owner, account: dict, clock) -> dict:
-    """Append one decision of the owner on one card's current revision, or refuse it with nothing written."""
+def _append(records: Path, report: dict, card_id: str, body: bytes, owner: Owner, account: dict, clock) -> dict:
     if card_id not in report["cards"]:
         raise ReviewRefused(404, "Unknown card of this report")
     payload = _body(body)
@@ -305,14 +373,33 @@ def save_decision(records: Path, report: dict, card_id: str, body: bytes, owner:
     }
     record["decision_id"] = decision_id(record)
     data = (json.dumps(record, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8")
+    name = f"{record['sequence']:06d}.json"
     try:
-        write_exclusively(_folder(records, report), f"{record['sequence']:06d}.json", data)
+        write_exclusively(_folder(records, report), name, data)
     except WriteRefused as exc:
         if exc.status != 409:
             raise ReviewRefused(exc.status, str(exc)) from None
         raise ReviewRefused(409, "Another decision was saved at the same time; reload to see it. Nothing was saved",
                             latest) from None
+    try:  # The decision counts only once the head names it.
+        _write_head(records, report, record)
+    except OSError as exc:
+        try:  # This save's own decision, not yet committed: taken back, so the ledger stays whole.
+            (_folder(records, report) / name).unlink()
+        except OSError:
+            raise ReviewRefused(500, f"The decision was written but the ledger head could not be updated "
+                                     f"({type(exc).__name__}); the ledger refuses saves and the export until it is "
+                                     "checked") from None
+        raise ReviewRefused(500, f"The ledger head could not be updated ({type(exc).__name__}); nothing was saved. "
+                                 "Reload before saving again") from None
     return record
+
+
+def save_decision(records: Path, report: dict, card_id: str, body: bytes, owner: Owner, account: dict, clock) -> dict:
+    """Append one decision of the owner on one card's current revision, or refuse it with nothing written. One save at a
+    time: the history is read, the decision written and the head replaced without another save or read between."""
+    with _LEDGER:
+        return _append(records, report, card_id, body, owner, account, clock)
 
 
 # ---------------------------------------------------------------- the public form, the view and the export
