@@ -14,6 +14,21 @@ An economics project by Bar Gurov on how policy and commodity markets shape comp
 
 [Read the full historical research record (v1 archive)](https://github.com/Bargurov/Second-Order/tree/v1-archive)
 
+### Do bigger Fed surprises come with bigger moves in bank stocks?
+
+This follow-up to Mission I compares the absolute size of the San Francisco Fed's raw monetary policy surprise with the absolute move in KRE, a US regional bank ETF, for FOMC decisions in 2018–2023. The KRE outcomes were already known when the follow-up was designed.
+
+| KRE return window | Decisions | Smallest-surprise third | Largest-surprise third | Gap |
+|---|---:|---:|---:|---:|
+| Previous close to decision-day close | 48 | 43.72 | 75.19 | +31.47 |
+| Mission I anchor close to next trading close | 49 | 81.61 | 74.78 | −6.83 |
+
+The group figures are median percentiles of absolute KRE moves against Mission I's 1,816 ordinary trading windows from 2018–2025. Gaps are in percentile points. The Mission I window was inconclusive under the study's rule.
+
+The surprise is measured over 30 minutes around the announcement. The decision-day KRE window runs close to close and includes trading before the announcement.
+
+[Results](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_RESULTS.md) · [Chart](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_CHART.svg) · [Protocol](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_PROTOCOL.md)
+
 ## Current research platform
 
 ### What happened to Treasury yields around a Fed statement?
