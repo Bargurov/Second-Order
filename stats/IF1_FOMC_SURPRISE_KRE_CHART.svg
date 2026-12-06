@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img">
+<rect x="0" y="0" width="760" height="460" fill="#ffffff"/>
+<text x="80.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-weight="600">FOMC decisions 2018-2023: KRE move percentile by surprise rank (primary window)</text>
+<text x="80.0" y="50.0" font-size="12" fill="#666666" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >n = 48; protocol if1-v1; descriptive only</text>
+<rect x="80" y="220.0" width="650" height="50.0" fill="#efefef"/>
+<line x1="80" y1="370.0" x2="730" y2="370.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="374.0" font-size="11" fill="#666666" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >0</text>
+<line x1="80" y1="320.0" x2="730" y2="320.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="324.0" font-size="11" fill="#666666" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >20</text>
+<line x1="80" y1="270.0" x2="730" y2="270.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="274.0" font-size="11" fill="#666666" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >40</text>
+<line x1="80" y1="220.0" x2="730" y2="220.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="224.0" font-size="11" fill="#666666" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >60</text>
+<line x1="80" y1="170.0" x2="730" y2="170.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="174.0" font-size="11" fill="#666666" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >80</text>
+<line x1="80" y1="120.0" x2="730" y2="120.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="124.0" font-size="11" fill="#666666" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >100</text>
+<line x1="80" y1="370" x2="730" y2="370" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="80" y1="120" x2="80" y2="370" stroke="#c2c2c2" stroke-width="1"/>
+<text x="86.8" y="386.0" font-size="11" fill="#666666" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >1</text>
+<text x="208.6" y="386.0" font-size="11" fill="#666666" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >10</text>
+<text x="344.1" y="386.0" font-size="11" fill="#666666" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >20</text>
+<text x="479.5" y="386.0" font-size="11" fill="#666666" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >30</text>
+<text x="614.9" y="386.0" font-size="11" fill="#666666" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >40</text>
+<text x="723.2" y="386.0" font-size="11" fill="#666666" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >48</text>
+<text x="405.0" y="406.0" font-size="12" fill="#191919" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >Rank of absolute surprise (1 = smallest), raw MPS</text>
+<text x="18.0" y="245.0" font-size="12" fill="#191919" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" transform="rotate(-90 18 245.0)">KRE absolute percentile vs 1,816 ordinary days</text>
+<line x1="296.7" y1="106" x2="296.7" y2="370" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="292.7" y="102.0" font-size="11" fill="#666666" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >bottom tercile</text>
+<line x1="513.3" y1="106" x2="513.3" y2="370" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="517.3" y="102.0" font-size="11" fill="#666666" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >top tercile</text>
+<line x1="86.8" y1="260.7" x2="289.9" y2="260.7" stroke="#257de0" stroke-width="2"/>
+<text x="188.3" y="254.7" font-size="11" fill="#191919" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">median 43.72</text>
+<line x1="520.1" y1="182.0" x2="723.2" y2="182.0" stroke="#f47230" stroke-width="2"/>
+<text x="621.7" y="176.0" font-size="11" fill="#191919" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">median 75.19</text>
+<circle cx="86.8" cy="278.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2021-03-17, rank 1, bottom, KRE percentile 36.73</title></circle>
+<circle cx="100.3" cy="137.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2020-07-29, rank 2, bottom, KRE percentile 92.84</title></circle>
+<circle cx="113.9" cy="342.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2018-05-02, rank 3, bottom, KRE percentile 11.07</title></circle>
+<circle cx="127.4" cy="295.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2022-01-26, rank 4, bottom, KRE percentile 30.01</title></circle>
+<circle cx="140.9" cy="125.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2020-04-29, rank 5, bottom, KRE percentile 97.91</title></circle>
+<circle cx="154.5" cy="349.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2018-03-21, rank 6, bottom, KRE percentile 8.09</title></circle>
+<circle cx="168.0" cy="243.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2018-08-01, rank 7, bottom, KRE percentile 50.72</title></circle>
+<circle cx="181.6" cy="172.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2018-09-26, rank 8, bottom, KRE percentile 79.07</title></circle>
+<circle cx="201.9" cy="333.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2019-12-11, rank 9.5, bottom, KRE percentile 14.48</title></circle>
+<circle cx="201.9" cy="123.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2020-06-10, rank 9.5, bottom, KRE percentile 98.68</title></circle>
+<circle cx="222.2" cy="128.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2020-11-05, rank 11, bottom, KRE percentile 96.75</title></circle>
+<circle cx="235.7" cy="303.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2019-07-31, rank 12, bottom, KRE percentile 26.65</title></circle>
+<circle cx="249.3" cy="352.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2021-04-28, rank 13, bottom, KRE percentile 6.88</title></circle>
+<circle cx="262.8" cy="314.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2023-11-01, rank 14, bottom, KRE percentile 22.30</title></circle>
+<circle cx="276.4" cy="138.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2021-01-27, rank 15, bottom, KRE percentile 92.73</title></circle>
+<circle cx="289.9" cy="189.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>2021-09-22, rank 16, bottom, KRE percentile 72.25</title></circle>
+<circle cx="303.4" cy="241.0" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2020-09-16, rank 17, middle, KRE percentile 51.60</title></circle>
+<circle cx="317.0" cy="359.5" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2020-12-16, rank 18, middle, KRE percentile 4.19</title></circle>
+<circle cx="330.5" cy="219.5" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2021-07-28, rank 19, middle, KRE percentile 60.19</title></circle>
+<circle cx="344.1" cy="181.9" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2022-07-27, rank 20, middle, KRE percentile 75.22</title></circle>
+<circle cx="357.6" cy="223.4" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2020-01-29, rank 21, middle, KRE percentile 58.65</title></circle>
+<circle cx="371.1" cy="128.3" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2023-07-26, rank 22, middle, KRE percentile 96.70</title></circle>
+<circle cx="384.7" cy="150.4" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2021-11-03, rank 23, middle, KRE percentile 87.83</title></circle>
+<circle cx="398.2" cy="368.1" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2018-01-31, rank 24, middle, KRE percentile 0.77</title></circle>
+<circle cx="411.8" cy="303.5" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2018-11-08, rank 25, middle, KRE percentile 26.60</title></circle>
+<circle cx="425.3" cy="311.2" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2019-01-30, rank 26, middle, KRE percentile 23.51</title></circle>
+<circle cx="438.9" cy="150.7" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2022-05-04, rank 27, middle, KRE percentile 87.72</title></circle>
+<circle cx="452.4" cy="249.1" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2019-10-30, rank 28, middle, KRE percentile 48.35</title></circle>
+<circle cx="465.9" cy="208.1" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2023-02-01, rank 29, middle, KRE percentile 64.76</title></circle>
+<circle cx="479.5" cy="138.4" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2019-03-20, rank 30, middle, KRE percentile 92.62</title></circle>
+<circle cx="493.0" cy="204.1" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2021-06-16, rank 31, middle, KRE percentile 66.35</title></circle>
+<circle cx="506.6" cy="316.6" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"><title>2018-06-13, rank 32, middle, KRE percentile 21.37</title></circle>
+<rect x="515.6" y="141.8" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2018-12-19, rank 33, top, KRE percentile 89.48</title></rect>
+<rect x="529.1" y="178.6" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2023-05-03, rank 34, top, KRE percentile 74.78</title></rect>
+<rect x="542.7" y="219.4" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2019-05-01, rank 35, top, KRE percentile 58.43</title></rect>
+<rect x="556.2" y="270.4" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2019-09-18, rank 36, top, KRE percentile 38.05</title></rect>
+<rect x="569.8" y="265.4" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2021-12-15, rank 37, top, KRE percentile 40.03</title></rect>
+<rect x="583.3" y="120.7" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2023-03-22, rank 38, top, KRE percentile 97.91</title></rect>
+<rect x="596.9" y="151.0" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2022-11-02, rank 39, top, KRE percentile 85.79</title></rect>
+<rect x="610.4" y="266.8" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2019-06-19, rank 40, top, KRE percentile 39.48</title></rect>
+<rect x="623.9" y="120.2" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2023-12-13, rank 41, top, KRE percentile 98.13</title></rect>
+<rect x="637.5" y="255.4" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2023-09-20, rank 42, top, KRE percentile 44.05</title></rect>
+<rect x="651.0" y="176.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2022-12-14, rank 43, top, KRE percentile 75.61</title></rect>
+<rect x="664.6" y="261.8" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2022-06-15, rank 44, top, KRE percentile 41.46</title></rect>
+<rect x="678.1" y="142.8" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2023-06-14, rank 45, top, KRE percentile 89.10</title></rect>
+<rect x="691.6" y="223.4" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2022-09-21, rank 46, top, KRE percentile 56.83</title></rect>
+<rect x="705.2" y="138.6" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2022-03-16, rank 47, top, KRE percentile 90.75</title></rect>
+<rect x="718.7" y="127.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>2020-03-03, rank 48, top, KRE percentile 95.21</title></rect>
+<circle cx="86" cy="436" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="98.0" y="440.0" font-size="12" fill="#191919" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >Bottom tercile</text>
+<circle cx="226" cy="436" r="5" fill="none" stroke="#9c9c9c" stroke-width="2"/>
+<text x="238.0" y="440.0" font-size="12" fill="#191919" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >Middle</text>
+<rect x="310" y="431.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="326.0" y="440.0" font-size="12" fill="#191919" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >Top tercile</text>
+<rect x="420" y="431" width="14" height="10" fill="#efefef" stroke="#c2c2c2" stroke-width="1"/>
+<text x="440.0" y="440.0" font-size="12" fill="#191919" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, sans-serif" >40-60 band</text>
+</svg>
