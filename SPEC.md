@@ -59,6 +59,10 @@ covers it), as the rate-path fixture test already did, because Python 3.12.16 bu
 A market snapshot's stored series copies (FRED and H.15) are gzip with one header on every platform: no time and the
 OS byte fixed at 10, the value every stored copy already carries (zlib writes 3 off Windows); no ID, digest or reader
 changes.
+The Hormuz link cards get their owner review (section "Hormuz link cards (owner review)"): a review page at
+/link-cards/unctad-hormuz-2026-03-10 in the administrator build, one append-only review ledger per report under
+data/link-cards/ (hormuz-review-decision-0.1) with its head (hormuz-review-head-0.1), its read (hormuz-review-view-0.1)
+and the command `link-cards export-reviews` (hormuz-review-export-0.1). The cards, their schema (hormuz-card-0.2) and their index are unchanged.
 
 Changes in 0.5.52 (rules unchanged at 0.5.0; store schema unchanged at 4; the pilot protocol, its settings and the
 ledger unchanged): the copper research loop (section "Copper research"). A copper desk at /copper ("Copper" in the top
@@ -4090,6 +4094,70 @@ page.json; acquisition/ holds the request records) and the four retained documen
 - **Links:** the library lists it under "Company research" (a static card), and the copper thesis links to it beside
   the copper tools and the metals page. No top-bar item.
 - **Not here:** valuation, target price, share prices or advice; saved scenarios. Access stays administrators only.
+
+## Hormuz link cards (owner review)
+
+The cards are the assistant's drafts, committed under content/link-cards/<anchor id>/ (index.json and
+<card id>/v<n>.json, checked by second_order/hormuz_cards.py, hormuz-card-0.2). A card is always proposed_by_ai and
+labelled affected or may_be_affected; it never holds an owner decision. The owner's decisions live apart, in a review
+ledger that is never committed; only the export below is meant for the public tree, and the owner commits it by hand.
+
+- **Who may decide:** the owner, and nobody else. The owner writes data/link-cards/owner.json once, by hand:
+  `{"user_id": "<the owner's account>", "public_name": "<the name approved for publication>"}`. A decision is saved
+  only on a server with accounts, by the signed-in account that file names, from this server's own page
+  (x-second-order-hormuz-review) with the account binding. Without accounts every save is 503; without a valid owner
+  file, 503; another administrator, 403; a user, 403 (the route is for administrators); signed out, 401; no binding,
+  428. The read is for administrators, like every /api route.
+- **Decisions:** `verified` only on a card the validator accepts as affected (direct evidence on every step of its
+  path, each source checked at its locator); `evidence_checked` on a may_be_affected card: the owner has checked the
+  cited evidence, and the card keeps its hypothesis label; `rejected` on either, with a reason (up to 1,000
+  characters). The reason is optional for the other two. One decision is never identical to the card's latest one on
+  the same revision.
+- **The ledger:** data/link-cards/<anchor id>/decisions/000001.json, ... (hormuz-review-decision-0.1), one sequence for
+  all cards and revisions of the report. Each file is written exclusively and never rewritten. It holds the card
+  revision (id, version and the SHA-256 the index lists), the evidence of that revision (every figure and passage, each
+  by the SHA-256 of its canonical JSON, and their combined SHA-256), the label, the decision and reason, the record
+  before it (previous_decision_id), the card's latest earlier decision (supersedes), the public reviewer name, the
+  account (user id and username) and the time; its id is the digest of the record without the id. The history is
+  verified on every read, save and export: consecutive numbers and no other file, content ids, the chain, each record's
+  shape, a published revision with the same SHA-256, the same evidence and label, an allowed decision, and supersedes
+  matching the card's latest earlier decision.
+- **The ledger head:** data/link-cards/<anchor id>/head.json (hormuz-review-head-0.1) names the sequence and id of the
+  last committed decision. A save writes its decision file first, then replaces the head atomically (a complete file
+  renamed over the old one); the decision counts only once the head names it. If the head cannot be written, the save
+  takes its own decision file back and answers 500 with nothing saved. Since each id covers the one before it, the head
+  pins the whole chain. The history must end exactly at the decision the head names: a lost last or only decision, a
+  lost or unreadable head, a head naming another decision, and a decision written by a save that was stopped before
+  its head are each a history that cannot be verified in full. Such a history is shown as an error on the page, without
+  decisions, refuses saves (500) and fails the export; nothing is repaired. A save stopped before its decision file is
+  complete leaves only a temporary file, which is never read, and saves nothing. A new ledger, with no decision file
+  and no head, is valid and empty; decision files without a head are not. A ledger whose decisions and head are both
+  removed reads as a new, empty one.
+- **Stale revisions:** a save names the card version, its SHA-256, its evidence SHA-256 and the latest decision the
+  page loaded. When any of them is no longer current, for example after a new card version was published, the save is
+  409 with exactly {detail, latest} and nothing is written.
+- **The read:** GET /api/link-cards/<anchor id> (hormuz-review-view-0.1): the anchor; per card in index order, the
+  current revision in full, its evidence, its revisions, the allowed decisions, its decisions (current, superseded, or
+  on an earlier revision) and the binding a save names; whether the reader may save, with the public reviewer name and
+  never an account id; and the history's state. It writes nothing.
+- **The page:** /link-cards/<anchor id> in the administrator build (users are never served it). One card at a time,
+  chosen with a tab for each card: the claim and label, the path with the evidence of each step, the conditional
+  reasoning, the falsifier, the figures with their units, periods, scopes, denominators and calculations, the passages,
+  each source with its locator and check date, the exposures with type, role, direction, reason, flip condition and
+  exposure figure, and the open questions. The decision form offers only the decisions the label allows; a rejection
+  cannot be sent without a reason. The history lists every decision, rejections included. A 409 keeps the typed reason
+  and says to reload; a lost reply is settled from the saved history, never by sending again.
+- **Export:** `python -m second_order link-cards export-reviews --anchor <anchor id> [--out PATH]`
+  (hormuz-review-export-0.1). Every decision of the report, across all its cards and revisions, rejections and
+  superseded decisions included, in the ledger's order, each with its card revision and title, label, evidence,
+  decision, reason, supersedes and superseded_by, the public reviewer name and the time; no account details. There is
+  no filter. An unreadable history fails the export and nothing is written. The bytes are UTF-8 JSON with two-space
+  indentation, a fixed key order, LF line ends and one final newline, and depend on nothing but the history and the
+  published cards: the same history gives the same bytes. With --out the file is replaced only after the whole export
+  succeeded; a shell redirect may re-encode the bytes (Windows PowerShell does). The owner reviews the export and
+  commits it to research/link-cards/<anchor id>/reviews.json.
+- **Not here:** decisions on single exposures, editing a card from the page, and publishing a card version (the
+  assistant writes it, and the validator checks it).
 
 ## Open policy questions
 

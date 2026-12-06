@@ -1,0 +1,49 @@
+/* The Hormuz link-card review page (/link-cards/<anchor id>). The assistant's card reads as a source document; the
+   owner's decisions sit apart in the form and the history, in the stamp colour of the other owner records. */
+.hr-page { max-width: 960px; }
+.hr-meta, .hr-help, .hr-public { font-size: 13px; color: var(--ink-3); }
+.hr-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.hr-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px; max-width: 100%;
+  padding: 8px 12px; border: 1px solid var(--rule-strong); background: var(--paper-sunk); color: var(--ink);
+  font: 500 14px/1.3 var(--sans); text-align: left; cursor: pointer; }
+.hr-tab.is-current { background: var(--paper-raised); border-bottom-color: var(--paper-raised); font-weight: 600; }
+.hr-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hr-tab-title { overflow-wrap: anywhere; }
+.hr-tab-meta { font-size: 12px; font-weight: 400; color: var(--ink-3); }
+.hr-panel { margin-top: 0; }
+.hr-part { margin-top: 18px; }
+.hr-part h3 { margin: 0 0 6px; }
+.hr-claim { font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+.hr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.hr-tag, .hr-label { display: inline-block; padding: 2px 8px; border: 1px solid var(--rule-strong); font-size: 12px;
+  color: var(--ink-2); }
+.hr-label { font-weight: 600; color: var(--ink); }
+.hr-label.is-may_be_affected { border-style: dashed; }
+.hr-list { margin: 0; padding-left: 22px; }
+.hr-list li { margin: 6px 0; }
+.hr-list p { margin: 2px 0; }
+.hr-items { margin: 0; padding: 0; list-style: none; }
+.hr-item { margin: 10px 0; padding: 10px 12px; border-left: 3px solid var(--rule-strong); background: var(--paper-sunk); }
+.hr-item p { margin: 2px 0; overflow-wrap: anywhere; }
+.hr-item:target, .hr-list li:target { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hr-item-title { font-weight: 600; }
+.hr-value { font: 600 16px/1.3 var(--mono); }
+.hr-facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0; font-size: 14px; }
+.hr-facts dt { color: var(--ink-3); }
+.hr-facts dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 640px) { .hr-facts { grid-template-columns: 1fr; } .hr-facts dd { margin-bottom: 6px; } }
+.hr-source { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid var(--ink); background: var(--paper-raised);
+  font-size: 13px; }
+.hr-source p { margin: 2px 0; overflow-wrap: anywhere; }
+.hr-source a { overflow-wrap: anywhere; }
+.hr-check { color: var(--ink-3); }
+.hr-id { font: 12px/1.4 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.hr-ref { font: 12px/1.4 var(--mono); overflow-wrap: anywhere; }
+.hr-missing { font-style: italic; color: var(--ink-3); }
+.hr-form { border-left: 3px solid var(--stamp); }
+.hr-form .ec-choices label { display: block; }
+.hr-history { margin: 0; padding: 0; list-style: none; }
+.hr-record { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--stamp); }
+.hr-record.is-superseded, .hr-record.is-earlier_revision { opacity: 0.85; border-left-style: dashed; }
+.hr-record-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 0; }
+.hr-record p { margin: 2px 0; }

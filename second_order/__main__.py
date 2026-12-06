@@ -200,6 +200,8 @@ def main() -> int:
     event_chain_cli.add_commands(commands)
     from . import publication_comparison_cli  # Working session only: pins a written comparison version's evidence.
     publication_comparison_cli.add_commands(commands)
+    from . import hormuz_review_cli  # Local files only: the export of the owner's Hormuz review decisions.
+    hormuz_review_cli.add_commands(commands)
     args = parser.parse_args()
     try:
         if args.command == "schema":
@@ -273,6 +275,8 @@ def main() -> int:
             result = event_chain_cli.run(args)
         elif args.command == "comparisons":
             result = publication_comparison_cli.run(args)
+        elif args.command == "link-cards":  # Writes its own exact bytes, never through the JSON print below.
+            return hormuz_review_cli.run(args)
         elif args.command == "rate-context":
             from . import rate_context  # Local files only; nothing on this path fetches or sends.
             folders = rate_context.folders_in(args.data_dir or rate_context.RATE_DIR.parent)

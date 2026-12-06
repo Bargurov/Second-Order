@@ -1,0 +1,35 @@
+{
+  "index_version": "hormuz-card-index-0.2",
+  "id": "hormuz-link-index",
+  "title": "Hormuz link cards on UNCTAD's report of 10 March 2026",
+  "anchor": {
+    "id": "unctad-hormuz-2026-03-10",
+    "kind": "report",
+    "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+    "publisher": "UN Trade and Development (UNCTAD)",
+    "date": "2026-03-10",
+    "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf"
+  },
+  "cards": [
+    {
+      "id": "hormuz-nitrogen-fertilizer",
+      "versions": [
+        {
+          "version": 1,
+          "file": "hormuz-nitrogen-fertilizer/v1.json",
+          "sha256": "279f75f6fa7d2b6a5262016c1b70a60b55f90fc9ca28c78a479d713750ed9e80"
+        }
+      ]
+    },
+    {
+      "id": "hormuz-helium",
+      "versions": [
+        {
+          "version": 1,
+          "file": "hormuz-helium/v1.json",
+          "sha256": "1c49dce64f4069317e36116c6efadd41ce54cbb1e736c4336b4f61972550a154"
+        }
+      ]
+    }
+  ]
+}

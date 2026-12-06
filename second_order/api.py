@@ -77,6 +77,10 @@ event_links). Capturing an event may name the Inbox entry version that filled it
 capturing and recorded beside the capture, never in its request. The overview's GET routes, and the processing index
 the Inbox list reads, write, fetch and approve nothing.
 
+The Hormuz link-card review (see hormuz_review_api and hormuz_reviews) adds one GET route that reads a report's committed
+cards and the review ledger, and one write: the owner's decision on a card's current revision, appended to the ledger.
+Only the signed-in account the local owner file names may save one; a server without accounts refuses every save.
+
 A draft is served with the fingerprint of its exact bytes in the X-Draft-View-SHA256 header; a review
 save must name it, so a review is bound to the view the page actually loaded.
 
@@ -105,7 +109,8 @@ from . import (accounts as acc, admin_api, analysis_library, auth, library_api, 
                g17_api, g17_evidence, g17_insights, insight_api, insights, lifecycle, market_context,
                market_retrieval, market_store, related_api, related_cases, related_matches, triage_api, triage_flow,
                thesis_api, thesis_schema, thesis_sources, copper_inputs, copper_scenarios, copper_tools_api,
-               event_chain_api, event_chain_evidence, copper_research_api, metals_api, metals_view, fuels_api, fuels_sources, company_research_api, company_research_view)
+               event_chain_api, event_chain_evidence, copper_research_api, metals_api, metals_view, fuels_api, fuels_sources, company_research_api, company_research_view,
+               hormuz_cards, hormuz_review_api, hormuz_reviews)
 from .model_draft import strict_json
 from .event_context import confirm as confirm_context
 from .analysis_flow import (ATTEMPTS_DIR, FLOW_VERSION, MAX_FORM_BYTES, FlowRefused, attempt_state,
@@ -201,7 +206,9 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
                session_hours: int = acc.SESSION_HOURS,
                publication_imports: Path | None = None,
                publication_fetcher: publication_import.PublicationFetcher | None = None,
-               request_ticks=None, desk: news_views.Desk | None = None) -> FastAPI:
+               request_ticks=None, desk: news_views.Desk | None = None,
+               link_cards_dir: Path = hormuz_cards.LINK_CARDS_DIR, link_card_records: Path = hormuz_reviews.RECORDS_DIR,
+               link_card_transmission=None, link_card_clock=hormuz_reviews.now) -> FastAPI:
     """``drafts`` is the folder prepare-drafts owns; ``published`` (default: tracker-drafts beside it) is the
     Tracker's own draft folder. Reads merge both; see draft_catalog. ``paid`` is None unless the server was
     explicitly started with paid sending enabled; without it every paid action is refused. ``inbox`` is the Event
@@ -253,7 +260,10 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
     it): the reply then says so and the page marks its prices as test data. company_research_dir holds the committed FCX
     research package and company_sources_dir its retained documents, verified on every read (see
     company_research_api). ``research_notes_dir`` holds the owner's research notes, the only files the copper
-    research routes write (see copper_research_api)."""
+    research routes write (see copper_research_api). ``link_cards_dir`` holds the committed Hormuz link cards, one
+    folder per report anchor (see hormuz_cards), and ``link_card_records`` the owner file and the review ledger beside
+    them, the only files the review routes write (see hormuz_review_api); ``link_card_transmission`` (default: the
+    committed fuels transmission file's ids) is what the cards may name for background."""
     research_analyses = research_analyses or intake.parent / research_analysis.RESEARCH_DIR.name
     rate_context_dir = rate_context_dir or intake.parent / rate_context.RATE_DIR.name
     store_of_accounts = acc.Accounts.open(accounts) if accounts is not None else None
@@ -663,6 +673,9 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
                          company_research_dir, company_sources_dir)
     fuels_api.add_routes(app, fuels_content, fuels_snapshots, fuels_synthetic)
     company_research_api.add_routes(app, company_research_dir, company_sources_dir, check_local_write, limited_body)
+    # The owner's review of the Hormuz link cards; a save writes only the review ledger, for the owner alone.
+    hormuz_review_api.add_routes(app, link_cards_dir, link_card_records, link_card_transmission, check_local_write,
+                                 limited_body, link_card_clock, store_of_accounts is not None)
 
     library_api.add_routes(app, library, context, enrichment_sources, related)
 
