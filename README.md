@@ -16,18 +16,18 @@ An economics project by Bar Gurov on how policy and commodity markets shape comp
 
 ### Do bigger Fed surprises come with bigger moves in bank stocks?
 
-This follow-up to Mission I compares the absolute size of the San Francisco Fed's raw monetary policy surprise with the absolute move in KRE, a US regional bank ETF, for FOMC decisions in 2018–2023. The KRE outcomes were already known when the follow-up was designed.
+Mission I was the original study of KRE moves around 65 Fed decisions. This follow-up compares the absolute size of the San Francisco Fed's raw monetary policy surprise with the absolute move in KRE, a US regional bank ETF, for FOMC decisions from 2018 to 2023. The KRE outcomes were already known when the follow-up was designed.
 
 | KRE return window | Decisions | Smallest-surprise third | Largest-surprise third | Gap |
 |---|---:|---:|---:|---:|
 | Previous close to decision-day close | 48 | 43.72 | 75.19 | +31.47 |
-| Mission I anchor close to next trading close | 49 | 81.61 | 74.78 | −6.83 |
+| Mission I anchor close to next trading close | 49 | 81.61 | 74.78 | -6.83 |
 
-The group figures are median percentiles of absolute KRE moves against Mission I's 1,816 ordinary trading windows from 2018–2025. Gaps are in percentile points. The Mission I window was inconclusive under the study's rule.
+The group figures are median percentiles of absolute KRE moves against Mission I's 1,816 ordinary trading windows from 2018 to 2025. Gaps are in percentile points. The decision-day comparison met the protocol's descriptive support rule. The Mission I window was inconclusive.
 
-The surprise is measured over 30 minutes around the announcement. The decision-day KRE window runs close to close and includes trading before the announcement.
+The decision-day rank correlation was 0.21. In an exploratory check that dropped 2022 and 2023 together, the gap was -11.51 points across the remaining 32 decisions. The study measures KRE's own return, which includes broad-market moves. The surprise is measured over 30 minutes around the announcement. The stock return runs close to close and includes trading before the announcement.
 
-[Results](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_RESULTS.md) · [Chart](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_CHART.svg) · [Protocol](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_PROTOCOL.md)
+[Study summary and checks](docs/fomc-surprise-kre.md) · [Full results](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_RESULTS.md) · [Chart](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_CHART.svg) · [Protocol](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_PROTOCOL.md)
 
 ## Current research platform
 
