@@ -6,6 +6,9 @@ The study is descriptive. The permutation rate is a comparison check only.
 
 The headline is the primary window with the raw surprise.
 
+Primary window: from the close of the previous session to the close of the decision day; it also contains the decision day's trading hours before the announcement.
+Inherited window (Mission I): from the anchor close to the next session's close; for 64 of the 65 decisions it starts after the announcement, so it measures the trading day after the announcement (only for 2020-03-15 does it contain the announcement).
+
 ## Results table
 
 Statistics (KRE percentiles in percentile points):
@@ -48,10 +51,10 @@ Leave-one-year-out detail for the headline (primary window, raw surprise):
 
 ## Matching and missing data
 
-- primary window, raw surprise: 49 of 65 rows present, 48 usable; missing: 2020-03-15 (P1), 2024-01-31 (S1, outside the study period), 2024-03-20 (S1, outside the study period), 2024-05-01 (S1, outside the study period), 2024-06-12 (S1, outside the study period), 2024-07-31 (S1, outside the study period), 2024-09-18 (S1, outside the study period), 2024-11-07 (S1, outside the study period), 2024-12-18 (S1, outside the study period), 2025-01-29 (S1, outside the study period), 2025-03-19 (S1, outside the study period), 2025-05-07 (S1, outside the study period), 2025-06-18 (S1, outside the study period), 2025-07-30 (S1, outside the study period), 2025-09-17 (S1, outside the study period), 2025-10-29 (S1, outside the study period), 2025-12-10 (S1, outside the study period).
-- primary window, orth surprise: 49 of 65 rows present, 41 usable; missing: 2020-03-03 (S2), 2020-03-15 (P1), 2020-04-29 (S2), 2020-06-10 (S2), 2020-07-29 (S2), 2020-09-16 (S2), 2020-11-05 (S2), 2020-12-16 (S2), 2024-01-31 (S1, outside the study period), 2024-03-20 (S1, outside the study period), 2024-05-01 (S1, outside the study period), 2024-06-12 (S1, outside the study period), 2024-07-31 (S1, outside the study period), 2024-09-18 (S1, outside the study period), 2024-11-07 (S1, outside the study period), 2024-12-18 (S1, outside the study period), 2025-01-29 (S1, outside the study period), 2025-03-19 (S1, outside the study period), 2025-05-07 (S1, outside the study period), 2025-06-18 (S1, outside the study period), 2025-07-30 (S1, outside the study period), 2025-09-17 (S1, outside the study period), 2025-10-29 (S1, outside the study period), 2025-12-10 (S1, outside the study period).
-- inherited window, raw surprise: 49 of 65 rows present, 49 usable; missing: 2024-01-31 (S1, outside the study period), 2024-03-20 (S1, outside the study period), 2024-05-01 (S1, outside the study period), 2024-06-12 (S1, outside the study period), 2024-07-31 (S1, outside the study period), 2024-09-18 (S1, outside the study period), 2024-11-07 (S1, outside the study period), 2024-12-18 (S1, outside the study period), 2025-01-29 (S1, outside the study period), 2025-03-19 (S1, outside the study period), 2025-05-07 (S1, outside the study period), 2025-06-18 (S1, outside the study period), 2025-07-30 (S1, outside the study period), 2025-09-17 (S1, outside the study period), 2025-10-29 (S1, outside the study period), 2025-12-10 (S1, outside the study period).
-- inherited window, orth surprise: 49 of 65 rows present, 41 usable; missing: 2020-03-03 (S2), 2020-03-15 (S2), 2020-04-29 (S2), 2020-06-10 (S2), 2020-07-29 (S2), 2020-09-16 (S2), 2020-11-05 (S2), 2020-12-16 (S2), 2024-01-31 (S1, outside the study period), 2024-03-20 (S1, outside the study period), 2024-05-01 (S1, outside the study period), 2024-06-12 (S1, outside the study period), 2024-07-31 (S1, outside the study period), 2024-09-18 (S1, outside the study period), 2024-11-07 (S1, outside the study period), 2024-12-18 (S1, outside the study period), 2025-01-29 (S1, outside the study period), 2025-03-19 (S1, outside the study period), 2025-05-07 (S1, outside the study period), 2025-06-18 (S1, outside the study period), 2025-07-30 (S1, outside the study period), 2025-09-17 (S1, outside the study period), 2025-10-29 (S1, outside the study period), 2025-12-10 (S1, outside the study period).
+- primary window, raw surprise: 49 of 65 rows present, 48 usable; missing: 2020-03-15 (P1), 2024-01-31 (S1; outside the study period), 2024-03-20 (S1; outside the study period), 2024-05-01 (S1; outside the study period), 2024-06-12 (S1; outside the study period), 2024-07-31 (S1; outside the study period), 2024-09-18 (S1; outside the study period), 2024-11-07 (S1; outside the study period), 2024-12-18 (S1; outside the study period), 2025-01-29 (S1; outside the study period), 2025-03-19 (S1; outside the study period), 2025-05-07 (S1; outside the study period), 2025-06-18 (S1; outside the study period), 2025-07-30 (S1; outside the study period), 2025-09-17 (S1; outside the study period), 2025-10-29 (S1; outside the study period), 2025-12-10 (S1; outside the study period).
+- primary window, orth surprise: 49 of 65 rows present, 41 usable; missing: 2020-03-03 (S2), 2020-03-15 (P1; S2), 2020-04-29 (S2), 2020-06-10 (S2), 2020-07-29 (S2), 2020-09-16 (S2), 2020-11-05 (S2), 2020-12-16 (S2), 2024-01-31 (S1; outside the study period), 2024-03-20 (S1; outside the study period), 2024-05-01 (S1; outside the study period), 2024-06-12 (S1; outside the study period), 2024-07-31 (S1; outside the study period), 2024-09-18 (S1; outside the study period), 2024-11-07 (S1; outside the study period), 2024-12-18 (S1; outside the study period), 2025-01-29 (S1; outside the study period), 2025-03-19 (S1; outside the study period), 2025-05-07 (S1; outside the study period), 2025-06-18 (S1; outside the study period), 2025-07-30 (S1; outside the study period), 2025-09-17 (S1; outside the study period), 2025-10-29 (S1; outside the study period), 2025-12-10 (S1; outside the study period).
+- inherited window, raw surprise: 49 of 65 rows present, 49 usable; missing: 2024-01-31 (S1; outside the study period), 2024-03-20 (S1; outside the study period), 2024-05-01 (S1; outside the study period), 2024-06-12 (S1; outside the study period), 2024-07-31 (S1; outside the study period), 2024-09-18 (S1; outside the study period), 2024-11-07 (S1; outside the study period), 2024-12-18 (S1; outside the study period), 2025-01-29 (S1; outside the study period), 2025-03-19 (S1; outside the study period), 2025-05-07 (S1; outside the study period), 2025-06-18 (S1; outside the study period), 2025-07-30 (S1; outside the study period), 2025-09-17 (S1; outside the study period), 2025-10-29 (S1; outside the study period), 2025-12-10 (S1; outside the study period).
+- inherited window, orth surprise: 49 of 65 rows present, 41 usable; missing: 2020-03-03 (S2), 2020-03-15 (S2), 2020-04-29 (S2), 2020-06-10 (S2), 2020-07-29 (S2), 2020-09-16 (S2), 2020-11-05 (S2), 2020-12-16 (S2), 2024-01-31 (S1; outside the study period), 2024-03-20 (S1; outside the study period), 2024-05-01 (S1; outside the study period), 2024-06-12 (S1; outside the study period), 2024-07-31 (S1; outside the study period), 2024-09-18 (S1; outside the study period), 2024-11-07 (S1; outside the study period), 2024-12-18 (S1; outside the study period), 2025-01-29 (S1; outside the study period), 2025-03-19 (S1; outside the study period), 2025-05-07 (S1; outside the study period), 2025-06-18 (S1; outside the study period), 2025-07-30 (S1; outside the study period), 2025-09-17 (S1; outside the study period), 2025-10-29 (S1; outside the study period), 2025-12-10 (S1; outside the study period).
 
 The 16 decisions of 2024-2025 are outside the study period. Codes per window and measure:
 
@@ -74,7 +77,7 @@ The 16 decisions of 2024-2025 are outside the study period. Codes per window and
 
 Duplicate dates outside the decision dates, dropped: 7.
 
-Five announcements in the source are not among the 65 decisions and are not used: 2019-10-11, 2020-03-19, 2020-03-23, 2020-03-31 and 2020-08-27.
+Five announcements in the source in 2018-2025 are not among the 65 decisions and are not used; all five are flagged unscheduled: 2019-10-11, 2020-03-19, 2020-03-23, 2020-03-31 and 2020-08-27.
 
 2020-03-15 has no session (P1) and is missing from the primary window; its absence may affect the test of the hypothesis, and the direction of that effect is unknown.
 
@@ -110,11 +113,13 @@ Decisions whose decision date is not a Wednesday:
 
 - 2018-11-08 (Thursday): primary window ending 2018-11-08, inherited window ending 2018-11-09
 - 2020-03-03 (Tuesday): primary window ending 2020-03-03, inherited window ending 2020-03-04
-- 2020-03-15 (Sunday): primary window ending P1, inherited window ending 2020-03-16
+- 2020-03-15 (Sunday): primary window not available (P1), inherited window ending 2020-03-16
 - 2020-11-05 (Thursday): primary window ending 2020-11-05, inherited window ending 2020-11-06
 - 2024-11-07 (Thursday): primary window ending 2024-11-07, inherited window ending 2024-11-08
 
 The 2025-06-18 decision was a Wednesday. Its inherited window ended on Friday 2025-06-20, because 2025-06-19 (Juneteenth) was not a session.
+
+The day-of-week check reports medians only; it carries no label and never changes the headline.
 
 Weekday matching does not match interval length: the 2025-06-18 inherited window spans two calendar days, while most Friday-ending reference intervals span one.
 
@@ -124,9 +129,9 @@ Headline (primary window, raw surprise, n = 48): the median KRE percentile is 43
 
 Sub-check (primary window, orth surprise, n = 41): 41 usable observations, below the 46 the protocol requires, so it is reported descriptively and not classified. The source sets the orthogonalized surprise to NA for March-December 2020 by design.
 
-Sub-check (inherited window, raw surprise, n = 49): gap -6.83, rho 0.006, permutation rate 0.6900; H-A inconclusive, H-B outside, combined inconclusive.
+Sub-check (inherited window, the trading day after the announcement, raw surprise, n = 49): gap -6.83, rho 0.006, permutation rate 0.6900; H-A inconclusive, H-B outside, combined inconclusive.
 
-Sub-check (inherited window, orth surprise, n = 41): 41 usable observations, below the 46 the protocol requires, so it is reported descriptively and not classified. The source sets the orthogonalized surprise to NA for March-December 2020 by design.
+Sub-check (inherited window, the trading day after the announcement, orth surprise, n = 41): 41 usable observations, below the 46 the protocol requires, so it is reported descriptively and not classified. The source sets the orthogonalized surprise to NA for March-December 2020 by design.
 
 The labels describe co-movement in this sample under thresholds fixed before the join; they make no causal or trading claim.
 
@@ -137,6 +142,7 @@ The labels describe co-movement in this sample under thresholds fixed before the
 - The reference holds 2018-2025 ordinary days, while the study decisions are 2018-2023.
 - The primary window also contains the decision day's trading hours before the announcement, while the surprise is a 30-minute intraday measure.
 - The orthogonalized surprise has partial coverage.
+- The coverage rule was amended before the freeze, after the workbook's sheet names, headers and date coverage were seen and before any surprise value was seen: the source ends in December 2023, so the study period became 2018-2023 with at least 46 usable observations (60/65 of 49, rounded up) and every year 2018-2023, replacing at least 60 and every year 2018-2025. Under the original rule every cell would be not classified.
 - The sample is small (n in the 40s).
 - The source switched from Eurodollar to SOFR futures in January 2023.
 - This is a post-outcome follow-up: the Mission I KRE results were seen before the protocol was written, but no surprise value was.
@@ -165,3 +171,7 @@ Command: `python -E -s -m scripts.if1_fomc_surprise_kre --emit --surprises <loca
 - Seed 20261205 and 2,000 permutations.
 - CSV columns: identity, decision_date, window, kre_pct, kre_pct_weekday, surprise_rank_raw, group_raw, surprise_rank_orth, group_orth, status.
 - `status` is `usable` when the decision is usable in both the raw and the orthogonalized cell of its window. Otherwise it lists the codes joined by `;`: the window code (P1 no session, P2 missing price), S1 (no source row), then `raw:S2` and `orth:S2` (empty source value), then OUT (a source value exists but the year is outside 2018-2023).
+- The headline set is the rows of the headline window with a non-empty surprise_rank_raw; status reads usable only when both measures are usable.
+- kre_pct is rounded to 6 decimals. The full-reference percentiles lie on the grid 100*j/3632 (j an integer), and some permutation shuffles tie exactly with the observed gap, so a recomputation from the CSV should first snap each kre_pct to that grid: j = round(kre_pct x 36.32), pct = j / 36.32.
+
+Provenance: the code was reviewed before the first emit, which ran at commit e44ede1. Two later changes were made after the outputs had been seen; neither changed a number, label, rank, group or CSV value: commit 3152363 moved the chart's 40-60 band label into the legend, because it overlapped a data point, and a later text-only commit added the window definitions, the coverage-amendment limitation and other wording in this file. The CSV and every number in this file are byte-identical across the emits.
