@@ -166,7 +166,7 @@ class FixRoundTests(unittest.TestCase):
         self.assertIn("the 2025-06-18 inherited window spans two calendar days", md)
         self.assertNotIn("the inherited window spans two calendar days", md)
         self.assertIn("- 2024-11-07: primary raw S1", md)
-        self.assertIn("(S1, outside the study period)", md)
+        self.assertIn("(S1; outside the study period)", md)
         self.assertIn("then OUT", md)
 
     def test_fallback_conditional_text(self):
@@ -190,6 +190,32 @@ class FixRoundTests(unittest.TestCase):
         self.assertNotIn("a gap of not available", md)
         md = r.render_results_md(synthetic_results())
         self.assertIn("41 usable observations, below the 46 the protocol requires", md)
+
+
+class FinalWaveTests(unittest.TestCase):
+    def test_text_changes(self):
+        md = r.render_results_md(synthetic_results())
+        self.assertIn("Five announcements in the source in 2018-2025 are not among the 65 "
+                      "decisions and are not used; all five are flagged unscheduled:", md)
+        self.assertNotIn("in the source are not among", md)
+        self.assertIn("Primary window: from the close of the previous session", md)
+        self.assertIn("Inherited window (Mission I): from the anchor close", md)
+        self.assertIn("Sub-check (inherited window, the trading day after the announcement, "
+                      "raw surprise", md)
+        self.assertIn("The coverage rule was amended before the freeze", md)
+        self.assertIn("Provenance: the code was reviewed before the first emit", md)
+        self.assertIn("j = round(kre_pct x 36.32)", md)
+        self.assertIn("The headline set is the rows of the headline window", md)
+        self.assertIn("The day-of-week check reports medians only", md)
+        self.assertIn("2020-03-15 (P1; S2)", md)
+        self.assertIn("primary window not available (P1)", md)
+        self.assertNotIn("ending P1", md)
+
+    def test_fallback_has_orth_sentence_and_no_primary_definition(self):
+        md = r.render_results_md(synthetic_results(gate_passed=False))
+        self.assertIn(r.ORTH_SENTENCE, md)
+        self.assertNotIn("Primary window: from the close", md)
+        self.assertIn("Inherited window (Mission I)", md)
 
 
 class FallbackTests(unittest.TestCase):

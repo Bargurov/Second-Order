@@ -113,6 +113,11 @@ def compare_published(reproduced: Mapping[str, Mapping[str, float]],
     return out
 
 
+def snap_fraction(abs_pct: float) -> float:
+    """A published 0-1 percentile snapped to the 1/3632 grid, on the 0-100 scale."""
+    return round(float(abs_pct) * 3632) / 3632 * 100
+
+
 def _median(xs):
     import statistics
     return statistics.median(xs)
@@ -424,6 +429,11 @@ def build_results(db_path, surprises_path, gate) -> dict:
         avail = {r["identity"]: r["value"] for r in records
                  if r["metric"] == "raw_return" and r["horizon"] == 1
                  and r["status"] == "available"}
+        for r in records:
+            if (r["metric"] == "raw_return" and r["horizon"] == 1
+                    and r["status"] == "available" and r["basis"] != "adjusted"):
+                raise ValueError(f"primary record of {r['identity']} is not on adjusted "
+                                 f"prices (basis {r['basis']})")
         kre_missing["primary"] = dict(p1)
         pct["primary"] = {}
         for item in items:
@@ -442,7 +452,7 @@ def build_results(db_path, surprises_path, gate) -> dict:
             pct_weekday[w] = {i: weekday_matched_pct(v, ref_pairs, end_session[w][i])
                               for i, v in resp[w].items()}
     else:
-        pct["inherited"] = {r["identity"]: float(r["abs_pct"]) * 100 for r in published}
+        pct["inherited"] = {r["identity"]: snap_fraction(r["abs_pct"]) for r in published}
     return assemble_results(
         decisions=decisions, pct=pct, pct_weekday=pct_weekday, end_session=end_session,
         kre_missing=kre_missing, surprises=surprises, gate_passed=passed,

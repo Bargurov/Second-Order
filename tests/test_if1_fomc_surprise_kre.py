@@ -164,6 +164,12 @@ class AssembleTests(unittest.TestCase):
         text = json.dumps(tr.synthetic_results(), default=str)
         self.assertNotIn("1007.65", text)
 
+    def test_snap_fraction(self):
+        grid = 100 * 1234 / 3632
+        self.assertAlmostEqual(k.snap_fraction(1234 / 3632), grid, places=9)
+        self.assertAlmostEqual(k.snap_fraction(float(f"{1234 / 3632:.6f}")), grid, places=9)
+        self.assertAlmostEqual(k.snap_fraction("0.500000"), 50.0, places=9)
+
     def test_ranks_average_ties(self):
         self.assertEqual(k._average_rank_map({"a": 1.0, "b": 1.0, "c": 2.0, "d": 0.5}),
                          {"d": 1.0, "a": 2.5, "b": 2.5, "c": 4.0})

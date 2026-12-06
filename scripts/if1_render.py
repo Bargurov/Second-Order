@@ -149,14 +149,31 @@ def _results_section(results):
     return lines
 
 
+def _reasons(results, window, measure, decision_date, fallback_code):
+    """Every reason a decision is unusable in one cell, from the data held."""
+    ident = next(d["identity"] for d in results["decisions"]
+                 if d["decision_date"] == decision_date)
+    out = []
+    if results["per_decision"][window][ident]["pct"] is None:
+        out.append(results["per_decision"][window][ident]["missing"] or "P2")
+    sc = results["surprise_codes"][ident][measure]
+    if sc:
+        out.append(sc)
+    return out or [fallback_code]
+
+
 def _matching_section(results):
     lines = ["## Matching and missing data", ""]
     n = len(results["decisions"])
     for w in results["windows"]:
         for m in ("raw", "orth"):
             blk = results["matching"][w][m]
-            inside = [f"{d} ({c}{', outside the study period' if d in blk['outside_study_period'] else ''})"
-                      for d, c in blk["missing"]]
+            inside = []
+            for d, c in blk["missing"]:
+                reasons = _reasons(results, w, m, d, c)
+                if d in blk["outside_study_period"]:
+                    reasons.append("outside the study period")
+                inside.append(f"{d} ({'; '.join(reasons)})")
             lines.append(f"- {w} window, {m} surprise: {blk['row_present']} of {n} rows "
                          f"present, {blk['usable']} usable; missing: "
                          f"{', '.join(inside) if inside else 'none'}.")
@@ -174,13 +191,13 @@ def _matching_section(results):
             lines.append(f"- {d}: " + ", ".join(codes))
     lines += ["", f"Duplicate dates outside the decision dates, dropped: "
               f"{len(results['duplicates_outside'])}.", "",
-              "Five announcements in the source are not among the 65 decisions and are not "
-              f"used: {', '.join(OUT_OF_FRAME[:-1])} and {OUT_OF_FRAME[-1]}.", "",
-              ]
+              "Five announcements in the source in 2018-2025 are not among the 65 decisions "
+              "and are not used; all five are flagged unscheduled: "
+              f"{', '.join(OUT_OF_FRAME[:-1])} and {OUT_OF_FRAME[-1]}.", ""]
     if "primary" in results["windows"]:
         lines += [MISSING_SENTENCE, "", FALLBACK_SENTENCE, "", ORTH_SENTENCE]
     else:
-        lines.append(FALLBACK_SENTENCE)
+        lines += [FALLBACK_SENTENCE, "", ORTH_SENTENCE]
     return lines
 
 
@@ -210,9 +227,20 @@ def _dow_section(results):
     lines.append("Decisions whose decision date is not a Wednesday:")
     lines.append("")
     for r in results["non_wednesday"]:
-        per = ", ".join(f"{w} window ending {r['windows'][w] or NA}" for w in results["windows"])
+        parts = []
+        for w in results["windows"]:
+            v = r["windows"][w]
+            if v and v[:1].isdigit():
+                parts.append(f"{w} window ending {v}")
+            elif v:
+                parts.append(f"{w} window not available ({v})")
+            else:
+                parts.append(f"{w} window ending date not available")
+        per = ", ".join(parts)
         lines.append(f"- {r['decision_date']} ({r['weekday']}): {per}")
     lines += ["", JUNETEENTH_NOTE, "",
+              "The day-of-week check reports medians only; it carries no label and never "
+              "changes the headline.", "",
               "Weekday matching does not match interval length: the 2025-06-18 inherited "
               "window spans two calendar days, while most Friday-ending reference "
               "intervals span one."]
@@ -253,7 +281,9 @@ def _headline_paragraph(results):
 
 def _sub_sentence(c):
     s, lb = c["stats"] or {}, c["labels"]
-    head = f"Sub-check ({c['window']} window, {c['measure']} surprise, n = {c['n']}): "
+    wtxt = ("inherited window, the trading day after the announcement"
+            if c["window"] == "inherited" else f"{c['window']} window")
+    head = f"Sub-check ({wtxt}, {c['measure']} surprise, n = {c['n']}): "
     if lb["h_a"] == "not_classified":
         reasons = []
         if c["n"] < st.MIN_USABLE:
@@ -284,6 +314,12 @@ def _limitations(results):
         "The primary window also contains the decision day's trading hours before the "
         "announcement, while the surprise is a 30-minute intraday measure."] if primary else []) + [
         "The orthogonalized surprise has partial coverage.",
+        "The coverage rule was amended before the freeze, after the workbook's sheet names, "
+        "headers and date coverage were seen and before any surprise value was seen: the "
+        "source ends in December 2023, so the study period became 2018-2023 with at least "
+        "46 usable observations (60/65 of 49, rounded up) and every year 2018-2023, "
+        "replacing at least 60 and every year 2018-2025. Under the original rule every cell "
+        "would be not classified.",
         "The sample is small (n in the 40s).",
         "The source switched from Eurodollar to SOFR futures in January 2023.",
         "This is a post-outcome follow-up: the Mission I KRE results were seen before the "
@@ -324,7 +360,20 @@ def _reproduction(results):
             "orthogonalized cell of its window. Otherwise it lists the codes joined by `;`: "
             "the window code (P1 no session, P2 missing price), S1 (no source row), then "
             "`raw:S2` and `orth:S2` (empty source value), then OUT (a source value exists but "
-            "the year is outside 2018-2023)."]
+            "the year is outside 2018-2023).",
+            "- The headline set is the rows of the headline window with a non-empty "
+            "surprise_rank_raw; status reads usable only when both measures are usable.",
+            "- kre_pct is rounded to 6 decimals. The full-reference percentiles lie on the "
+            "grid 100*j/3632 (j an integer), and some permutation shuffles tie exactly with "
+            "the observed gap, so a recomputation from the CSV should first snap each kre_pct "
+            "to that grid: j = round(kre_pct x 36.32), pct = j / 36.32.", "",
+            "Provenance: the code was reviewed before the first emit, which ran at commit "
+            "e44ede1. Two later changes were made after the outputs had been seen; neither "
+            "changed a number, label, rank, group or CSV value: commit 3152363 moved the "
+            "chart's 40-60 band label into the legend, because it overlapped a data point, "
+            "and a later text-only commit added the window definitions, the coverage-amendment "
+            "limitation and other wording in this file. The CSV and every number in this file "
+            "are byte-identical across the emits."]
 
 
 def render_results_md(results) -> str:
@@ -336,7 +385,17 @@ def render_results_md(results) -> str:
              "",
              "The study is descriptive. The permutation rate is a comparison check only.",
              "",
-             f"The headline is the {w} window with the {m} surprise."]
+             f"The headline is the {w} window with the {m} surprise.",
+             ""]
+    if "primary" in results["windows"]:
+        lines.append("Primary window: from the close of the previous session to the close of "
+                     "the decision day; it also contains the decision day's trading hours "
+                     "before the announcement.")
+    lines.append("Inherited window (Mission I): from the anchor close to the next session's "
+                 "close; for 64 of the 65 decisions it starts after the announcement, so it "
+                 "measures the trading day after the announcement (only for 2020-03-15 does "
+                 "it contain the announcement).")
+    lines += []
     if not results["gate_passed"]:
         lines += ["", "Under the fallback of protocol section 4, the hypotheses concern the "
                   "trading day after the announcement, and there is no primary window."]
