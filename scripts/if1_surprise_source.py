@@ -11,14 +11,14 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-# Bound by a later task, after the real file is inspected.
-SOURCE_PAGE = None
-SOURCE_FILE_URL = None
-SHEET = None
-DATE_HEADER = None
-RAW_HEADER = None
-ORTH_HEADER = None
-EXPECTED_SHA256 = None
+# Bound on 2026-12-06 from the owner's download; structure checked before the freeze.
+SOURCE_PAGE = "https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/"
+SOURCE_FILE_URL = "https://www.frbsf.org/wp-content/uploads/monetary-policy-surprises-data.xlsx?2026-12-04"
+SHEET = "FOMC (update 2023)"
+DATE_HEADER = "Date"
+RAW_HEADER = "MPS"
+ORTH_HEADER = "MPS_ORTH"
+EXPECTED_SHA256 = "708606624de050cdaf6fd850a320b38d45099ab7c2398e01ba12dcece5743668"
 
 _NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 _RNS = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
@@ -188,16 +188,40 @@ def _num(v):
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
-def load_surprises(path, *, sheet, date_header, raw_header, orth_header):
-    """{iso date: {"raw": float|None, "orth": float|None}}. Duplicate dates raise."""
-    out = {}
+def load_surprises(path, *, sheet, date_header, raw_header, orth_header,
+                   decision_dates=None):
+    """{iso date: {"raw": float|None, "orth": float|None}}.
+
+    Without decision_dates any duplicate date raises. With it, a duplicate on a
+    decision date raises and a duplicate elsewhere is dropped entirely (no row
+    of it is kept).
+    """
+    out, dup = {}, set()
     for iso, (raw, orth) in _scan(path, sheet, date_header, [raw_header, orth_header]):
         if iso is None:
             continue
-        if iso in out:
-            raise ValueError(f"duplicate date in surprise sheet: {iso}")
+        if iso in out or iso in dup:
+            if decision_dates is None:
+                raise ValueError(f"duplicate date in surprise sheet: {iso}")
+            dup.add(iso)
+            out.pop(iso, None)
+            continue
         out[iso] = {"raw": _num(raw), "orth": _num(orth)}
+    if decision_dates is not None:
+        hit = sorted(dup & set(decision_dates))
+        if hit:
+            raise ValueError(f"duplicate rows on decision date: {hit[0]}")
     return out
+
+
+def duplicate_dates(path, *, sheet, date_header) -> list[str]:
+    """Sorted ISO dates that have more than one dated row."""
+    seen, dup = set(), set()
+    for iso, _ in _scan(path, sheet, date_header, []):
+        if iso is None:
+            continue
+        (dup if iso in seen else seen).add(iso)
+    return sorted(dup)
 
 
 def count_skipped_rows(path, *, sheet, date_header) -> int:

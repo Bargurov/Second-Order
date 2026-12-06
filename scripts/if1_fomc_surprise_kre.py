@@ -39,7 +39,7 @@ FOMC_1D_PER_YEAR = {2018: 227, 2019: 228, 2020: 226, 2021: 228,
 FOMC_1D_BLOCKS = 927
 PUBLISHED_MEMP = "0.674559"
 PUBLISHED_SIGNED_MEDIAN = "0.339207"
-YEARS = tuple(range(2018, 2026))
+YEARS = tuple(range(2018, 2026))  # coverage report rows-per-year only; not if1_stats.YEARS
 
 _ROW = re.compile(
     r"^\|\s*FOMC\s*\|\s*(fomc-policy-decision-(\d{4}-\d{2}-\d{2}))\s*\|\s*(\d{4}-\d{2}-\d{2})\s*"
@@ -220,16 +220,20 @@ def run_gate(db_path) -> dict:
 
 def _coverage(path, sheet, date_header, raw_header, orth_header) -> dict:
     """Date-coverage report: counts and date lists only, never a surprise value."""
-    sur = src.load_surprises(path, sheet=sheet, date_header=date_header,
-                             raw_header=raw_header, orth_header=orth_header)
-    dates = sorted(sur)
     decisions = [d["decision_date"] for d in parse_published_fomc_1d_raw()]
+    sur = src.load_surprises(path, sheet=sheet, date_header=date_header,
+                             raw_header=raw_header, orth_header=orth_header,
+                             decision_dates=decisions)
+    dates = sorted(sur)
     per_year = Counter(int(d[:4]) for d in dates)
     rep = {"sha256": src.sha256_file(path), "rows": len(dates),
            "skipped_rows": src.count_skipped_rows(path, sheet=sheet, date_header=date_header),
            "first_date": dates[0] if dates else None, "last_date": dates[-1] if dates else None,
            "rows_per_year": {str(y): per_year.get(y, 0) for y in YEARS},
-           "years_missing": [str(y) for y in YEARS if per_year.get(y, 0) == 0]}
+           "years_missing": [str(y) for y in YEARS if per_year.get(y, 0) == 0],
+           "duplicate_dates_outside_decisions": sorted(
+               set(src.duplicate_dates(path, sheet=sheet, date_header=date_header))
+               - set(decisions))}
     for measure in ("raw", "orth"):
         m = src.match(decisions, sur, measure)
         rep[measure] = {"present_nonempty": sum(1 for v, _ in m.values() if v is not None),
@@ -242,10 +246,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--describe", metavar="PATH")
     ap.add_argument("--coverage", metavar="PATH")
-    ap.add_argument("--sheet")
-    ap.add_argument("--date-header")
-    ap.add_argument("--raw-header")
-    ap.add_argument("--orth-header")
+    ap.add_argument("--sheet", default=src.SHEET)
+    ap.add_argument("--date-header", default=src.DATE_HEADER)
+    ap.add_argument("--raw-header", default=src.RAW_HEADER)
+    ap.add_argument("--orth-header", default=src.ORTH_HEADER)
     ap.add_argument("--gate", action="store_true")
     ap.add_argument("--db")
     a = ap.parse_args(argv)

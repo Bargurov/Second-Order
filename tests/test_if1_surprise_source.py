@@ -148,6 +148,47 @@ class SourceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self._load()
 
+    def _dup_path(self, extra):
+        _make_xlsx(self.path, GOOD_ROWS() + extra)
+
+    def test_duplicate_off_decision_dates_dropped_and_counted(self):
+        self._dup_path([_row(6, 43131, 1.0, 1.0)])
+        got = self._load(decision_dates=["2018-02-28"])
+        self.assertEqual(got, {"2018-02-28": {"raw": 2.5, "orth": None},
+                               "2018-03-21": {"raw": -3.0, "orth": None}})
+        self.assertEqual(src.duplicate_dates(self.path, sheet="Data",
+                                             date_header="Date"), ["2018-01-31"])
+
+    def test_duplicate_on_decision_date_refused(self):
+        self._dup_path([_row(6, 43131, 1.0, 1.0)])
+        with self.assertRaisesRegex(ValueError, "decision date.*2018-01-31"):
+            self._load(decision_dates=["2018-01-31"])
+
+    def test_triple_row_date_dropped(self):
+        self._dup_path([_row(6, 43131, 1.0, 1.0), _row(7, 43131, 2.0, 2.0)])
+        got = self._load(decision_dates=iter([]))
+        self.assertNotIn("2018-01-31", got)
+        self.assertEqual(sorted(got), ["2018-02-28", "2018-03-21"])
+
+    def test_text_na_is_empty(self):
+        rows = [_header(),
+                [f'<c r="A2"><v>43131</v></c>', '<c r="B2"><v>1.5</v></c>',
+                 '<c r="C2" t="inlineStr"><is><t>NA</t></is></c>']]
+        _make_xlsx(self.path, rows)
+        got = self._load()
+        self.assertEqual(got, {"2018-01-31": {"raw": 1.5, "orth": None}})
+        self.assertEqual(src.match(["2018-01-31"], got, "orth"),
+                         {"2018-01-31": (None, "S2")})
+
+    def test_bound_constants(self):
+        self.assertEqual(src.SOURCE_PAGE, "https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/")
+        self.assertEqual(src.SOURCE_FILE_URL, "https://www.frbsf.org/wp-content/uploads/monetary-policy-surprises-data.xlsx?2026-12-04")
+        self.assertEqual(src.SHEET, "FOMC (update 2023)")
+        self.assertEqual(src.DATE_HEADER, "Date")
+        self.assertEqual(src.RAW_HEADER, "MPS")
+        self.assertEqual(src.ORTH_HEADER, "MPS_ORTH")
+        self.assertEqual(src.EXPECTED_SHA256, "708606624de050cdaf6fd850a320b38d45099ab7c2398e01ba12dcece5743668")
+
     def test_missing_header_refused(self):
         _make_xlsx(self.path, GOOD_ROWS())
         with self.assertRaisesRegex(ValueError, "Nope"):

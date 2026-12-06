@@ -136,12 +136,29 @@ class ClassifyTests(unittest.TestCase):
                          years_present=self.YEARS)
         self.assertEqual(out["h_a"], "contradict")
         self.assertEqual(out["combined"], "contradict")
-        for kw in ({"years_present": self.YEARS - {2025}}, {"years_present": self.YEARS}):
-            full = _full(n=59) if kw["years_present"] == self.YEARS else _full()
-            out = s.classify(full, [_lo(5, 0.1)], **kw)
+        short = _full(n=s.MIN_USABLE - 1)
+        gapped = self.YEARS - {max(s.YEARS)}
+        for full, years in ((short, self.YEARS), (_full(), gapped)):
+            out = s.classify(full, [_lo(5, 0.1)], years_present=years)
             self.assertFalse(out["coverage_ok"])
             self.assertEqual((out["h_a"], out["h_b"], out["combined"]),
                              ("not_classified",) * 3)
+
+    def test_constants_pin_coverage_amendment(self):
+        self.assertEqual(s.MIN_USABLE, 46)
+        self.assertEqual(s.YEARS, (2018, 2019, 2020, 2021, 2022, 2023))
+
+    def test_classify_coverage_boundary(self):
+        lo = [_lo(5, 0.1)]
+        years = set(range(2018, 2024))
+        self.assertTrue(s.classify(_full(n=46), lo, years_present=years)["coverage_ok"])
+        self.assertEqual(s.classify(_full(n=45), lo, years_present=years)["h_a"],
+                         "not_classified")
+        self.assertEqual(s.classify(_full(n=46), lo,
+                                    years_present=set(range(2018, 2023)))["h_a"],
+                         "not_classified")
+        self.assertTrue(s.classify(_full(n=46), lo,
+                                   years_present=set(range(2018, 2026)))["coverage_ok"])
 
     def test_classify_overlap_is_inconclusive(self):
         full = _full(rho=0.3)
@@ -158,7 +175,7 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(out["combined"], "inconclusive")
 
     def test_classify_coverage_precedes_overlap(self):
-        full = _full(n=59)
+        full = _full(n=s.MIN_USABLE - 1)
         full.update(gap=None, median_bottom=None, median_top=None)
         out = s.classify(full, [], years_present=self.YEARS)
         self.assertEqual((out["h_a"], out["h_b"], out["combined"]),
