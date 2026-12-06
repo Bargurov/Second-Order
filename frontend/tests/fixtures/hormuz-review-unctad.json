@@ -1,0 +1,795 @@
+{
+  "view_version": "hormuz-review-view-0.1",
+  "provider_called": false,
+  "anchor": {
+    "id": "unctad-hormuz-2026-03-10",
+    "kind": "report",
+    "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+    "publisher": "UN Trade and Development (UNCTAD)",
+    "date": "2026-03-10",
+    "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf"
+  },
+  "owner": {
+    "can_save": true,
+    "public_name": "Synthetic Reviewer",
+    "problem": null
+  },
+  "history": {
+    "state": "valid",
+    "problem": null,
+    "decisions": 2
+  },
+  "cards": [
+    {
+      "id": "hormuz-nitrogen-fertilizer",
+      "title": "Hormuz: nitrogen fertilizer shipped from the Persian Gulf",
+      "label": "may_be_affected",
+      "card": {
+        "card_version": "hormuz-card-0.2",
+        "id": "hormuz-nitrogen-fertilizer",
+        "version": 1,
+        "previous_version": null,
+        "title": "Hormuz: nitrogen fertilizer shipped from the Persian Gulf",
+        "anchor": {
+          "id": "unctad-hormuz-2026-03-10",
+          "kind": "report"
+        },
+        "prepared_by": "Claude (AI-prepared)",
+        "prepared_on": "2026-12-06",
+        "status": "proposed_by_ai",
+        "effect_state": "may_be_affected",
+        "research_use": "excluded",
+        "claim": "If shipping through the Strait of Hormuz stays disrupted, seaborne nitrogen fertilizer supply from the Persian Gulf region may be affected, and urea, the largest part of the fertilizer that region ships by sea, may become scarcer and dearer for buyers elsewhere.",
+        "path": [
+          {
+            "id": "hormuz-nitrogen-step-gas-to-ammonia",
+            "step": "Natural gas serves as the feedstock for most ammonia, which is made from it by steam reforming.",
+            "evidence": [
+              "hormuz-nitrogen-passage-iea-gas-feedstock"
+            ]
+          },
+          {
+            "id": "hormuz-nitrogen-step-ammonia-to-urea",
+            "step": "Ammonia is used to make urea, its most common derivative.",
+            "evidence": [
+              "hormuz-nitrogen-passage-iea-urea-derivative"
+            ]
+          },
+          {
+            "id": "hormuz-nitrogen-step-gulf-urea-exports",
+            "step": "Urea is the largest part of the fertilizer shipped by sea from the Persian Gulf region.",
+            "evidence": [
+              "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+              "hormuz-nitrogen-urea-share-gulf-seaborne-2024"
+            ]
+          },
+          {
+            "id": "hormuz-nitrogen-step-through-the-strait",
+            "step": "A large share of global seaborne fertilizer trade passes through the Strait of Hormuz.",
+            "evidence": [
+              "hormuz-nitrogen-global-seaborne-share-via-hormuz",
+              "hormuz-nitrogen-passage-unctad-lng"
+            ]
+          }
+        ],
+        "conditional_reasoning": [
+          "If vessels avoid the strait or wait to pass it, fertilizer cargoes loaded in the Persian Gulf can be delayed or held back, and urea is the largest of those cargoes by tonnage.",
+          "When a large exporting region ships less urea, buyers can turn to producers elsewhere, and urea prices can be set by the higher-cost suppliers that fill the gap.",
+          "If the disruption also holds back liquefied natural gas shipped through the strait, gas can become dearer for nitrogen producers that rely on imported gas, and with it the ammonia they make from that gas and the urea they make from the ammonia.",
+          "When fertilizer becomes scarcer or dearer close to planting, farmers can apply less nitrogen or shift toward crops that need less of it, which can weigh on yields."
+        ],
+        "falsifier": "The claim would not hold if fertilizer shipments from the Persian Gulf region keep their usual tonnage through the disruption, or if urea prices in importing regions show no move beyond what natural gas costs and the season account for.",
+        "transmission_refs": [
+          "agriculture"
+        ],
+        "exposures": [
+          {
+            "id": "hormuz-nitrogen-sector-producers-elsewhere",
+            "type": "sector",
+            "name": "Nitrogen fertilizer producers outside the Persian Gulf",
+            "role": "producer_elsewhere",
+            "direction": "may gain",
+            "effect_state": "may_be_affected",
+            "reason": "If Persian Gulf urea cargoes are held back, buyers can turn to producers elsewhere, and those producers can sell into a tighter, dearer urea market.",
+            "flip_condition": "If the same disruption makes their own natural gas dearer, as it can for producers that rely on imported liquefied natural gas, the cost of their ammonia and urea can rise faster than urea prices and the gain can turn into a loss.",
+            "evidence": [
+              "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+              "hormuz-nitrogen-global-seaborne-share-via-hormuz",
+              "hormuz-nitrogen-passage-unctad-lng",
+              "hormuz-nitrogen-passage-iea-gas-feedstock"
+            ],
+            "exposure_figure": null
+          },
+          {
+            "id": "hormuz-nitrogen-sector-import-dependent-farmers",
+            "type": "sector",
+            "name": "Farmers in regions that import urea",
+            "role": "user",
+            "direction": "may lose",
+            "effect_state": "may_be_affected",
+            "reason": "If urea becomes scarcer or dearer, nitrogen fertilizer costs can rise faster than crop prices and squeeze farm margins.",
+            "flip_condition": "If crop prices rise at the same time, or farmers bought their fertilizer before the disruption, the squeeze can be offset or delayed.",
+            "evidence": [
+              "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+              "hormuz-nitrogen-global-seaborne-share-via-hormuz"
+            ],
+            "exposure_figure": null
+          },
+          {
+            "id": "hormuz-nitrogen-company-cf-industries",
+            "type": "company",
+            "name": "CF Industries Holdings, Inc.",
+            "role": "producer_elsewhere",
+            "direction": "may gain",
+            "effect_state": "may_be_affected",
+            "reason": "CF Industries sells granular urea, so if buyers turn away from Persian Gulf supply and urea prices rise, it can sell into a dearer market; its reported granular urea net sales describe the size of that business, not how much of it a disruption reaches.",
+            "flip_condition": "If the natural gas it uses as ammonia feedstock becomes dearer at the same time, if urea prices do not move, or if the disruption ends before prices adjust, the gain may not appear and its margins can narrow instead.",
+            "evidence": [
+              "hormuz-nitrogen-cf-granular-urea-net-sales-2025"
+            ],
+            "exposure_figure": null
+          }
+        ],
+        "figures": [
+          {
+            "id": "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+            "kind": "reported",
+            "label": "Fertilizer transported by sea from the Persian Gulf region",
+            "value": "16",
+            "unit": "million tonnes",
+            "period": "2024",
+            "scope": "All fertilizer types shipped by sea from the Persian Gulf region",
+            "basis": "descriptive",
+            "denominator": null,
+            "source": {
+              "kind": "official_publication",
+              "publisher": "UN Trade and Development (UNCTAD)",
+              "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+              "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf#page=7",
+              "date": "2026-03-10",
+              "locator": "PDF page 7 (printed page 7), chart title: \"Types of fertilizers, 16 million tonnes, transported by sea from the Persian Gulf region in 2024\"",
+              "checked_on": "2026-12-06"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+            "kind": "reported",
+            "label": "Urea's share of the fertilizer transported by sea from the Persian Gulf region",
+            "value": "67",
+            "unit": "percent",
+            "period": "2024",
+            "scope": "Urea, one of the four fertilizer types in the chart",
+            "basis": "share",
+            "denominator": {
+              "figure": "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+              "label": "Fertilizer transported by sea from the Persian Gulf region in 2024"
+            },
+            "source": {
+              "kind": "official_publication",
+              "publisher": "UN Trade and Development (UNCTAD)",
+              "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+              "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf#page=7",
+              "date": "2026-03-10",
+              "locator": "PDF page 7 (printed page 7), the same chart: the 67% slice, labelled \"Urea\"; chart source: UN Trade and Development, based on Kpler 2025 data and UNCTAD seaborne trade data",
+              "checked_on": "2026-12-06"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-nitrogen-global-seaborne-share-via-hormuz",
+            "kind": "reported",
+            "label": "Share of global seaborne trade in fertilizers that passes through the Strait of Hormuz",
+            "value": "1/3",
+            "unit": "fraction",
+            "period": null,
+            "scope": "Global seaborne trade in fertilizers; the page states no year for this share",
+            "basis": "share",
+            "denominator": {
+              "figure": null,
+              "label": "Global seaborne trade in fertilizers, whose absolute tonnage the report does not give"
+            },
+            "source": {
+              "kind": "official_publication",
+              "publisher": "UN Trade and Development (UNCTAD)",
+              "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+              "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf#page=7",
+              "date": "2026-03-10",
+              "locator": "PDF page 7 (printed page 7), headline: \"1/3 of global seaborne trade in fertilizers passes through the Strait.\"",
+              "checked_on": "2026-12-06"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-nitrogen-cf-granular-urea-net-sales-2025",
+            "kind": "reported",
+            "label": "CF Industries Granular Urea net sales",
+            "value": "1781",
+            "unit": "US$ million",
+            "period": "Fiscal year 2025",
+            "scope": "CF Industries Holdings, Inc., Granular Urea segment",
+            "basis": "descriptive",
+            "denominator": null,
+            "source": {
+              "kind": "company_filing",
+              "publisher": "CF Industries Holdings, Inc. (Form 10-K filed with the U.S. Securities and Exchange Commission)",
+              "title": "Annual report on Form 10-K for the fiscal year ended December 31, 2025",
+              "url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+              "date": "2026-02-25",
+              "locator": "p. 49, Granular Urea Segment, Net sales row, 2025",
+              "checked_on": "2026-12-06"
+            },
+            "calculation": null
+          }
+        ],
+        "passages": [
+          {
+            "id": "hormuz-nitrogen-passage-iea-gas-feedstock",
+            "states": "The IEA states that ammonia production relies heavily on fossil fuels, that most of it is made by natural gas-based steam reforming, and that part of the energy input is consumed as feedstock supplying hydrogen to the ammonia.",
+            "source": {
+              "kind": "official_publication",
+              "publisher": "International Energy Agency (IEA)",
+              "title": "Ammonia Technology Roadmap: Executive Summary",
+              "url": "https://www.iea.org/reports/ammonia-technology-roadmap/executive-summary",
+              "date": "2021",
+              "locator": "Section \"An energy- and emissions-intensive global industry\", first paragraph",
+              "checked_on": "2026-12-06"
+            }
+          },
+          {
+            "id": "hormuz-nitrogen-passage-iea-urea-derivative",
+            "states": "The IEA describes urea as the most common derivative of ammonia, and ammonia as the starting point for all mineral nitrogen fertilisers.",
+            "source": {
+              "kind": "official_publication",
+              "publisher": "International Energy Agency (IEA)",
+              "title": "Ammonia Technology Roadmap: Executive Summary",
+              "url": "https://www.iea.org/reports/ammonia-technology-roadmap/executive-summary",
+              "date": "2021",
+              "locator": "Executive Summary, first paragraph; and section \"An energy- and emissions-intensive global industry\", paragraph beginning \"Ammonia is produced and traded\"",
+              "checked_on": "2026-12-06"
+            }
+          },
+          {
+            "id": "hormuz-nitrogen-passage-unctad-lng",
+            "states": "UNCTAD's report states that the Strait of Hormuz carries significant volumes of liquefied natural gas and fertilizers, besides a large part of global seaborne oil trade.",
+            "source": {
+              "kind": "official_publication",
+              "publisher": "UN Trade and Development (UNCTAD)",
+              "title": "Strait of Hormuz Disruptions: Implications for Global Trade and Development",
+              "url": "https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf#page=2",
+              "date": "2026-03-10",
+              "locator": "PDF page 2 (printed page 2), Introduction, first paragraph",
+              "checked_on": "2026-12-06"
+            }
+          }
+        ],
+        "open_questions": [
+          {
+            "id": "hormuz-nitrogen-question-global-tonnage",
+            "question": "What absolute tonnage of global seaborne fertilizer trade does the one-third share rest on, and for which year? Page 7 gives neither, so the denominator stays blank.",
+            "about": [
+              "hormuz-nitrogen-global-seaborne-share-via-hormuz"
+            ]
+          },
+          {
+            "id": "hormuz-nitrogen-question-gulf-loading",
+            "question": "Does all of the 16 million tonnes shipped by sea from the Persian Gulf region pass through the strait, or do some cargoes load at ports outside it? The chart does not say.",
+            "about": [
+              "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+              "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+              "hormuz-nitrogen-step-through-the-strait"
+            ]
+          },
+          {
+            "id": "hormuz-nitrogen-question-cf-exposure",
+            "question": "How much of CF Industries' urea sales, volumes or margins would a Persian Gulf disruption reach? No figure in its filing measures it, so its Hormuz-specific exposure figure stays empty and the exposure stays may_be_affected.",
+            "about": [
+              "hormuz-nitrogen-company-cf-industries"
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "sha256": "162363c8b47dc02e51d0280770d7c14be2b2155f23b235d993cd124776bbd329",
+        "items": [
+          {
+            "id": "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+            "kind": "figure",
+            "sha256": "c4685716249be23dce1f966f92fed97bff7cc130629fe2e70a2c08be0fc2c2de"
+          },
+          {
+            "id": "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+            "kind": "figure",
+            "sha256": "514ebfd2125ef1bcacb89581b0be085517bda1a0151ca8756408879dafc510a5"
+          },
+          {
+            "id": "hormuz-nitrogen-global-seaborne-share-via-hormuz",
+            "kind": "figure",
+            "sha256": "53d28ac2f9350e3345e95b2434c69663d88a933bdfb48f4fbd92025f93c5bdd9"
+          },
+          {
+            "id": "hormuz-nitrogen-cf-granular-urea-net-sales-2025",
+            "kind": "figure",
+            "sha256": "1b98c2a5a3e04f07cee457b6496718e7d0483719329cc7bab33334dbf4240c8b"
+          },
+          {
+            "id": "hormuz-nitrogen-passage-iea-gas-feedstock",
+            "kind": "passage",
+            "sha256": "5a7e84b4dedcfdc6f14563e60e88cdf4358a15bc935f2799d1128ec41d531af6"
+          },
+          {
+            "id": "hormuz-nitrogen-passage-iea-urea-derivative",
+            "kind": "passage",
+            "sha256": "5e2ae891564d5ce4d95717c4eb785d800d01d4745f4d89e499049efc740f07ea"
+          },
+          {
+            "id": "hormuz-nitrogen-passage-unctad-lng",
+            "kind": "passage",
+            "sha256": "eda789bf9246e13f447923a951550445641228edcd66d1fc26f2ea40436429eb"
+          }
+        ]
+      },
+      "revisions": [
+        {
+          "version": 1,
+          "sha256": "279f75f6fa7d2b6a5262016c1b70a60b55f90fc9ca28c78a479d713750ed9e80",
+          "title": "Hormuz: nitrogen fertilizer shipped from the Persian Gulf",
+          "label": "may_be_affected"
+        }
+      ],
+      "allowed": [
+        "evidence_checked",
+        "rejected"
+      ],
+      "decisions": [
+        {
+          "decision_id": "d62f63078c004588faf1940092804b1091c6ae112cd4c16599218e8fe9da4494",
+          "sequence": 1,
+          "previous_decision_id": null,
+          "card": {
+            "id": "hormuz-nitrogen-fertilizer",
+            "version": 1,
+            "sha256": "279f75f6fa7d2b6a5262016c1b70a60b55f90fc9ca28c78a479d713750ed9e80",
+            "title": "Hormuz: nitrogen fertilizer shipped from the Persian Gulf"
+          },
+          "label": "may_be_affected",
+          "evidence": {
+            "sha256": "162363c8b47dc02e51d0280770d7c14be2b2155f23b235d993cd124776bbd329",
+            "items": [
+              {
+                "id": "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+                "kind": "figure",
+                "sha256": "c4685716249be23dce1f966f92fed97bff7cc130629fe2e70a2c08be0fc2c2de"
+              },
+              {
+                "id": "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+                "kind": "figure",
+                "sha256": "514ebfd2125ef1bcacb89581b0be085517bda1a0151ca8756408879dafc510a5"
+              },
+              {
+                "id": "hormuz-nitrogen-global-seaborne-share-via-hormuz",
+                "kind": "figure",
+                "sha256": "53d28ac2f9350e3345e95b2434c69663d88a933bdfb48f4fbd92025f93c5bdd9"
+              },
+              {
+                "id": "hormuz-nitrogen-cf-granular-urea-net-sales-2025",
+                "kind": "figure",
+                "sha256": "1b98c2a5a3e04f07cee457b6496718e7d0483719329cc7bab33334dbf4240c8b"
+              },
+              {
+                "id": "hormuz-nitrogen-passage-iea-gas-feedstock",
+                "kind": "passage",
+                "sha256": "5a7e84b4dedcfdc6f14563e60e88cdf4358a15bc935f2799d1128ec41d531af6"
+              },
+              {
+                "id": "hormuz-nitrogen-passage-iea-urea-derivative",
+                "kind": "passage",
+                "sha256": "5e2ae891564d5ce4d95717c4eb785d800d01d4745f4d89e499049efc740f07ea"
+              },
+              {
+                "id": "hormuz-nitrogen-passage-unctad-lng",
+                "kind": "passage",
+                "sha256": "eda789bf9246e13f447923a951550445641228edcd66d1fc26f2ea40436429eb"
+              }
+            ]
+          },
+          "decision": "evidence_checked",
+          "reason": "Checked each cited figure and passage at its locator.",
+          "supersedes": null,
+          "superseded_by": "76a9784e6e27bd966de07c9f725531b4afa7587c30c3f4a881e9228b6e291339",
+          "reviewer": {
+            "public_name": "Synthetic Reviewer"
+          },
+          "decided_at": "2026-12-06T09:00:00+00:00",
+          "state": "superseded"
+        },
+        {
+          "decision_id": "76a9784e6e27bd966de07c9f725531b4afa7587c30c3f4a881e9228b6e291339",
+          "sequence": 2,
+          "previous_decision_id": "d62f63078c004588faf1940092804b1091c6ae112cd4c16599218e8fe9da4494",
+          "card": {
+            "id": "hormuz-nitrogen-fertilizer",
+            "version": 1,
+            "sha256": "279f75f6fa7d2b6a5262016c1b70a60b55f90fc9ca28c78a479d713750ed9e80",
+            "title": "Hormuz: nitrogen fertilizer shipped from the Persian Gulf"
+          },
+          "label": "may_be_affected",
+          "evidence": {
+            "sha256": "162363c8b47dc02e51d0280770d7c14be2b2155f23b235d993cd124776bbd329",
+            "items": [
+              {
+                "id": "hormuz-nitrogen-gulf-seaborne-fertilizer-2024",
+                "kind": "figure",
+                "sha256": "c4685716249be23dce1f966f92fed97bff7cc130629fe2e70a2c08be0fc2c2de"
+              },
+              {
+                "id": "hormuz-nitrogen-urea-share-gulf-seaborne-2024",
+                "kind": "figure",
+                "sha256": "514ebfd2125ef1bcacb89581b0be085517bda1a0151ca8756408879dafc510a5"
+              },
+              {
+                "id": "hormuz-nitrogen-global-seaborne-share-via-hormuz",
+                "kind": "figure",
+                "sha256": "53d28ac2f9350e3345e95b2434c69663d88a933bdfb48f4fbd92025f93c5bdd9"
+              },
+              {
+                "id": "hormuz-nitrogen-cf-granular-urea-net-sales-2025",
+                "kind": "figure",
+                "sha256": "1b98c2a5a3e04f07cee457b6496718e7d0483719329cc7bab33334dbf4240c8b"
+              },
+              {
+                "id": "hormuz-nitrogen-passage-iea-gas-feedstock",
+                "kind": "passage",
+                "sha256": "5a7e84b4dedcfdc6f14563e60e88cdf4358a15bc935f2799d1128ec41d531af6"
+              },
+              {
+                "id": "hormuz-nitrogen-passage-iea-urea-derivative",
+                "kind": "passage",
+                "sha256": "5e2ae891564d5ce4d95717c4eb785d800d01d4745f4d89e499049efc740f07ea"
+              },
+              {
+                "id": "hormuz-nitrogen-passage-unctad-lng",
+                "kind": "passage",
+                "sha256": "eda789bf9246e13f447923a951550445641228edcd66d1fc26f2ea40436429eb"
+              }
+            ]
+          },
+          "decision": "rejected",
+          "reason": "The strait step rests on a share of all fertilizer trade, not on this region's loadings.",
+          "supersedes": "d62f63078c004588faf1940092804b1091c6ae112cd4c16599218e8fe9da4494",
+          "superseded_by": null,
+          "reviewer": {
+            "public_name": "Synthetic Reviewer"
+          },
+          "decided_at": "2026-12-06T09:00:00+00:00",
+          "state": "current"
+        }
+      ],
+      "binding": {
+        "card_version": 1,
+        "card_sha256": "279f75f6fa7d2b6a5262016c1b70a60b55f90fc9ca28c78a479d713750ed9e80",
+        "evidence_sha256": "162363c8b47dc02e51d0280770d7c14be2b2155f23b235d993cd124776bbd329",
+        "supersedes": "76a9784e6e27bd966de07c9f725531b4afa7587c30c3f4a881e9228b6e291339"
+      }
+    },
+    {
+      "id": "hormuz-helium",
+      "title": "Hormuz: helium supply from Qatar",
+      "label": "may_be_affected",
+      "card": {
+        "card_version": "hormuz-card-0.2",
+        "id": "hormuz-helium",
+        "version": 1,
+        "previous_version": null,
+        "title": "Hormuz: helium supply from Qatar",
+        "anchor": {
+          "id": "unctad-hormuz-2026-03-10",
+          "kind": "report"
+        },
+        "prepared_by": "Claude (AI-prepared)",
+        "prepared_on": "2026-12-06",
+        "status": "proposed_by_ai",
+        "effect_state": "may_be_affected",
+        "research_use": "excluded",
+        "claim": "If shipping through the Strait of Hormuz stays disrupted, helium supply from Qatar, one of the largest producers, may be affected, and helium users elsewhere may face tighter and dearer supply; how much of Qatar's helium leaves through the strait stays open.",
+        "path": [
+          {
+            "id": "hormuz-helium-step-gas-by-product",
+            "step": "Qatar extracts helium as a by-product of natural gas from its North Field reservoir.",
+            "evidence": [
+              "hormuz-helium-passage-usgs-qatar-by-product"
+            ]
+          },
+          {
+            "id": "hormuz-helium-step-large-producer",
+            "step": "Qatar is one of the largest helium producers.",
+            "evidence": [
+              "hormuz-helium-qatar-production-2025",
+              "hormuz-helium-world-production-2025"
+            ]
+          },
+          {
+            "id": "hormuz-helium-step-through-the-strait",
+            "step": "Helium shipped from Qatar to buyers outside the Gulf can pass through the Strait of Hormuz; the share that does is open.",
+            "evidence": []
+          }
+        ],
+        "conditional_reasoning": [
+          "If ships carrying helium from Qatar cannot pass the strait, or pass it late, that helium can reach its buyers late or not at all.",
+          "When helium is a by-product of natural gas, a cut in Qatar's gas processing, for example if its liquefied natural gas cannot be shipped out, can cut its helium output too.",
+          "When a large producer's helium is held back, suppliers can allocate what remains among their customers and raise prices, and buyers can turn to producers in the United States, Algeria and elsewhere.",
+          "If helium becomes scarce, users with no substitute, such as cryogenic cooling, can face higher costs or allocation rather than switch.",
+          "When users hold long-term contracts, stocks or recycling systems, a short disruption can pass them by, so the links to semiconductor fabs and MRI stay conditional."
+        ],
+        "falsifier": "The claim would not hold if helium from Qatar keeps reaching buyers on its usual schedule through the disruption, for example by routes that avoid the strait, or if helium prices and allocations outside the Gulf show no change.",
+        "transmission_refs": [],
+        "exposures": [
+          {
+            "id": "hormuz-helium-sector-semiconductors",
+            "type": "sector",
+            "name": "Semiconductor manufacturing",
+            "role": "user",
+            "direction": "may lose",
+            "effect_state": "may_be_affected",
+            "reason": "USGS lists semiconductors among the uses of helium; if supply tightens, chipmakers can face higher helium costs or allocation.",
+            "flip_condition": "If fabs hold long-term contracts, stocks or recycling systems, or their suppliers draw on helium from outside the Gulf, the effect can be small or absent.",
+            "evidence": [
+              "hormuz-helium-qatar-share-2025",
+              "hormuz-helium-passage-usgs-uses"
+            ],
+            "exposure_figure": null
+          },
+          {
+            "id": "hormuz-helium-sector-mri",
+            "type": "sector",
+            "name": "Medical imaging (magnetic resonance imaging)",
+            "role": "user",
+            "direction": "may lose",
+            "effect_state": "may_be_affected",
+            "reason": "MRI magnets are cooled with helium; USGS states that nothing substitutes for helium in the coldest cryogenic uses and that nitrogen-cooled designs are still being developed. If supply tightens, operators can face higher costs or delayed refills.",
+            "flip_condition": "If scanners use sealed or low-helium magnets, or suppliers give medical users priority, the effect can be small.",
+            "evidence": [
+              "hormuz-helium-qatar-share-2025",
+              "hormuz-helium-passage-usgs-uses",
+              "hormuz-helium-passage-usgs-substitutes"
+            ],
+            "exposure_figure": null
+          },
+          {
+            "id": "hormuz-helium-sector-producers-elsewhere",
+            "type": "sector",
+            "name": "Helium producers outside the Persian Gulf",
+            "role": "producer_elsewhere",
+            "direction": "may gain",
+            "effect_state": "may_be_affected",
+            "reason": "If helium from Qatar is held back, buyers can turn to producers in the United States, Algeria and elsewhere, who can sell at higher prices.",
+            "flip_condition": "If they cannot raise output or move helium quickly, or their sales are fixed under long-term contracts, the gain can be small.",
+            "evidence": [
+              "hormuz-helium-qatar-share-2025"
+            ],
+            "exposure_figure": null
+          },
+          {
+            "id": "hormuz-helium-company-air-products",
+            "type": "company",
+            "name": "Air Products and Chemicals, Inc.",
+            "role": "distributor",
+            "direction": "may lose",
+            "effect_state": "may_be_affected",
+            "reason": "Air Products supplies helium to its customers, and its annual report states that helium is processed at its sites in the United States, Algeria and Qatar; if helium from Qatar cannot leave the Gulf, the part of its supply that comes from Qatar can be held back, leaving it less to distribute.",
+            "flip_condition": "If helium prices rise and its sources in the United States and Algeria can serve its customers, the disruption can work in its favour instead.",
+            "evidence": [
+              "hormuz-helium-passage-air-products"
+            ],
+            "exposure_figure": null
+          }
+        ],
+        "figures": [
+          {
+            "id": "hormuz-helium-qatar-production-2025",
+            "kind": "reported",
+            "label": "Qatar helium production, estimated",
+            "value": "63",
+            "unit": "million cubic meters",
+            "period": "2025 (estimated)",
+            "scope": "Qatar",
+            "basis": "descriptive",
+            "denominator": null,
+            "source": {
+              "kind": "official_publication",
+              "publisher": "U.S. Geological Survey",
+              "title": "Mineral Commodity Summaries 2026",
+              "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=101",
+              "date": "2026-02",
+              "locator": "Printed p. 97 (PDF page 101), World Production and Reserves, Helium table, production 2025e column, Qatar row; unit from the chapter heading on printed p. 96",
+              "checked_on": "2026-12-06"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-helium-world-production-2025",
+            "kind": "reported",
+            "label": "World helium production, estimated and rounded",
+            "value": "190",
+            "unit": "million cubic meters",
+            "period": "2025 (estimated)",
+            "scope": "World total (rounded)",
+            "basis": "descriptive",
+            "denominator": null,
+            "source": {
+              "kind": "official_publication",
+              "publisher": "U.S. Geological Survey",
+              "title": "Mineral Commodity Summaries 2026",
+              "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=101",
+              "date": "2026-02",
+              "locator": "Printed p. 97 (PDF page 101), World Production and Reserves, Helium table, production 2025e column, World total (rounded) row; unit from the chapter heading on printed p. 96",
+              "checked_on": "2026-12-06"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-helium-qatar-share-2025",
+            "kind": "calculated",
+            "label": "Qatar's share of world helium production, estimated",
+            "value": "33",
+            "unit": "percent",
+            "period": "2025 (estimated)",
+            "scope": "Qatar against the rounded world total",
+            "basis": "share",
+            "denominator": {
+              "figure": "hormuz-helium-world-production-2025",
+              "label": "World helium production, estimated and rounded"
+            },
+            "source": null,
+            "calculation": {
+              "formula": "share_percent",
+              "numerator": "hormuz-helium-qatar-production-2025",
+              "places": 0,
+              "approximate": true,
+              "note": "Computed by this project from the two cited USGS figures and rounded half to even to a whole percent. USGS rounds the world total, so the share is approximate."
+            }
+          }
+        ],
+        "passages": [
+          {
+            "id": "hormuz-helium-passage-usgs-qatar-by-product",
+            "states": "USGS states that Qatar produced helium as a byproduct from the North Field natural gas reservoir, at helium plants in Ras Laffan.",
+            "source": {
+              "kind": "official_publication",
+              "publisher": "U.S. Geological Survey, National Minerals Information Center",
+              "title": "Qatar: 2024 Minerals Yearbook report (volume III, Area Reports, International, Africa and the Middle East)",
+              "url": "https://www.usgs.gov/centers/national-minerals-information-center/qatar",
+              "date": "2026-08",
+              "locator": "\"2024 Report\", Commodity review, Helium: \"The country produced helium as a byproduct from the North Field natural gas reservoir.\"",
+              "checked_on": "2026-12-06"
+            }
+          },
+          {
+            "id": "hormuz-helium-passage-air-products",
+            "states": "Air Products' annual report states that helium is processed at multiple sites in the United States, Algeria and Qatar and distributed globally through a network of transfill sites.",
+            "source": {
+              "kind": "company_filing",
+              "publisher": "Air Products and Chemicals, Inc. (Form 10-K filed with the U.S. Securities and Exchange Commission)",
+              "title": "Annual report on Form 10-K for the fiscal year ended September 30, 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm",
+              "date": "2026-11-19",
+              "locator": "p. 23, Item 2. Properties, paragraph on the helium processing sites",
+              "checked_on": "2026-12-06"
+            }
+          },
+          {
+            "id": "hormuz-helium-passage-usgs-uses",
+            "states": "USGS lists controlled atmospheres, fiber optics and semiconductors, and magnetic resonance imaging among the uses of helium in the United States.",
+            "source": {
+              "kind": "official_publication",
+              "publisher": "U.S. Geological Survey",
+              "title": "Mineral Commodity Summaries 2026",
+              "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=100",
+              "date": "2026-02",
+              "locator": "Printed p. 96 (PDF page 100), Helium and Rare Gases, Domestic Production and Use",
+              "checked_on": "2026-12-06"
+            }
+          },
+          {
+            "id": "hormuz-helium-passage-usgs-substitutes",
+            "states": "USGS states that nothing substitutes for helium in cryogenic uses below a very low temperature, and that superconductors, including those in magnetic resonance imaging, are being developed to run at higher temperatures with nitrogen as the coolant.",
+            "source": {
+              "kind": "official_publication",
+              "publisher": "U.S. Geological Survey",
+              "title": "Mineral Commodity Summaries 2026",
+              "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=101",
+              "date": "2026-02",
+              "locator": "Printed p. 97 (PDF page 101), Helium and Rare Gases, Substitutes",
+              "checked_on": "2026-12-06"
+            }
+          }
+        ],
+        "open_questions": [
+          {
+            "id": "hormuz-helium-question-strait-share",
+            "question": "What share of Qatar's helium shipments passes through the Strait of Hormuz? USGS names the export destinations, all outside the Gulf, but not the route, so the share exposed to the strait stays open.",
+            "about": [
+              "hormuz-helium-step-through-the-strait",
+              "hormuz-helium-qatar-production-2025",
+              "hormuz-helium-qatar-share-2025"
+            ]
+          },
+          {
+            "id": "hormuz-helium-question-air-products-exposure",
+            "question": "How much of Air Products' helium supply or sales comes from Qatar? Its filing names the processing sites, but no figure in it measures the share, so its Hormuz-specific exposure figure stays empty and the exposure stays may_be_affected.",
+            "about": [
+              "hormuz-helium-company-air-products"
+            ]
+          },
+          {
+            "id": "hormuz-helium-question-users-outside-us",
+            "question": "How much do semiconductor fabs and MRI operators depend on helium from Qatar, and how far can contracts, stocks and recycling cushion them? The USGS list of uses describes the United States only.",
+            "about": [
+              "hormuz-helium-sector-semiconductors",
+              "hormuz-helium-sector-mri"
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "sha256": "e5545f5eb4cc0f7ae02b21cbc12862d80c77ec4c72aff65dd66172b34f6b2d23",
+        "items": [
+          {
+            "id": "hormuz-helium-qatar-production-2025",
+            "kind": "figure",
+            "sha256": "abfde8047dd4bd76d8203b40dd03e3def13f7e447dc30f4d3d1eee7584c9afaf"
+          },
+          {
+            "id": "hormuz-helium-world-production-2025",
+            "kind": "figure",
+            "sha256": "6192b4063a306872c7bf31ee782a6fb0a04c96313e9835d48458b28fdddcb1cf"
+          },
+          {
+            "id": "hormuz-helium-qatar-share-2025",
+            "kind": "figure",
+            "sha256": "aa581939e20650e083b1050823143253df4a5970fe9d25cb233a658a2b6f42df"
+          },
+          {
+            "id": "hormuz-helium-passage-usgs-qatar-by-product",
+            "kind": "passage",
+            "sha256": "6c973735454ef8e8ece972fcc6a08bb0feb705c2f83fb02f5dfa722579508ddb"
+          },
+          {
+            "id": "hormuz-helium-passage-air-products",
+            "kind": "passage",
+            "sha256": "4877eaf991833b6772b3d71e10d1daa09eb96fc2ccb27cc38a4a314e61c65461"
+          },
+          {
+            "id": "hormuz-helium-passage-usgs-uses",
+            "kind": "passage",
+            "sha256": "7c3b9c220753190c4f68dd37448712a79e64ffbcd552f52d455f74cd0ad4cf71"
+          },
+          {
+            "id": "hormuz-helium-passage-usgs-substitutes",
+            "kind": "passage",
+            "sha256": "cc231585ce9878084e814415630bc8783fce4a2f7ae07b60b7263437ed6509e4"
+          }
+        ]
+      },
+      "revisions": [
+        {
+          "version": 1,
+          "sha256": "1c49dce64f4069317e36116c6efadd41ce54cbb1e736c4336b4f61972550a154",
+          "title": "Hormuz: helium supply from Qatar",
+          "label": "may_be_affected"
+        }
+      ],
+      "allowed": [
+        "evidence_checked",
+        "rejected"
+      ],
+      "decisions": [],
+      "binding": {
+        "card_version": 1,
+        "card_sha256": "1c49dce64f4069317e36116c6efadd41ce54cbb1e736c4336b4f61972550a154",
+        "evidence_sha256": "e5545f5eb4cc0f7ae02b21cbc12862d80c77ec4c72aff65dd66172b34f6b2d23",
+        "supersedes": null
+      }
+    }
+  ]
+}

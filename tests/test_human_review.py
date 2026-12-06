@@ -311,6 +311,8 @@ class HumanReviewTests(unittest.TestCase):
                                   # Event chains: the owner's review and reading, each one append-only record.
                                   "/api/theses/copper/event-chains/{chain_id}/reviews": {"POST"},
                                   "/api/theses/copper/event-chains/{chain_id}/readings": {"POST"},
+                                  # Hormuz link cards: the owner's decision, one append-only record.
+                                  "/api/link-cards/{anchor}/cards/{card_id}/decisions": {"POST"},
                                   # Copper research: the owner's note, one append-only record.
                                   "/api/theses/copper/research/notes": {"POST"},
                                   # Related Cases: the explicit local check of one event against the historical cases.

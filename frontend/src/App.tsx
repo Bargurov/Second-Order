@@ -45,6 +45,7 @@ const ComparisonPage = deferred(() => import("./pages/ComparisonPage").then((mod
 const MetalsPage = deferred(() => import("./pages/MetalsPage").then((module) => module.MetalsPage));
 const FuelsPage = deferred(() => import("./pages/FuelsPage").then((module) => module.FuelsPage));
 const CompanyPage = deferred(() => import("./pages/CompanyPage").then((module) => module.CompanyPage));
+const HormuzReviewPage = deferred(() => import("./pages/HormuzReviewPage").then((module) => module.HormuzReviewPage));
 const loadingPage = <p role="status">Loading the page…</p>;
 
 export function App() {
@@ -112,6 +113,9 @@ export function App() {
     content = <Suspense fallback={loadingPage}><FuelsPage /></Suspense>;
   } else if (route.page === "company") {
     content = <Suspense fallback={loadingPage}><CompanyPage /></Suspense>;
+  } else if (route.page === "link-cards") {
+    content = <Suspense fallback={loadingPage}><HormuzReviewPage key={route.anchor} anchor={route.anchor}
+                                                                  search={search} /></Suspense>;
   } else {
     const what = route.reason === "malformed"
       ? `The address ${pathname} contains an invalid percent-encoded sequence.`
@@ -123,7 +127,8 @@ export function App() {
     <>
       <TopBar
         index={index}
-        section={route.page === "index" || route.page === "bis-snapshot" ? "tracker" : route.page === "not-found" ? null
+        section={route.page === "index" || route.page === "bis-snapshot" ? "tracker"
+          : route.page === "not-found" || route.page === "link-cards" ? null
           : route.page === "library-case" || route.page === "historical-case" || route.page === "research"
             || route.page === "thesis" || route.page === "copper-tools" || route.page === "copper-events"
             || route.page === "metals"

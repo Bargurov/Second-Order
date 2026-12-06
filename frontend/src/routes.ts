@@ -36,6 +36,8 @@ export type Route =
   | { page: "fuels" }
   /** The FCX company page: how the copper price reaches Freeport-McMoRan's cash flow; private, admin only. */
   | { page: "company" }
+  /** The owner's review of one report's Hormuz link cards, one card at a time. Admin only; only the owner saves. */
+  | { page: "link-cards"; anchor: string }
   | { page: "not-found"; reason: "unknown" | "malformed" };
 
 const DOSSIER_PATH = /^\/h\/([^/]+)\/?$/;
@@ -60,6 +62,8 @@ const THESIS_VERSION = /^[1-9][0-9]{0,3}$/;
 /** One publication comparison under the copper desk; its id is lower-case words joined by single hyphens. */
 const COMPARISON_PATH = /^\/copper\/comparisons\/([^/]+)\/?$/;
 const COMPARISON_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** One report's link cards, named by the report's anchor id (lower-case words joined by single hyphens). */
+const LINK_CARDS_PATH = /^\/link-cards\/([^/]+)\/?$/;
 
 /** decodeURIComponent, except that invalid percent escapes or UTF-8 sequences return null. */
 export function safeDecode(segment: string): string | null {
@@ -94,6 +98,12 @@ export function matchRoute(pathname: string): Route {
     if (comparisonId === null) return { page: "not-found", reason: "malformed" };
     return COMPARISON_ID.test(comparisonId) ? { page: "copper-comparison", id: comparisonId }
       : { page: "not-found", reason: "unknown" };
+  }
+  const linkCards = LINK_CARDS_PATH.exec(pathname);
+  if (linkCards) {
+    const anchor = safeDecode(linkCards[1]);
+    if (anchor === null) return { page: "not-found", reason: "malformed" };
+    return COMPARISON_ID.test(anchor) ? { page: "link-cards", anchor } : { page: "not-found", reason: "unknown" };
   }
   if (pathname === "/metals" || pathname === "/metals/") return { page: "metals" };
   if (pathname === "/companies/fcx" || pathname === "/companies/fcx/") return { page: "company" };

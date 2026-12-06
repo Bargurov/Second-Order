@@ -1,0 +1,508 @@
+{
+  "view_version": "hormuz-review-view-0.1",
+  "provider_called": false,
+  "anchor": {
+    "id": "test-hormuz-2026-03-10",
+    "kind": "report",
+    "title": "Strait of Hormuz test report",
+    "publisher": "Example Agency",
+    "date": "2026-03-10",
+    "url": "https://example.org/report.pdf"
+  },
+  "owner": {
+    "can_save": false,
+    "public_name": "Synthetic Reviewer",
+    "problem": "Only the owner named in the owner file can save a decision; this account can read the cards"
+  },
+  "history": {
+    "state": "invalid",
+    "problem": "The saved decision history cannot be verified: record 1 does not hold its own number and content id",
+    "decisions": 0
+  },
+  "cards": [
+    {
+      "id": "hormuz-test-hypothesis",
+      "title": "Hormuz: a synthetic hypothesis card",
+      "label": "may_be_affected",
+      "card": {
+        "card_version": "hormuz-card-0.2",
+        "id": "hormuz-test-hypothesis",
+        "version": 2,
+        "previous_version": 1,
+        "title": "Hormuz: a synthetic hypothesis card",
+        "anchor": {
+          "id": "test-hormuz-2026-03-10",
+          "kind": "report"
+        },
+        "prepared_by": "Claude (AI-prepared)",
+        "prepared_on": "2026-12-06",
+        "status": "proposed_by_ai",
+        "effect_state": "may_be_affected",
+        "research_use": "excluded",
+        "claim": "If shipping through the strait is disrupted, supply of the product may be affected.",
+        "path": [
+          {
+            "id": "hormuz-test-step-input",
+            "step": "The product is made from a feedstock.",
+            "evidence": [
+              "hormuz-test-passage"
+            ]
+          },
+          {
+            "id": "hormuz-test-step-route",
+            "step": "Much of the product leaves the region by sea.",
+            "evidence": [
+              "hormuz-test-reported-share"
+            ]
+          }
+        ],
+        "conditional_reasoning": [
+          "If ships wait to pass, cargoes can arrive late.",
+          "When supply tightens, buyers can turn to producers elsewhere."
+        ],
+        "falsifier": "The claim would not hold if cargoes keep arriving on their usual schedule, as the revision states.",
+        "transmission_refs": [
+          "agriculture"
+        ],
+        "exposures": [
+          {
+            "id": "hormuz-test-sector",
+            "type": "sector",
+            "name": "Buyers of the product",
+            "role": "user",
+            "direction": "may lose",
+            "effect_state": "may_be_affected",
+            "reason": "If supply tightens, its costs or sales can change.",
+            "flip_condition": "If it bought ahead or holds contracts, the effect can be delayed.",
+            "evidence": [
+              "hormuz-test-reported-share"
+            ],
+            "exposure_figure": null
+          },
+          {
+            "id": "hormuz-test-company",
+            "type": "company",
+            "name": "Example Producer Inc.",
+            "role": "producer_elsewhere",
+            "direction": "may gain",
+            "effect_state": "may_be_affected",
+            "reason": "If supply tightens, its costs or sales can change.",
+            "flip_condition": "If it bought ahead or holds contracts, the effect can be delayed.",
+            "evidence": [
+              "hormuz-test-passage"
+            ],
+            "exposure_figure": null
+          }
+        ],
+        "figures": [
+          {
+            "id": "hormuz-test-total",
+            "kind": "reported",
+            "label": "Cargo shipped from the test region in 2024",
+            "value": "20",
+            "unit": "million tonnes",
+            "period": "2024",
+            "scope": "All cargo",
+            "basis": "descriptive",
+            "denominator": null,
+            "source": {
+              "kind": "official_publication",
+              "publisher": "Example Agency",
+              "title": "Example report 2026",
+              "url": "https://example.org/report.pdf#page=3",
+              "date": "2026-03-10",
+              "locator": "PDF page 3, table 1",
+              "checked_on": "2026-12-01"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-test-part",
+            "kind": "reported",
+            "label": "Cargo shipped from the test region in 2024",
+            "value": "5",
+            "unit": "million tonnes",
+            "period": "2024",
+            "scope": "One product",
+            "basis": "descriptive",
+            "denominator": null,
+            "source": {
+              "kind": "official_publication",
+              "publisher": "Example Agency",
+              "title": "Example report 2026",
+              "url": "https://example.org/report.pdf#page=3",
+              "date": "2026-03-10",
+              "locator": "PDF page 3, table 1",
+              "checked_on": "2026-12-01"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-test-reported-share",
+            "kind": "reported",
+            "label": "Cargo shipped from the test region in 2024",
+            "value": "25",
+            "unit": "percent",
+            "period": "2024",
+            "scope": "One product",
+            "basis": "share",
+            "denominator": {
+              "figure": "hormuz-test-total",
+              "label": "Cargo shipped from the test region"
+            },
+            "source": {
+              "kind": "official_publication",
+              "publisher": "Example Agency",
+              "title": "Example report 2026",
+              "url": "https://example.org/report.pdf#page=3",
+              "date": "2026-03-10",
+              "locator": "PDF page 3, table 1",
+              "checked_on": "2026-12-01"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-test-computed-share",
+            "kind": "calculated",
+            "label": "Computed share of the product",
+            "value": "25",
+            "unit": "percent",
+            "period": "2024",
+            "scope": "One product against all cargo",
+            "basis": "share",
+            "denominator": {
+              "figure": "hormuz-test-total",
+              "label": "Cargo shipped from the region"
+            },
+            "source": null,
+            "calculation": {
+              "formula": "share_percent",
+              "numerator": "hormuz-test-part",
+              "places": 0,
+              "approximate": false,
+              "note": "Computed by this project from the two cited figures."
+            }
+          }
+        ],
+        "passages": [
+          {
+            "id": "hormuz-test-passage",
+            "states": "The agency's report states that the product is made from a feedstock.",
+            "source": {
+              "kind": "official_publication",
+              "publisher": "Example Agency",
+              "title": "Example report 2026",
+              "url": "https://example.org/report.pdf#page=3",
+              "date": "2026-03-10",
+              "locator": "PDF page 3, table 1",
+              "checked_on": "2026-12-01"
+            }
+          }
+        ],
+        "open_questions": [
+          {
+            "id": "hormuz-test-question",
+            "question": "How much of the producer's sales would a disruption reach?",
+            "about": [
+              "hormuz-test-company"
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "sha256": "27e319b0bc107b900a05f83160b6922e358d458c9f939b29d8255c8ba3cd1080",
+        "items": [
+          {
+            "id": "hormuz-test-total",
+            "kind": "figure",
+            "sha256": "59fc4645b8efbd797bec34385e7da3e5d5731fb83489be684a026ae6bc004dd4"
+          },
+          {
+            "id": "hormuz-test-part",
+            "kind": "figure",
+            "sha256": "e658ba2ca8c612d23df5a488da60322f1c19db594897c013438d02783abc7d9a"
+          },
+          {
+            "id": "hormuz-test-reported-share",
+            "kind": "figure",
+            "sha256": "ce07d6926108bebf0474a6fb77f8fe19f642fa7906807d8ac05746c9ccef04fd"
+          },
+          {
+            "id": "hormuz-test-computed-share",
+            "kind": "figure",
+            "sha256": "68187107a67750ab485916a0f3568139d0580f6557e9323b520a332962a857f8"
+          },
+          {
+            "id": "hormuz-test-passage",
+            "kind": "passage",
+            "sha256": "467edf257f1b7710a6469e177aa09dd28eadebaba282dd5fd68b7c3e603335c1"
+          }
+        ]
+      },
+      "revisions": [
+        {
+          "version": 1,
+          "sha256": "73dc1c4500a19dd6c358371cae1180d4d640fe01bd366a9c7f86e41e11118db7",
+          "title": "Hormuz: a synthetic hypothesis card",
+          "label": "may_be_affected"
+        },
+        {
+          "version": 2,
+          "sha256": "df2c9989ba9c8a4ce3ef0be71ac34f81c7ed68b6fc665f5d6121709a7b05831e",
+          "title": "Hormuz: a synthetic hypothesis card",
+          "label": "may_be_affected"
+        }
+      ],
+      "allowed": [
+        "evidence_checked",
+        "rejected"
+      ],
+      "decisions": [],
+      "binding": {
+        "card_version": 2,
+        "card_sha256": "df2c9989ba9c8a4ce3ef0be71ac34f81c7ed68b6fc665f5d6121709a7b05831e",
+        "evidence_sha256": "27e319b0bc107b900a05f83160b6922e358d458c9f939b29d8255c8ba3cd1080",
+        "supersedes": null
+      }
+    },
+    {
+      "id": "hormuz-test-sourced",
+      "title": "Hormuz: a synthetic sourced card",
+      "label": "affected",
+      "card": {
+        "card_version": "hormuz-card-0.2",
+        "id": "hormuz-test-sourced",
+        "version": 1,
+        "previous_version": null,
+        "title": "Hormuz: a synthetic sourced card",
+        "anchor": {
+          "id": "test-hormuz-2026-03-10",
+          "kind": "report"
+        },
+        "prepared_by": "Claude (AI-prepared)",
+        "prepared_on": "2026-12-06",
+        "status": "proposed_by_ai",
+        "effect_state": "affected",
+        "research_use": "excluded",
+        "claim": "If shipping through the strait is disrupted, supply of the product may be affected.",
+        "path": [
+          {
+            "id": "hormuz-test-step-input",
+            "step": "The product is made from a feedstock.",
+            "evidence": [
+              "hormuz-test-passage"
+            ]
+          },
+          {
+            "id": "hormuz-test-step-route",
+            "step": "Much of the product leaves the region by sea.",
+            "evidence": [
+              "hormuz-test-reported-share"
+            ]
+          }
+        ],
+        "conditional_reasoning": [
+          "If ships wait to pass, cargoes can arrive late.",
+          "When supply tightens, buyers can turn to producers elsewhere."
+        ],
+        "falsifier": "The claim would not hold if cargoes keep arriving on their usual schedule.",
+        "transmission_refs": [
+          "agriculture"
+        ],
+        "exposures": [
+          {
+            "id": "hormuz-test-sector",
+            "type": "sector",
+            "name": "Buyers of the product",
+            "role": "user",
+            "direction": "may lose",
+            "effect_state": "may_be_affected",
+            "reason": "If supply tightens, its costs or sales can change.",
+            "flip_condition": "If it bought ahead or holds contracts, the effect can be delayed.",
+            "evidence": [
+              "hormuz-test-reported-share"
+            ],
+            "exposure_figure": null
+          },
+          {
+            "id": "hormuz-test-company",
+            "type": "company",
+            "name": "Example Producer Inc.",
+            "role": "producer_elsewhere",
+            "direction": "may gain",
+            "effect_state": "may_be_affected",
+            "reason": "If supply tightens, its costs or sales can change.",
+            "flip_condition": "If it bought ahead or holds contracts, the effect can be delayed.",
+            "evidence": [
+              "hormuz-test-passage"
+            ],
+            "exposure_figure": null
+          }
+        ],
+        "figures": [
+          {
+            "id": "hormuz-test-total",
+            "kind": "reported",
+            "label": "Cargo shipped from the test region in 2024",
+            "value": "20",
+            "unit": "million tonnes",
+            "period": "2024",
+            "scope": "All cargo",
+            "basis": "descriptive",
+            "denominator": null,
+            "source": {
+              "kind": "official_publication",
+              "publisher": "Example Agency",
+              "title": "Example report 2026",
+              "url": "https://example.org/report.pdf#page=3",
+              "date": "2026-03-10",
+              "locator": "PDF page 3, table 1",
+              "checked_on": "2026-12-01"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-test-part",
+            "kind": "reported",
+            "label": "Cargo shipped from the test region in 2024",
+            "value": "5",
+            "unit": "million tonnes",
+            "period": "2024",
+            "scope": "One product",
+            "basis": "descriptive",
+            "denominator": null,
+            "source": {
+              "kind": "official_publication",
+              "publisher": "Example Agency",
+              "title": "Example report 2026",
+              "url": "https://example.org/report.pdf#page=3",
+              "date": "2026-03-10",
+              "locator": "PDF page 3, table 1",
+              "checked_on": "2026-12-01"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-test-reported-share",
+            "kind": "reported",
+            "label": "Cargo shipped from the test region in 2024",
+            "value": "25",
+            "unit": "percent",
+            "period": "2024",
+            "scope": "One product",
+            "basis": "share",
+            "denominator": {
+              "figure": "hormuz-test-total",
+              "label": "Cargo shipped from the test region"
+            },
+            "source": {
+              "kind": "official_publication",
+              "publisher": "Example Agency",
+              "title": "Example report 2026",
+              "url": "https://example.org/report.pdf#page=3",
+              "date": "2026-03-10",
+              "locator": "PDF page 3, table 1",
+              "checked_on": "2026-12-01"
+            },
+            "calculation": null
+          },
+          {
+            "id": "hormuz-test-computed-share",
+            "kind": "calculated",
+            "label": "Computed share of the product",
+            "value": "25",
+            "unit": "percent",
+            "period": "2024",
+            "scope": "One product against all cargo",
+            "basis": "share",
+            "denominator": {
+              "figure": "hormuz-test-total",
+              "label": "Cargo shipped from the region"
+            },
+            "source": null,
+            "calculation": {
+              "formula": "share_percent",
+              "numerator": "hormuz-test-part",
+              "places": 0,
+              "approximate": false,
+              "note": "Computed by this project from the two cited figures."
+            }
+          }
+        ],
+        "passages": [
+          {
+            "id": "hormuz-test-passage",
+            "states": "The agency's report states that the product is made from a feedstock.",
+            "source": {
+              "kind": "official_publication",
+              "publisher": "Example Agency",
+              "title": "Example report 2026",
+              "url": "https://example.org/report.pdf#page=3",
+              "date": "2026-03-10",
+              "locator": "PDF page 3, table 1",
+              "checked_on": "2026-12-01"
+            }
+          }
+        ],
+        "open_questions": [
+          {
+            "id": "hormuz-test-question",
+            "question": "How much of the producer's sales would a disruption reach?",
+            "about": [
+              "hormuz-test-company"
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "sha256": "27e319b0bc107b900a05f83160b6922e358d458c9f939b29d8255c8ba3cd1080",
+        "items": [
+          {
+            "id": "hormuz-test-total",
+            "kind": "figure",
+            "sha256": "59fc4645b8efbd797bec34385e7da3e5d5731fb83489be684a026ae6bc004dd4"
+          },
+          {
+            "id": "hormuz-test-part",
+            "kind": "figure",
+            "sha256": "e658ba2ca8c612d23df5a488da60322f1c19db594897c013438d02783abc7d9a"
+          },
+          {
+            "id": "hormuz-test-reported-share",
+            "kind": "figure",
+            "sha256": "ce07d6926108bebf0474a6fb77f8fe19f642fa7906807d8ac05746c9ccef04fd"
+          },
+          {
+            "id": "hormuz-test-computed-share",
+            "kind": "figure",
+            "sha256": "68187107a67750ab485916a0f3568139d0580f6557e9323b520a332962a857f8"
+          },
+          {
+            "id": "hormuz-test-passage",
+            "kind": "passage",
+            "sha256": "467edf257f1b7710a6469e177aa09dd28eadebaba282dd5fd68b7c3e603335c1"
+          }
+        ]
+      },
+      "revisions": [
+        {
+          "version": 1,
+          "sha256": "fcfe26a65eedcd07ce0a612732da942dbd5f0fa24d01583fa3f6ed81b1af69d7",
+          "title": "Hormuz: a synthetic sourced card",
+          "label": "affected"
+        }
+      ],
+      "allowed": [
+        "verified",
+        "rejected"
+      ],
+      "decisions": [],
+      "binding": {
+        "card_version": 1,
+        "card_sha256": "fcfe26a65eedcd07ce0a612732da942dbd5f0fa24d01583fa3f6ed81b1af69d7",
+        "evidence_sha256": "27e319b0bc107b900a05f83160b6922e358d458c9f939b29d8255c8ba3cd1080",
+        "supersedes": null
+      }
+    }
+  ]
+}

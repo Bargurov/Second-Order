@@ -82,6 +82,8 @@ class ApiTests(unittest.TestCase):
                   # Event chains: the owner's review and reading, each one append-only record.
                   "/api/theses/copper/event-chains/{chain_id}/reviews",
                   "/api/theses/copper/event-chains/{chain_id}/readings",
+                  # Hormuz link cards: the owner's decision, one append-only record.
+                  "/api/link-cards/{anchor}/cards/{card_id}/decisions",
                   "/api/theses/copper/research/notes",  # Copper research: the owner's note, one append-only record.
                   "/api/related-cases/events/{kind}/{event_id}/matches",  # Related Cases: the explicit local check.
                   # The retained BIS snapshot: open (build its index once), preview (writes nothing), import (local).
