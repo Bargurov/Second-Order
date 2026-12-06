@@ -428,7 +428,7 @@ def render_chart_svg(results) -> str:
                + ("; terciles overlap: groups not available" if overlap else ""), 12, MUTED),
          f'<rect x="{LEFT}" y="{y_of(60):.1f}" width="{RIGHT - LEFT}" '
          f'height="{y_of(40) - y_of(60):.1f}" fill="{BAND}"/>',
-         _text(RIGHT - 4, y_of(60) + 13, "40-60 band", 11, MUTED, "end")]
+         ]
     for t in (0, 20, 40, 60, 80, 100):
         y = y_of(t)
         o.append(f'<line x1="{LEFT}" y1="{y:.1f}" x2="{RIGHT}" y2="{y:.1f}" stroke="{GRID}" '
@@ -492,5 +492,8 @@ def render_chart_svg(results) -> str:
     o.append(f'<rect x="{LEFT + 230}" y="{ly - 4.5}" width="9" height="9" fill="{ORANGE}" '
              f'stroke="{RING}" stroke-width="2"/>')
     o.append(_text(LEFT + 246, ly + 4, "Top tercile", 12, INK))
+    o.append(f'<rect x="{LEFT + 340}" y="{ly - 5}" width="14" height="10" fill="{BAND}" '
+             f'stroke="{AXIS}" stroke-width="1"/>')
+    o.append(_text(LEFT + 360, ly + 4, "40-60 band", 12, INK))
     o.append("</svg>")
     return "\n".join(o) + "\n"

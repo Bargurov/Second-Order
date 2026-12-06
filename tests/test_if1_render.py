@@ -146,6 +146,11 @@ class RenderTests(unittest.TestCase):
         for s in ("40-60 band", "bottom tercile", "top tercile", "median "):
             self.assertIn(s, self.svg)
         self.assertEqual(root.get("viewBox"), "0 0 760 460")
+        self.assertEqual(self.svg.count("40-60 band"), 1)
+        texts = {t.text: t for t in root.iter(ns + "text")}
+        self.assertEqual(texts["bottom tercile"].get("text-anchor"), "end")
+        self.assertEqual(texts["top tercile"].get("text-anchor"), "start")
+        self.assertEqual(texts["bottom tercile"].get("fill"), "#666666")
         self.assertEqual(self.svg.count("stroke-dasharray"), 2)
 
     def test_leave_out_table_counts_unknown_runs(self):
