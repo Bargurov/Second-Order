@@ -1,23 +1,30 @@
-"""Hormuz cards: AI-prepared impact cards on one report anchor, and their local validator (hormuz-card-0.1,
-hormuz-report-index-0.1).
+"""Hormuz link cards: AI-prepared cards that link one report anchor to what it may affect, and their local validator
+(hormuz-card-0.2, hormuz-card-index-0.2).
 
-content/hormuz holds hormuz-report-index.json and one file per card version, hormuz-card-<slug>-v<n>.json. A card is
-prepared by the assistant from cited sources. It states a conditional claim, conditional reasoning, a falsifier, sector
-and company exposures (role, "may gain" or "may lose", reason and flip condition), the figures and passages they rest
-on, and its open questions. A card may name items of content/fuels/transmission.json for background; that file is read
-through its own loader and its contract is unchanged.
+content/link-cards/<anchor id>/ holds index.json and one folder per card, <card id>/v<n>.json, one card per link. The
+index points to the anchor (kind report) and binds each card version by the SHA-256 of its canonical JSON, so line
+endings and key order never change it; a card file the index does not list is refused. A card is prepared by the
+assistant from cited sources. It states a conditional claim, the path from supply to the strait as evidenced steps,
+conditional reasoning, a falsifier, exposures, the figures and passages they rest on, and its open questions. It may
+name items of content/fuels/transmission.json for background; that file is read through its own loader, unchanged.
 
 The checks, all strict and all local (nothing here fetches, writes or calls a model):
-- Owner decisions are never embedded in an AI-prepared file. A card is only proposed_by_ai and may_be_affected; any
-  other status or effect state, any decision or review field at any depth, an owner-authored file and prose that
-  records an owner's decision are refused. The owner's decisions belong to a separate review ledger.
-- A figure carries a unit, a period or a scope, and, when reported, a source with its URL, date and locator. A figure
-  without a denominator stays descriptive; a share names its denominator, and a denominator left blank, like an empty
-  company exposure figure, must be named by an open question. A calculated share is recomputed with exact decimals.
-- The project's own prose holds no figures (only four-digit years), no causal or forecast phrasing, and its claim and
+- An AI-prepared card is always proposed_by_ai. Its effect state, and each exposure's, is affected when it rests on
+  direct evidence: a reported figure or a passage whose source carries a URL and a locator and was checked there
+  (checked_on; a source check, by whoever made it, is not an owner decision). A card is affected only when every step
+  of its path has direct evidence; a company exposure is affected only on a share from the company's own filing. Else
+  the state is may_be_affected, and evidence missing from a step or an exposure must be named by an open question.
+- Owner decisions are never embedded in an AI-prepared file: any other status or effect state, a decision or review
+  field at any depth, an owner-authored file and prose that records an owner's decision are refused. The owner's
+  decisions belong to a separate review ledger.
+- Each exposure has an explicit type (sector or company) and one of five roles: regional_producer, producer_elsewhere,
+  distributor, user, substitute (an alternative product or process; another supplier of the same product takes its
+  role in the chain).
+- A figure carries a unit, a period or a scope, and, when reported, a source with its kind, URL, date and locator. A
+  figure without a denominator stays descriptive; a share names its denominator, and a denominator left blank, like an
+  empty company exposure figure, must be named by an open question. A calculated share is recomputed exactly.
+- The project's own prose holds no figures (only four-digit years) and no causal or forecast phrasing; its claim and
   reasoning are conditional. Every id carries "hormuz" and every title "Hormuz".
-- The index binds each card version by the SHA-256 of its canonical JSON, so line endings and key order never change
-  it, and a card file the index does not list is refused.
 A refusal names the file and the field, never the text.
 """
 import re
@@ -30,35 +37,39 @@ from . import bis_snapshot, fuels_mechanisms
 from .fuels_notes import refused_phrase
 from .fuels_sources import CONTENT_DIR as FUELS_CONTENT_DIR
 
-CARD_VERSION = "hormuz-card-0.1"
-INDEX_VERSION = "hormuz-report-index-0.1"
-CONTENT_DIR = Path(__file__).resolve().parents[1] / "content" / "hormuz"
-INDEX_FILE = "hormuz-report-index.json"
-CARD_FILE = re.compile(r"^hormuz-card-[a-z0-9-]+-v[0-9]+\.json$")
+CARD_VERSION = "hormuz-card-0.2"
+INDEX_VERSION = "hormuz-card-index-0.2"
+LINK_CARDS_DIR = Path(__file__).resolve().parents[1] / "content" / "link-cards"
+CONTENT_DIR = LINK_CARDS_DIR / "unctad-hormuz-2026-03-10"
+INDEX_FILE = "index.json"
 AI_AUTHORS = ("Claude (AI-prepared)",)
 AI_STATUS = "proposed_by_ai"
-AI_EFFECT_STATE = "may_be_affected"
+EFFECT_STATES = ("affected", "may_be_affected")
 ANCHOR_KINDS = ("report",)
+EXPOSURE_TYPES = ("sector", "company")
+ROLES = ("regional_producer", "producer_elsewhere", "distributor", "user", "substitute")
 DIRECTIONS = ("may gain", "may lose")
+SOURCE_KINDS = ("company_filing", "official_publication", "other_publication")
 SHARE_UNITS = ("percent", "fraction")
 MAX_FILE_BYTES = 200_000
 
 CARD_FIELDS = {"card_version", "id", "version", "previous_version", "title", "anchor", "prepared_by", "prepared_on",
-               "status", "effect_state", "research_use", "claim", "conditional_reasoning", "falsifier",
-               "transmission_refs", "sector_exposures", "company_exposures", "figures", "passages",
-               "open_questions"}
-SECTOR_FIELDS = {"id", "sector", "role", "direction", "reason", "flip_condition", "evidence"}
-COMPANY_FIELDS = {"id", "company", "role", "direction", "reason", "flip_condition", "evidence", "exposure_figure"}
+               "status", "effect_state", "research_use", "claim", "path", "conditional_reasoning", "falsifier",
+               "transmission_refs", "exposures", "figures", "passages", "open_questions"}
+STEP_FIELDS = {"id", "step", "evidence"}
+EXPOSURE_FIELDS = {"id", "type", "name", "role", "direction", "effect_state", "reason", "flip_condition", "evidence",
+                   "exposure_figure"}
 FIGURE_FIELDS = {"id", "kind", "label", "value", "unit", "period", "scope", "basis", "denominator", "source",
                  "calculation"}
-SOURCE_FIELDS = {"publisher", "title", "url", "date", "locator", "checked_on"}
+SOURCE_FIELDS = {"kind", "publisher", "title", "url", "date", "locator", "checked_on"}
 CALCULATION_FIELDS = {"formula", "numerator", "places", "approximate", "note"}
 PASSAGE_FIELDS = {"id", "states", "source"}
 QUESTION_FIELDS = {"id", "question", "about"}
-INDEX_FIELDS = {"index_version", "id", "title", "anchors", "cards"}
+INDEX_FIELDS = {"index_version", "id", "title", "anchor", "cards"}
 ANCHOR_FIELDS = {"id", "kind", "title", "publisher", "date", "url"}
-ENTRY_FIELDS = {"id", "anchor", "versions"}
+ENTRY_FIELDS = {"id", "versions"}
 VERSION_FIELDS = {"version", "file", "sha256"}
+ITEM_GROUPS = ("path", "exposures", "figures", "passages", "open_questions")
 
 # Owner decisions: these keys never appear in an AI-prepared file, at any depth, and neither does prose recording one.
 OWNER_KEYS = {"decision", "decisions", "decided_on", "decided_by", "approved", "approved_on", "approved_by",
@@ -69,16 +80,18 @@ _OWNER_PROSE = re.compile(
     r"|\bthe\s+owner\s+(?:has\s+|had\s+)?(?:approved|accepted|rejected|confirmed|endorsed|decided|agreed|signed\s+off)"
     r"|\bowner(?:'s|’s)?\s+(?:decision|approval|verdict|sign-off|confirmation)\b", re.IGNORECASE)
 _OWNER_RULE = "an owner decision cannot be embedded in an AI-prepared file; it belongs to the review ledger"
+_STATE_RULE = ("an AI-prepared draft is affected or may_be_affected; any other state is an owner decision, which "
+               "belongs to the review ledger")
 
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _DECIMAL = re.compile(r"^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$")
 _FRACTION = re.compile(r"^([1-9][0-9]*)/([1-9][0-9]*)$")
-_MONTH = re.compile(r"^[0-9]{4}-(?:0[1-9]|1[0-2])$")
+_YEAR_OR_MONTH = re.compile(r"^[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?$")
 _YEARS = re.compile(r"\b(?:19|20)[0-9]{2}\b")
 _MODAL = re.compile(r"\b(?:may|might|could|can)\b", re.IGNORECASE)
 _WILL = re.compile(r"\bwill\b", re.IGNORECASE)
 _CONDITIONAL_START = ("If ", "When ")
-MAX_TITLE, MAX_LABEL, MAX_SHORT, MAX_TEXT, MAX_LONG, MAX_UNIT = 120, 160, 80, 400, 600, 40
+MAX_TITLE, MAX_LABEL, MAX_TEXT, MAX_LONG, MAX_UNIT = 120, 160, 400, 600, 40
 MAX_ITEMS = 20
 
 
@@ -126,7 +139,8 @@ def _day(value: object, where: str) -> date:
 
 
 def _source_date(value: object, where: str) -> str:
-    if isinstance(value, str) and _MONTH.match(value):
+    """A source's own date as precise as it states it: YYYY, YYYY-MM or YYYY-MM-DD."""
+    if isinstance(value, str) and _YEAR_OR_MONTH.match(value):
         return value
     _day(value, where)
     return value
@@ -167,7 +181,7 @@ def find_owner_decision(value: object, where: str) -> None:
         _check(not _OWNER_PROSE.search(value), where, _OWNER_RULE)
 
 
-# ---------------------------------------------------------------- figures
+# ---------------------------------------------------------------- figures and sources
 
 def _value(figure: dict, where: str) -> None:
     value, unit = figure["value"], figure["unit"]
@@ -186,9 +200,10 @@ def _value(figure: dict, where: str) -> None:
 
 def _source(source: object, where: str, prepared: date) -> None:
     """A cited source. Its title, publisher and locator quote or name the source, so they may hold digits; the
-    locator says where in the source the item stands. checked_on is the day the URL was opened and the item found
-    there, or null when it was not opened in the preparing session."""
+    locator says where in the source the item stands. checked_on is the day the item was found at that locator (a
+    source check), or null when no one has checked it there."""
     _fields(source, SOURCE_FIELDS, where)
+    _check(source["kind"] in SOURCE_KINDS, f"{where}.kind", "expected a listed source kind")
     _text(source["publisher"], f"{where}.publisher", MAX_LABEL, digits=True, phrases=False)
     _text(source["title"], f"{where}.title", MAX_LABEL, digits=True, phrases=False)
     _https(source["url"], f"{where}.url")
@@ -241,7 +256,7 @@ def _calculation_shape(figure: dict, where: str) -> None:
     _text(calc["note"], f"{where}.calculation.note", MAX_TEXT)
 
 
-def _resolve_figures(figures: dict, where_of: dict, questions: set) -> None:
+def _resolve_figures(figures: dict, where_of: dict, asked: set) -> None:
     """Cross-figure rules: denominators name another figure of the card or are blank and asked about, and a calculated
     share recomputes exactly from reported inputs of one unit and one period."""
     for fig_id, figure in figures.items():
@@ -252,7 +267,7 @@ def _resolve_figures(figures: dict, where_of: dict, questions: set) -> None:
             if target is None:
                 _check(figure["kind"] == "reported", f"{where}.denominator.figure",
                        "a calculated share needs its denominator figure")
-                _check(fig_id in questions, f"{where}.denominator",
+                _check(fig_id in asked, f"{where}.denominator",
                        "a blank denominator must be named by an open question")
             else:
                 _check(target in figures and target != fig_id, f"{where}.denominator.figure",
@@ -278,15 +293,30 @@ def _resolve_figures(figures: dict, where_of: dict, questions: set) -> None:
 
 # ---------------------------------------------------------------- the card
 
-def _exposure(item: object, where: str, fields: set, name_field: str) -> dict:
-    _fields(item, fields, where)
-    _text(item[name_field], f"{where}.{name_field}", MAX_LABEL, digits=True)
-    _text(item["role"], f"{where}.role", MAX_SHORT)
-    _check(item["direction"] in DIRECTIONS, f"{where}.direction", "expected may gain or may lose")
-    _text(item["reason"], f"{where}.reason", MAX_TEXT)
-    _text(item["flip_condition"], f"{where}.flip_condition", MAX_TEXT)
-    _list(item["evidence"], f"{where}.evidence", maximum=10)
-    return item
+def _is_direct(ref: str, figures: dict, passages: dict) -> bool:
+    """Direct evidence: a reported figure or a passage whose source was checked at its locator."""
+    item = passages.get(ref) or (figures.get(ref) if figures.get(ref, {}).get("kind") == "reported" else None)
+    return item is not None and item["source"]["checked_on"] is not None
+
+
+def _evidence(refs: object, where: str, item_id: str, kinds: dict, asked: set) -> list:
+    """Evidence names figures or passages of the card; evidence left missing must be named by an open question."""
+    _list(refs, where, maximum=10)
+    for index, ref in enumerate(refs):
+        _check(kinds.get(ref) in ("figures", "passages"), f"{where}[{index}]",
+               "expected figures or passages of this card")
+    _check(bool(refs) or item_id in asked, where, "missing evidence must be named by an open question")
+    return refs
+
+
+def _company_filing_share(exposure: dict, figures: dict) -> bool:
+    """A company exposure's figure counts only as a share reported in the company's own filing, checked there."""
+    figure = figures.get(exposure["exposure_figure"])
+    if figure is None or figure["kind"] != "reported" or figure["basis"] != "share":
+        return False
+    source = figure["source"]
+    return (source["kind"] == "company_filing" and source["publisher"].startswith(exposure["name"])
+            and source["checked_on"] is not None)
 
 
 def check_card(raw: object, name: str, transmission: object) -> dict:
@@ -310,9 +340,7 @@ def check_card(raw: object, name: str, transmission: object) -> dict:
     _check(raw["status"] == AI_STATUS, f"{name}.status",
            f"an AI-prepared card is only {AI_STATUS}; any other status is an owner decision, which belongs to the "
            f"review ledger")
-    _check(raw["effect_state"] == AI_EFFECT_STATE, f"{name}.effect_state",
-           f"an AI-prepared card is only {AI_EFFECT_STATE}; any other state is an owner decision, which belongs to "
-           f"the review ledger")
+    _check(raw["effect_state"] in EFFECT_STATES, f"{name}.effect_state", _STATE_RULE)
     _check(raw["research_use"] == "excluded", f"{name}.research_use", "a card never enters research scores")
 
     _text(raw["claim"], f"{name}.claim", MAX_LONG)
@@ -333,47 +361,70 @@ def check_card(raw: object, name: str, transmission: object) -> dict:
     # Every id of the card, once, before any reference is resolved.
     kinds: dict[str, str] = {}
     where_of: dict[str, str] = {}
-    for group in ("sector_exposures", "company_exposures", "figures", "passages", "open_questions"):
-        for index, item in enumerate(_list(raw[group], f"{name}.{group}", minimum=1 if group == "figures" else 0)):
+    minimums = {"path": 2, "exposures": 1, "figures": 1}
+    for group in ITEM_GROUPS:
+        for index, item in enumerate(_list(raw[group], f"{name}.{group}", minimum=minimums.get(group, 0),
+                                           maximum=10 if group == "path" else MAX_ITEMS)):
             _check(isinstance(item, dict) and "id" in item, f"{name}.{group}[{index}]", "expected an object with an id")
             item_id = _hormuz_id(item["id"], f"{name}.{group}[{index}].id")
             _check(item_id not in kinds, f"{name} {item_id}", "an id is repeated within the card")
             kinds[item_id], where_of[item_id] = group, f"{name} {item_id}"
-    _list(raw["sector_exposures"], f"{name}.sector_exposures", minimum=1)
 
     figures = {f["id"]: _figure_shape(f, where_of[f["id"]], prepared) for f in raw["figures"]}
+    passages = {}
     for passage in raw["passages"]:
         where = where_of[passage["id"]]
         _fields(passage, PASSAGE_FIELDS, where)
         _text(passage["states"], f"{where}.states", MAX_TEXT)
         _source(passage["source"], f"{where}.source", prepared)
+        passages[passage["id"]] = passage
     asked: set[str] = set()
     for question in raw["open_questions"]:
         where = where_of[question["id"]]
         _fields(question, QUESTION_FIELDS, where)
         _text(question["question"], f"{where}.question", MAX_LONG, digits=True)
-        for index, item_id in enumerate(_list(question["about"], f"{where}.about", maximum=10)):
+        for item_id in _list(question["about"], f"{where}.about", maximum=10):
             _check(item_id in kinds and kinds[item_id] != "open_questions", f"{where}.about",
-                   "expected ids of exposures, figures or passages of this card")
+                   "expected ids of steps, exposures, figures or passages of this card")
             asked.add(item_id)
 
-    for item in raw["sector_exposures"]:
-        _exposure(item, where_of[item["id"]], SECTOR_FIELDS, "sector")
-    for item in raw["company_exposures"]:
-        where = where_of[item["id"]]
-        _exposure(item, where, COMPANY_FIELDS, "company")
-        target = item["exposure_figure"]
-        if target is None:
-            _check(item["id"] in asked, f"{where}.exposure_figure",
-                   "an empty company exposure figure must be named by an open question")
-        else:
+    for step in raw["path"]:
+        where = where_of[step["id"]]
+        _fields(step, STEP_FIELDS, where)
+        _text(step["step"], f"{where}.step", MAX_TEXT)
+        evidence = _evidence(step["evidence"], f"{where}.evidence", step["id"], kinds, asked)
+        if raw["effect_state"] == "affected":
+            _check(any(_is_direct(ref, figures, passages) for ref in evidence), f"{where}.evidence",
+                   "an affected card needs direct evidence on every step: a reported figure or a passage checked at "
+                   "its source and locator")
+
+    for exposure in raw["exposures"]:
+        where = where_of[exposure["id"]]
+        _fields(exposure, EXPOSURE_FIELDS, where)
+        _check(exposure["type"] in EXPOSURE_TYPES, f"{where}.type", "expected an explicit type: sector or company")
+        _text(exposure["name"], f"{where}.name", MAX_LABEL, digits=True)
+        _check(exposure["role"] in ROLES, f"{where}.role", "expected one of the five roles: " + ", ".join(ROLES))
+        _check(exposure["direction"] in DIRECTIONS, f"{where}.direction", "expected may gain or may lose")
+        _check(exposure["effect_state"] in EFFECT_STATES, f"{where}.effect_state", _STATE_RULE)
+        _text(exposure["reason"], f"{where}.reason", MAX_TEXT)
+        _text(exposure["flip_condition"], f"{where}.flip_condition", MAX_TEXT)
+        evidence = _evidence(exposure["evidence"], f"{where}.evidence", exposure["id"], kinds, asked)
+        target = exposure["exposure_figure"]
+        if target is not None:
             _check(target in figures, f"{where}.exposure_figure", "expected a figure of this card")
             _check(figures[target]["basis"] == "share", f"{where}.exposure_figure",
                    "an exposure figure is a share with its denominator, never a descriptive figure")
-    for item in raw["sector_exposures"] + raw["company_exposures"]:
-        for index, ref in enumerate(item["evidence"]):
-            _check(kinds.get(ref) in ("figures", "passages"), f"{where_of[item['id']]}.evidence[{index}]",
-                   "expected figures or passages of this card")
+        elif exposure["type"] == "company":
+            _check(exposure["id"] in asked, f"{where}.exposure_figure",
+                   "an empty company exposure figure must be named by an open question")
+        if exposure["effect_state"] == "affected":
+            _check(any(_is_direct(ref, figures, passages) for ref in evidence), f"{where}.evidence",
+                   "an affected exposure needs direct evidence: a reported figure or a passage checked at its "
+                   "source and locator")
+            if exposure["type"] == "company":
+                _check(_company_filing_share(exposure, figures), f"{where}.effect_state",
+                       "a company exposure is affected only on a share reported in its own filing and checked there; "
+                       "without one it stays may_be_affected")
     _resolve_figures(figures, where_of, asked)
     return raw
 
@@ -387,24 +438,19 @@ def card_sha256(raw: dict) -> str:
 # ---------------------------------------------------------------- the index and the report
 
 def check_index(raw: object, name: str = "index") -> dict:
-    """The checked report index, or HormuzRefused naming the field."""
+    """The checked index of one anchor folder, or HormuzRefused naming the field."""
     find_owner_decision(raw, name)
     _fields(raw, INDEX_FIELDS, name)
     _check(raw["index_version"] == INDEX_VERSION, f"{name}.index_version", "expected the supported version")
     _hormuz_id(raw["id"], f"{name}.id")
     _hormuz_title(raw["title"], f"{name}.title")
-    anchors = {}
-    for index, anchor in enumerate(_list(raw["anchors"], f"{name}.anchors", minimum=1)):
-        where = f"{name}.anchors[{index}]"
-        _fields(anchor, ANCHOR_FIELDS, where)
-        _hormuz_id(anchor["id"], f"{where}.id")
-        _check(anchor["id"] not in anchors, f"{where}.id", "an anchor is listed twice")
-        _check(anchor["kind"] in ANCHOR_KINDS, f"{where}.kind", "expected a listed anchor kind")
-        _hormuz_title(anchor["title"], f"{where}.title")
-        _text(anchor["publisher"], f"{where}.publisher", MAX_LABEL, digits=True, phrases=False)
-        _day(anchor["date"], f"{where}.date")
-        _https(anchor["url"], f"{where}.url")
-        anchors[anchor["id"]] = anchor
+    anchor = _fields(raw["anchor"], ANCHOR_FIELDS, f"{name}.anchor")
+    _hormuz_id(anchor["id"], f"{name}.anchor.id")
+    _check(anchor["kind"] in ANCHOR_KINDS, f"{name}.anchor.kind", "expected a listed anchor kind")
+    _hormuz_title(anchor["title"], f"{name}.anchor.title")
+    _text(anchor["publisher"], f"{name}.anchor.publisher", MAX_LABEL, digits=True, phrases=False)
+    _day(anchor["date"], f"{name}.anchor.date")
+    _https(anchor["url"], f"{name}.anchor.url")
     seen = set()
     for index, entry in enumerate(_list(raw["cards"], f"{name}.cards", minimum=1)):
         where = f"{name}.cards[{index}]"
@@ -412,14 +458,13 @@ def check_index(raw: object, name: str = "index") -> dict:
         card_id = _hormuz_id(entry["id"], f"{where}.id")
         _check(card_id not in seen, f"{where}.id", "a card is listed twice")
         seen.add(card_id)
-        _check(entry["anchor"] in anchors, f"{where}.anchor", "expected an anchor of this index")
         for number, version in enumerate(_list(entry["versions"], f"{where}.versions", minimum=1), start=1):
             here = f"{where}.versions[{number - 1}]"
             _fields(version, VERSION_FIELDS, here)
             _check(version["version"] == number and type(version["version"]) is int, f"{where}.versions",
                    "expected consecutive versions from 1")
-            _check(version["file"] == f"hormuz-card-{card_id.removeprefix('hormuz-')}-v{number}.json",
-                   f"{here}.file", "expected hormuz-card-<id without hormuz->-v<version>.json")
+            _check(version["file"] == f"{card_id}/v{number}.json", f"{here}.file",
+                   "expected <card id>/v<version>.json")
             _check(isinstance(version["sha256"], str) and bool(re.fullmatch(r"[0-9a-f]{64}", version["sha256"])),
                    f"{here}.sha256", "expected a lower-case SHA-256")
     return raw
@@ -445,15 +490,17 @@ def transmission_ids(content: Path = FUELS_CONTENT_DIR) -> tuple:
 
 
 def load_report(folder: Path = CONTENT_DIR, transmission: object = None) -> dict:
-    """{"index", "cards": {card id: [version 1, ...]}} with every file checked, or HormuzRefused. transmission
-    defaults to the committed fuels transmission file's ids."""
+    """{"index", "cards": {card id: [version 1, ...]}} for one anchor folder with every file checked, or
+    HormuzRefused. transmission defaults to the committed fuels transmission file's ids."""
     folder = Path(folder)
     allowed = frozenset(transmission_ids() if transmission is None else transmission)
     index = check_index(_read_json(folder / INDEX_FILE, "index"))
-    anchors = {anchor["id"]: anchor for anchor in index["anchors"]}
+    anchor = index["anchor"]
+    _check(folder.name == anchor["id"], "index.anchor.id", "the folder is named after its anchor")
     listed = {version["file"] for entry in index["cards"] for version in entry["versions"]}
-    for path in sorted(folder.glob("hormuz-card-*.json")):
-        _check(path.name in listed, path.name, "a card file is not in the index")
+    for path in sorted(folder.rglob("*.json")):
+        relative = path.relative_to(folder).as_posix()
+        _check(relative == INDEX_FILE or relative in listed, relative, "a JSON file is not in the index")
     cards = {}
     for entry in index["cards"]:
         versions = []
@@ -465,16 +512,15 @@ def load_report(folder: Path = CONTENT_DIR, transmission: object = None) -> dict
             check_card(raw, name, allowed)
             _check(raw["id"] == entry["id"] and raw["version"] == version["version"], name,
                    "the card's id and version differ from its index entry")
-            _check(raw["anchor"]["id"] == entry["anchor"]
-                   and raw["anchor"]["kind"] == anchors[entry["anchor"]]["kind"], f"{name}.anchor",
-                   "expected the anchor and kind its index entry names")
+            _check(raw["anchor"] == {"id": anchor["id"], "kind": anchor["kind"]}, f"{name}.anchor",
+                   "expected the anchor and kind of the index")
             versions.append(raw)
         cards[entry["id"]] = versions
     return {"index": index, "cards": cards}
 
 
 def main(argv: list | None = None, *, transmission: object = None) -> int:
-    """`python -m second_order.hormuz_cards [folder]`: check the report locally. Prints OK or Failed."""
+    """`python -m second_order.hormuz_cards [anchor folder]`: check one anchor folder locally. Prints OK or Failed."""
     args = sys.argv[1:] if argv is None else argv
     folder = Path(args[0]) if args else CONTENT_DIR
     try:
@@ -483,7 +529,7 @@ def main(argv: list | None = None, *, transmission: object = None) -> int:
         print(f"Failed: {exc}")
         return 1
     count = sum(len(versions) for versions in report["cards"].values())
-    print(f"OK: {len(report['cards'])} cards, {count} card versions, {len(report['index']['anchors'])} anchors")
+    print(f"OK: anchor {report['index']['anchor']['id']}, {len(report['cards'])} cards, {count} card versions")
     return 0
 
 
