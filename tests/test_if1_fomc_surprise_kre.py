@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts import if1_fomc_surprise_kre as k  # noqa: E402
+from tests import test_if1_render as tr  # noqa: E402
 from tests import test_if1_surprise_source as ts  # noqa: E402
 
 
@@ -121,6 +122,67 @@ class CliTests(unittest.TestCase):
         self.assertEqual(len(rep["raw"]["S1"]), 63)
         for v in ("1.5", "-0.25", "2.5", "-3.0"):
             self.assertNotIn(v, out)
+
+
+class AssembleTests(unittest.TestCase):
+    def test_assemble_cells_and_membership(self):
+        res = tr.synthetic_results()
+        keys = [(c["window"], c["measure"], c["role"]) for c in res["cells"]]
+        self.assertEqual(keys, [("primary", "raw", "headline"), ("primary", "orth", "sub-check"),
+                                ("inherited", "raw", "sub-check"),
+                                ("inherited", "orth", "sub-check")])
+        by = {(c["window"], c["measure"]): c for c in res["cells"]}
+        self.assertEqual(by[("primary", "raw")]["n"], 48)
+        self.assertEqual(by[("inherited", "raw")]["n"], 49)
+        for c in res["cells"]:
+            self.assertFalse([d for d in c["rank"] if d[:4] in ("2024", "2025")])
+        self.assertNotIn("2020-03-15", by[("primary", "raw")]["rank"])
+        self.assertIn("2020-03-15", by[("inherited", "raw")]["rank"])
+        for dd in ("2020-03-03", "2020-04-29"):
+            self.assertNotIn(dd, by[("primary", "orth")]["rank"])
+            self.assertNotIn(dd, by[("inherited", "orth")]["rank"])
+        self.assertEqual(by[("primary", "orth")]["n"], 41)
+        for c in res["cells"]:
+            self.assertIsInstance(c["perm_count"], int)
+            self.assertTrue(0 <= c["perm_count"] <= 2000)
+        self.assertEqual(by[("primary", "orth")]["labels"]["combined"], "not_classified")
+        self.assertEqual(by[("primary", "raw")]["labels"]["coverage_ok"], True)
+        mt = res["matching"]["primary"]["raw"]
+        self.assertEqual((mt["row_present"], mt["usable"]), (49, 48))
+        self.assertIn(("2020-03-15", "P1"), mt["missing"])
+        self.assertIn(("2024-11-07", "S1"), mt["missing"])
+        self.assertEqual(len(mt["outside_study_period"]), 16)
+        dow = res["day_of_week"]["primary"]
+        self.assertEqual(dow["all"]["n"], 64)
+        self.assertEqual(dow["study"]["n"], 48)
+        self.assertEqual(dow["common_weekday"], "Wednesday")
+        self.assertEqual(sum(dow["reference_counts"].values()), 72)
+        self.assertEqual([x["decision_date"] for x in res["non_wednesday"]],
+                         tr.NON_WEDNESDAYS)
+
+    def test_no_surprise_value_in_results_dict(self):
+        text = json.dumps(tr.synthetic_results(), default=str)
+        self.assertNotIn("1007.65", text)
+
+    def test_ranks_average_ties(self):
+        self.assertEqual(k._average_rank_map({"a": 1.0, "b": 1.0, "c": 2.0, "d": 0.5}),
+                         {"d": 1.0, "a": 2.5, "b": 2.5, "c": 4.0})
+
+
+class EmitTests(unittest.TestCase):
+    def test_emit_refuses_wrong_sha(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            wrong = Path(tmp) / "x.xlsx"
+            wrong.write_bytes(b"not the workbook")
+            out_dir = Path(tmp) / "out"
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = k.main(["--emit", "--surprises", str(wrong),
+                             "--db", str(Path(tmp) / "missing.db"),
+                             "--out-dir", str(out_dir)])
+            self.assertEqual(rc, 1)
+            self.assertIn("MISMATCH", buf.getvalue())
+            self.assertFalse(out_dir.exists())
 
 
 @unittest.skipUnless(os.environ.get("IF1_LIVE") == "1",

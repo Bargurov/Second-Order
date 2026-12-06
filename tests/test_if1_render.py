@@ -1,0 +1,178 @@
+"""Tests for the FOMC surprise / KRE rendering (synthetic results only)."""
+from __future__ import annotations
+
+import csv
+import io
+import re
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import if1_fomc_surprise_kre as k  # noqa: E402
+from scripts import if1_render as r  # noqa: E402
+
+NON_WEDNESDAYS = ["2018-11-08", "2020-03-03", "2020-03-15", "2020-11-05", "2024-11-07"]
+
+
+def synthetic_inputs(*, gate_passed=True, tie=False):
+    """Kwargs for assemble_results built from the tracked I2B rows only (no prices)."""
+    decisions = [{"identity": p["identity"], "decision_date": p["decision_date"]}
+                 for p in k.parse_published_fomc_1d_raw()]
+    surprises = {}
+    for i, d in enumerate(decisions):
+        dd = d["decision_date"]
+        if int(dd[:4]) > 2023:
+            continue
+        v = 5.0 if tie else (1000 + i * 7.654321) * (1 if i % 2 == 0 else -1)
+        orth = None if (dd[:4] == "2020" and dd != "2020-01-29") else v / 2
+        surprises[dd] = {"raw": v, "orth": orth}
+    pct, end, missing = {"inherited": {}}, {"inherited": {}}, {"inherited": {}}
+    for i, d in enumerate(decisions):
+        pct["inherited"][d["identity"]] = (i * 37.123) % 100
+        dd = date.fromisoformat(d["decision_date"])
+        end["inherited"][d["identity"]] = (
+            "2025-06-20" if d["decision_date"] == "2025-06-18"
+            else (dd + timedelta(days=1)).isoformat())
+    weekday = {"inherited": {i: v * 0.9 for i, v in pct["inherited"].items()}}
+    if gate_passed:
+        pct["primary"] = {d["identity"]: (i * 53.411) % 100 for i, d in enumerate(decisions)
+                          if d["decision_date"] != "2020-03-15"}
+        end["primary"] = {d["identity"]: d["decision_date"] for d in decisions
+                          if d["decision_date"] != "2020-03-15"}
+        weekday["primary"] = {i: v * 0.9 for i, v in pct["primary"].items()}
+        missing["primary"] = {"fomc-policy-decision-2020-03-15": "P1"}
+    else:
+        weekday, end = {}, {}
+    ref = [(date(2019, 1, 1) + timedelta(days=j)).isoformat() for j in range(100)]
+    return dict(decisions=decisions, pct=pct, pct_weekday=weekday, end_session=end,
+                kre_missing=missing, surprises=surprises, gate_passed=gate_passed,
+                gate_checks=[("cache_sha256", True, "ok"), ("pins_2385_2011", True, "ok")],
+                reference_ends=ref if gate_passed else [], source_sha256="a" * 64,
+                cache_sha256="b" * 64, duplicates_outside=["1988-01-05"])
+
+
+def synthetic_results(**kw):
+    return k.assemble_results(**synthetic_inputs(**kw))
+
+
+class RenderTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inputs = synthetic_inputs()
+        cls.res = k.assemble_results(**cls.inputs)
+        cls.md = r.render_results_md(cls.res)
+        cls.csv = r.render_csv(cls.res)
+        cls.svg = r.render_chart_svg(cls.res)
+
+    def test_outputs_hold_no_surprise_values(self):
+        values = []
+        for row in self.inputs["surprises"].values():
+            values += [v for v in (row["raw"], row["orth"]) if v is not None]
+        for measure in ("raw", "orth"):
+            abs_s = sorted(abs(row[measure]) for row in self.inputs["surprises"].values()
+                           if row[measure] is not None)
+            kk = len(abs_s) // 3
+            values += [abs_s[kk - 1], abs_s[-kk]]
+        forbidden = set()
+        for v in values:
+            for x in (v, abs(v)):
+                forbidden |= {repr(x), f"{x:.2f}", f"{x:.3f}", f"{x:.6f}"}
+        for name, text in (("md", self.md), ("csv", self.csv), ("svg", self.svg)):
+            tokens = set(re.findall(r"-?\d+(?:\.\d+)?", text))
+            tokens |= {t.lstrip("-") for t in tokens}
+            self.assertEqual(tokens & forbidden, set(), name)
+
+    def test_results_md_sections(self):
+        heads = ["## Results table", "## Matching and missing data", "## Day of week",
+                 "## Research note", "## Limitations", "## Verified vs assumed",
+                 "## Reproduction"]
+        pos = [self.md.index("\n" + h + "\n") for h in heads]
+        self.assertEqual(pos, sorted(pos))
+        self.assertTrue(self.md.startswith(
+            "# IF1 - FOMC surprise size and KRE moves: results\n"))
+        dow = self.md[pos[2]:pos[3]]
+        for d in NON_WEDNESDAYS:
+            self.assertIn(d, dow)
+        self.assertIn(r.JUNETEENTH_NOTE, dow)
+        self.assertIn("2020-03-15 has no session (P1) and is missing from the primary "
+                      "window; its absence may affect the test of the hypothesis, and the "
+                      "direction of that effect is unknown.", self.md)
+        self.assertIn("not classified (descriptive only)", self.md)
+        self.assertIn("Headline (primary window, raw surprise, n = 48)", self.md)
+
+    def test_no_prohibited_vocabulary(self):
+        pat = re.compile(r"\b(p-value|significant|causes|caused|predicts|forecast|signal|"
+                         r"buy|sell|confirmed)\b", re.I)
+        for name, text in (("md", self.md), ("csv", self.csv), ("svg", self.svg)):
+            self.assertIsNone(pat.search(text), name)
+
+    def test_csv_columns_rows_and_status(self):
+        rows = list(csv.reader(io.StringIO(self.csv)))
+        self.assertEqual(",".join(rows[0]),
+                         "identity,decision_date,window,kre_pct,kre_pct_weekday,"
+                         "surprise_rank_raw,group_raw,surprise_rank_orth,group_orth,status")
+        body = [dict(zip(rows[0], x)) for x in rows[1:]]
+        self.assertEqual(len(body), 130)
+        self.assertEqual([b["window"] for b in body[:65]], ["primary"] * 65)
+        late = [b for b in body if b["decision_date"][:4] in ("2024", "2025")]
+        self.assertEqual(len(late), 32)
+        for b in late:
+            self.assertEqual(b["status"], "S1")
+            self.assertEqual((b["surprise_rank_raw"], b["group_raw"]), ("", ""))
+        p = next(b for b in body if b["window"] == "primary"
+                 and b["decision_date"] == "2020-03-15")
+        self.assertEqual((p["status"], p["kre_pct"]), ("P1;orth:S2", ""))
+        a = next(b for b in body if b["window"] == "primary"
+                 and b["decision_date"] == "2020-04-29")
+        self.assertEqual(a["status"], "orth:S2")
+        self.assertNotEqual(a["surprise_rank_raw"], "")
+        self.assertEqual(a["surprise_rank_orth"], "")
+        self.assertRegex(a["kre_pct"], r"^\d+\.\d{6}$")
+        ok = next(b for b in body if b["decision_date"] == "2018-01-31")
+        self.assertEqual(ok["status"], "usable")
+        self.assertNotIn("\r", self.csv)
+
+    def test_chart_svg_headline_only(self):
+        root = ET.fromstring(self.svg)
+        ns = "{http://www.w3.org/2000/svg}"
+        titles = [t for t in root.iter(ns + "title")]
+        self.assertEqual(len(titles), 48)
+        for s in ("40-60 band", "bottom tercile", "top tercile", "median "):
+            self.assertIn(s, self.svg)
+        self.assertEqual(root.get("viewBox"), "0 0 760 460")
+        self.assertEqual(self.svg.count("stroke-dasharray"), 2)
+
+    def test_leave_out_table_counts_unknown_runs(self):
+        self.assertIn("Leave-one-year-out detail for the headline", self.md)
+        self.assertIn("dropped year", self.md)
+
+
+class FallbackTests(unittest.TestCase):
+    def test_fallback_when_gate_failed(self):
+        res = synthetic_results(gate_passed=False)
+        self.assertEqual(res["headline"], ("inherited", "raw"))
+        self.assertNotIn("primary", {c["window"] for c in res["cells"]})
+        md = r.render_results_md(res)
+        self.assertIn("not applicable", md)
+        self.assertIn("the trading day after the announcement", md)
+        self.assertIn("direction of that effect is unknown", md)
+        self.assertEqual(len(r.render_csv(res).strip().split("\n")), 66)
+
+    def test_overlap_renders_not_available(self):
+        res = synthetic_results(tie=True)
+        md = r.render_results_md(res)
+        self.assertIn("not available", md)
+        svg = r.render_chart_svg(res)
+        self.assertNotIn("stroke-dasharray", svg)
+        self.assertIn("terciles overlap: groups not available", svg)
+        ET.fromstring(svg)
+
+
+if __name__ == "__main__":
+    unittest.main()
