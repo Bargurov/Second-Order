@@ -167,3 +167,38 @@ The headline window is set by the verification gate (protocol section 4).
 The gate runs after this record and the protocol are frozen, and before any
 join. Its outcome and the window it fixes are appended below in a separate
 commit.
+
+## Verification gate outcome
+
+The gate was run on 2026-12-06, after the freeze commit and before any
+surprise value was joined to a KRE response. It used the unchanged
+`v1-archive` modules (`i1_candidate_universe`, `i2a_response_substrate`,
+`i2b_memp_primary`) on `g_state_cache/g3_price_cache.db`.
+
+Commands:
+
+- `IF1_LIVE=1 python -m unittest tests.test_if1_fomc_surprise_kre.TestLive -v`:
+  1 test, OK.
+- `python -m scripts.if1_fomc_surprise_kre --gate`: PASSED.
+
+| Check | Result | Detail |
+|---|---|---|
+| Cache SHA-256 | OK | `a5bb09f87fa6566588baa6638119ce7b0b349d02143c72415b49d426b14c2754` |
+| Session pins | OK | 2,385 joint sessions, 2,011 in 2018-2025 |
+| FOMC 1d reference | OK | N = 1,816; per year 227/228/226/228/227/226/228/226 (2018-2025); 927 blocks |
+| I2B reproduction | OK | All 65 published FOMC/1d/raw_return rows (response, abs pct, signed pct) at six decimals; MEMP 0.674559; signed-percentile median 0.339207 |
+
+**Window fixed before the join.** Every check passed. Under protocol
+section 4, this fixes the following:
+
+- **Headline:** the primary window, from the previous joint session's close
+  to the decision-day close, with the raw surprise `MPS`.
+- **Sub-check:** the inherited window (Mission I FOMC/1d, anchor close to
+  the next close), with `MPS` and with `MPS_ORTH`.
+- **Sub-check:** the primary window with `MPS_ORTH`.
+- **Day of week:** applies to both windows, because per-date KRE and
+  reference returns are available.
+- **Counts:** the headline has 48 usable decisions in 2018-2023 and the
+  inherited window has 49. 2020-03-15 is P1 in the primary window. No P2 is
+  expected, because the cache has no null close and every one of the 64
+  session decision dates has a previous session.
