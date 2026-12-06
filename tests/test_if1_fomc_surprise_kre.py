@@ -182,6 +182,25 @@ class EmitTests(unittest.TestCase):
                              "--out-dir", str(out_dir)])
             self.assertEqual(rc, 1)
             self.assertIn("MISMATCH", buf.getvalue())
+            self.assertNotIn("cache_sha256", buf.getvalue())
+            self.assertFalse(out_dir.exists())
+
+    def test_emit_refuses_failed_gate(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "x.xlsx"
+            f.write_bytes(b"stand-in workbook")
+            out_dir = Path(tmp) / "out"
+            failed = {"passed": False, "checks": [("cache_sha256", False, "x")],
+                      "events": {}, "reference": []}
+            buf = io.StringIO()
+            with mock.patch.object(k.src, "EXPECTED_SHA256", k.src.sha256_file(f)), \
+                    mock.patch.object(k, "run_gate", return_value=failed), \
+                    contextlib.redirect_stdout(buf):
+                rc = k.main(["--emit", "--surprises", str(f), "--db", str(Path(tmp) / "m.db"),
+                             "--out-dir", str(out_dir)])
+            self.assertEqual(rc, 3)
+            self.assertIn("gate FAILED at emit time", buf.getvalue())
             self.assertFalse(out_dir.exists())
 
 

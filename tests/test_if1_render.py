@@ -153,6 +153,40 @@ class RenderTests(unittest.TestCase):
         self.assertIn("dropped year", self.md)
 
 
+class FixRoundTests(unittest.TestCase):
+    def test_section_5_statements_and_text(self):
+        md = r.render_results_md(synthetic_results())
+        self.assertIn("2020-03-19, 2020-03-23, 2020-03-31 and 2020-08-27) are not used", md)
+        self.assertIn(r.ORTH_SENTENCE, md)
+        self.assertIn("the 2025-06-18 inherited window spans two calendar days", md)
+        self.assertNotIn("the inherited window spans two calendar days", md)
+        self.assertIn("- 2024-11-07: primary raw S1", md)
+        self.assertIn("(S1, outside the study period)", md)
+        self.assertIn("then OUT", md)
+
+    def test_fallback_conditional_text(self):
+        md = r.render_results_md(synthetic_results(gate_passed=False))
+        self.assertNotIn("missing from the primary window (P1)", md)
+        self.assertNotIn("trading hours before the", md)
+        self.assertNotIn("inherited window not available", md)
+
+    def test_failed_check_not_marked_verified(self):
+        inp = synthetic_inputs()
+        inp["gate_checks"] = [("cache_sha256", False, "bad"), ("pins_2385_2011", True, "ok")]
+        md = r.render_results_md(k.assemble_results(**inp))
+        self.assertIn("- [ ] The cache SHA-256", md)
+        self.assertIn("- [ ] Gate check `cache_sha256`: FAILED", md)
+        self.assertIn("- [v] Gate check `pins_2385_2011`", md)
+
+    def test_overlap_and_coverage_reasons(self):
+        md = r.render_results_md(synthetic_results(tie=True))
+        self.assertIn("the terciles overlap, so the group medians and the gap are not "
+                      "available", md)
+        self.assertNotIn("a gap of not available", md)
+        md = r.render_results_md(synthetic_results())
+        self.assertIn("41 usable observations, below the 46 the protocol requires", md)
+
+
 class FallbackTests(unittest.TestCase):
     def test_fallback_when_gate_failed(self):
         res = synthetic_results(gate_passed=False)

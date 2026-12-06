@@ -31,6 +31,9 @@ FALLBACK_SENTENCE = ("The four 2020 announcements outside the decision frame (20
                      "2020-03-23, 2020-03-31 and 2020-08-27) are not used; their absence may "
                      "affect the test of the hypothesis, and the direction of that effect is "
                      "unknown.")
+ORTH_SENTENCE = ("2020-03-03 and 2020-03-15 are unscheduled 2020 decisions without an "
+                 "orthogonalized value (S2); their absence may affect the test of the "
+                 "hypothesis, and the direction of that effect is unknown.")
 JUNETEENTH_NOTE = ("The 2025-06-18 decision was a Wednesday. Its inherited window ended on "
                    "Friday 2025-06-20, because 2025-06-19 (Juneteenth) was not a session.")
 NOT_APPLICABLE = "not applicable (only published percentiles are available)"
@@ -152,22 +155,32 @@ def _matching_section(results):
     for w in results["windows"]:
         for m in ("raw", "orth"):
             blk = results["matching"][w][m]
-            inside = [f"{d} ({c})" for d, c in blk["missing"]
-                      if d not in blk["outside_study_period"]]
+            inside = [f"{d} ({c}{', outside the study period' if d in blk['outside_study_period'] else ''})"
+                      for d, c in blk["missing"]]
             lines.append(f"- {w} window, {m} surprise: {blk['row_present']} of {n} rows "
                          f"present, {blk['usable']} usable; missing: "
                          f"{', '.join(inside) if inside else 'none'}.")
     outside = sorted({d for w in results["windows"] for m in ("raw", "orth")
                       for d in results["matching"][w][m]["outside_study_period"]})
     if outside:
-        lines += ["", f"The {len(outside)} decisions of 2024-2025 ({outside[0]} to "
-                  f"{outside[-1]}) are outside the study period; the source has no row "
-                  "for them (S1)."]
+        lines += ["", f"The {len(outside)} decisions of 2024-2025 are outside the study "
+                  "period. Codes per window and measure:", ""]
+        for d in outside:
+            codes = []
+            for w in results["windows"]:
+                for m in ("raw", "orth"):
+                    code = dict(results["matching"][w][m]["missing"]).get(d, "usable")
+                    codes.append(f"{w} {m} {code}")
+            lines.append(f"- {d}: " + ", ".join(codes))
     lines += ["", f"Duplicate dates outside the decision dates, dropped: "
               f"{len(results['duplicates_outside'])}.", "",
               "Five announcements in the source are not among the 65 decisions and are not "
               f"used: {', '.join(OUT_OF_FRAME[:-1])} and {OUT_OF_FRAME[-1]}.", "",
-              MISSING_SENTENCE if "primary" in results["windows"] else FALLBACK_SENTENCE]
+              ]
+    if "primary" in results["windows"]:
+        lines += [MISSING_SENTENCE, "", FALLBACK_SENTENCE, "", ORTH_SENTENCE]
+    else:
+        lines.append(FALLBACK_SENTENCE)
     return lines
 
 
@@ -197,11 +210,12 @@ def _dow_section(results):
     lines.append("Decisions whose decision date is not a Wednesday:")
     lines.append("")
     for r in results["non_wednesday"]:
-        per = ", ".join(f"{w} window {r['windows'][w] or NA}" for w in results["windows"])
+        per = ", ".join(f"{w} window ending {r['windows'][w] or NA}" for w in results["windows"])
         lines.append(f"- {r['decision_date']} ({r['weekday']}): {per}")
     lines += ["", JUNETEENTH_NOTE, "",
-              "Weekday matching does not match interval length: the inherited window spans "
-              "two calendar days, while most Friday-ending reference intervals span one."]
+              "Weekday matching does not match interval length: the 2025-06-18 inherited "
+              "window spans two calendar days, while most Friday-ending reference "
+              "intervals span one."]
     return lines
 
 
@@ -211,6 +225,16 @@ def _headline_paragraph(results):
     s, lb = c["stats"] or {}, c["labels"]
     runs, _, pos = _leave_summary(c)
     window_txt = w + " window"
+    if s.get("terciles_overlap") or s.get("gap") is None:
+        text = (f"Headline ({window_txt}, raw surprise, n = {c['n']}): the terciles overlap, "
+                f"so the group medians and the gap are not available; Spearman rho is "
+                f"{_f(s.get('rho'), 3)}. {pos} of {len(runs)} leave-out runs keep both a "
+                f"positive gap and a positive rho. Labels under the pre-set thresholds: "
+                f"H-A {_label(lb['h_a'])}, H-B {_label(lb['h_b'])}, combined "
+                f"{_label(lb['combined'])}.")
+        if w == "inherited":
+            text += " The window is the trading day after the announcement."
+        return text
     text = (f"Headline ({window_txt}, raw surprise, n = {c['n']}): the median KRE percentile "
             f"is {_f(s.get('median_bottom'))} in the small-surprise tercile "
             f"(n = {_f(s.get('n_bottom'), 0)}) and {_f(s.get('median_top'))} in the "
@@ -230,9 +254,15 @@ def _headline_paragraph(results):
 def _sub_sentence(c):
     s, lb = c["stats"] or {}, c["labels"]
     head = f"Sub-check ({c['window']} window, {c['measure']} surprise, n = {c['n']}): "
-    if lb["h_a"] == "not_classified" and c["n"] < st.MIN_USABLE:
-        text = (f"{c['n']} usable observations, below the {st.MIN_USABLE} the protocol "
-                "requires, so it is reported descriptively and not classified.")
+    if lb["h_a"] == "not_classified":
+        reasons = []
+        if c["n"] < st.MIN_USABLE:
+            reasons.append(f"{c['n']} usable observations, below the {st.MIN_USABLE} the "
+                           "protocol requires")
+        absent = [y for y in st.YEARS if y not in c["years_present"]]
+        if absent:
+            reasons.append("no usable observation in " + ", ".join(map(str, absent)))
+        text = "; ".join(reasons) + ", so it is reported descriptively and not classified."
         if c["measure"] == "orth":
             text += (" The source sets the orthogonalized surprise to NA for "
                      "March-December 2020 by design.")
@@ -243,14 +273,16 @@ def _sub_sentence(c):
 
 
 def _limitations(results):
-    items = ["2020-03-15 is missing from the primary window (P1)."]
+    primary = "primary" in results["windows"]
+    items = ["2020-03-15 is missing from the primary window (P1)."] if primary else []
     items += [
         "The reference was built around the inherited window. It excludes starts e-1, e and "
         "e+1, so it holds the interval ending at the session before each decision. That "
         "interval shares one endpoint close with the primary window but no return day.",
         "The reference holds 2018-2025 ordinary days, while the study decisions are 2018-2023.",
+        ] + ([
         "The primary window also contains the decision day's trading hours before the "
-        "announcement, while the surprise is a 30-minute intraday measure.",
+        "announcement, while the surprise is a 30-minute intraday measure."] if primary else []) + [
         "The orthogonalized surprise has partial coverage.",
         "The sample is small (n in the 40s).",
         "The source switched from Eurodollar to SOFR futures in January 2023.",
@@ -263,9 +295,14 @@ def _limitations(results):
 def _verified(results):
     lines = ["## Verified vs assumed", "",
              f"- [v] The source SHA-256 matched before the run: `{results['source']['sha256']}`.",
-             f"- [v] The cache SHA-256: `{results['cache_sha256']}`."]
+             ]
+    checks = {n: ok for n, ok, _ in results["gate_checks"]}
+    mark = "[v]" if checks.get("cache_sha256") else "[ ]"
+    lines.append(f"- {mark} The cache SHA-256: `{results['cache_sha256']}`"
+                 + ("." if checks.get("cache_sha256") else " (check FAILED)."))
     for name, ok, detail in results["gate_checks"]:
-        lines.append(f"- [v] Gate check `{name}`: {'passed' if ok else 'FAILED'} ({detail}).")
+        lines.append(f"- {'[v]' if ok else '[ ]'} Gate check `{name}`: "
+                     f"{'passed' if ok else 'FAILED'} ({detail}).")
     lines += ["- [v] The matching counts come from the same run.",
               "- [ ] The split of 10 minutes before and 20 minutes after the announcement "
               "(from Bauer and Swanson 2023; the page does not state it).",
@@ -286,7 +323,8 @@ def _reproduction(results):
             "- `status` is `usable` when the decision is usable in both the raw and the "
             "orthogonalized cell of its window. Otherwise it lists the codes joined by `;`: "
             "the window code (P1 no session, P2 missing price), S1 (no source row), then "
-            "`raw:S2` and `orth:S2` (empty source value)."]
+            "`raw:S2` and `orth:S2` (empty source value), then OUT (a source value exists but "
+            "the year is outside 2018-2023)."]
 
 
 def render_results_md(results) -> str:

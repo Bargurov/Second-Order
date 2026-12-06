@@ -463,6 +463,10 @@ def emit(db_path, surprises_path, out_dir, out=print) -> int:
     for name, ok, detail in gate["checks"]:
         out(f"{'OK  ' if ok else 'FAIL'} {name}: {detail}")
     out("PASSED" if gate["passed"] else "FAILED")
+    if not gate["passed"]:
+        out("gate FAILED at emit time; the committed gate outcome (bd1476a) is PASSED, "
+            "so outputs are not written")
+        return 3
     res = build_results(db_path, surprises_path, gate)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
