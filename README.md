@@ -16,7 +16,7 @@ An economics project by Bar Gurov on how policy and commodity markets shape comp
 
 ### Do bigger Fed surprises come with bigger moves in bank stocks?
 
-Mission I was the original study of KRE moves around 65 Fed decisions. This follow-up compares the absolute size of the San Francisco Fed's raw monetary policy surprise with the absolute move in KRE, a US regional bank ETF, for FOMC decisions from 2018 to 2023. The KRE outcomes were already known when the follow-up was designed.
+The Fed portion of Mission I compared KRE moves around 65 decisions with ordinary trading days. This follow-up compares the absolute size of the San Francisco Fed's raw monetary policy surprise with the absolute move in KRE, a US regional bank ETF, for FOMC decisions from 2018 to 2023. The KRE outcomes were already known when the follow-up was designed.
 
 | KRE return window | Decisions | Smallest-surprise third | Largest-surprise third | Gap |
 |---|---:|---:|---:|---:|
