@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import platform
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -354,7 +355,8 @@ def _reproduction(results):
             f"- Expected source SHA-256: `{src.EXPECTED_SHA256}`.",
             f"- File URL: {src.SOURCE_FILE_URL}",
             "- The workbook is not in the repository (D4).",
-            f"- Seed {st.SEED} and {st.N_PERMUTATIONS:,} permutations.",
+            f"- Seed {st.SEED} and {st.N_PERMUTATIONS:,} permutations; this file was written "
+            f"by Python {platform.python_version()}.",
             "- CSV columns: " + ", ".join(CSV_HEADER) + ".",
             "- `status` is `usable` when the decision is usable in both the raw and the "
             "orthogonalized cell of its window. Otherwise it lists the codes joined by `;`: "
@@ -366,14 +368,46 @@ def _reproduction(results):
             "- kre_pct is rounded to 6 decimals. The full-reference percentiles lie on the "
             "grid 100*j/3632 (j an integer), and some permutation shuffles tie exactly with "
             "the observed gap, so a recomputation from the CSV should first snap each kre_pct "
-            "to that grid: j = round(kre_pct x 36.32), pct = j / 36.32.", "",
+            "to that grid: j = round(kre_pct x 36.32), pct = j / 36.32.",
+            "- Permutation counts from the CSV, one cell (window and measure) at a time: take "
+            "the rows of the window with a non-empty surprise rank for the measure and sort "
+            "them by decision_date, oldest first. Put their surprise ranks, in that date order, "
+            f"into one list, and create a new `random.Random({st.SEED})` for the cell "
+            "(Python's `random` module). Then call the generator's `shuffle` on that same list "
+            f"{st.N_PERMUTATIONS:,} times. `shuffle` works in place, so each shuffle starts "
+            "from the order the previous one left; the list is never reset to date order or "
+            "copied. After each shuffle, give the i-th rank to the i-th date, form the "
+            "terciles (k = n // 3; a tie at a boundary joins the group) and take the gap: the "
+            "median snapped kre_pct of the top tercile minus that of the bottom tercile. A "
+            "shuffle counts when its gap is at least the observed gap minus 1e-9; the observed "
+            "gap is the same calculation on the ranks in date order. These steps reproduce the "
+            "exact counts with the fixed seed. Copying the date-ordered list afresh before "
+            "each shuffle, or sharing one generator across the cells, gives other counts. "
+            "Shuffling the ranks gives the same groups as shuffling the absolute surprises: "
+            "`shuffle` moves positions without reading the values, and the ranks keep the "
+            "order and the ties of the absolute surprises.", "",
             "Provenance: the code was reviewed before the first emit, which ran at commit "
-            "e44ede1. Two later changes were made after the outputs had been seen; neither "
-            "changed a number, label, rank, group or CSV value: commit 3152363 moved the "
-            "chart's 40-60 band label into the legend, because it overlapped a data point, "
-            "and a later text-only commit added the window definitions, the coverage-amendment "
-            "limitation and other wording in this file. The CSV and every number in this file "
-            "are byte-identical across the emits."]
+            "e44ede1. Two later commits changed code after the outputs had been seen. Neither "
+            "changed a number, label, rank, group or CSV value of this run:", "",
+            "- Commit 3152363 changed the chart only. It moved the 40-60 band label into the "
+            "legend, because the label overlapped a data point. On the next emit this file "
+            "and the CSV were byte-identical.",
+            "- Commit 1bb4ea6 added the window definitions, the coverage-amendment limitation, "
+            "every missing-data reason per date, a corrected sentence on the announcements "
+            "outside the decision frame and other wording; its renderer changes compose "
+            "wording only. It also changed the computation code in two places. First, the run "
+            "stops if a primary-window return is not on adjusted prices. A check of this kind "
+            "can only stop a run; this emit completed, so every primary-window return was "
+            "already on adjusted prices and no input changed. Second, on the fallback path, "
+            "each published six-decimal percentile is snapped to the grid 100*j/3632 before "
+            "use. The fallback path runs only when the verification gate fails; this emit "
+            "passed the gate (see Verified vs assumed), so the inherited percentiles were "
+            "recomputed from the reference intervals and the snap did not run. On the next "
+            "emit the CSV and the chart were byte-identical, and no number in this file was "
+            "removed or changed; the numbers added belong to the new wording.",
+            "- A later documentation commit rewrote this paragraph and the reproduction notes "
+            "above, and added the Python version. The CSV, the chart and every number in this "
+            "file are unchanged."]
 
 
 def render_results_md(results) -> str:

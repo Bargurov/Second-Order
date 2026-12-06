@@ -205,11 +205,39 @@ class FinalWaveTests(unittest.TestCase):
         self.assertIn("The coverage rule was amended before the freeze", md)
         self.assertIn("Provenance: the code was reviewed before the first emit", md)
         self.assertIn("j = round(kre_pct x 36.32)", md)
+        self.assertNotIn("text-only", md)
         self.assertIn("The headline set is the rows of the headline window", md)
         self.assertIn("The day-of-week check reports medians only", md)
         self.assertIn("2020-03-15 (P1; S2)", md)
         self.assertIn("primary window not available (P1)", md)
         self.assertNotIn("ending P1", md)
+
+    def test_provenance_names_each_post_emit_commit_and_why_nothing_changed(self):
+        md = r.render_results_md(synthetic_results())
+        prov = md[md.index("Provenance:"):]
+        for text in ("ran at commit e44ede1",
+                     "Commit 3152363 changed the chart only",
+                     "Commit 1bb4ea6",
+                     "not on adjusted prices",
+                     "can only stop a run",
+                     "snapped to the grid 100*j/3632",
+                     "runs only when the verification gate fails",
+                     "the snap did not run",
+                     "A later documentation commit"):
+            self.assertIn(text, prov)
+
+    def test_reproduction_states_the_permutation_order(self):
+        md = r.render_results_md(synthetic_results())
+        rep = md[md.index("## Reproduction"):md.index("Provenance:")]
+        for text in ("sort them by decision_date, oldest first",
+                     "a new `random.Random(20261205)` for the cell",
+                     "on that same list 2,000 times",
+                     "each shuffle starts from the order the previous one left",
+                     "never reset to date order or copied",
+                     "give the i-th rank to the i-th date",
+                     "at least the observed gap minus 1e-9",
+                     "this file was written by Python "):
+            self.assertIn(text, rep)
 
     def test_fallback_has_orth_sentence_and_no_primary_definition(self):
         md = r.render_results_md(synthetic_results(gate_passed=False))
