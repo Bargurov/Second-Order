@@ -137,7 +137,7 @@ class Stage(unittest.TestCase):
         as_of = datetime.fromisoformat(self.stage()["as_of"])
         self.assertEqual(len(replay.verify(self.source, self.root, as_of)), len(self.copied()))
         archive = sorted((self.root / replay.INBOX / "archive").rglob("*.json"))[0]
-        os.chmod(archive, stat.S_IWRITE)
+        archive.chmod(archive.stat().st_mode | stat.S_IWUSR)
         archive.write_bytes(archive.read_bytes() + b"\n")
         with self.assertRaisesRegex(replay.ReplayRefused, "does not have its source's SHA-256"):
             replay.verify(self.source, self.root, as_of)

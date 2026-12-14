@@ -642,6 +642,14 @@ class TimelineProblemTests(ViewCase):
 
 
 class FixtureTests(ViewCase):
+    def setUp(self):
+        from second_order import market_package
+
+        # The H.15 snapshot ID hashes the parser's library label. Keep the label
+        # used to generate the fixture while running the host's actual parser.
+        self.enterContext(mock.patch.dict(market_package.PARSER, library="expat expat_2.6.4"))
+        super().setUp()
+
     def test_frontend_fixtures(self):
         served = {
             "data-hub-overview.json": self.overview(),
