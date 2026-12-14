@@ -274,7 +274,7 @@ def _analysis_rows(capture_id: str, folders, overview: str, version: int | None)
                      "done" if published else "info", f"{who}: {outcome}",
                      ("Published for human review." if published else state["detail"]) +
                      (f" Provider request ID {manifest['request_id']}." if manifest.get("request_id") else ""),
-                     href=f"/?draft={state['draft_id']}&from={quote(overview, safe='')}" if published else href,
+                     href=f"/events?draft={state['draft_id']}&from={quote(overview, safe='')}" if published else href,
                      capture_id=capture_id, mode=mode, draft_id=state.get("draft_id"), cost=cost))
     if not published:
         return rows, None
@@ -285,7 +285,7 @@ def _analysis_rows(capture_id: str, folders, overview: str, version: int | None)
 
 def _review_rows(entry: dict, reviews: Path, overview: str) -> tuple[list, list]:
     draft_id = entry["draft_id"]
-    href = f"/?draft={draft_id}&from={quote(overview, safe='')}"
+    href = f"/events?draft={draft_id}&from={quote(overview, safe='')}"
     try:
         versions = human_review.history(reviews, draft_id)
     except (human_review.ReviewRefused, OSError) as exc:

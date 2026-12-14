@@ -1,0 +1,414 @@
+{
+ "chain_version": "event-chain-0.3",
+ "id": "eia-refinery-runs",
+ "version": 2,
+ "previous_version": 1,
+ "title": "Refinery runs and the crack",
+ "domain": "fuels",
+ "horizon": {
+  "days": 90
+ },
+ "watch": [
+  "eia-todayinenergy"
+ ],
+ "links": [
+  {
+   "id": "event",
+   "kind": "event",
+   "ref": "inbox:eia-todayinenergy:11274263ec4ec7aa15ad",
+   "label": "EIA's note on high refinery run rates"
+  },
+  {
+   "id": "month-window",
+   "kind": "computed",
+   "source": "fuels",
+   "label": "Brent, the product basket and the crack over the month",
+   "text": "From {month_from} to {month_to}, Brent {month_brent_move} {month_brent_change} ({month_brent_pct}), the basket of New York Harbor gasoline and diesel {month_basket_move} {month_basket_change} ({month_basket_pct}) and the crack, that basket against Brent, {month_crack_move} {month_crack_change}."
+  },
+  {
+   "id": "product-split",
+   "kind": "computed",
+   "source": "fuels",
+   "label": "The basket's change, split by product",
+   "text": "From {month_from} to {month_to}, split by product, gasoline's part of the basket's change was {month_gasoline_part} and diesel's part {month_diesel_part}, measured per barrel of crude with the basket's fixed weights, two parts gasoline to one part diesel. Each part is rounded, so the two can differ from the basket's change by a cent."
+  },
+  {
+   "id": "run-rates",
+   "kind": "mechanism",
+   "role": "main",
+   "ref": "drivers:refining",
+   "line": "When utilization is high there is little room to raise output, so extra demand tends to show up in wider cracks rather than more product.",
+   "bears_on": [
+    "refiners",
+    "cargo-owners",
+    "fixed-rate-carriers",
+    "airlines"
+   ],
+   "assumes": []
+  },
+  {
+   "id": "runs-respond",
+   "kind": "mechanism",
+   "role": "offsetting",
+   "ref": "transmission:refiners_energy",
+   "line": "Sustained wide cracks can lift refinery runs and product supply; narrow cracks can lead refiners to cut runs and weaker plants to close.",
+   "bears_on": [
+    "refiners",
+    "cargo-owners",
+    "fixed-rate-carriers",
+    "airlines"
+   ],
+   "assumes": [
+    "Assumes refinery capacity is free to respond to wide cracks."
+   ]
+  },
+  {
+   "id": "season",
+   "kind": "mechanism",
+   "role": "alternative",
+   "ref": "drivers:seasonality",
+   "line": "Distillate prices and the diesel part of the crack tend to find support in autumn and winter, when heating and harvest demand add to freight use.",
+   "bears_on": [
+    "month-window",
+    "product-split"
+   ],
+   "assumes": [
+    "Assumes the time of year alone can account for both computed figures, with no event needed."
+   ]
+  },
+  {
+   "id": "stocks",
+   "kind": "mechanism",
+   "role": "alternative",
+   "ref": "drivers:inventories",
+   "line": "Gasoline or distillate stocks that are low for the time of year tend to support product prices and widen the crack.",
+   "bears_on": [
+    "month-window",
+    "product-split"
+   ],
+   "assumes": [
+    "Assumes product stocks are low for the season, with no change in refinery runs needed."
+   ]
+  },
+  {
+   "id": "refiners",
+   "kind": "exposure",
+   "of": "sector",
+   "name": "Refiners",
+   "claim": {
+    "ref": "transmission:refiners_energy",
+    "text": "refiners gain when the crack widens and lose when crude rises faster than products"
+   },
+   "conditions": [
+    "Crude rises on a supply cut while product demand is soft, so products lag and refiners' margins narrow.",
+    "Products firm on refinery outages or strong demand, so the crack widens even if crude is flat.",
+    "The refiner's crude trades at a widening discount to the benchmark crude, so its margin can hold up even when the benchmark crack narrows.",
+    "Refinery fuel and hydrogen costs, often tied to natural gas, climb and erode net margins even when the gross crack is wide."
+   ],
+   "assumes": []
+  },
+  {
+   "id": "cargo-owners",
+   "kind": "exposure",
+   "of": "sector",
+   "name": "Cargo owners paying fuel surcharges",
+   "claim": {
+    "ref": "transmission:shipping_logistics",
+    "text": "Carriers that index fuel surcharges to published fuel prices can pass much of a fuel rise on to shippers, so the cost tends to fall on cargo owners"
+   },
+   "conditions": [
+    "Freight demand is weak and capacity ample, so carriers compete and absorb fuel costs rather than pass them on.",
+    "Contracts fix rates without a fuel clause, which leaves the cost with the carrier until renewal."
+   ],
+   "assumes": []
+  },
+  {
+   "id": "fixed-rate-carriers",
+   "kind": "exposure",
+   "of": "sector",
+   "name": "Carriers on fixed rates",
+   "claim": {
+    "ref": "transmission:shipping_logistics",
+    "text": "carriers on fixed rates, or facing spare ships and trucks, absorb more of it"
+   },
+   "conditions": [
+    "Contracts fix rates without a fuel clause, which leaves the cost with the carrier until renewal.",
+    "Freight demand surges or ships are scarce, so rates move far more than fuel costs alone would imply."
+   ],
+   "assumes": []
+  },
+  {
+   "id": "airlines",
+   "kind": "exposure",
+   "of": "sector",
+   "name": "Airlines",
+   "claim": {
+    "ref": "transmission:aviation",
+    "text": "Airline margins tend to narrow when jet fuel costs rise faster than fares can follow"
+   },
+   "conditions": [
+    "Hedges lock in earlier fuel prices for a time, which delays or cushions the effect; hedging practice differs widely across airlines and regions.",
+    "Fuel rises with strong global growth while capacity is tight, so carriers can pass fuel costs on to fares and margins can hold up.",
+    "The distillate crack narrows while crude rises, so jet fuel rises by less than crude."
+   ],
+   "assumes": []
+  },
+  {
+   "id": "oil-producers",
+   "kind": "not_held",
+   "text": "Not held: oil producers, whom the refiners channel also covers; no mechanism in this chain reaches the crude price, so they are not judged here.",
+   "for": null
+  },
+  {
+   "id": "company-documents",
+   "kind": "not_held",
+   "text": "Not held: a company document for a refiner, a carrier or an airline, so no company exposure is shown.",
+   "for": null
+  },
+  {
+   "id": "gap-event",
+   "kind": "not_held",
+   "text": "Not held: the article itself and its charts, beyond the feed's title and excerpt; and a verified publication time.",
+   "for": "event"
+  },
+  {
+   "id": "gap-month-window",
+   "kind": "not_held",
+   "text": "Not held: the gasoline and diesel cracks apart, and a window anchored on the event rather than on the snapshot.",
+   "for": "month-window"
+  },
+  {
+   "id": "gap-product-split",
+   "kind": "not_held",
+   "text": "Not held: each product's own crack beside its part of the split, and a window anchored on the event.",
+   "for": "product-split"
+  },
+  {
+   "id": "gap-run-rates",
+   "kind": "not_held",
+   "text": "Not held: weekly refinery utilization and product supplied.",
+   "for": "run-rates"
+  },
+  {
+   "id": "gap-runs-respond",
+   "kind": "not_held",
+   "text": "Not held: refinery outages and product exports.",
+   "for": "runs-respond"
+  },
+  {
+   "id": "gap-season",
+   "kind": "not_held",
+   "text": "Not held: a seasonal norm for the crack; the snapshot holds past years' prices, but none is computed from them.",
+   "for": "season"
+  },
+  {
+   "id": "gap-stocks",
+   "kind": "not_held",
+   "text": "Not held: weekly product stocks, read against their usual range for the season.",
+   "for": "stocks"
+  },
+  {
+   "id": "gap-refiners",
+   "kind": "not_held",
+   "text": "Not held: a refiner's filing, and the gap between Brent and WTI as a figure.",
+   "for": "refiners"
+  },
+  {
+   "id": "gap-cargo-owners",
+   "kind": "not_held",
+   "text": "Not held: a carrier's fuel surcharge disclosure, for the share passed on to cargo owners.",
+   "for": "cargo-owners"
+  },
+  {
+   "id": "gap-fixed-rate-carriers",
+   "kind": "not_held",
+   "text": "Not held: a carrier's fuel surcharge disclosure, for the share it bears on fixed rates.",
+   "for": "fixed-rate-carriers"
+  },
+  {
+   "id": "gap-airlines",
+   "kind": "not_held",
+   "text": "Not held: a jet fuel price, and an airline's filing.",
+   "for": "airlines"
+  }
+ ],
+ "pin": {
+  "event": {
+   "kind": "inbox",
+   "item_id": "eia-todayinenergy:11274263ec4ec7aa15ad",
+   "source": "eia-todayinenergy",
+   "content_sha256": "aaee99c855810e9061baaa94242197c38853c2f66bdf5cec191b4ac17fc9718e",
+   "version": 1,
+   "versions": 1,
+   "title": "U.S. refineries have been running at very high rates in 2026",
+   "excerpt": "The U.S. refinery fleet has run at higher-than-normal rates this year, with refinery utilization averaging more than 95% of capacity between May and September, the highest for those months since 1998. Tight global product supplies this year have boosted margins for petroleum products, particularly for diesel, incentivizing the increased run rates.",
+   "link": "https://www.eia.gov/todayinenergy/detail.php?id=68344",
+   "feed_timestamp_raw": "Thu, 22 Oct 2026  09:00:00 EST",
+   "first_seen_at": "2026-10-25T09:32:20+00:00"
+  },
+  "snapshot": {
+   "id": "9c94687fbae2da835c47fb123a1240120b08be7469d89b586610b9de7147abf7",
+   "retrieved_on": "2026-11-07",
+   "observation_end": "2026-11-03",
+   "engines": {
+    "crack": "fuels-crack-0.1",
+    "situation": "fuels-situation-0.1"
+   }
+  },
+  "cited": [
+   {
+    "link": "run-rates",
+    "words": [
+     "When utilization is high there is little room to raise output, so extra demand tends to show up in wider cracks rather than more product."
+    ]
+   },
+   {
+    "link": "runs-respond",
+    "words": [
+     "Sustained wide cracks can lift refinery runs and product supply; narrow cracks can lead refiners to cut runs and weaker plants to close."
+    ]
+   },
+   {
+    "link": "season",
+    "words": [
+     "Distillate prices and the diesel part of the crack tend to find support in autumn and winter, when heating and harvest demand add to freight use."
+    ]
+   },
+   {
+    "link": "stocks",
+    "words": [
+     "Gasoline or distillate stocks that are low for the time of year tend to support product prices and widen the crack."
+    ]
+   },
+   {
+    "link": "refiners",
+    "words": [
+     "refiners gain when the crack widens and lose when crude rises faster than products",
+     "Crude rises on a supply cut while product demand is soft, so products lag and refiners' margins narrow.",
+     "Products firm on refinery outages or strong demand, so the crack widens even if crude is flat.",
+     "The refiner's crude trades at a widening discount to the benchmark crude, so its margin can hold up even when the benchmark crack narrows.",
+     "Refinery fuel and hydrogen costs, often tied to natural gas, climb and erode net margins even when the gross crack is wide."
+    ]
+   },
+   {
+    "link": "cargo-owners",
+    "words": [
+     "Carriers that index fuel surcharges to published fuel prices can pass much of a fuel rise on to shippers, so the cost tends to fall on cargo owners",
+     "Freight demand is weak and capacity ample, so carriers compete and absorb fuel costs rather than pass them on.",
+     "Contracts fix rates without a fuel clause, which leaves the cost with the carrier until renewal."
+    ]
+   },
+   {
+    "link": "fixed-rate-carriers",
+    "words": [
+     "carriers on fixed rates, or facing spare ships and trucks, absorb more of it",
+     "Contracts fix rates without a fuel clause, which leaves the cost with the carrier until renewal.",
+     "Freight demand surges or ships are scarce, so rates move far more than fuel costs alone would imply."
+    ]
+   },
+   {
+    "link": "airlines",
+    "words": [
+     "Airline margins tend to narrow when jet fuel costs rise faster than fares can follow",
+     "Hedges lock in earlier fuel prices for a time, which delays or cushions the effect; hedging practice differs widely across airlines and regions.",
+     "Fuel rises with strong global growth while capacity is tight, so carriers can pass fuel costs on to fares and margins can hold up.",
+     "The distillate crack narrows while crude rises, so jet fuel rises by less than crude."
+    ]
+   }
+  ],
+  "copper": null,
+  "watch": [
+   {
+    "source": "eia-todayinenergy",
+    "ids": [
+     "eia-todayinenergy:109f7d64c8d9628cdb10",
+     "eia-todayinenergy:11274263ec4ec7aa15ad",
+     "eia-todayinenergy:121d8be51366c09f6019",
+     "eia-todayinenergy:15c2bd28b112053151bc",
+     "eia-todayinenergy:207bf0c6d4cca97565ea",
+     "eia-todayinenergy:312ecd6a696d2a87caef",
+     "eia-todayinenergy:3ca1bd1030e8a3faacc1",
+     "eia-todayinenergy:73998ce676150f5cf0a3",
+     "eia-todayinenergy:77ab5d7af2eff7b8db8f",
+     "eia-todayinenergy:9b574b9b6d9a12cd61d4",
+     "eia-todayinenergy:a148fadf946c26c24b75",
+     "eia-todayinenergy:a1bdb43bd9d916d69fc5",
+     "eia-todayinenergy:aa6979c4c99abd0495ce",
+     "eia-todayinenergy:becfb45a459ae5cb357f",
+     "eia-todayinenergy:cb5890d031cd055d66cd",
+     "eia-todayinenergy:d5b166b152066e00b9e3",
+     "eia-todayinenergy:ddc4d7a8713badb01246",
+     "eia-todayinenergy:e0e70cabf6c7a7a03e02",
+     "eia-todayinenergy:fcdc5fa84a432ec44f7e",
+     "eia-todayinenergy:ffda70c20a7584dc7513"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "link": "run-rates",
+    "changes_when": [
+     "Product stocks are ample, so an outage passes with little price effect.",
+     "The link can be weak on average: outages large enough to move monthly prices have been uncommon.",
+     "Imports can arrive quickly, which limits how far a regional crack can rise above the cost of bringing product in.",
+     "Product demand is weak at the same time, so lower output meets lower use.",
+     "Repairs finish or supply chains adjust; the price effects of outages have tended to be short-lived."
+    ]
+   },
+   {
+    "link": "season",
+    "changes_when": [
+     "Weather departs from normal: a mild winter can weaken distillate demand, and a severe cold spell can strain heating oil supply.",
+     "A hurricane or an unplanned outage during the season outweighs the usual pattern.",
+     "Stocks enter a season well above or below their usual range, which can mute or amplify the seasonal move.",
+     "Maintenance is lighter or heavier than usual, or moves earlier or later.",
+     "Regional fuel rules differ, so the timing of the grade change and its price effect varies by region."
+    ]
+   },
+   {
+    "link": "stocks",
+    "changes_when": [
+     "Stock changes reflect timing, such as delayed import cargoes or a swing in exports, rather than a change in the underlying balance.",
+     "A level is read without its season: product stocks normally fall in some months and rise in others.",
+     "Barrels move to places outside the headline figure, such as other regions or storage at sea.",
+     "Governments release emergency stocks or refill them, adding or removing barrels outside the commercial market.",
+     "A single weekly figure is noisy and later revised, so one week can mislead.",
+     "A draw or build the market had anticipated tends to move prices less than one that surprises it."
+    ]
+   },
+   {
+    "link": "refiners",
+    "sentence": "Upstream producers tend to gain from a rise in crude, while refiners gain when the crack widens and lose when crude rises faster than products.",
+    "lag": "The crack moves with daily product and crude prices, while reported margins can lag through crude purchase timing and inventory accounting; new supply tends to follow after months for shale and years for conventional projects.",
+    "lag_sourced": false
+   },
+   {
+    "link": "cargo-owners",
+    "sentence": "Carriers that index fuel surcharges to published fuel prices can pass much of a fuel rise on to shippers, so the cost tends to fall on cargo owners; carriers on fixed rates, or facing spare ships and trucks, absorb more of it.",
+    "lag": "Fuel surcharges indexed to published diesel prices can adjust as those prices are updated; freight costs tend to reach import and producer prices within months, and consumer prices more slowly, over many months.",
+    "lag_sourced": true
+   },
+   {
+    "link": "fixed-rate-carriers",
+    "sentence": "Carriers that index fuel surcharges to published fuel prices can pass much of a fuel rise on to shippers, so the cost tends to fall on cargo owners; carriers on fixed rates, or facing spare ships and trucks, absorb more of it.",
+    "lag": "Fuel surcharges indexed to published diesel prices can adjust as those prices are updated; freight costs tend to reach import and producer prices within months, and consumer prices more slowly, over many months.",
+    "lag_sourced": true
+   },
+   {
+    "link": "airlines",
+    "sentence": "Airline margins tend to narrow when jet fuel costs rise faster than fares can follow.",
+    "lag": "Large fuel moves can hit margins in the short term, and costs tend to pass through to fares as and when capacity can adjust; hedges can delay the effect for some carriers.",
+    "lag_sourced": true
+   }
+  ]
+ },
+ "change": {
+  "answers_review": null,
+  "note": "Pins what each link shows beside its cited words: what changes each driver, each channel's lag and whether it is sourced, and the sentence that holds each claim."
+ },
+ "provenance": {
+  "prepared_by": "the assistant (Claude), AI draft for the owner's review",
+  "ai_assisted": true,
+  "research_use": "excluded"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "n": 1,
+ "approval_id": "valero-sec-locate-01",
+ "url": "https://data.sec.gov/submissions/CIK0001035002.json",
+ "kind": "json",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "9232981ae8672a1f011f5173c6ad9bfa001554ac24f2af9587ae27f02b19e86f",
+ "bytes": 165472,
+ "hash_kind": "complete_response",
+ "retained": "data/company-sources/valero/sec-edgar-meta/submissions-CIK0001035002.json",
+ "dispatched_at": "2026-11-16T21:37:10.217495+02:00",
+ "body_completed_at": "2026-11-16T21:37:12.133158+02:00",
+ "media_type": "application/json",
+ "named_headers": {
+  "content-type": "application/json",
+  "content-encoding": "gzip"
+ },
+ "contact_declared": true,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 16777216
+}

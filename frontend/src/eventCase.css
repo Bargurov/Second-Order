@@ -1,0 +1,53 @@
+/* The event record and its comparison share the site's paper, type and rules. */
+.ec-page { max-width: 1120px; margin: 0 auto; font: 15px/1.55 var(--sans); overflow-wrap: anywhere; color: var(--ink); }
+.ec-open, .ec-page a, .ec-page summary { color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
+.ec-open, .ec-page a { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 500; }
+.ec-page summary { padding-block: 6px; font-size: 14px; }
+.ec-page header { border-bottom: 1px solid var(--rule-strong); }
+.ec-page h1 { max-width: 32em; margin: 5px 0; font: 500 clamp(25px, 3.15vw, 39px)/1.14 var(--serif); text-wrap: balance; }
+.ec-page h2 { margin: 20px 0 7px; font: 500 23px/1.25 var(--serif); }
+.ec-page h3 { font: 600 15px/1.45 var(--sans); margin: 0; }
+.ec-page p { margin: 4px 0 10px; }
+.ec-sub, .ec-figure span, .ec-page footer, .ec-page details, .ec-page .ec-line { color: var(--ink-2); font-size: 13px; }
+.ec-page .ec-tag, .ec-page header .ec-line span { font: 500 12px/1.4 var(--mono); letter-spacing: .025em; color: var(--ink-2); }
+.ec-page code { font: 12px/1.55 var(--mono); }
+.ec-line, .ec-lead, .ec-tools { display: flex; align-items: baseline; gap: 4px 15px; flex-wrap: wrap; }
+.ec-line { justify-content: space-between; color: var(--ink); }
+.ec-page .ec-line h3 { color: var(--ink); }
+.ec-lead { padding: 10px 14px; margin: 15px 0; border-left: 3px solid var(--accent); background: var(--paper-raised); }
+.ec-lead b { font: 600 14px/1.4 var(--mono); color: var(--accent); }
+.ec-lead span { font: 500 19px/1.32 var(--serif); }
+.ec-tools { padding-bottom: 16px; }
+.ec-page label { display: grid; gap: 4px; min-width: 0; font-size: 13px; color: var(--ink-2); }
+.ec-page select, .ec-page button { min-width: 0; max-width: 100%; min-height: 38px; padding: 6px 9px;
+  border-radius: 3px; border: 1px solid var(--rule-strong); background: var(--paper-raised); color: var(--ink);
+  font: 14px/1.35 var(--sans); cursor: pointer; }
+.ec-page button:hover, .ec-page select:hover { border-color: var(--accent); }
+.ec-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 5%; align-items: start; }
+.ec-page aside { min-width: 0; }
+.ec-page aside section { padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.ec-page aside h2 { font-size: 21px; }
+.ec-page aside p { font-size: 14px; }
+.ec-page aside p.ec-sub { font-size: 13px; }
+.ec-test label { margin: 12px 0; }
+.ec-test button { margin-bottom: 10px; }
+.ec-page [role="alert"], .ec-page [role="status"] { font-weight: 600; }
+.ec-row { padding: 14px 0; border-top: 1px solid var(--rule); }
+.ec-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 9px; }
+.ec-figure { padding-right: 12px; }
+.ec-figure + .ec-figure { padding: 0 0 0 16px; border-left: 1px solid var(--rule); }
+.ec-figure strong, .ec-figure span { display: block; }
+.ec-figure strong { font: 500 22px/1.35 var(--serif); font-variant-numeric: tabular-nums; }
+.ec-page blockquote { margin: 8px 0 2px; max-width: 68ch; font: 400 18px/1.5 var(--serif); }
+.ec-page footer { padding-top: 6px; font-family: var(--sans); }
+@media (max-width: 780px) {
+  .ec-body { display: flex; flex-direction: column; gap: 0; }
+  .ec-body > div, .ec-page aside { width: 100%; }
+  .ec-open, .ec-page a, .ec-page button, .ec-page select { min-height: 44px; box-sizing: border-box; }
+  .ec-page summary { padding: 11px 0; min-height: 44px; box-sizing: border-box; }
+  .ec-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ec-figure strong { font-size: 19px; }
+  .ec-figure + .ec-figure { padding-left: 10px; }
+  .ec-page header .ec-line span { letter-spacing: 0; }
+  .ec-page blockquote { font-size: 17px; }
+}

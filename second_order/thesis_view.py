@@ -1,6 +1,7 @@
-"""The committed thesis as served (thesis-view-0.1): one version loaded, every retained source verified on this machine,
-every figure and passage located, each element given a state, what is not available withheld, the numbers computed and
-everything counted.
+"""The committed thesis as served (thesis-view-0.1; a thesis-0.2 version is served as thesis-view-0.2, adding its own
+parts through thesis_chain_view, their elements counted with the rest): one version loaded, every retained source
+verified on this machine, every figure and passage located, each element given a state, what is not available withheld,
+the numbers computed and everything counted.
 
 Sources. Each source entry is checked against its acquisition record once per read (thesis_sources.verify): verified,
 changed or missing. A verified file is read once (thesis_sources.content; a workbook one named sheet at a time, so a
@@ -31,7 +32,7 @@ Reads only: nothing here writes, fetches or calls a model, and every reply carri
 """
 from pathlib import Path
 
-from . import thesis_schema, thesis_sources
+from . import thesis_chain, thesis_chain_view, thesis_schema, thesis_sources
 from .thesis_arithmetic import (balance, change_pct, condition_state, decimal_of, display, per_unit_cost, reason_state,
                                 risk_state, share_pct)
 from .thesis_rules import DIGITS, ELEMENT_STATES, SOURCE_STATES, STATEMENT_STATUSES
@@ -327,9 +328,19 @@ def view(thesis_id: str, version: int | None = None, root: Path = THESES_DIR,
              "price_record": _price_record(e, thesis)}
     every = [shown["view"], *shown["balance"]["tables"], *shown["differs"], *shown["reasons"], *shown["risks"],
              *shown["conditions"], *shown["exposure"]["movers"], *shown["exposure"]["moved"], shown["price_record"]]
-    sources = [{**{key: source[key] for key in SOURCE_SHOWN}, **states[source["id"]]} for source in thesis["sources"]]
+    later = thesis["thesis_version"] == thesis_chain.THESIS_VERSION
+    if later:  # thesis-0.2's own parts (thesis_chain_view), counted with the rest; a 0.1 reply is unchanged.
+        parts, elements = thesis_chain_view.shown(e, thesis)
+        shown.update(parts)
+        every += elements
+    # A selection (thesis-0.2 only) also shows its own facts: the page's SHA-256 and size beside the kept file's, and
+    # the paragraphs it keeps with the page's headings, so a reader can find each sentence in the page.
+    sources = [{**{key: source[key] for key in SOURCE_SHOWN},
+                **({"selection": source["selection"]} if source["origin"] == "selection" else {}),
+                **states[source["id"]]} for source in thesis["sources"]]
     return {
-        "view_version": VIEW_VERSION, "thesis_version": thesis["thesis_version"], "id": thesis["id"],
+        "view_version": thesis_chain_view.VIEW_VERSION if later else VIEW_VERSION,
+        "thesis_version": thesis["thesis_version"], "id": thesis["id"],
         "version": thesis["version"],
         "versions": [{"version": item["version"], "published_on": item["published_on"]} for item in index["versions"]],
         "draft": entry["published_on"] is None, "title": thesis["title"], "topic": thesis["topic"],

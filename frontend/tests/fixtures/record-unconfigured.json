@@ -1,0 +1,188 @@
+{
+  "view_version": "call-record-view-0.1",
+  "provider_called": false,
+  "read_at": "2026-12-12T12:00:00+00:00",
+  "aim": {
+    "calls": 8,
+    "by": "2027-01-31"
+  },
+  "counts": {
+    "state": "not_known",
+    "problem": "The EIA round counts are not known: No EIA round source is configured on this server.",
+    "with_verdict": null,
+    "waiting_for_verdict": null,
+    "waiting_for_figure": null,
+    "open": null,
+    "missed": null
+  },
+  "rounds": {
+    "state": "not_configured",
+    "problem": "No EIA round source is configured on this server.",
+    "items": []
+  },
+  "notes": {
+    "state": "ready",
+    "problem": null,
+    "sources": [
+      {
+        "source": "follow_ups",
+        "state": "ready",
+        "problem": null
+      },
+      {
+        "source": "copper",
+        "state": "ready",
+        "problem": null
+      },
+      {
+        "source": "event_follow_ups",
+        "state": "ready",
+        "problem": null
+      }
+    ],
+    "items": []
+  },
+  "showcase": {
+    "state": "ready",
+    "problem": null,
+    "pilot": {
+      "ledger_version": "fomc-pilot-ledger-0.3",
+      "status": "approved",
+      "phase": {
+        "phase": "running",
+        "text": "Running since 2026-12-01T00:00:00+00:00; intake is open through the last statement (2027-10-27)"
+      },
+      "today_new_york": "2026-12-12",
+      "statements": [
+        {
+          "date": "2026-12-09",
+          "story_id": "fomc-2026-12-09",
+          "note": null,
+          "state": "missed",
+          "reason": "no freeze recorded inside the window",
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-01-27",
+          "story_id": "fomc-2027-01-27",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-03-17",
+          "story_id": "fomc-2027-03-17",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-04-28",
+          "story_id": "fomc-2027-04-28",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-06-09",
+          "story_id": "fomc-2027-06-09",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-07-28",
+          "story_id": "fomc-2027-07-28",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-09-15",
+          "story_id": "fomc-2027-09-15",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-10-27",
+          "story_id": "fomc-2027-10-27",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        }
+      ]
+    }
+  }
+}

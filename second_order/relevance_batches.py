@@ -114,12 +114,7 @@ def _folder(desk: news_views.Desk, batch_id: str) -> Path:
     return desk.newsroom.path.parent / "relevance-batches" / batch_id
 
 
-def _read(path: Path) -> dict | None:
-    try:
-        value = json.loads(path.read_bytes().decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    return value if isinstance(value, dict) else None
+_read = market_store.read_object
 
 
 def load(desk: news_views.Desk, batch_id: object) -> dict:
@@ -303,7 +298,7 @@ def packet(desk: news_views.Desk, batch_id: str, now: datetime) -> dict:
             items.append({"story_id": item["story_id"], "skip": "The story's material changed since the preview."})
             continue
         items.append({"story_id": item["story_id"], "material_sha256": item["material_sha256"],
-                      "material": rr.payload(story["story_id"], story["title"], story["material"]["reports"],
+                      "material": rr.payload(story["story_id"], story["analysis_title"], story["material"]["reports"],
                                              rr.held_texts(story, desk.texts))})
     return {"batch_version": BATCH_VERSION, "batch_id": batch_id, "versions": rr.versions(),
             "rules": rr.system_prompt(), "format": nr.response_schema(), "items": items,

@@ -142,13 +142,28 @@ The existing freeze and anchor rules (daily date convention) apply:
 | 2027-01-27 | 01-26 | 01-28 | 2027-02-04 | Fri 2027-02-05 16:15 | 23:15 |
 | 2027-03-17 | 03-16 | 03-18 | 2027-03-25 | Fri 2027-03-26 16:15 | 23:15 |
 | 2027-04-28 | 04-27 | 04-29 | 2027-05-06 | Fri 2027-05-07 16:15 | 23:15 |
-| 2027-06-09 | 06-08 | 06-10 | 2027-06-17 | Fri 2027-06-18 16:15 | 23:15 |
+| 2027-06-09 | 06-08 | 06-10 | 2027-06-17 | Mon 2027-06-21 16:15, expected (the Board is closed Fri 06-18) | 23:15 |
 | 2027-07-28 | 07-27 | 07-29 | 2027-08-05 | Fri 2027-08-06 16:15 | 23:15 |
 | 2027-09-15 | 09-14 | 09-16 | 2027-09-23 | Fri 2027-09-24 16:15 | 23:15 |
 | 2027-10-27 | 10-26 | 10-28 | 2027-11-04 | Fri 2027-11-05 16:15 | 22:15 |
 
-The dates are expected from the SIFMA calendar, not measured. Any later day is fine for the outcome download; the
-outcome plan does not propose one earlier.
+The dates are expected from the SIFMA calendar, not measured. The last two columns are the expected retrieval time,
+subject to the Board's publication: H.15 "is posted daily Monday through Friday at 4:15pm" and "is not posted on
+holidays or in the event that the Board is closed" (https://www.federalreserve.gov/releases/h15/, read 2026-12-12).
+The code's estimate (`second_order/h15_release.py`, `earliest_release`: 4:15 p.m. New York time on the weekday after
+the session) is only a lower bound. It knows no holiday or closed Board, and the outcome plan's "obtainable from"
+uses it.
+
+**June 2027.** The scoring target stays 2027-06-17. The Board is closed on Friday 2027-06-18: Juneteenth, 19 June,
+falls on a Saturday. Source: the Board's calendar K.8, "Holidays Observed by the Federal Reserve System 2026-2030"
+(https://www.federalreserve.gov/aboutthefed/k8.htm, last updated July 8, 2026, read 2026-12-12): "the Federal
+Reserve Banks are open, but the Board of Governors is closed on ... June 18, 2027". The 17 June value is therefore
+expected on Monday 2027-06-21 at 16:15 New York time, 23:15 Israel time, subject to publication. From Friday 18 June
+at 16:15 New York time the code's estimate already counts 17 June as obtainable, so the outcome plan may list it as
+missing and propose a download that cannot hold it.
+
+Any later day is fine for the outcome. A download, an import or an assessment proceeds only once the case's target
+session is releasable, and only a snapshot that covers both series through the target serves (section 9).
 
 ## 7. Counting: one case per statement, by its first freeze
 
@@ -215,10 +230,25 @@ labels' thresholds (section 6) are unchanged.
   It needs no key and has no charge. Each request is one approved download, kept privately and validated locally.
 - **Baseline:** one download after the 4:15 p.m. New York release on the statement day, validated, then imported with
   start 2025-01-02. The Market context page's event plan does not apply the release time yet; the readiness check,
-  not that page, says when to download.
-- **Outcome:** one download from the outcome time in section 6, imported for the case. The outcome plan lists ended
-  sessions the Board cannot have posted yet as "awaiting release" and does not request them. What a verified package
-  holds always decides.
+  not that page, says when to download. When the check already says "Nothing is missing for a prospective showcase
+  freeze", for example on a resumed night, nothing is downloaded or imported again: the freeze form uses the baseline
+  the check names.
+- **Outcome:** at most one download, from the expected retrieval time in section 6, imported for the case.
+  - The selected case's row decides whether to proceed: its target's expected retrieval time (section 6) has passed,
+    and in its row of the outcome plan "Awaiting the Board's release" and "Not ended yet" are both "none".
+  - The plan's Requests line does not establish readiness. "One: the full release package" also appears for other
+    missing past sessions while the target still awaits release. "None: every past session the selection needs is
+    already held locally" also appears while the target has not ended, for example right after the freeze.
+  - Then the first of three paths that applies, on the case's page:
+    1. Select an imported snapshot that is usable and covers both series through the target: both leg lines name
+       the target date.
+    2. Otherwise import a kept package that states both series through the target: its line reads "both series ...
+       to" the target date or later, without "does not reach the latest expected target". A package listed as
+       "acquired unvalidated" is validated locally first (`market-packages validate`).
+    3. Otherwise approve one download, only when the plan says "One: the full release package", then follow path 2.
+  - The assessment needs "Ready for an explicit assessment" (or "a leg will be unavailable"), never "Outcome data
+    missing".
+  - What a verified package holds always decides.
 - **The step-by-step lists** for both nights are in Hebrew in `docs/pilot/fomc-night-checklist.he.md`. The journal
   with the eight dates is `docs/pilot/fomc-pilot-journal.he.md`.
 

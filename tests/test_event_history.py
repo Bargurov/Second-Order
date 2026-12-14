@@ -129,9 +129,10 @@ class AnalysisHistoryTests(Overview):
         self.assertIn("from version 1 of the Inbox entry", captured["detail"])
         self.assertEqual((drafted["state"], drafted["mode"], drafted["cost"]["usage_usd"], drafted["draft_id"]),
                          ("draft", "mock", 0, draft_id))
-        self.assertTrue(drafted["href"].startswith(f"/?draft={draft_id}&from=%2Fevents%2Finbox%2F"))
+        self.assertTrue(drafted["href"].startswith(f"/events?draft={draft_id}&from=%2Fevents%2Finbox%2F"))
         (review,) = rows(page, "review")
         self.assertEqual((review["state"], review["current"], review["tone"]), ("human_reviewed", True, "done"))
+        self.assertTrue(review["href"].startswith(f"/events?draft={draft_id}&from=%2Fevents%2Finbox%2F"))
         summary = page["history"]["summary"]
         self.assertEqual((summary["captures"], summary["drafts"], summary["reviews"]), (1, 1, 1))
         capture_page = self.overview("capture", preview["capture_id"])

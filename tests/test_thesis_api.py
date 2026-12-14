@@ -6,6 +6,7 @@ The committed copper thesis (content/theses/copper) is checked as content only i
 (SECOND_ORDER_THESIS_SOURCES=<the retained data/sector-sources/copper folder>) checks it against the real retained
 sources, read-only.
 """
+from collections import Counter
 import hashlib
 import json
 import os
@@ -118,7 +119,8 @@ class ApiTests(Folders):
                         self.assertEqual(getattr(client, method)(path).status_code, 405)
         routes = [route for route in self.app().app.routes if getattr(route, "path", "").startswith("/api/theses")
                   and "/event-chains" not in route.path  # The owner's event-chain records have their own routes,
-                  and "/copper/research" not in route.path]  # and so have the copper research view and the notes.
+                  and "/copper/research" not in route.path  # and so have the copper research view and the notes,
+                  and "/copper/decision-sheet" not in route.path]  # and the read-only decision sheet.
         self.assertEqual([(route.path, route.methods) for route in routes],
                          [("/api/theses", {"GET"}), ("/api/theses/{thesis_id}", {"GET"}),
                           ("/api/theses/{thesis_id}/versions/{version}", {"GET"})])
@@ -213,8 +215,15 @@ EDITION_DATES = {
 
 
 def every_element(body: dict) -> list[dict]:
-    return [body["view"], *body["balance"]["tables"], *body["differs"], *body["reasons"], *body["risks"],
-            *body["conditions"], *body["exposure"]["movers"], *body["exposure"]["moved"], body["price_record"]]
+    shown = [body["view"], *body["balance"]["tables"], *body["differs"], *body["reasons"], *body["risks"],
+             *body["conditions"], *body["exposure"]["movers"], *body["exposure"]["moved"], body["price_record"]]
+    if "chain" in body:  # thesis-view-0.2: the covered and partial cells, readings, together, observations, the line
+        # saying how far they reach and the contrasts.
+        shown += [*(cell for cell in body["chain"]["cells"] if cell["coverage"] != "not_covered"),
+                  *body["readings"]["items"], body["readings"]["together"], *body["observations"]["items"],
+                  body["observations"]["through"],
+                  *(item["contrast"] for item in body["references"] if item["contrast"] is not None)]
+    return shown
 
 
 class CommittedContentTests(unittest.TestCase):
@@ -223,12 +232,13 @@ class CommittedContentTests(unittest.TestCase):
     def test_the_committed_thesis_is_valid_and_matches_its_index(self):
         index = thesis_schema.load_index(COPPER)
         self.assertEqual([(entry["version"], entry["file"], entry["published_on"]) for entry in index["versions"]],
-                         [(1, "v1.json", "2026-11-03")])  # Published at Checkpoint 2 (the owner approved).
+                         [(1, "v1.json", "2026-11-03"), (2, "v2.json", None)])  # v1 published at Checkpoint 2 (the
+        # owner approved); v2 a draft for the owner's review (CommittedVersionTwoTests).
         thesis = thesis_schema.load_version(COPPER, 1)  # Checks the file, its canonical SHA-256 and every section.
         self.assertEqual((thesis["id"], thesis["version"], thesis["opened_on"], thesis["prepared_on"]),
                          (COPPER, 1, "2026-11-03", "2026-11-03"))
         listed = [item for item in thesis_schema.catalog()["theses"] if item["id"] == COPPER]
-        self.assertEqual([(item["latest_version"], item["published_on"]) for item in listed], [(1, "2026-11-03")])
+        self.assertEqual([(item["latest_version"], item["published_on"]) for item in listed], [(2, None)])
         # The content minimums of the plan's Task 11, as far as the retained sources allow (see the task report).
         # No table computes a gap: no retained publication gives both sides on one world basis, and the United States
         # refined table is context, met by trade and stocks (controller ruling, fix round 2). That minimum reads short.
@@ -266,23 +276,252 @@ class CommittedContentTests(unittest.TestCase):
 
     def test_without_retained_sources_nothing_is_shown_as_checked(self):
         with tempfile.TemporaryDirectory(prefix="second-order-thesis-empty-") as empty:
-            body = thesis_view.view(COPPER, sources_root=Path(empty))
-        elements = every_element(body)
-        self.assertEqual(body["counts"]["sources"], {"verified": 0, "changed": 0, "missing": len(body["sources"])})
-        self.assertEqual(body["counts"]["elements"],
-                         {"available": 0, "needs_revalidation": 0, "unavailable": len(elements)})
-        self.assertTrue(all(element["state"] == "unavailable" and element["problems"] for element in elements))
-        self.assertIsNone(body["view"]["statement"])
-        self.assertTrue(all(reason["status"] is None and reason["statement"] is None for reason in body["reasons"]))
+            body = thesis_view.view(COPPER, 1, sources_root=Path(empty))
+            latest = thesis_view.view(COPPER, sources_root=Path(empty))
+        for reply in (body, latest):
+            elements = every_element(reply)
+            self.assertEqual(reply["counts"]["sources"],
+                             {"verified": 0, "changed": 0, "missing": len(reply["sources"])})
+            self.assertEqual(reply["counts"]["elements"],
+                             {"available": 0, "needs_revalidation": 0, "unavailable": len(elements)})
+            self.assertTrue(all(element["state"] == "unavailable" and element["problems"] for element in elements))
+            self.assertIsNone(reply["view"]["statement"])
+            self.assertTrue(all(reason["status"] is None and reason["statement"] is None
+                                for reason in reply["reasons"]))
         self.assertFalse(body["draft"])
+        self.assertTrue(latest["draft"])
+        self.assertEqual(len(every_element(latest)), V2_ELEMENTS)
+        self.assertTrue(all(cell["reason"] for cell in latest["chain"]["cells"] if cell["coverage"] == "not_covered"))
+        self.assertTrue(all(cell["missing"] for cell in latest["chain"]["cells"] if cell["coverage"] == "partial"))
 
     def test_the_content_names_no_contact_address(self):
         folder = thesis_schema.THESES_DIR / COPPER
         own = sorted(path.name for path in folder.iterdir() if path.is_file())
-        self.assertEqual(own, ["index.json", "v1.json"])  # The thesis's own files; its event chains sit below.
+        self.assertEqual(own, ["index.json", "v1.json", "v2.json"])  # The thesis's own files; its event chains sit
+        # below.
         for path in sorted(path for path in folder.rglob("*") if path.is_file()):
             with self.subTest(file=path.relative_to(folder).as_posix()):
                 self.assertNotIn("@", path.read_text(encoding="utf-8"))
+
+
+# Copper version 2 (thesis-0.2, a draft): stated here, independently of v2.json.
+V1_FILE_SHA = "62003ff7840516b255dcb2fdf9f77043fe48973935de0cf7051d0c6eec7478c9"  # v1.json's bytes, LF, as committed.
+V1_CANONICAL_SHA = "4893928f936d3dd3a75ffb37238526d69c809131c72351f938b134d2249e956f"  # Its index entry.
+COMMENTARY = "iea-commentary-2026-03"
+# The coverage map, under the owner's test of 2026-12-06: covered when the evidence answers the question for the whole
+# stage, partial when only for one company, one country or part of the question, not covered when no retained source
+# answers it. Each covered or partial cell with the sources its items come from.
+COVERAGE = {
+    ("mining", "quantity"): {"usgs-csv-2026"},
+    ("mining", "rigidity"): {COMMENTARY, "usgs-2026"},
+    ("concentrate", "price"): {COMMENTARY},
+    ("concentrate", "control"): {COMMENTARY},
+    ("concentrate", "rigidity"): {COMMENTARY},
+    ("smelting-refining", "quantity"): {"usgs-csv-2026"},
+    ("smelting-refining", "rigidity"): {COMMENTARY, "usgs-2026"},
+    ("end-use", "quantity"): {"iea-dataset-2026"},
+}
+PARTIAL = {
+    ("mining", "price"): {"sec-fcx-2025"},             # One producer's terms and its recorded price.
+    ("mining", "control"): {"usgs-csv-2026"},          # Output by country; no owner.
+    ("mining", "inventories"): {"sec-fcx-2025"},       # One producer's stockpiles (once Not covered).
+    ("concentrate", "quantity"): {"sec-fcx-2025"},     # One producer's share sold as concentrate (once Not covered).
+    ("smelting-refining", "price"): {COMMENTARY, "usgs-csv-2026"},  # A figure for the United States only.
+    ("smelting-refining", "control"): {COMMENTARY, "usgs-csv-2026"},  # Owners named for China only.
+    ("smelting-refining", "inventories"): {"usgs-csv-2026"},  # United States stocks only.
+    ("semis", "quantity"): {"usgs-2026", "usgs-csv-2026"},  # United States only; refined copper used, not output.
+    ("semis", "price"): {"sec-mli-2025"},              # One fabricator's pricing terms; no price is given.
+    ("semis", "control"): {"sec-fcx-2025", "usgs-2026"},  # China named without a share; United States plants.
+    ("semis", "inventories"): {"sec-mli-2025"},        # One fabricator's hedged copper inventory (once Not covered).
+    ("end-use", "control"): {"usgs-2026"},             # United States end uses only.
+    ("end-use", "rigidity"): {"sec-mli-2025", "usgs-2026"},  # Where aluminum substitutes, not how fast.
+}
+NOT_COVERED = {("concentrate", "inventories"), ("semis", "rigidity"), ("end-use", "price"),
+               ("end-use", "inventories")}
+NEW_PASSAGES = {  # The places in retained filings the reclassification of 2026-12-06 cites.
+    "fcx-stockpiles-2025": ("sec-fcx-2025", 4302, "1.4 billion pounds in leach stockpiles"),
+    "fcx-sales-forms-2025": ("sec-fcx-2025", 219, "43% of our mined copper was sold in concentrate"),
+    "mli-inventory-futures-2025": ("sec-mli-2025", 2925, "related to copper inventory"),
+}
+V2_ELEMENTS = 54  # 23 kept from version 1, 21 covered or partial cells, 2 readings, together, 5 observations,
+# the line saying how far they reach, and the ICSG contrast.
+# The commentary's paragraphs v2 may quote: the IEA's own sentences. Never a chart caption, note or source line, and
+# never a sentence the IEA attributes by a link to another publisher.
+COMMENTARY_PARAGRAPHS = {154, 155, 159, 173, 174, 175, 181, 185, 186}
+# The commentary is kept as a selection of those sentences (owner, 2026-12-06), never as the page: the page's SHA-256 as
+# received, and the kept selection's, stated here apart.
+PAGE_SHA = "6c510452e4d9310ec9c3df7b08f163fbe3ffb60184b217c4a8f84ce02e2a29b0"
+PAGE_NAME = "copper-smelters-commentary.html"
+SELECTION_NAME = "copper-smelters-commentary-iea-sentences.json"
+SELECTION_SHA = "d7a43aa73d864ba4b7b063424f36fbd667c91fb9ae7c9652f8bd7e0a06e89d40"
+# Checked absent from the kept selection itself: chart data, markup, and the third parties the page names or links.
+ABSENT_FROM_SELECTION = ("wood mackenzie", "data-chart", "chart-csv", "<", ">", "bhp", "s&p", "spglobal",
+                         "fastmarkets", "cnmia", "reuters", "bloomberg", "mining.com", "economies.com")
+LINKED_CLAIMS = ("40% since 1991", "only 5%", "Wood Mackenzie", "by over 10%", "2 million tonnes", "emergency",
+                 "physical output targets", "capacity caps")
+# The parts that cite the commentary, which a missing or changed commentary withholds; nothing else is affected.
+CITE_COMMENTARY = {"cell-mining-rigidity", "cell-concentrate-price", "cell-concentrate-control",
+                   "cell-concentrate-rigidity", "cell-smelting-refining-price", "cell-smelting-refining-control",
+                   "cell-smelting-refining-rigidity", "mine-supply-constrained", "smelting-overcapacity",
+                   "readings-together", "obs-benchmark-2026", "obs-spot-terms", "obs-smelter-economics",
+                   "observations-through", "reference-icsg-forecast-2026-10"}
+
+
+def cells_by_key(thesis: dict) -> dict:
+    return {(cell["stage"], cell["question"]): cell for cell in thesis["chain"]["cells"]}
+
+
+class CommittedVersionTwoTests(unittest.TestCase):
+    """Copper version 2, a thesis-0.2 draft, read as content only (default run: no retained source is read)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.v1 = thesis_schema.load_version(COPPER, 1)
+        cls.v2 = thesis_schema.load_version(COPPER, 2)  # Checks the file, its hash, every part and the chain.
+
+    def test_version_1_its_hash_and_its_index_entry_are_unchanged(self):
+        folder = thesis_schema.THESES_DIR / COPPER
+        raw = (folder / "v1.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(), V1_FILE_SHA)
+        entry = thesis_schema.load_index(COPPER)["versions"][0]
+        self.assertEqual((entry["file"], entry["sha256"], entry["published_on"]),
+                         ("v1.json", V1_CANONICAL_SHA, "2026-11-03"))
+        self.assertEqual(self.v1["thesis_version"], "thesis-0.1")
+        with tempfile.TemporaryDirectory(prefix="second-order-thesis-empty-") as empty:
+            self.assertEqual(thesis_view.view(COPPER, 1, sources_root=Path(empty))["view_version"], "thesis-view-0.1")
+
+    def test_version_2_is_a_draft_keeping_every_evidence_id_of_version_1(self):
+        v1, v2 = self.v1, self.v2
+        self.assertEqual((v2["thesis_version"], v2["version"], v2["previous_version"], v2["prepared_on"]),
+                         ("thesis-0.2", 2, 1, "2026-12-06"))
+        for kind in ("sources", "figures", "passages"):  # The metals page, its demand text and the event chains
+            with self.subTest(kind=kind):                 # read these by id.
+                kept = {item["id"]: item for item in v2[kind]}
+                self.assertEqual([kept.get(item["id"]) for item in v1[kind]], v1[kind])
+        for key in ("title", "topic", "opened_on", "confidence", "view", "balance", "differs", "reasons", "risks",
+                    "conditions", "exposure", "price_record", "plain"):
+            self.assertEqual(v2[key], v1[key], key)
+        self.assertEqual(v2["log"][:len(v1["log"])], v1["log"])
+        self.assertEqual([(entry["date"], entry["kind"]) for entry in v2["log"][len(v1["log"]):]],
+                         [("2026-12-06", "note")])
+        self.assertEqual(v2["not_claimed"][:len(v1["not_claimed"])], v1["not_claimed"])
+        self.assertEqual({key: v2["provenance"][key] for key in ("ai_assisted", "human_review", "research_use")},
+                         {"ai_assisted": True, "human_review": "not_reviewed", "research_use": "excluded"})
+        # Exchange prices stay excluded by design (docs/copper-thesis-sources.md): no LME or COMEX row is cited.
+        labels = [figure["locator"].get("label", "") for figure in v2["figures"]]
+        self.assertFalse([label for label in labels
+                          if "London Metal Exchange" in label or "COMEX, high-grade" in label])
+
+    def test_the_coverage_map(self):
+        cells = cells_by_key(self.v2)
+        self.assertEqual(len(cells), 25)
+        items = {item["id"]: item for item in [*self.v2["figures"], *self.v2["passages"]]}
+        for key, cell in cells.items():
+            with self.subTest(cell=key):
+                if key in COVERAGE or key in PARTIAL:
+                    self.assertEqual(cell["coverage"], "covered" if key in COVERAGE else "partial")
+                    self.assertEqual({items[name]["source"] for name in cell["statement"]["cites"]},
+                                     COVERAGE.get(key) or PARTIAL[key])
+                    self.assertTrue(cell["period"] and cell["scope"])
+                    self.assertEqual(bool(cell["missing"]), key in PARTIAL)  # A partial cell says what is missing.
+                else:
+                    self.assertIn(key, NOT_COVERED)
+                    self.assertEqual(cell["coverage"], "not_covered")
+                    self.assertTrue(cell["reason"].startswith("No retained source states"))
+        # The three counts, taken from the cells themselves, and their sum.
+        counts = Counter(cell["coverage"] for cell in cells.values())
+        self.assertEqual((counts["covered"], counts["partial"], counts["not_covered"]), (8, 13, 4))
+        self.assertEqual(sum(counts.values()), 25)
+        self.assertEqual((len(COVERAGE), len(PARTIAL), len(NOT_COVERED)), (8, 13, 4))
+        # Pricing terms are not a price: the fabricator's cell says no price is given, and states no figure.
+        semis_price = cells[("semis", "price")]
+        self.assertIn("no price", semis_price["scope"])
+        self.assertFalse(any(char.isdigit() for char in semis_price["statement"]["text"]))
+        passages = {item["id"]: item for item in self.v2["passages"]}
+        for name, (source, paragraph, words) in NEW_PASSAGES.items():
+            with self.subTest(passage=name):
+                self.assertEqual((passages[name]["source"], passages[name]["locator"]["paragraph"]), (source, paragraph))
+                self.assertIn(words, passages[name]["locator"]["quote"])
+
+    def test_the_commentary_is_kept_as_a_selection_and_only_its_own_sentences_are_quoted(self):
+        source = next(item for item in self.v2["sources"] if item["id"] == COMMENTARY)
+        self.assertEqual((source["kind"], source["origin"], source["approval_id"], source["attempt"],
+                          source["edition_date"], source["terms"]["licence"]),
+                         ("html", "selection", "copper-iea-commentary-01", 1, "2026-03-02", "CC BY 4.0"))
+        self.assertEqual(source["url"], "https://www.iea.org/commentaries/copper-prices-have-hit-record-highs-but-"
+                                        "smelters-face-mounting-strategic-pressures")
+        # Two hashes, apart: the page as received (not kept) and the selection kept.
+        self.assertEqual((source["selection"]["page_sha256"], source["selection"]["page_bytes"]), (PAGE_SHA, 296395))
+        self.assertEqual((source["name"], source["sha256"], source["bytes"]), (SELECTION_NAME, SELECTION_SHA, 5459))
+        self.assertEqual(source["selection"]["record"], 1)
+        self.assertEqual([kept["paragraph"] for kept in source["selection"]["paragraphs"]],
+                         sorted(COMMENTARY_PARAGRAPHS))
+        self.assertTrue(all(kept["heading"] for kept in source["selection"]["paragraphs"]))
+        self.assertIn("Kept here as a selection", source["terms"]["note"])
+        quoted = [item for item in [*self.v2["figures"], *self.v2["passages"]] if item["source"] == COMMENTARY]
+        self.assertTrue(quoted)
+        for item in quoted:
+            with self.subTest(item=item["id"]):
+                self.assertIn(item["locator"]["paragraph"], COMMENTARY_PARAGRAPHS)
+                self.assertFalse([claim for claim in LINKED_CLAIMS if claim in item["locator"]["quote"]])
+        by_id = {item["id"]: item["locator"]["quote"] for item in quoted}
+        self.assertIn("around 17 years from discovery to production", by_id["iea-cm-lead-times"])
+        self.assertIn("Chilean miner Antofagasta and major Chinese smelters", by_id["iea-cm-benchmark-parties"])
+        self.assertIn("gold, silver and sulphuric acid", by_id["iea-cm-byproducts"])
+
+    def test_the_links_outside_the_retained_set(self):
+        references = {item["id"]: item for item in self.v2["references"]}
+        self.assertEqual(list(references), ["icsg-forecast-2026-10", "bhp-ore-grades", "spglobal-discoveries"])
+        icsg = references["icsg-forecast-2026-10"]
+        self.assertEqual((icsg["use"], icsg["published_on"], icsg["cells"], icsg["years"]),
+                         ("link", "2026-10-14", ["smelting-refining.quantity"], ["2026", "2027"]))
+        self.assertTrue(icsg["url"].startswith("https://icsg.org/download/2026-10-14-press-release-icsg-copper-"))
+        self.assertEqual(icsg["note"], "ICSG forecasts a surplus of refined copper in 2026 and in 2027.")
+        self.assertEqual(icsg["checked"]["sha256"],
+                         "94b3400bd73acee37f7700074013f52945ce309d8a3d5623d731fd432d20311b")
+        self.assertEqual(icsg["contrast"]["cites"], ["iea-cm-deficit-2035"])
+        self.assertIn("by 2035", icsg["contrast"]["text"])
+        bhp = references["bhp-ore-grades"]
+        self.assertEqual((bhp["use"], bhp["note"], bhp["checked"], bhp["cells"]),
+                         ("link", None, None, ["mining.rigidity"]))
+        self.assertNotIn("40", json.dumps(bhp))  # The estimate itself is not shown.
+        self.assertNotIn("40%", json.dumps(cells_by_key(self.v2)[("mining", "rigidity")]))
+        spglobal = references["spglobal-discoveries"]
+        self.assertEqual((spglobal["use"], spglobal["note"], spglobal["checked"], spglobal["contrast"]),
+                         ("not_used", None, None, None))
+
+    def test_the_two_readings_and_the_dated_observations(self):
+        readings = self.v2["readings"]
+        self.assertEqual([item["id"] for item in readings["items"]],
+                         ["mine-supply-constrained", "smelting-overcapacity"])
+        self.assertIn("can operate at the same time", readings["together"]["text"])
+        self.assertIn("do not decide between the two readings", readings["together"]["text"])
+        self.assertEqual({logic["topic"] for item in readings["items"] for logic in item["logic"]},
+                         {"supply-rigidity", "scarcity-rent", "shutdown-conditions"})
+        self.assertTrue(all(item["weakened_by"] for item in readings["items"]))
+        observations = self.v2["observations"]["items"]
+        self.assertEqual(len(observations), 5)
+        self.assertTrue(all(item["as_of"] and item["statement"]["status"] == "stated" and item["statement"]["cites"]
+                            for item in observations))
+
+    def test_the_observations_say_how_far_they_reach_and_keep_the_icsg_forecast_apart(self):
+        part = self.v2["observations"]
+        sources = {source["id"]: source for source in self.v2["sources"]}
+        items = {item["id"]: item for item in [*self.v2["figures"], *self.v2["passages"]]}
+        cited = {name for item in part["items"] for name in item["statement"]["cites"]}
+        # The latest edition the observations cite is the IEA commentary, printed 2 March 2026 (EDITION_DATES above
+        # for the others): the line names that day.
+        self.assertEqual(max(sources[items[name]["source"]]["edition_date"] for name in cited), "2026-03-02")
+        self.assertIn("2 March 2026", part["through"]["text"])
+        for words in ("January 2026", "since 2024", "2025 annual average", "31 December 2025"):
+            self.assertIn(words, part["through"]["text"])
+        self.assertTrue(set(part["through"]["cites"]) <= cited)
+        # The October forecast is shown apart, as a link; it is not an observation and none cites it.
+        self.assertEqual(part["separate"], ["icsg-forecast-2026-10"])
+        # No claim about a peak or a later fall is added without a retained source.
+        text = json.dumps(part, ensure_ascii=False)
+        for word in ("September", "November", "peak"):
+            self.assertNotIn(word, text)
 
 
 def real_sources() -> Path:
@@ -336,6 +575,14 @@ STATUSES = {"reasons": {"grid-demand": "strengthening", "ev-demand": "strengthen
             "risks": {"aluminium-substitution": "not_tracked", "recycling": "materialising",
                       "china-construction": "not_tracked", "other-uses-fall": "unchanged"},
             "conditions": {"mine-meets-demand": "not_happened", "refinery-falls-short": "not_happened"}}
+# R14 for the figures version 2 adds from the MCS 2026 CSV (stated here, independently of v2.json).
+V2_CSV_ROWS = {
+    "usgs26-chile-mine-2025": ("Chile", "Mine production", "2025", True),
+    "usgs26-congo-mine-2025": ("Congo (Kinshasa)", "Mine production", "2025", True),
+    "usgs26-peru-mine-2025": ("Peru", "Mine production", "2025", True),
+    "usgs26-china-refinery-2025": ("China", "Refinery production", "2025", True),
+    "usgs26-world-refinery-2025": ("World total", "Refinery production: rounded", "2025", True),
+}
 
 
 @unittest.skipUnless(os.environ.get(REAL_SOURCES), f"opt-in: set {REAL_SOURCES} to the retained "
@@ -407,6 +654,117 @@ class RetainedSourcesTests(unittest.TestCase):
         first = thesis_view.view(COPPER, sources_root=self.folder)
         self.assertEqual(thesis_view.view(COPPER, sources_root=self.folder), first)
         self.assertEqual([tree(folder) for folder in watched], before)
+
+    def test_version_2_is_available_against_the_retained_sources(self):
+        thesis_sources._MEMO.clear()
+        body = thesis_view.view(COPPER, 2, sources_root=self.folder)
+        elements = every_element(body)
+        self.assertEqual(len(elements), V2_ELEMENTS)
+        self.assertEqual(body["counts"]["elements"], {"available": V2_ELEMENTS, "needs_revalidation": 0,
+                                                      "unavailable": 0},
+                         [(element["id"], element["problems"]) for element in elements if element["problems"]])
+        self.assertEqual(body["counts"]["sources"], {"verified": 14, "changed": 0, "missing": 0})
+        thesis = thesis_schema.load_version(COPPER, 2)
+        cited = {figure["id"]: figure for figure in thesis["figures"] if figure["source"] == "usgs-csv-2026"}
+        self.assertEqual(set(cited), set(USGS_CSV_2026_ROWS) | set(V2_CSV_ROWS))
+        source = next(item for item in thesis["sources"] if item["id"] == "usgs-csv-2026")
+        rows = thesis_sources.csv_rows((self.folder / source["folder"] / source["name"]).read_bytes(),
+                                       source["encoding"])
+        header = rows[0]
+        for figure_id, (country, detail, year, estimated) in V2_CSV_ROWS.items():
+            with self.subTest(figure=figure_id):
+                figure, row = cited[figure_id], rows[cited[figure_id]["locator"]["row"] - 1]
+                self.assertEqual((row[header.index("Country")], row[header.index("Statistics_detail")],
+                                  row[header.index("Year")]), (country, detail, year))
+                self.assertEqual(row[header.index("Unit")], CSV_UNITS[figure["unit"]])
+                self.assertEqual(row[header.index("Notes")].startswith("Estimated."), estimated)
+                self.assertIn("estimate", f"{figure['measure']} {figure['basis'] or ''}".lower())
+
+    def copy_without_the_page(self, tmp: str) -> Path:
+        """A copy of the retained folder without the commentary's page: what main's data will hold."""
+        copy = Path(tmp) / "copper"
+        shutil.copytree(self.folder, copy)
+        page = copy / COMMENTARY / PAGE_NAME
+        if page.exists():
+            page.unlink()
+        return copy
+
+    def test_the_kept_selection_is_clean_and_holds_every_quote(self):
+        thesis = thesis_schema.load_version(COPPER, 2)
+        source = next(item for item in thesis["sources"] if item["id"] == COMMENTARY)
+        raw = (self.folder / COMMENTARY / SELECTION_NAME).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), SELECTION_SHA)
+        text = raw.decode("utf-8")
+        self.assertEqual([word for word in ABSENT_FROM_SELECTION if word in text.lower()], [])
+        self.assertEqual([claim for claim in LINKED_CLAIMS if claim in text], [])
+        body = json.loads(text)
+        self.assertEqual(body["page"], {"sha256": PAGE_SHA, "bytes": 296395})
+        self.assertEqual((body["source"]["licence"], body["source"]["date_printed"], body["source"]["url"],
+                          body["source"]["authors"]),
+                         ("CC BY 4.0", "02 March 2026", source["url"], ["Shobhan Dhir", "Mari Nishiumi", "Tae-Yoon Kim"]))
+        self.assertTrue(body["source"]["citation"].startswith("IEA (2026), Copper prices have hit record highs"))
+        self.assertIn("not the whole page", body["what"])
+        kept = {item["paragraph"]: " ".join(item["sentences"]) for item in body["paragraphs"]}
+        self.assertEqual(set(kept), COMMENTARY_PARAGRAPHS)
+        for item in (item for item in [*thesis["figures"], *thesis["passages"]] if item["source"] == COMMENTARY):
+            with self.subTest(item=item["id"]):
+                self.assertIn(item["locator"]["quote"], kept[item["locator"]["paragraph"]])
+        record = json.loads((self.folder / "acquisitions" / "copper-iea-commentary-01" / "selection-1.json")
+                            .read_text(encoding="utf-8"))
+        self.assertEqual((record["page"]["sha256"], record["selection"]["sha256"]), (PAGE_SHA, SELECTION_SHA))
+        self.assertNotEqual(record["page"]["sha256"], record["selection"]["sha256"])
+
+    def test_version_2_needs_no_page_only_its_selection(self):
+        with tempfile.TemporaryDirectory(prefix="second-order-thesis-copy-") as tmp:
+            copy = self.copy_without_the_page(tmp)
+            thesis_sources._MEMO.clear()
+            body = thesis_view.view(COPPER, 2, sources_root=copy)
+        self.assertEqual(body["counts"]["elements"], {"available": V2_ELEMENTS, "needs_revalidation": 0,
+                                                      "unavailable": 0})
+        served = next(item for item in body["sources"] if item["id"] == COMMENTARY)
+        self.assertEqual((served["state"], served["origin"], served["sha256"], served["selection"]["page_sha256"]),
+                         ("verified", "selection", SELECTION_SHA, PAGE_SHA))
+        self.assertIn("page itself is not kept here", served["detail"])
+
+    def test_a_missing_or_changed_commentary_withholds_exactly_the_parts_that_cite_it(self):
+        with tempfile.TemporaryDirectory(prefix="second-order-thesis-copy-") as tmp:
+            copy = self.copy_without_the_page(tmp)  # Every case runs without the page, on the selection alone.
+            retained = copy / COMMENTARY / SELECTION_NAME
+            original = retained.read_bytes()
+            records = copy / "acquisitions" / "copper-iea-commentary-01"
+            for case, change, state in (
+                    ("selection missing", retained.unlink, "unavailable"),
+                    ("selection changed", lambda: retained.write_bytes(original + b"\n"), "needs_revalidation"),
+                    ("selection record changed", ("selection-1.json", b'"n": 1', b'"n": 2'), "needs_revalidation"),
+                    ("selection record missing", lambda: (records / "selection-1.json").unlink(), "unavailable"),
+                    ("page record changed", ("outcome-1.json", b'"http_status": 200', b'"http_status": 203'),
+                     "needs_revalidation"),
+                    ("page record missing", lambda: (records / "outcome-1.json").unlink(), "unavailable")):
+                with self.subTest(case=case):
+                    retained.write_bytes(original)
+                    kept = {name: (records / name).read_bytes() for name in ("selection-1.json", "outcome-1.json")}
+                    if isinstance(change, tuple):
+                        name, old, new = change
+                        self.assertIn(old, kept[name])
+                        (records / name).write_bytes(kept[name].replace(old, new, 1))
+                    else:
+                        change()
+                    thesis_sources._MEMO.clear()
+                    body = thesis_view.view(COPPER, 2, sources_root=copy)
+                    for name, data in kept.items():
+                        (records / name).write_bytes(data)
+                    withheld = {element["id"]: element for element in every_element(body)
+                                if element["state"] != "available"}
+                    self.assertEqual(set(withheld), CITE_COMMENTARY)
+                    self.assertTrue(all(element["state"] == state for element in withheld.values()))
+                    self.assertTrue(all(element.get("statement") is None for element in withheld.values()))
+                    self.assertEqual(body["counts"]["elements"]["available"], V2_ELEMENTS - len(CITE_COMMENTARY))
+                    version_1 = thesis_view.view(COPPER, 1, sources_root=copy)  # v1 never cites the commentary.
+                    self.assertEqual(version_1["counts"]["elements"]["available"], 23)
+                    open_cells = [cell for cell in body["chain"]["cells"] if cell["coverage"] == "not_covered"]
+                    self.assertTrue(len(open_cells) == 4 and all(cell["reason"] for cell in open_cells))
+                    partial = [cell for cell in body["chain"]["cells"] if cell["coverage"] == "partial"]
+                    self.assertTrue(len(partial) == 13 and all(cell["missing"] for cell in partial))  # Never withheld.
 
 
 if __name__ == "__main__":

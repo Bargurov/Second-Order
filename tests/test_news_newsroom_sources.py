@@ -89,7 +89,7 @@ def files_text(folder: Path) -> str:
 
 class RegistryTest(unittest.TestCase):
     def test_three_newsrooms_are_connected_each_with_what_its_own_terms_allow(self):
-        self.assertEqual(news_registry.REGISTRY_VERSION, "news-registry-0.5")
+        self.assertEqual(news_registry.REGISTRY_VERSION, "news-registry-0.6")
         rows = {key: news_registry.PUBLISHERS[key] for key in NEWSROOMS}
         self.assertTrue(set(NEWSROOMS) <= {publisher.key for publisher in news_registry.connected()})
         for key, publisher in rows.items():

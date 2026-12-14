@@ -1,5 +1,5 @@
 {
-  "view_version": "fuels-view-0.5",
+  "view_version": "fuels-view-0.7",
   "provider_called": false,
   "page_label": "Personal and educational use. Not for redistribution.",
   "credit": "Spot prices from the U.S. Energy Information Administration (EIA), retrieved through its open data API. EIA does not endorse this page.",
@@ -1120,7 +1120,13 @@
   },
   "events": {
     "state": "not_connected",
-    "schema": "fuels-event-0.1",
+    "schema": "fuels-event-0.2",
+    "items": [],
     "text": "No verified current events are connected to this page yet. The drivers above are general possible explanations, not statements about current events."
+  },
+  "rounds": {
+    "state": "ready",
+    "problem": null,
+    "items": []
   }
 }

@@ -40,10 +40,8 @@ SCHEMA_VERSION = "accounts-3"
 # Earlier stores `accounts upgrade` brings to SCHEMA_VERSION, keeping every row: accounts-1 had no registrations,
 # accounts-2 no publications, usage policies, usage events or news interests.
 PREVIOUS_SCHEMAS = ("accounts-1", "accounts-2")
-PREVIOUS_SCHEMA = "accounts-1"  # The first version (kept for its tests and messages).
 ROLES = ("admin", "user")
 USERNAME = re.compile(r"[a-z0-9][a-z0-9._-]{2,39}")
-USER_ID = re.compile(r"u-[0-9a-f]{16}")
 MIN_PASSWORD = 10
 MAX_PASSWORD = 256
 MAX_NAME = 80
@@ -574,11 +572,6 @@ def set_active(accounts: Accounts, user_id: str, active: object, actor: str, rea
     return user_view(accounts, user_id)
 
 
-def admin_count(accounts: Accounts) -> int:
-    with accounts.reading() as connection:
-        return connection.execute("SELECT COUNT(*) FROM users WHERE role = 'admin' AND active = 1").fetchone()[0]
-
-
 # ---------------------------------------------------------------- sessions
 
 def token_hash(token: str) -> str:
@@ -673,12 +666,6 @@ def owned(accounts: Accounts, kind: str, user_id: str) -> list[str]:
         rows = connection.execute("SELECT record_id FROM record_owners WHERE kind = ? AND user_id = ? "
                                   "ORDER BY record_id", (kind, user_id)).fetchall()
     return [row["record_id"] for row in rows]
-
-
-def all_owners(accounts: Accounts, kind: str) -> dict[str, str]:
-    with accounts.reading() as connection:
-        rows = connection.execute("SELECT record_id, user_id FROM record_owners WHERE kind = ?", (kind,)).fetchall()
-    return {row["record_id"]: row["user_id"] for row in rows}
 
 
 def assign(accounts: Accounts, kind: str, record_id: str, user_id: str, actor: str, reason: object,

@@ -51,8 +51,16 @@ CASES = {
     "grasberg-mud-rush": {
         "event": {"passage": "copper:fcx-mud-rush-2025", "kind": "Supply disruption", "when": "September 2025"},
         "stated": ["copper:fcx-mud-rush-2025", "fcx:k25-mud-rush-gbc-restart", "fcx:k25-mud-rush-85pct",
-                   "fcx:q3-p-gbc-capacity-targets"],
-        "not_stated": [], "mechanisms": ["output-offset", "restart-timing"],
+                   "fcx:k25-ptfi-normal-rates", "fcx:q3-p-gbc-mill-throughput", "fcx:q3-p-gbc-capacity-targets",
+                   "fcx:q3-p-gbc-pb1s"],
+        "not_stated": [
+            "No retained source states that a share of mill capacity and a share of normal-rate output are one "
+            "measure",
+            "No retained source states the base of the capacity expectation: the mill, as in the sentence before it, "
+            "or the block cave mine the paragraph opens with",
+            "No retained source states whether more output elsewhere offset the Grasberg loss; the USGS country table "
+            "was not compared, so the net effect is not established"],
+        "mechanisms": ["output-offset", "restart-timing"],
         "target": {"kind": "reason", "id": "world-mine-output"}},
     "us-ore-grades": {
         "event": {"passage": "copper:usgs26-mine-events", "kind": "Supply disruption", "when": "2025"},
@@ -60,7 +68,13 @@ CASES = {
         "target": {"kind": "reason", "id": "world-mine-output"}},
 }
 # The steps that state a company's expectation are labelled as one, apart from the board's approval (spec 8 and 9).
-EXPECTATIONS = ("fcx:k25-mud-rush-85pct", "fcx:q3-p-gbc-capacity-targets", "fcx:nr-p-double-rates")
+EXPECTATIONS = ("fcx:k25-mud-rush-85pct", "fcx:q3-p-gbc-capacity-targets", "fcx:q3-p-gbc-pb1s",
+                "fcx:nr-p-double-rates")
+# Grasberg version 3 cites two passages added to facts.json for it. Each repeats the quote of an earlier record of the
+# same page of an SEC copy: the 10-Q record was in the SEC match (research/fcx/sec-match.md), and the 10-K is retained
+# from SEC EDGAR itself.
+ADDED_PASSAGES = {"q3-p-gbc-mill-throughput": "q3-ptfi-mill-capacity-pct-q3-2026",
+                  "k25-ptfi-normal-rates": "k25-ptfi-normal-rate-copper"}
 
 
 def read_json(path: Path):
@@ -133,25 +147,44 @@ class PinCommand(unittest.TestCase):
         self.assertEqual({path.name: path.read_bytes() for path in folder.iterdir()}, before)
 
 
-REPINNED = ("grasberg-mud-rush", "bagdad-expansion")
-REPIN_NOTE = ("Evidence re-pinned to the SEC EDGAR copies of the quarterly report and the releases; wording and "
-              "places checked.")
+SEC_FIRST = {
+    "grasberg-mud-rush": "7fe0d786d02cc06a8a1e950b5441c9579b4f8a6418699d47785bdb1b4aeb2f4e",
+    "bagdad-expansion": "74b10c74f73f0181c364165fed5566d295e5d221ab951fad4e2e7547bbcbb19f",
+}
 
 
 class Committed(unittest.TestCase):
-    def test_a_repinned_version_two_changes_only_the_evidence_and_the_note(self):
-        """The private tree's version 2 of each re-pinned chain; the public tree holds one version, so it skips."""
+    def test_public_chains_start_with_the_sec_copies_and_keep_the_grasberg_revision(self):
+        """The public numbering starts at the SEC edition. The next Grasberg edition adds operating evidence."""
         found = chains()
-        for chain_id in REPINNED:
-            versions = found[chain_id]["versions"]
-            if len(versions) < 2:
-                self.skipTest(f"{chain_id} holds one version here (the public tree renumbers the SEC version to 1)")
-            first, later = versions[0], versions[1]
-            self.assertEqual((later["version"], later["previous_version"], later["published_on"]),
-                             (2, 1, "2026-11-11"))
-            self.assertEqual(later["change"], {"answers_review": None, "note": REPIN_NOTE})
-            keys = ("title", "event", "target", "steps", "provenance")
-            self.assertEqual({k: later[k] for k in keys}, {k: first[k] for k in keys})
+        for chain_id, digest in SEC_FIRST.items():
+            with self.subTest(chain_id=chain_id):
+                first = found[chain_id]["versions"][0]
+                self.assertEqual((first["version"], first["previous_version"], first["change"]), (1, None, None))
+                self.assertEqual((first["published_on"], first["sha256"]), ("2026-11-11", digest))
+        first, later = found["grasberg-mud-rush"]["versions"][:2]
+        self.assertEqual((later["version"], later["previous_version"], later["published_on"]),
+                         (2, 1, "2026-11-18"))
+        self.assertEqual(later["sha256"], "3b870bf02d1003583c3924ce1bf18afb2767adb16796999e7be608cf24f1c50d")
+        for key in ("title", "event", "target", "provenance"):
+            self.assertEqual(later[key], first[key])
+        self.assertNotEqual(later["steps"], first["steps"])
+        self.assertNotEqual(later["evidence"], first["evidence"])
+
+    def test_the_passages_added_for_grasberg_repeat_their_records(self):
+        facts = read_json(RESEARCH / "facts.json")
+        passages = {item["id"]: item for item in company_research_view.facts_passages(RESEARCH)}
+        records = {item["id"]: item for item in facts["records"]}
+        cited = [step["passage"] for step in chains()["grasberg-mud-rush"]["versions"][-1]["steps"]
+                 if step["kind"] == "stated"]
+        for passage_id, record_id in ADDED_PASSAGES.items():
+            with self.subTest(passage=passage_id):
+                passage, record = passages[passage_id], records[record_id]
+                self.assertIn(f"fcx:{passage_id}", cited)
+                for key in ("source", "page", "printed_page", "location"):
+                    self.assertEqual(passage[key], record[key], key)
+                self.assertIn(record["quote"].rstrip("."), passage["quote"])
+                self.assertTrue(passage["added_by"].startswith("the assistant, for event chain grasberg-mud-rush"))
 
     def test_committed_content_loads_and_matches_the_spec_cases(self):
         mechanisms = load_mechanisms(mechanisms_dir(METALS))

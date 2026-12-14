@@ -163,7 +163,7 @@ def _entry_version(folders: Folders, entry_id: object, version_sha256: object) -
             return item, origin
     source = event_inbox.SOURCES[origin["source"]]
     state, archive, _ = inbox_archive.read_archive(folders.inbox, source.key, source.feed_url,
-                                                   lambda link: event_inbox._is_official(link, source))
+                                                   lambda link: event_inbox.is_official(link, source))
     for entry in (archive or {}).get("entries", []) if state == "ok" else []:
         if entry["id"] == entry_id:
             for version in entry["versions"]:

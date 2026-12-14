@@ -33,7 +33,7 @@ from pathlib import Path
 import re
 from typing import Callable
 
-from . import market_store
+from . import h15_research, market_store
 from .data import daily_observation_time, ny_date
 from .demo import DEMO_MARKET
 from .freeze_origins import LIFECYCLE_VERSION, Folders, LifecycleRefused
@@ -91,15 +91,23 @@ PATHS = {
 }
 DAILY_GATE = ("Its observations are dated, not timed (the daily date convention), so a research-usage leg on it is "
               "recorded as unavailable: research requires verified observation timestamps.")
+H15_RULE = ("Its observations are dated, not timed. A research leg on it is measured only under daily-h15-research-0.1: "
+            "a prospective research hypothesis whose every leg is one of the Board's two H.15 yields, labelled on the "
+            "first package received that covers its target and summarised apart. Any other research leg on it is "
+            "recorded as unavailable.")
 NO_PROVIDER_GATE = "No provider supplies it, so a research leg on it could never be measured."
 SHOWCASE_PATHS = ("The freeze-draft command and the Hypotheses page freeze prospective showcase drafts only; the general "
                   "freeze command stores any valid hypothesis, but a research-usage leg on a dated-only observable is "
-                  "recorded as unavailable.")
+                  "recorded as unavailable, except in a prospective research hypothesis whose every leg is one of the "
+                  "Board's two H.15 yields, which daily-h15-research-0.1 measures.")
 RESEARCH_DECISIONS = (
     "Record a start timestamp and an allowed source list in INCLUSION.md and commit the rule before any research "
     "hypothesis (owner decision).",
-    "Decide how dated-only observations meet the research timestamp gate: connect a source with verified observation "
-    "times, or adopt a new rules version that defines a separate daily-date research class. Neither is made here.",
+    "The research timestamp gate: daily-h15-research-0.1 (the owner's option B, 2026-12-12) measures prospective "
+    "research on the Board's two H.15 yields only. Every other dated-only series still needs verified observation "
+    "times or a rule of its own.",
+    "Before research intake opens under daily-h15-research-0.1, its revision check and its pilot-night check must "
+    "pass; on 2026-12-12 both had insufficient evidence (research/daily-h15).",
 )
 CONCEPT_ACTION = ("Owner decision: bind a provider series under a new source-bound registry ID (an adapter, an approved "
                   "acquisition and the source's terms checked). A concept ID is never re-pointed to another series.")
@@ -337,8 +345,8 @@ def _bound_row(observable_id: str, candidates: list[dict], packages: list[dict],
                        "scorable_horizons": usable[-1]["series"][series_id]["scorable_horizons"] if usable else [],
                        "blockers": blockers},
             "outcome": {**outcome, "path": PATHS[provider]["outcome_path"]},
-            "research": {"eligible": False, "reasons": [DAILY_GATE] if observable.anchor_policy == "daily_ny_date"
-                         else []},
+            "research": {"eligible": False, "reasons": [H15_RULE] if observable_id in h15_research.OBSERVABLES
+                         else [DAILY_GATE] if observable.anchor_policy == "daily_ny_date" else []},
             "next_action": _bound_action(provider, status, series_id, packages, mine, required, moment)}
 
 
@@ -431,6 +439,7 @@ def _freeze_answer(rows: list[dict], providers: list[dict], published: date, req
 def _research(rows: list[dict]) -> dict:
     status = inclusion_status()
     dated = [row["label"] for row in rows if DAILY_GATE in row["research"]["reasons"]]
+    ruled = [row["label"] for row in rows if H15_RULE in row["research"]["reasons"]]
     concepts = [row["label"] for row in rows if NO_PROVIDER_GATE in row["research"]["reasons"]]
     eligible = [row["observable_id"] for row in rows if not row["research"]["reasons"]]
     reasons = [f"INCLUSION.md: {status}" if status else "INCLUSION.md states no status.", SHOWCASE_PATHS]
@@ -438,6 +447,10 @@ def _research(rows: list[dict]) -> dict:
         reasons.append(f"The {len(dated)} connected observables are dated, not timed (the daily date convention): a "
                        "research-usage leg on them is recorded as unavailable, because research requires verified "
                        "observation timestamps.")
+    if ruled:
+        reasons.append(f"The Board's {len(ruled)} H.15 yields are measured for research only under "
+                       "daily-h15-research-0.1, in a prospective hypothesis whose every leg is one of them; the rule does "
+                       "not open research intake.")
     if concepts:
         reasons.append(f"The {len(concepts)} registry concepts have no provider, so a research leg on them could never "
                        "be measured.")

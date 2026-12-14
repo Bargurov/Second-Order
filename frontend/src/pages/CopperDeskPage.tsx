@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useLoad } from "../api";
 import { Skeleton } from "../components/Chrome";
+import { CopperCrumbs } from "../components/CopperCrumbs";
+import { CopperFigure } from "../components/CopperFigure";
 import { NoteBlock, NoteWriter } from "../components/ResearchNotes";
 import {
   comparisonPath, datedLine, fetchCopperResearch, newestFirst, openQuestions, STATE_LABEL, subjectPath,
@@ -13,8 +15,8 @@ import "../thesis.css";
 import "../eventChains.css";
 import "../copperResearch.css";
 
-export const PAGE_SENTENCE = "One place for the copper research: its pages, what changed between two retained "
-  + "publications, and your own notes. Nothing here is a research score.";
+export const PAGE_SENTENCE = "Refineries can use copper from mines or recovered scrap. Adding mine output to refined "
+  + "output counts some copper twice.";
 const NOT_VERIFIED = "Not shown while the saved notes cannot be verified.";
 /** The questions are the owner's words too. One closes when a later note on its subject follows it. */
 export const QUESTIONS_MARK = "Your own questions, from your notes: not a source's and not the assistant's. A question "
@@ -50,7 +52,7 @@ function Comparison({ item }: { item: ComparisonView }) {
 export function CopperDeskPage() {
   const [loaded, retry] = useLoad(fetchCopperResearch, "copper-research");
   const [shown, setShown] = useState<CopperResearchView | null>(null);
-  useEffect(() => { document.title = "Copper desk · Second Order"; }, []);
+  useEffect(() => { document.title = "Copper · Second Order"; }, []);
   useEffect(() => { if (loaded.state === "ready") setShown(loaded.data); }, [loaded]);
   if (shown === null) {
     if (loaded.state === "loading" || loaded.state === "ready") return <Skeleton />;
@@ -65,24 +67,29 @@ export function CopperDeskPage() {
   const questions = openQuestions(notes);
   return (
     <article className="library-case cr-page" data-page="copper-desk">
-      <header className="library-case-header" aria-labelledby="cr-title">
-        <p className="kicker">Copper research</p>
-        <h1 id="cr-title">Copper desk</h1>
-        <p className="thesis-disclaimer" data-sentence="page">{PAGE_SENTENCE}</p>
+      <CopperCrumbs />
+      <header className="library-case-header cr-intro" aria-labelledby="cr-title">
+        <div>
+          <p className="kicker">Supply and demand</p>
+          <h1 id="cr-title">Copper</h1>
+          <p data-sentence="page">{PAGE_SENTENCE}</p>
+          <p className="cr-aside">Nothing here is a research score.</p>
+        </div>
+        <CopperFigure />
       </header>
       {loaded.state === "error" && (
         <p className="ec-error-banner" role="alert">The copper research could not be refreshed: {loaded.message}{" "}
           <button type="button" className="button" onClick={retry}>Try again</button></p>)}
 
-      <Part id="pages" title="Pages">
-        <ul className="cr-list">{shown.desk.pages.map((page) => (
-          <li key={page.id} data-desk-page={page.id}>
-            <p className="cr-item-title"><Link to={page.path}>{page.title}</Link></p>
+      <div className="cr-overview">
+        {shown.desk.pages.map((page) => (
+          <section key={page.id} data-desk-page={page.id}>
+            <h2><Link to={page.path}>{page.title}</Link></h2>
             <p className="cr-line" data-line="what">{page.what}</p>
             {page.problem !== null ? <p className="ec-withheld" data-line="problem">{page.problem}</p>
-              : page.status !== null && <p className="cr-line" data-line="status">{page.status}</p>}
-          </li>))}</ul>
-      </Part>
+              : page.status !== null && <p className="cr-aside" data-line="status">{page.status}</p>}
+          </section>))}
+      </div>
 
       <Part id="comparisons" title="What changed between two publications">
         {shown.comparisons.length === 0 ? <p className="ec-none">No comparison is published.</p>

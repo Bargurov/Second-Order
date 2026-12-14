@@ -2,47 +2,37 @@ import type { ReactNode } from "react";
 import type { Loaded } from "../api";
 import { caseStatus, formatDay } from "../format";
 import { Link } from "../router";
+import { SECTIONS, sectionOf, type Route } from "../routes";
 import type { DossierIndex } from "../types";
 
-export type Section = "tracker" | "analyses" | "hypotheses" | "findings" | "copper" | "market-context" | "fuels"
-  | "library" | "method" | "dossier" | "event";
-
-const SECTION_LABEL: Record<Section, string> = {
-  tracker: "Tracker", analyses: "My analyses", hypotheses: "Hypotheses", findings: "Findings",
-  copper: "Copper",  // The copper desk and its comparisons; the other copper pages stay under the library.
-  "market-context": "Market context",
-  fuels: "Fuels",
-  library: "Case library",
-  method: "Method", dossier: "Dossier", event: "Event overview",  // A private overview: no nav link of its own.
-};
-
-export function TopBar({ index, section, currentId }: {
-  index: Loaded<DossierIndex>;
-  section: Section | null;
-  currentId?: string;
-}) {
+export function TopBar({ index, route }: { index: Loaded<DossierIndex>; route: Route }) {
   const dossiers = index.state === "ready" ? index.data.dossiers : [];
-  const current = (target: Section) => (section === target ? "page" : undefined);
+  const { section, item } = sectionOf(route);
+  const current = SECTIONS.find((candidate) => candidate.id === section);
+  const currentId = route.page === "dossier" ? route.id : undefined;
   return (
     <div className="topbar">
       <div className="topbar-primary">
         <Link to="/" className="wordmark">
           <span className="wordmark-name">Second Order</span>
-          {section && <span className="wordmark-section">{SECTION_LABEL[section]}</span>}
+          {current && <span className="wordmark-section">{current.label}</span>}
         </Link>
-        <nav className="site-nav" aria-label="Sections">
-          <Link to="/" className="site-link" aria-current={current("tracker")}>Tracker</Link>
-          <Link to="/analyses" className="site-link" aria-current={current("analyses")}>My analyses</Link>
-          <Link to="/hypotheses" className="site-link" aria-current={current("hypotheses")}>Hypotheses</Link>
-          <Link to="/findings" className="site-link" aria-current={current("findings")}>Findings</Link>
-          <Link to="/copper" className="site-link" aria-current={current("copper")}>Copper</Link>
-          <Link to="/market-context" className="site-link" aria-current={current("market-context")}>Market context</Link>
-          <Link to="/fuels" className="site-link" aria-current={current("fuels")}>Fuels</Link>
-          <Link to="/library" className="site-link" aria-current={current("library")}>Library</Link>
-          <Link to="/method" className="site-link" aria-current={current("method")}>Method</Link>
+        <nav className="site-nav admin-sections" aria-label="Sections">
+          {SECTIONS.map((entry) => (
+            <Link key={entry.id} to={entry.path} className="site-link"
+                  aria-current={entry.id === section ? "page" : undefined}>{entry.label}</Link>
+          ))}
         </nav>
       </div>
-      {dossiers.length > 0 && (
+      {current && current.items.length > 0 && (
+        <nav className="site-subnav" aria-label={`${current.label} pages`}>
+          {current.items.map((entry) => (
+            <Link key={entry.label} to={entry.path} className="site-link"
+                  aria-current={entry.path === item ? "page" : undefined}>{entry.label}</Link>
+          ))}
+        </nav>
+      )}
+      {item === "/tracker" && dossiers.length > 0 && (
         <nav className="case-nav" aria-label="Showcase cases">
           {dossiers.map((row, i) => {
             const status = caseStatus(row);

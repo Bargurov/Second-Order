@@ -1,0 +1,87 @@
+{
+  "case_version": "israel-case-0.1",
+  "author": "Claude (AI-drafted)",
+  "review": {
+    "state": "unreviewed",
+    "reviewed_on": null
+  },
+  "arithmetic": {
+    "text": "SYNTHETIC arithmetic words: Brent in shekels changed by {shekels}: {dollar} from the dollar price, {rate} from shekels per dollar, {both} from both together."
+  },
+  "rule": {
+    "text": "SYNTHETIC rule, invented for tests: a made-up regulator sets a made-up price from a made-up quotation and one day's rate.",
+    "order": "SYNTHETIC order name (invented)",
+    "url": "https://example.invalid/synthetic/regulator-notice",
+    "read_on": "2031-01-02",
+    "later": "SYNTHETIC: its figures come at a later stage."
+  },
+  "estimates": [
+    {
+      "quote": "SYNTHETIC quotation one, invented for tests: no publisher wrote these words.",
+      "publisher": "SYNTHETIC publisher one (invented)",
+      "document": "SYNTHETIC document one (invented)",
+      "locator": "SYNTHETIC page",
+      "sample": "SYNTHETIC sample (invented)",
+      "method": "SYNTHETIC method (invented)",
+      "horizon": "SYNTHETIC horizon (invented)",
+      "url": "https://example.invalid/synthetic/estimate-one",
+      "read_on": "2031-01-02"
+    },
+    {
+      "quote": "SYNTHETIC quotation two, invented for tests: no publisher wrote these words.",
+      "publisher": "SYNTHETIC publisher two (invented)",
+      "document": "SYNTHETIC document two (invented)",
+      "locator": "SYNTHETIC page",
+      "sample": "SYNTHETIC sample (invented)",
+      "method": "SYNTHETIC method (invented)",
+      "horizon": "SYNTHETIC horizon (invented)",
+      "url": "https://example.invalid/synthetic/estimate-two",
+      "read_on": "2031-01-02"
+    },
+    {
+      "quote": "SYNTHETIC quotation three, invented for tests: no publisher wrote these words.",
+      "publisher": "SYNTHETIC publisher three (invented)",
+      "document": "SYNTHETIC document three (invented)",
+      "locator": "SYNTHETIC page",
+      "sample": "SYNTHETIC sample (invented)",
+      "method": "SYNTHETIC method (invented)",
+      "horizon": "SYNTHETIC horizon (invented)",
+      "url": "https://example.invalid/synthetic/estimate-three",
+      "read_on": "2031-01-02"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "timing",
+      "title": "SYNTHETIC hypothesis: timing (invented)",
+      "statement": "SYNTHETIC statement, invented for tests: a made-up relation between two made-up series.",
+      "consistent": "SYNTHETIC: what would agree with the made-up relation.",
+      "contradicting": "SYNTHETIC: what would disagree with the made-up relation.",
+      "needs": "SYNTHETIC: the made-up data the relation needs."
+    },
+    {
+      "id": "offsetting",
+      "title": "SYNTHETIC hypothesis: offsetting terms (invented)",
+      "statement": "SYNTHETIC statement, invented for tests: a made-up relation between two made-up series.",
+      "consistent": "SYNTHETIC: what would agree with the made-up relation.",
+      "contradicting": "SYNTHETIC: what would disagree with the made-up relation.",
+      "needs": "SYNTHETIC: the made-up data the relation needs."
+    },
+    {
+      "id": "beyond_fuel",
+      "title": "SYNTHETIC hypothesis: beyond fuel (invented)",
+      "statement": "SYNTHETIC statement, invented for tests: a made-up relation between two made-up series.",
+      "consistent": "SYNTHETIC: what would agree with the made-up relation.",
+      "contradicting": "SYNTHETIC: what would disagree with the made-up relation.",
+      "needs": "SYNTHETIC: the made-up data the relation needs."
+    },
+    {
+      "id": "state",
+      "title": "SYNTHETIC hypothesis: state dependence (invented)",
+      "statement": "SYNTHETIC statement, invented for tests: a made-up relation between two made-up series.",
+      "consistent": "SYNTHETIC: what would agree with the made-up relation.",
+      "contradicting": "SYNTHETIC: what would disagree with the made-up relation.",
+      "needs": "SYNTHETIC: the made-up data the relation needs."
+    }
+  ]
+}

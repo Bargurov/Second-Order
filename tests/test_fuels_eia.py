@@ -325,3 +325,40 @@ class EiaImportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+WEEKLY_ID = "WCRSTUS1"
+WEEKLY = {"series_id": WEEKLY_ID, "eia_route": "petroleum/stoc/wstk", "cadence": "weekly",
+          "eia_description": "SYNTHETIC weekly stocks", "eia_units": "MBBL", "label": "Synthetic stocks"}
+
+
+class WeeklyCore(unittest.TestCase):
+    def collect(self, rows, start=date(2026, 10, 30), end=date(2026, 11, 6), **options):
+        fake = FakeEia({WEEKLY_ID: rows}, sources={"series": [WEEKLY]}, frequency=options.pop("frequency", "weekly"),
+                       **options)
+        requests = fuels_eia.Requests(fake.client(), FAKE_KEY)
+        entries = fuels_eia.collect(requests, [WEEKLY], start, end, "weekly")
+        return fake, entries[WEEKLY_ID]
+
+    def test_weekly_asks_for_weekly_and_requires_a_weekly_reply(self):
+        fake, entry = self.collect([(date(2026, 10, 30), "93.6")])
+        self.assertEqual(entry["state"], "stored", entry)
+        self.assertEqual(fake.calls[0][2]["frequency"], "weekly")
+        _, entry = self.collect([(date(2026, 10, 30), "93.6")], frequency="daily")
+        self.assertEqual(entry["state"], "refused")
+        self.assertEqual(entry["observations"], [])
+
+    def test_weekly_refuses_a_week_that_is_not_a_friday(self):
+        _, entry = self.collect([(date(2026, 10, 29), "93.6"), (date(2026, 11, 5), "94.1")])
+        self.assertEqual(entry["state"], "refused")
+        self.assertIn("Friday", entry["problem"])
+
+    def test_weekly_keeps_fridays_and_null_values(self):
+        _, entry = self.collect([(date(2026, 10, 30), "93.6"), (date(2026, 11, 6), None)])
+        self.assertEqual(entry["observations"], [["2026-10-30", "93.6"], ["2026-11-06", None]])
+
+    def test_weekly_row_bound_is_the_fridays_in_the_window(self):
+        rows = [(date(2026, 10, 30), "93.6"), (date(2026, 11, 6), "94.1")]
+        _, entry = self.collect(rows, total={WEEKLY_ID: 3})
+        self.assertEqual(entry["state"], "refused")
+        self.assertIn("more than", entry["problem"])

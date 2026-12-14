@@ -143,7 +143,7 @@ try {
   await open("/findings");
   await waitFor(`!!document.querySelector(".findings-check")`);
   check("the Findings page loads from the top bar, labelled as a retrospective single-market pilot",
-    (await text('.site-nav a[aria-current="page"]')) === "Findings" &&
+    (await text('.site-subnav a[aria-current="page"]')) === "Findings" &&
     (await text(".findings-treasury .findings-part-head")).includes("retrospective single-market pilot") &&
     (await text(".findings-scope")).includes("not cross-sector discovery"));
   check("before a check nothing is measured and loading wrote nothing",

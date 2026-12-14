@@ -9,19 +9,23 @@ The other part is unaffected.
 """
 from pathlib import Path
 
-from . import (bis_snapshot, company_research_view, copper_tools_view, metals_iea, metals_iea_uses, metals_research, metals_risk, metals_usgs,
+from . import (bis_snapshot, company_research_view, copper_tools_view, metals_demand, metals_demand_text, metals_iea,
+               metals_iea_uses, metals_research, metals_risk, metals_usgs,
                thesis_schema, thesis_sources, thesis_view)
 from .thesis_rules import ThesisRefused
 
 # 0.2: each USGS series carries unit_issue; years under one read "less than 1". 0.3: the risk, uses and research parts.
 # 0.4: research is metals-research-0.2 (each event carries `when`; an IEA figure names its base).
 # 0.5: research is metals-research-0.3 (an event may cite a verified FCX passage).
-VIEW_VERSION = "metals-view-0.5"
+# 0.6: the demand part (metals-demand-0.1) and its notes.
+VIEW_VERSION = "metals-view-0.6"
 SOURCES_VERSION = "metals-sources-0.1"
 METALS_DIR = thesis_sources.ROOT / "content" / "metals"
 SOURCE_IDS = ("usgs-csv-2026", "iea-dataset-2026")
 USGS_LAYOUT_PROBLEM = "The layout differs: the USGS file is not the layout this version reads"
 USES_LAYOUT_PROBLEM = "The layout differs: the IEA workbook's demand sheets are not the layout this version reads"
+DEMAND_LAYOUT_PROBLEM = "The layout differs: the IEA workbook's copper demand block is not the layout this version reads"
+DEMAND_TEXT_PROBLEM = "The demand notes cannot be read, so the demand block is not shown"
 THESIS_UNAVAILABLE = "The copper thesis cannot be read, so its passages are not shown"
 FCX_UNAVAILABLE = "The FCX research cannot be read on this machine"
 DEFAULT_PICKS = ["copper", "lithium", "cobalt", "rare-earths", "nickel", "aluminum"]
@@ -71,7 +75,7 @@ def _part(engine: str, state: dict, raw: bytes | None, frames: list[dict], key: 
             items = build(raw)
         except thesis_sources.Unreadable as exc:
             problem = f"The file cannot be read: {exc}"
-        except metals_usgs.UsgsRefused as exc:
+        except metals_usgs.UsgsRefused:
             problem = USGS_LAYOUT_PROBLEM  # fixed text: a refusal message may carry file labels
         except metals_iea_uses.IeaUsesRefused:
             problem = USES_LAYOUT_PROBLEM  # fixed text, like the USGS one
@@ -84,6 +88,32 @@ def _part(engine: str, state: dict, raw: bytes | None, frames: list[dict], key: 
 
 def _uses_frames() -> list[dict]:
     return [{"name": name, "chapter": spec[0]} for name, spec in metals_iea_uses.MAPPING.items()]
+
+
+def _demand(iea_source: dict, state: dict, raw: bytes | None, folder: Path, theses: Path, sources_root: Path) -> dict:
+    """The demand part: copper's figures from sheet 1 (its own read of the workbook, so a refusal here never touches the
+    IEA or uses parts), the notes and their passages. Withheld, with its problem, when the workbook is not verified, the
+    block's layout differs or the notes cannot be read; every problem is fixed text or the source's own detail."""
+    engine = metals_demand.ENGINE
+    problem = None
+    if state["state"] != "verified":
+        problem = state["detail"]
+    else:
+        try:
+            cells = thesis_sources.content(iea_source, raw, [metals_iea.DEMAND_SHEET])
+            figures = metals_demand.read(cells[metals_iea.DEMAND_SHEET])
+            content = metals_demand_text.load(folder)
+        except thesis_sources.Unreadable as exc:
+            problem = f"The file cannot be read: {exc}"
+        except metals_demand.DemandRefused:
+            problem = DEMAND_LAYOUT_PROBLEM
+        except metals_demand_text.DemandTextRefused:
+            problem = DEMAND_TEXT_PROBLEM
+    if problem is not None:
+        return {"engine": engine, "state": "withheld", "problem": problem, "copper": None}
+    return {"engine": engine, "state": "available", "problem": None,
+            "copper": {"figures": figures, "text": content["uses"],
+                       "passages": metals_demand_text.passages(content, Path(theses), Path(sources_root))}}
 
 
 def _unavailable(ids, problem: str) -> dict:
@@ -170,6 +200,7 @@ def view(folder: Path, sources_root: Path, theses: Path = thesis_schema.THESES_D
                      "minerals", iea)
     uses_part = _part(metals_iea_uses.ENGINE, states[iea_source["id"]], raws[iea_source["id"]], _uses_frames(),
                       "entries", uses_read)
+    demand_part = _demand(iea_source, states[iea_source["id"]], raws[iea_source["id"]], folder, theses, sources_root)
     if usgs_part["state"] == "available":
         chapters = usgs_part["chapters"]
         risk_items = metals_risk.read(chapters, held["rows"])
@@ -191,5 +222,6 @@ def view(folder: Path, sources_root: Path, theses: Path = thesis_schema.THESES_D
         "iea": iea_part,
         "risk": risk_part,
         "uses": uses_part,
+        "demand": demand_part,
         "research": research,
     }

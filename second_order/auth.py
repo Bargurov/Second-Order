@@ -22,7 +22,7 @@ signing out checks it when it is sent, and does not require it, since ending a s
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
-from .accounts import Identity
+from .accounts import AccountsRefused, Identity
 
 USER_CONTRACT = "user-api-0.5"
 ONBOARDING_CONTRACT = "onboarding-api-0.1"
@@ -61,6 +61,14 @@ class ContractError(Exception):
         super().__init__(detail or MESSAGES.get(code, code))
         self.status, self.code, self.detail, self.extra = status, code, detail or MESSAGES.get(code, code), extra
         self.contract = contract  # None: the route's own contract (see contract_for)
+
+
+def call(action):
+    """Run a route's action; an AccountsRefused becomes the contract's error reply."""
+    try:
+        return action()
+    except AccountsRefused as exc:
+        raise ContractError(exc.status, exc.code, str(exc), **exc.extra) from None
 
 
 def route_kind(method: str, path: str) -> str:

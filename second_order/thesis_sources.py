@@ -10,17 +10,30 @@ retrieved_at; for a file the owner downloaded, origin owner_download, no HTTP st
 recorded_at equal to the entry's retrieved_at; and when the file's size and SHA-256 match. The source is otherwise
 missing (the record or the file is absent) or changed (anything differs).
 
+A selection (origin selection) is a file of sentences kept from a page that was acquired and verified, made on this
+machine without another request; the page itself need not be kept. Its entry names the page's acquisition record
+(attempt) and a selection record, <root>/acquisitions/<approval_id>/selection-<n>.json, and states two hashes apart:
+sha256 and bytes of the retained selection, and selection.page_sha256 and page_bytes of the page as received. It is
+used only when the page's record states a complete GET of that page (HTTP 200, a complete-response hash, the entry's
+address and retrieval time, the page's size and SHA-256), the selection record states the same page, the retained path
+and the selection's size and SHA-256 (hash_kind selection_file) and the paragraphs kept, and the file matches. A missing
+record or file makes it missing, any disagreement changed, as for any source.
+
 Readers. HTML becomes plain-text paragraphs: strict UTF-8 (a byte-order mark allowed), block elements break, hidden
 elements and all markup are dropped, entities are decoded and whitespace is collapsed; a marked section html_markup
 does not read makes the page unreadable. CSV becomes rows, decoded with
 the source entry's declared encoding (ruling R13): strict UTF-8 (a byte-order mark allowed) or strict Windows-1252 (a
 UTF-8 byte-order mark refused), never guessed; strict quoting. XLSX becomes {sheet: {cell: text}} for the sheets asked for
 (thesis_workbook). A PDF is not read at all: a figure or passage from a PDF is a transcription, bound to the PDF by its
-verified SHA-256. A reader that meets a limit refuses the whole file (Unreadable); content is never cut short and then
-searched. Content is kept in memory for each retained file's current SHA-256 only.
+verified SHA-256. A selection is strict UTF-8 JSON (thesis-selection-0.1): what it is, the source's attribution, the
+page's size and SHA-256 and, in page order, each kept paragraph's number as the HTML reader numbers the page, the page's
+heading above it and its sentences as printed, without markup; it reads as {paragraph number: its sentences}, and only
+when its page and paragraphs are the ones its entry names. A reader that meets a limit refuses the whole file
+(Unreadable); content is never cut short and then searched. Content is kept in memory for each retained file's current
+SHA-256 only.
 
 Locating. An HTML figure or passage names a paragraph that holds its quote (and a figure's shown value lies in that
-quote); an XLSX figure names a sheet, a cell and a label cell; a CSV figure names a data row, a column and a label
+quote; from a selection, a paragraph the selection keeps); an XLSX figure names a sheet, a cell and a label cell; a CSV figure names a data row, a column and a label
 column of the header row. A label must read as stated; surrounding and repeated whitespace is not part of the
 comparison. A text cell must print the figure's value exactly (thesis_arithmetic.shown_value, no exponent form); a
 workbook's number cell must store a number that, rounded ROUND_HALF_EVEN to the exponent of the figure's value, equals
@@ -46,8 +59,14 @@ SOURCES_REL = "data/sector-sources/copper"
 KINDS = ("html", "xlsx", "csv", "pdf")
 UTF8_BOM = bytes((0xEF, 0xBB, 0xBF))
 CSV_ENCODINGS = ("utf-8", "windows-1252")  # What a CSV source entry may declare (ruling R13).
-ORIGINS = ("get", "owner_download")
+ORIGINS = ("get", "owner_download", "selection")
 COMPLETED_AT = {"get": "body_completed_at", "owner_download": "recorded_at"}  # The record's retrieval-time field.
+SELECTION_VERSION = "thesis-selection-0.1"  # A retained selection file.
+SELECTION_RECORD_VERSION = "thesis-selection-record-0.1"  # Its record, beside the page's acquisition record.
+SELECTION_FIELDS = {"selection_version", "what", "source", "page", "paragraphs"}
+SELECTION_SOURCE_FIELDS = {"publisher", "title", "authors", "date_printed", "url", "licence", "citation",
+                           "attribution_paragraphs"}
+SHA256_TEXT = re.compile(r"[0-9a-f]{64}")
 STORED_NUMBER = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?")  # A finite number as a workbook stores it.
 MAX_PARAGRAPHS = 60_000
 MAX_CHARS = 8_000_000
@@ -88,6 +107,8 @@ def verify(source: dict, root: Path) -> tuple[dict, bytes | None]:
         raise ValueError("The source entry's attempt is not a whole number of at least 1")
     if source["origin"] not in ORIGINS:
         raise ValueError(f"The source entry's origin is not one of {', '.join(ORIGINS)}")
+    if source["origin"] == "selection":
+        return _verify_selection(source, Path(root), folder, name, approval, attempt)
     record_path = Path(root) / "acquisitions" / approval / f"outcome-{attempt}.json"
     path = Path(root) / folder / name
     if not record_path.is_file():
@@ -125,6 +146,66 @@ def verify(source: dict, root: Path) -> tuple[dict, bytes | None]:
                                  "used."), None
     return _state("verified", "The retained file matches its acquisition record: attempt, address, retrieval time, "
                               "size and SHA-256."), raw
+
+
+def _strict_record(path: Path) -> dict | None:
+    try:
+        record = bis_snapshot._strict_json(path.read_text(encoding="utf-8"), "The record")
+    except (OSError, UnicodeDecodeError, bis_snapshot.SnapshotRefused):
+        return None
+    return record if isinstance(record, dict) else None
+
+
+def _verify_selection(source: dict, root: Path, folder: str, name: str, approval: str,
+                      attempt: int) -> tuple[dict, bytes | None]:
+    """verify() for a selection: the page's acquisition record, the selection record and the retained selection."""
+    chosen = source.get("selection")
+    if not isinstance(chosen, dict) or type(chosen.get("record")) is not int or chosen["record"] < 1:
+        raise ValueError("The source entry's selection does not name its selection record")
+    number = chosen["record"]
+    page_path = root / "acquisitions" / approval / f"outcome-{attempt}.json"
+    record_path = root / "acquisitions" / approval / f"selection-{number}.json"
+    path = root / folder / name
+    if not page_path.is_file():
+        return _state("missing", f"The page's acquisition record (approval {approval}, attempt {attempt}) is not on "
+                                 "this machine; the selection is not read."), None
+    if not record_path.is_file():
+        return _state("missing", f"The selection record (approval {approval}, selection {number}) is not on this "
+                                 "machine; the selection is not read."), None
+    if not path.is_file():
+        return _state("missing", f"The retained selection {folder}/{name} is not on this machine."), None
+    page, record = _strict_record(page_path), _strict_record(record_path)
+    if page is None or record is None:
+        return _state("changed", "The page's acquisition record or the selection record cannot be read as one strict "
+                                 "JSON object; the selection is not used."), None
+    of_page = {"outcome": "complete", "approval_id": source["approval_id"], "n": attempt, "url": source["url"],
+               "sha256": chosen.get("page_sha256"), "bytes": chosen.get("page_bytes"), "http_status": 200,
+               "hash_kind": "complete_response", "body_completed_at": source["retrieved_at"]}
+    disagree = [f"the page's {field}" for field, value in of_page.items() if not _same(page.get(field), value)]
+    if page.get("origin", "get") != "get":
+        disagree.append("the page's origin")
+    of_record = {"record_version": SELECTION_RECORD_VERSION, "outcome": "complete", "origin": "selection",
+                 "approval_id": source["approval_id"], "n": number, "url": source["url"],
+                 "paragraphs": chosen.get("paragraphs")}
+    disagree += [field for field, value in of_record.items() if not _same(record.get(field), value)]
+    for part, expected in (("page", {"attempt": attempt, "sha256": chosen.get("page_sha256"),
+                                     "bytes": chosen.get("page_bytes"), "hash_kind": "complete_response",
+                                     "body_completed_at": source["retrieved_at"]}),
+                           ("selection", {"sha256": source["sha256"], "bytes": source["bytes"],
+                                          "hash_kind": "selection_file", "retained": f"{SOURCES_REL}/{folder}/{name}"})):
+        found = record.get(part)
+        disagree += [f"{part} {field}" for field, value in expected.items()
+                     if not isinstance(found, dict) or not _same(found.get(field), value)]
+    if disagree:
+        return _state("changed", f"The selection's records disagree with this source on {', '.join(disagree)}; the "
+                                 "selection is not used."), None
+    raw = path.read_bytes()
+    if len(raw) != source["bytes"] or sha256(raw) != source["sha256"]:
+        return _state("changed", "The retained selection's size or SHA-256 differs from its selection record; it is "
+                                 "not used."), None
+    return _state("verified", "The retained selection matches its selection record, and the record names the page its "
+                              "acquisition record states (address, retrieval time, the page's size and SHA-256); the "
+                              "page itself is not kept here."), raw
 
 
 # ---------------------------------------------------------------- the readers
@@ -215,6 +296,69 @@ def csv_rows(raw: bytes, encoding: str = "utf-8") -> list[list[str]]:
         raise Unreadable(f"The file cannot be read as CSV ({exc})") from None
 
 
+def _one_line(value: object) -> bool:
+    return isinstance(value, str) and bool(value) and value == value.strip() and \
+        not any(ord(char) < 32 for char in value)
+
+
+def selection_file(raw: bytes) -> dict:
+    """A retained selection read whole and strictly: {"page": {"sha256", "bytes"}, "paragraphs": [{"paragraph",
+    "heading", "sentences"}]}, paragraphs in page order. Raises Unreadable; never returns part of a file."""
+    if len(raw) > MAX_CHARS:
+        raise Unreadable(f"The selection is longer than {MAX_CHARS} bytes; it is not read in part")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        raise Unreadable("The selection is not UTF-8 text") from None
+    try:
+        body = bis_snapshot._strict_json(text, "The selection")
+    except bis_snapshot.SnapshotRefused as exc:
+        raise Unreadable(str(exc)) from None
+
+    def need(ok: bool, problem: str) -> None:
+        if not ok:
+            raise Unreadable(f"The selection {problem}")
+    need(isinstance(body, dict) and set(body) == SELECTION_FIELDS, f"does not hold exactly {sorted(SELECTION_FIELDS)}")
+    need(body["selection_version"] == SELECTION_VERSION, f"is not {SELECTION_VERSION}")
+    need(_one_line(body["what"]), "does not say in one line what it is")
+    source = body["source"]
+    need(isinstance(source, dict) and set(source) == SELECTION_SOURCE_FIELDS and
+         all(_one_line(source[key]) for key in ("publisher", "title", "date_printed", "url", "licence", "citation")) and
+         isinstance(source["authors"], list) and all(_one_line(author) for author in source["authors"]) and
+         isinstance(source["attribution_paragraphs"], list) and
+         all(type(number) is int and number >= 1 for number in source["attribution_paragraphs"]),
+         "does not give the source's attribution")
+    page = body["page"]
+    need(isinstance(page, dict) and set(page) == {"sha256", "bytes"} and isinstance(page["sha256"], str) and
+         bool(SHA256_TEXT.fullmatch(page["sha256"])) and type(page["bytes"]) is int and page["bytes"] >= 1,
+         "does not name the page it was made from")
+    paragraphs = body["paragraphs"]
+    need(isinstance(paragraphs, list) and bool(paragraphs), "keeps no paragraph")
+    previous = 0
+    for kept in paragraphs:
+        need(isinstance(kept, dict) and set(kept) == {"paragraph", "heading", "sentences"} and
+             type(kept["paragraph"]) is int and kept["paragraph"] > previous and
+             (kept["heading"] is None or _one_line(kept["heading"])) and isinstance(kept["sentences"], list) and
+             bool(kept["sentences"]) and all(_one_line(sentence) for sentence in kept["sentences"]),
+             "has a kept paragraph that is out of page order, or without its number, heading or sentences")
+        need(not any("<" in sentence or ">" in sentence for sentence in kept["sentences"]) and
+             "<" not in (kept["heading"] or ""), "keeps markup")
+        previous = kept["paragraph"]
+    return {"page": page, "paragraphs": paragraphs}
+
+
+def _selected(source: dict, held: dict) -> dict[int, str]:
+    """{paragraph number: its kept sentences} of a selection read for ``source``: only the page and the paragraphs (with
+    their headings) its entry names."""
+    chosen = source["selection"]
+    if held["page"] != {"sha256": chosen["page_sha256"], "bytes": chosen["page_bytes"]}:
+        raise Unreadable("The selection names another page than its source entry")
+    if [{"paragraph": kept["paragraph"], "heading": kept["heading"]} for kept in held["paragraphs"]] != \
+            chosen["paragraphs"]:
+        raise Unreadable("The selection keeps other paragraphs or headings than its source entry names")
+    return {kept["paragraph"]: " ".join(kept["sentences"]) for kept in held["paragraphs"]}
+
+
 # ---------------------------------------------------------------- content, memoized per SHA-256
 
 # retained folder/name -> {"sha256", "kind", "encoding" (a CSV's declared encoding, else None), "refused": why the
@@ -236,6 +380,8 @@ def _filled(entry: dict, kind: str, raw: bytes, wanted: list[str], encoding: str
     try:
         if kind == "html":
             entry["held"] = html_paragraphs(raw)
+        elif kind == "selection":
+            entry["held"] = selection_file(raw)
         elif kind == "csv":
             entry["held"] = csv_rows(raw, encoding)
         else:
@@ -252,16 +398,19 @@ def _filled(entry: dict, kind: str, raw: bytes, wanted: list[str], encoding: str
 
 
 def content(source: dict, raw: bytes, sheets=()) -> object:
-    """What a verified file holds: HTML paragraphs, CSV rows, {sheet: cells} for the named ``sheets`` the workbook has
-    (the sheets its figures name; number cells are thesis_workbook.Number), or None for a PDF. Kept per retained file
-    for its current SHA-256 only; a new SHA-256 replaces the old. Raises Unreadable when the bytes cannot be read as a
-    whole (a workbook's archive-wide checks run whatever sheets are named) or a named sheet's own part cannot be read;
-    refusals are kept like content, per SHA-256 and, for one sheet, per sheet."""
+    """What a verified file holds: HTML paragraphs, {paragraph number: kept sentences} for a selection, CSV rows,
+    {sheet: cells} for the named ``sheets`` the workbook has (the sheets its figures name; number cells are
+    thesis_workbook.Number), or None for a PDF. Kept per retained file for its current SHA-256 only; a new SHA-256
+    replaces the old. Raises Unreadable when the bytes cannot be read as a whole (a workbook's archive-wide checks run
+    whatever sheets are named) or a named sheet's own part cannot be read; refusals are kept like content, per SHA-256
+    and, for one sheet, per sheet. A selection's match with its entry is checked on each call, never memoized."""
     kind = source["kind"]
     if kind not in KINDS:
         raise ValueError(f"The source kind {kind!r} is not one of {', '.join(KINDS)}")
     if kind == "pdf":
         return None
+    if source.get("origin") == "selection":
+        kind = "selection"  # Read as a selection; its items keep the page's HTML locators.
     digest, slot = sha256(raw), f"{source['folder']}/{source['name']}"
     encoding = source["encoding"] if kind == "csv" else None
     wanted = list(dict.fromkeys(sheets)) if kind == "xlsx" else []
@@ -276,6 +425,8 @@ def content(source: dict, raw: bytes, sheets=()) -> object:
             _MEMO[slot] = entry
     if entry["refused"] is not None:
         raise Unreadable(entry["refused"])
+    if kind == "selection":
+        return _selected(source, entry["held"])
     if kind != "xlsx":
         return entry["held"]
     for sheet in wanted:
@@ -342,6 +493,20 @@ def _in_page(item: dict, paragraphs: list[str]) -> list[str]:
     return problems
 
 
+def _in_selection(item: dict, kept: dict[int, str]) -> list[str]:
+    number, quote = item["locator"]["paragraph"], item["locator"]["quote"]
+    if type(number) is not int or number not in kept:
+        return [f"Paragraph {number} is not in the retained selection, which keeps paragraphs "
+                f"{', '.join(str(key) for key in kept)}"]
+    problems = []
+    if quote not in kept[number]:
+        problems.append(f"Paragraph {number} of the selection no longer holds the quoted passage "
+                        f"“{_shortened(quote)}”")
+    if "value" in item and item["as_shown"] not in quote:
+        problems.append(f"The quoted passage does not show “{item['as_shown']}”")
+    return problems
+
+
 def _in_workbook(item: dict, sheets: dict) -> list[str]:
     where = item["locator"]
     sheet = where["sheet"]
@@ -398,7 +563,7 @@ def locate(item: dict, source: dict, held: object) -> list[str]:
         return []  # A transcription: bound to the PDF by its verified SHA-256; nothing here reads the PDF.
     try:
         if kind == "html":
-            return _in_page(item, held)
+            return _in_selection(item, held) if source.get("origin") == "selection" else _in_page(item, held)
         if kind == "xlsx":
             return _in_workbook(item, held)
         return _in_rows(item, held)

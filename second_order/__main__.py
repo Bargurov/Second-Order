@@ -11,7 +11,7 @@ from .demo import demo_only, load_market, run_demo
 from .dossier import PREPARED_DIR, prepare
 from .draft_views import DRAFTS_DIR, prepare_drafts
 from .drafts import freeze_draft
-from .evaluation import evaluate, rules_configurations, scoreboard
+from .evaluation import evaluate, rules_configurations
 from .schema import Hypothesis, parse_output
 from .data import ny_date
 from .snapshots import evaluate_bound, list_snapshots, load_snapshot, snapshot_readiness, snapshot_revisions
@@ -95,6 +95,15 @@ def main() -> int:
     serve.add_argument("--fuels-snapshots", type=Path, default=fuels_snapshots.SNAPSHOTS_DIR, metavar="PATH",
                        help="The fuels page's snapshot folder (default: this checkout's data/fuels/snapshots). "
                             "Snapshots are per checkout: a worktree's server can read the main checkout's folder")
+    from . import fuels_weekly_snapshots  # Local files only, apart from the network.
+    serve.add_argument("--fuels-weekly", type=Path, default=fuels_weekly_snapshots.weekly_folder(fuels_snapshots.SNAPSHOTS_DIR),
+                       metavar="PATH", help="The fuels page's weekly supply snapshot folder (default: the folder `weekly` "
+                       f"beside the price snapshots, {fuels_weekly_snapshots.weekly_folder(fuels_snapshots.SNAPSHOTS_DIR)})")
+    from . import analogues_method, analogues_records
+    serve.add_argument("--analogues-method", type=Path, default=analogues_method.METHOD_FILE, metavar="PATH",
+                       help="Local WDISTUS1 analogue method file")
+    serve.add_argument("--analogues-records", type=Path, default=analogues_records.RECORDS_DIR, metavar="PATH",
+                       help="Private analogue reports folder, created only on explicit save")
     serve.add_argument("--enable-paid-briefs", action="store_true",
                        help="Allow the News desk to send one explicitly approved, billed Claude request per previewed "
                             "brief draft. Needs the key in SECOND_ORDER_ANTHROPIC_API_KEY; off by default (briefs are "
@@ -119,6 +128,9 @@ def main() -> int:
     board = commands.add_parser("scoreboard", help="Read-only research summaries for one rules configuration")
     board.add_argument("--db", required=True)
     board.add_argument("--rules-hash", help="Configuration to summarize; omit to list the stored configurations")
+    board.add_argument("--packages-dir", type=Path, default=None,
+                       help="Market-context folder whose kept H.15 packages the daily-h15-research-0.1 summary reads "
+                            "(default: data/market-context); read only")
     store = commands.add_parser("store", help="Explicit store maintenance")
     store_actions = store.add_subparsers(dest="store_action", required=True)
     migration = store_actions.add_parser("migrate", help="Bring a schema-1, 2 or 3 store to schema 4 by adding "
@@ -194,12 +206,30 @@ def main() -> int:
                              help="Folder holding intake/, event-links/ and rate-context/ (default: data)")
     from . import news_cli
     news_cli.add_commands(commands)
+    from . import intake_cli
+    intake_cli.add_commands(commands)
     from . import fuels_cli
     fuels_cli.add_commands(commands)
+    from . import analogues_cli  # Calibration can only write a draft method.
+    analogues_cli.add_commands(commands)
+    from . import cbs_cli  # Only an explicit refresh requests CBS price-index series.
+    cbs_cli.add_commands(commands)
+    from . import boi_cli
+    boi_cli.add_commands(commands)
     from . import event_chain_cli  # Working session only: pins a written chain version's evidence from local files.
     event_chain_cli.add_commands(commands)
+    from . import chain_cli  # Working session only: pins a written general chain version from local files.
+    chain_cli.add_commands(commands)
+    from . import manual_events  # Read-only: loads and checks the committed manual fuels events.
+    manual_events.add_commands(commands)
     from . import publication_comparison_cli  # Working session only: pins a written comparison version's evidence.
     publication_comparison_cli.add_commands(commands)
+    from . import magnitudes  # Reads only: checks the copper magnitudes against the held records.
+    magnitudes.add_commands(commands)
+    from . import link_card_cli  # Local files only: the export of the owner's link-card review decisions.
+    link_card_cli.add_commands(commands)
+    from . import cbs_history_cli  # Separate long history. Only its explicit refresh sends requests.
+    cbs_history_cli.add_commands(commands)
     args = parser.parse_args()
     try:
         if args.command == "schema":
@@ -267,12 +297,32 @@ def main() -> int:
                 result = {"created": created, "store": str(path)}
         elif args.command == "news":  # Only `news refresh` requests anything: each connected publisher feed once.
             result = news_cli.run(args)
+        elif args.command == "research-intake":
+            result = intake_cli.run(args)
         elif args.command == "fuels":
             result = fuels_cli.run(args)
+        elif args.command == "analogues":
+            result = analogues_cli.run(args)
+        elif args.command == "cbs":
+            result = cbs_cli.run(args)
+        elif args.command == "boi":
+            result = boi_cli.run(args)
         elif args.command == "event-chains":
             result = event_chain_cli.run(args)
+        elif args.command == "chains":
+            result = chain_cli.run(args)
+        elif args.command == "events":
+            from . import fuels_sources, manual_event_view  # Reads only: the stored Inbox and snapshots, never a fetch.
+            result = manual_event_view.check(manual_events.Folders(
+                events=args.events, inbox=args.inbox, fuels_content=fuels_sources.CONTENT_DIR,
+                fuels_snapshots=args.snapshots,
+                fuels_weekly=args.weekly_snapshots or fuels_weekly_snapshots.weekly_folder(args.snapshots)), args.event)
         elif args.command == "comparisons":
             result = publication_comparison_cli.run(args)
+        elif args.command == "magnitudes":
+            return magnitudes.run(args)
+        elif args.command == "link-cards":  # Writes its own exact bytes, never through the JSON print below.
+            return link_card_cli.run(args)
         elif args.command == "rate-context":
             from . import rate_context  # Local files only; nothing on this path fetches or sends.
             folders = rate_context.folders_in(args.data_dir or rate_context.RATE_DIR.parent)
@@ -332,7 +382,13 @@ def main() -> int:
                 result = {"configurations": rules_configurations(evaluations),
                           "note": "Select one configuration with --rules-hash; configurations are never pooled."}
             else:
-                result = {kind: scoreboard(evaluations, kind, args.rules_hash) for kind in ("prospective", "replay")}
+                from . import h15_research, market_store  # The rule's labels read the package inventory.
+                connection = connect_read_only(args.db)
+                try:
+                    result = h15_research.scoreboards(connection, evaluations, args.rules_hash,
+                                                      args.packages_dir or market_store.STORE_DIR)
+                finally:
+                    connection.close()
         elif args.command == "serve":
             import uvicorn
             from . import accounts
@@ -374,14 +430,21 @@ def main() -> int:
                           file=sys.stderr)
                     return 1
             from .lifecycle import STORE_PATH
+            from . import boi_fx
+            from .cbs_cpi import CBS_DIR  # Read only here. Only the monitor refresh writes to CBS_DIR.
+            from .fuels_standing import STANDING_PATH
             uvicorn.run(create_app(args.prepared, args.static or STATIC_DIR, args.drafts, paid=paid,
                                    triage_senders=TriageSenders(paid=paid_triage), market_fetcher=market_fetcher,
                                    store=args.store or STORE_PATH, accounts=accounts_path,
                                    client_static=args.client_static or CLIENT_STATIC_DIR,
+                                   analogues_method=args.analogues_method, analogues_records=args.analogues_records,
                                    publication_fetcher=publication_fetcher, desk=desk,
-                                   fuels_snapshots=args.fuels_snapshots),
+                                   fuels_snapshots=args.fuels_snapshots, fuels_weekly=args.fuels_weekly,
+                                   cbs_dir=CBS_DIR, boi_dir=boi_fx.BOI_DIR, round_standing=STANDING_PATH),
                         host=args.host, port=args.port)
             return 0
+        elif args.command == "cbs-history":
+            result = cbs_history_cli.run(args)
         else:
             now = datetime.now(timezone.utc)
             hypothesis = parse_output(args.hypothesis.read_text(encoding="utf-8")) if args.command == "freeze" else None
@@ -422,7 +485,7 @@ def main() -> int:
         # legacy code page, and Windows PowerShell re-decodes native output with the console code page, so raw
         # non-ASCII text either fails to encode or arrives corrupted. JSON escapes decode to the same value.
         print(json.dumps(result, indent=2, ensure_ascii=not sys.stdout.isatty()))
-        return 0
+        return 1 if isinstance(result, dict) and result.get("complete") is False else 0
     except (ValueError, ValidationError, OSError, sqlite3.Error) as exc:
         print(f"Failed: {exc}", file=sys.stderr)
         return 1

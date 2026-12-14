@@ -60,7 +60,15 @@ export type MechanismFile<T> =
   | { state: "not_written" }
   | { state: "written"; mechanisms_version: string; kind: string; prepared_on: string; author: string;
       review: { state: string; reviewed_on: string | null }; items: T[] };
-export interface EventsView { state: "not_connected"; schema: string; text: string }
+/** A manual event as the events part lists it (fuels-event-0.2): its latest version and update, what the latest version
+ * cites and what each version cites (series, the snapshot holding it, the observed date). */
+export interface EventItem {
+  id: string; title: string; path: string; version: number;
+  update: { reason: "new_observation" | "corrected_value" | "new_source"; on: string; what: string } | null;
+  cites: { series: string; snapshot: string; observed: string }[];
+  cited_by_version: { version: number; cites: { series: string; snapshot: string; observed: string }[] }[];
+}
+export interface EventsView { state: "not_connected" | "connected"; schema: string; text: string; items: EventItem[] }
 
 export type Hist = Record<string, Map<string, Rat | null>>;
 export interface Parts {
@@ -303,12 +311,37 @@ function checkSector(item: Record<string, unknown>, where: string) {
   checkSources(item.sources, `${where}.sources`);
 }
 
+const isCites = (value: unknown): value is EventItem["cites"] => Array.isArray(value) && value.every((cite) => isRec(cite)
+  && isText(cite.series) && isText(cite.snapshot) && isDate(cite.observed));
+
+/** The events part (fuels-event-0.2): no item when not connected, at least one when connected; each item's latest version
+ * is the last it lists, and its cites are that version's. */
+function checkEvents(events: unknown) {
+  must(isRec(events) && (events.state === "not_connected" || events.state === "connected"), "events.state", "is not listed");
+  must(isText(events.schema) && isText(events.text), "events", "lacks its schema or text");
+  must(Array.isArray(events.items), "events.items", "is not a list");
+  must((events.state === "connected") === (events.items.length > 0), "events.items", "does not follow the state");
+  events.items.forEach((item: unknown, at: number) => {
+    const where = `events.items[${at}]`;
+    must(isRec(item) && isText(item.id) && /^[a-z0-9-]+$/.test(item.id) && isText(item.title), where, "lacks its id or title");
+    must(isText(item.path) && item.path === `/events/event/${item.id}`, `${where}.path`, "is not the event's page");
+    must(Number.isInteger(item.version) && (item.version as number) >= 1, `${where}.version`, "is not a version number");
+    must(item.update === null || (isRec(item.update) && isText(item.update.reason) && isText(item.update.on)
+      && isText(item.update.what)), `${where}.update`, "is neither null nor an update");
+    must(isCites(item.cites), `${where}.cites`, "is not a list of citations");
+    must(Array.isArray(item.cited_by_version) && item.cited_by_version.length > 0
+      && item.cited_by_version.every((entry: unknown) => isRec(entry) && Number.isInteger(entry.version) && isCites(entry.cites)),
+      `${where}.cited_by_version`, "is not a list of versions with their citations");
+    const last = item.cited_by_version.at(-1);
+    must(last.version === item.version && JSON.stringify(last.cites) === JSON.stringify(item.cites), `${where}.cited_by_version`,
+         "does not end with the latest version and its citations");
+  });
+}
+
 /** The Situation Now, drivers, transmission and events parts; refuses at the first place that breaks a rule. */
 export function checkViewParts(parts: Parts, histories: Hist | null) {
   checkSituation(parts, histories);
   checkMechanism(parts.drivers, "drivers", "drivers", DRIVER_IDS, DRIVER_FIELDS, checkDriver);
   checkMechanism(parts.transmission, "transmission", "transmission", SECTOR_IDS, SECTOR_FIELDS, checkSector);
-  const events = parts.events;
-  must(isRec(events) && events.state === "not_connected", "events.state", "is not not_connected");
-  must(isText(events.schema) && isText(events.text), "events", "lacks its schema or text");
+  checkEvents(parts.events);
 }

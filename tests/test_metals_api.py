@@ -17,7 +17,7 @@ from fastapi.testclient import TestClient
 
 import metals_fakes
 import thesis_fakes
-from second_order import metals_iea_uses, metals_research, metals_usgs, metals_view
+from second_order import metals_demand_text, metals_iea, metals_iea_uses, metals_research, metals_usgs, metals_view
 from second_order.api import create_app
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,6 +72,7 @@ class Folders(unittest.TestCase):
         self.metals = self.root / "metals"
         self.metals.mkdir()
         shutil.copyfile(COMMITTED / "research.json", self.metals / "research.json")
+        shutil.copyfile(COMMITTED / "demand.json", self.metals / "demand.json")
         (self.metals / "sources.json").write_text(json.dumps(metals_fakes.sources_file(self.sources), indent=1) + "\n",
                                                   encoding="utf-8", newline="\n")
 
@@ -119,7 +120,7 @@ RESEARCH_LABELS = tuple(item for item in LEAKS if item in RESEARCH_TEXT and not 
 class Reads(Folders):
     def test_verified_read(self):
         body = self.get()
-        self.assertEqual(body["view_version"], "metals-view-0.5")
+        self.assertEqual(body["view_version"], "metals-view-0.6")
         self.assertEqual(body["usgs"]["engine"], "metals-usgs-0.3")
         self.assertIs(body["provider_called"], False)
         self.assertEqual(body["deep"], metals_view.DEFAULT_PICKS)
@@ -322,6 +323,46 @@ class Parts(Folders):
         self.assertEqual(body["risk"]["state"], "available")
 
 
+class DemandPart(Folders):
+    def test_the_demand_part_is_available(self):
+        part = self.get()["demand"]
+        self.assertEqual((part["engine"], part["state"], part["problem"]), ("metals-demand-0.1", "available", None))
+        self.assertEqual(part["copper"]["figures"]["shares"]["Electric vehicles"], "2.9")
+        self.assertEqual(list(part["copper"]["text"]), list(metals_demand_text.load(COMMITTED)["uses"]))
+        self.assertEqual(len(part["copper"]["text"]), 5)
+        self.assertEqual(set(part["copper"]["passages"]),
+                         {item["id"] for item in metals_demand_text.load(COMMITTED)["passages"]})
+
+    def test_a_changed_workbook_withholds_demand_with_its_problem(self):
+        metals_fakes.change_byte(self.sources, IEA)
+        body = self.get()
+        self.assertEqual(body["demand"], {"engine": "metals-demand-0.1", "state": "withheld",
+                                          "problem": body["iea"]["problem"], "copper": None})
+        self.assertEqual(body["demand"]["problem"], body["sources"][1]["detail"])
+
+    def test_a_moved_copper_label_withholds_demand_alone(self):
+        sheets = {**metals_fakes.iea_sheets(copper_demand=True), **metals_fakes.iea_uses_sheets()}
+        sheets[metals_iea.DEMAND_SHEET] = {**sheets[metals_iea.DEMAND_SHEET], "A15": "Renamed subtotal"}
+        metals_fakes.retain(self.sources, IEA, thesis_fakes.workbook(sheets))
+        self.rewrite_sources()
+        body = self.get()
+        self.assertEqual((body["demand"]["state"], body["demand"]["problem"], body["demand"]["copper"]),
+                         ("withheld", metals_view.DEMAND_LAYOUT_PROBLEM, None))
+        self.assertEqual((body["iea"]["state"], body["uses"]["state"]), ("available", "available"))
+        self.assertNotIn("Renamed subtotal", json.dumps(body["demand"]))
+
+    def test_unreadable_notes_withhold_demand_alone(self):
+        (self.metals / "demand.json").write_text("{not json", encoding="utf-8", newline="\n")
+        body = self.get()
+        self.assertEqual(body["demand"], {"engine": "metals-demand-0.1", "state": "withheld",
+                                          "problem": metals_view.DEMAND_TEXT_PROBLEM, "copper": None})
+        self.assertEqual((body["iea"]["state"], body["uses"]["state"], body["research"]["state"]),
+                         ("available", "available", "available"))
+
+    def test_view_version(self):
+        self.assertEqual(self.get()["view_version"], "metals-view-0.6")
+
+
 class Fixtures(Folders):
     def test_frontend_fixtures(self):
         """The replies the frontend reader is tested against: captured from this producer, never hand-written."""
@@ -335,6 +376,22 @@ class Fixtures(Folders):
         empty = self.root / "empty"
         empty.mkdir()
         served["metals-unavailable.json"] = self.get(empty)
+        (self.metals / "demand.json").write_text("{not json", encoding="utf-8", newline="\n")
+        served["metals-demand-withheld.json"] = self.get()
+        # A column whose total does not rise (Review Focus 1): Stated Policies 2030's total printed as 2025's, in a world
+        # built as test_a_moved_copper_label_withholds_demand_alone builds its own.
+        shutil.copyfile(COMMITTED / "demand.json", self.metals / "demand.json")
+        sheets = {**metals_fakes.iea_sheets(copper_demand=True), **metals_fakes.iea_uses_sheets()}
+        sheets[metals_iea.DEMAND_SHEET] = {**sheets[metals_iea.DEMAND_SHEET],
+                                           "J17": metals_fakes.copper_demand_cells(J17="27775")["J17"]}
+        metals_fakes.retain(self.sources, IEA, thesis_fakes.workbook(sheets))
+        self.rewrite_sources()
+        flat = self.get()
+        steps_2030 = flat["demand"]["copper"]["figures"]["columns"]["steps"]["2030"]
+        self.assertEqual((flat["demand"]["state"], steps_2030["rise"], steps_2030["factor"], steps_2030["parts"]),
+                         ("available", "0", None, None))
+        self.assertIsNotNone(flat["demand"]["copper"]["figures"]["columns"]["cps"]["2030"]["factor"])
+        served["metals-demand-no-rise.json"] = flat
         for name, reply in served.items():
             text = json.dumps(reply, ensure_ascii=False)
             self.assertNotIn(str(self.root), text, name)

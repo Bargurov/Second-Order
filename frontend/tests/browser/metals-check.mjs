@@ -30,6 +30,7 @@
 //     withheld file holds (values, countries, details, notes, reasons) is anywhere on the page, in any tab, hidden
 //     text and attributes included; the page's own words (notes, ranking line) are unchanged; the other part stays;
 //  8. every focusable element has an accessible name, with the picker open, a metal's parts open and the method tab;
+//     copper's withheld demand part (synthetic) is named in one line above Industrial uses, with the server's problem;
 //  9. at 375 px: no sideways scroll on the first screen, with the picker open (its panel inside the screen, a tap
 //     ticks a metal, Done closes it), and with every metal picked and a metal's parts open;
 // 10. hygiene: only GET requests, to the local server only; no page errors; no affirmative recommendation or price
@@ -700,10 +701,29 @@ try {
     NEW_FOLDS.length === 5 && count(d, "DisclosureTriangle") >= 12 && count(e, "button") >= 2,
     `${JSON.stringify(nameless.slice(0, 5))}; ${["checkbox", "searchbox", "tab", "combobox", "DisclosureTriangle", "region"]
       .map((role) => `${role} ${count(a, role)}/${count(b, role)}`).join(", ")}`);
+  // Copper's uses fold (data-part "uses") is titled for where it stands: "Industrial uses", or, inside "What drives
+  // demand" when the reply's demand part is available (the real sources), "Energy technologies only, as the IEA scopes
+  // them" (ruling R18), the fold that carries Industrial uses' content whole.
+  const usesTitle = view.demand?.state === "available" ? "Energy technologies only, as the IEA scopes them" : "Industrial uses";
+  // Copper with its demand part withheld (synthetic: the served content folder holds no demand.json) says so in one line
+  // above Industrial uses, with the server's fixed problem; with the real sources the block shows and the line does not.
+  await load("/metals#by-metal:copper");
+  const withheldDemand = await evaluate(`[...document.querySelectorAll("#mt-metal-panel [data-demand-withheld]")].map((e) => e.innerText.trim())`);
+  check("copper says why What drives demand is not shown when its demand part is withheld, above Industrial uses",
+    realSources ? view.demand.state === "available" && withheldDemand.length === 0 &&
+      await evaluate(`!!document.querySelector("#mt-metal-panel section[data-demand]")`)
+      : view.demand.state === "withheld" &&
+        view.demand.problem === "The demand notes cannot be read, so the demand block is not shown" &&
+        same(withheldDemand, [`What drives demand is not shown: ${view.demand.problem}`]) &&
+        await evaluate(`(() => { const line = document.querySelector("#mt-metal-panel [data-demand-withheld]");
+          const uses = document.querySelector('#mt-metal-panel details[data-part="uses"]');
+          return !!line && !!uses && (line.compareDocumentPosition(uses) & 4) !== 0
+            && !document.querySelector("#mt-metal-panel section[data-demand]"); })()`),
+    JSON.stringify({ state: view.demand.state, problem: view.demand.problem, shown: withheldDemand }));
   check("the new controls are named for what they do: every About note names its indicator, every Why? its figure, the uses selects their part, the folds their title and the switch its buttons",
     asides.length >= 6 && asides.every((name) => name.startsWith("About ") && name.length > 9) && whys.length > 0 &&
     whys.every((name) => name.startsWith("Why? ")) && named(b, "Scenario for energy-technology uses") && named(b, "Year for energy-technology uses") &&
-    ["Supply chain", "Concentration & risk", "Industrial uses", "Geopolitical exposure", "Economic transmission"].every((title) =>
+    ["Supply chain", "Concentration & risk", usesTitle, "Geopolitical exposure", "Economic transmission"].every((title) =>
       d.some((control) => control.role === "DisclosureTriangle" && control.name.startsWith(title))) &&
     named(e, "Leaders") && named(e, "Concentration"), JSON.stringify([asides.slice(0, 3), whys.slice(0, 2), b.filter((x) => x.role === "combobox").map((x) => x.name)]));
 

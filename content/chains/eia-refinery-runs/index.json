@@ -1,0 +1,18 @@
+{
+ "index_version": "event-chain-index-0.2",
+ "id": "eia-refinery-runs",
+ "versions": [
+  {
+   "version": 1,
+   "file": "v1.json",
+   "sha256": "d699b3e6eaa8b8978671c867c415d30e010a4d818a2dc6a5703e7e74ddf7ec1f",
+   "published_on": "2026-11-16"
+  },
+  {
+   "version": 2,
+   "file": "v2.json",
+   "sha256": "e1bee2ac11692b30f0c4945e32ec678d0d602b12ee373efe12fd293cb7d066d9",
+   "published_on": "2026-11-16"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "n": 3,
+ "approval_id": "aluminum-sec-docs-01",
+ "url": "https://www.sec.gov/Archives/edgar/data/949157/000094915725000024/cenx-20241231.htm",
+ "kind": "html",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "b0317e35998dbee1dad77bd7c4e9ebad7f28e68f2eec04a8f89ad52d9f4bb080",
+ "bytes": 2719343,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/sec-cenx-10k-2024/cenx-20241231.htm",
+ "dispatched_at": "2026-11-16T23:38:26.240258+02:00",
+ "body_completed_at": "2026-11-16T23:38:28.108211+02:00",
+ "media_type": "text/html",
+ "named_headers": {
+  "content-type": "text/html",
+  "content-encoding": "gzip",
+  "last-modified": "Mon, 03 Mar 2025 22:24:04 GMT"
+ },
+ "contact_declared": true,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

@@ -1,4 +1,4 @@
-// My analyses: pure logic over the server's library of Tracker analyses and their human reviews.
+// My analyses: pure logic over the server's library of analyses and their human reviews.
 // Every label restates a recorded value. Nothing here infers a topic, a review status or missing metadata, and a record
 // that the server could not verify, or that this client cannot read, is listed as unreadable, never as "not reviewed".
 
@@ -7,6 +7,7 @@ import { OUTCOME_INFO } from "./drafts.ts";
 import { formatUtc } from "./format.ts";
 import { publishedLocal } from "./library.ts";
 import { STATUS_LABEL } from "./review.ts";
+import { DRAFT_BASE } from "./routes.ts";
 import type { DraftOutcome } from "./draftTypes";
 
 export const ANALYSES_VIEW_VERSION = "analysis-library-view-0.1";
@@ -311,9 +312,9 @@ export function facetCounts(entries: AnalysisEntry[], filters: AnalysesFilters,
   return counts;
 }
 
-/** The review screen for an entry: the Tracker's existing deep link, plus the way back to this exact view. */
+/** The review screen for an entry: the existing draft review deep link, plus the way back to this exact view. */
 export const reviewHref = (entry: AnalysisEntry, filters: AnalysesFilters) =>
-  `/?draft=${entry.draft_id}&from=${encodeURIComponent(analysesHref(filters))}`;
+  `${DRAFT_BASE}?draft=${entry.draft_id}&from=${encodeURIComponent(analysesHref(filters))}`;
 
 /** The private overview of the saved event behind an entry. */
 export const captureOverviewHref = (entry: AnalysisEntry) => `/events/capture/${encodeURIComponent(entry.capture_id)}`;

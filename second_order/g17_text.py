@@ -43,13 +43,6 @@ def rate_text(text: str | None) -> str:
     return f"{'+' if value > 0 else '−' if value < 0 else ''}{format(abs(value), 'f')}%"
 
 
-def pp_text(text: str | None) -> str:
-    if text is None:
-        return "—"
-    value = Decimal(text)
-    return f"{'+' if value > 0 else '−' if value < 0 else ''}{format(abs(value), 'f')} pp"
-
-
 def _label(path: str) -> str:
     return path.split(" / ")[-1]
 

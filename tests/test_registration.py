@@ -19,7 +19,7 @@ import unittest
 from fastapi.testclient import TestClient
 
 from account_fakes import ADMIN_WRITE, BASE, PASSWORDS, POLICY, SESSION_WRITE, USER_WRITE, World, bind_to
-from second_order import accounts as acc, credit_terms, entitlements, registration
+from second_order import accounts as acc, credit_terms, entitlements
 from second_order.api import create_app
 from test_accounts import leaks
 from test_user_research import FIXTURES, ROOT, key_problems

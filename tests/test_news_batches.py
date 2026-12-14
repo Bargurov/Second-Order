@@ -11,9 +11,9 @@ import unittest
 from pathlib import Path
 
 from account_fakes import ADMIN_WRITE, World, every_file
-from news_desk_fakes import (RESPONSE, RESPONSE_OWN, REVISION, START, TARIFF, UNRELATED, BriefModel, Feeds,
+from news_desk_fakes import (RESPONSE, RESPONSE_OWN, REVISION, START, UNRELATED, BriefModel, Feeds,
                              approve_batch, assess, both_stages, desk_in, text_desk, trade_feeds)
-from second_order import (brief_drafting, news_batches, news_cli, news_feeds, news_reports, news_stories, news_views,
+from second_order import (news_batches, news_cli, news_feeds, news_reports, news_stories, news_views,
                           story_briefs)
 from second_order import newsroom_store as ns
 from second_order.accounts import AccountsRefused

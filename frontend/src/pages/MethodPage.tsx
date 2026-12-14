@@ -291,7 +291,10 @@ export function MethodPage({ index }: { index: Loaded<DossierIndex> }) {
               or near 3:30 PM with no documented bound, so no intraday time is claimed: the publication-day reaction
               cannot be separated from the rest of that day, and a prospective leg starts at the first date after the
               freeze date. These legs cannot enter research summaries, which require verified observation timestamps,
-              and two maturities of one yield curve are not independent evidence. A day's yields reach FRED or the
+              with one exception: under rule daily-h15-research-0.1, a prospective research hypothesis whose every leg
+              is one of the Board's two H.15 yields is measured by date, labelled on the first package received that
+              covers its target (a later revision is shown beside the label, never replacing it) and summarised apart
+              from every other result. Two maturities of one yield curve are not independent evidence. A day's yields reach FRED or the
               release package a day or so later, so every new freeze applies freshness policy B: the baseline must
               classify, for every leg, the last expected session before the publication date. A session the source
               states without a value counts as covered and stays missing, and reference history is never completed from
@@ -318,7 +321,7 @@ export function MethodPage({ index }: { index: Loaded<DossierIndex> }) {
             <p>
               The drafting command only previews a request or validates a saved response. The only live path is a
               two-case pilot on synthetic cases, which needs an explicit key and confirmation and sends each case at
-              most once. New Tracker requests use the H.15 drafting contract (draft-prompt-6, which offers the Board's
+              most once. New requests from Analyze an event use the H.15 drafting contract (draft-prompt-6, which offers the Board's
               H.15 IDs); a request saved under the earlier contract keeps its FRED IDs and is never rebuilt. The
               Hypotheses page freezes a manual hypothesis, whose engine record states how it was authored, or a real
               provider draft under the H.15 contract whose current review is marked Human-reviewed, with only the

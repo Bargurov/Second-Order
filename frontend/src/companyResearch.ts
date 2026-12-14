@@ -1,13 +1,24 @@
-// The FCX company page's reader (GET /api/companies/fcx, second_order/company_research_view.py). Fail-closed: a reply
-// is shown only after every published figure reads as its printed form, every computed figure recomputes exactly from
-// its inputs (BigInt fractions, ROUND_HALF_EVEN at its stated places, as the server's Decimal rounding), every mix of
-// bases, periods or units is stated, nothing withheld carries a value, and every text names only known records and
-// shows no typed number. A refusal names its place, never a value.
+// The company pages' reader: FCX's company-research-0.2 (GET /api/companies/fcx, second_order/company_research_view.py)
+// and Valero's company-research-0.4 (GET /api/companies/valero, second_order/company_valero_view.py). Fail-closed: a
+// reply is shown only after every published figure reads as its printed form, every computed figure recomputes exactly
+// from its inputs (BigInt fractions, ROUND_HALF_EVEN at its stated places, as the server's Decimal rounding), every mix
+// of bases, periods or units is stated, nothing withheld carries a value, and every text names only known records and
+// shows no typed number. A 0.4 reply passes every one of these checks, then its own (companySections.ts: units,
+// classification, references, its page; companyChecks.ts: the cross-checks), a computed figure there is sent at exactly
+// its stated places, and a formula there may name "days": the record's own period, end - start + 1. A refusal names its
+// place, never a value.
 import type { Loaded } from "./api";
-import { add, div, equal, halfEven, int, mul, neg, ofPlain, sub, type Rat } from "./copperNumbers.ts";
+import { equal, halfEven, int, ofPlain, type Rat } from "./copperNumbers.ts";
+import { checksRefusal } from "./companyChecks.ts";
+import { MINUS, evaluate, formulaNames, magnitude, periodDays, printedRat, typedNumber } from "./companyNumbers.ts";
 import { scenarioPageRefusal } from "./companyScenarios.ts";
+import {
+  COMPANY_VIEW_03, classificationRefusal, page03Refusal, referenceMixRefusal, type Direction,
+} from "./companySections.ts";
 
+export { evaluate, magnitude, printedRat, typedNumber };
 export const COMPANY_VIEW_VERSION = "company-research-0.2";
+export const COMPANY_VIEW_VERSIONS = [COMPANY_VIEW_VERSION, COMPANY_VIEW_03] as const;
 export const SOURCE_STATES = ["verified", "missing", "changed"] as const;
 const UNREACHABLE = "The local server could not be reached.";
 
@@ -19,12 +30,14 @@ export interface Source {
 }
 export interface Period { kind: string; label: string; start?: string; end: string }
 interface Base { id: string; state: "available" | "withheld"; problem: string | null }
-export interface Published extends Base {
+/** A 0.3 figure's classification, sent shown or withheld: each flag true or left out, the company's own word or none. */
+interface Classified { non_gaap?: true; reference?: true; direction?: Direction }
+export interface Published extends Base, Classified {
   kind: "published"; metric: string; unit: string; period: Period; basis: string; source: string; page: number;
   printed_page?: string; location?: string; row?: string; column?: string; note?: string;
   value: string | null; display: string | null; quote: string | null;
 }
-export interface Computed extends Base {
+export interface Computed extends Base, Classified {
   kind: "computed"; metric: string; unit: string; period: Period; basis: string; formula: string;
   inputs: Record<string, string>; decimals: number; note?: string; basis_mix?: string; period_mix?: string;
   unit_mix?: string; assumptions?: string[]; value: string | null;
@@ -81,6 +94,7 @@ export interface CompanyPage {
 }
 export interface RefusedRequest { approval_id: string; n: number; url: string; outcome: string; http_status: number | null }
 export interface CompanyView {
+  displayApprovedOn: string | null;
   view_version: string; provider_called: false; sources: Source[]; verified: number; requests: RefusedRequest[];
   records: Record<string, AnyRecord>; passages: Record<string, Passage>; page: CompanyPage;
 }
@@ -88,84 +102,6 @@ export interface CompanyView {
 const isRec = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 const isText = (value: unknown): value is string => typeof value === "string" && value !== "";
-const PRINTED = /^(?:\d{1,3}(?:,\d{3})*|\d+)(?:\.\d+)?$/;
-/** Digits a page text may hold: years and the names of SEC forms (the server's rule). */
-const ALLOWED_DIGITS = /\b(?:19|20)\d{2}\b|\b(?:10-K|10-Q|8-K)\b/g;
-export const typedNumber = (text: string) => /\d/.test(text.replace(ALLOWED_DIGITS, ""));
-
-/** A figure as the records print it: "7,546", "(1,061)", "20%", "0.43%" or "—" (zero), as a fraction; else null. */
-export function printedRat(display: string): Rat | null {
-  if (display === "—") return int(0);
-  const negative = display.startsWith("(") && display.endsWith(")");
-  const inner = negative ? display.slice(1, -1) : display;
-  const body = inner.endsWith("%") ? inner.slice(0, -1) : inner;
-  if (!PRINTED.test(body)) return null;
-  const value = ofPlain(body.replace(/,/g, ""));
-  return value === null ? null : negative ? neg(value) : value;
-}
-
-// ---------------------------------------------------------------- exact formulas
-
-type Token = { kind: "num" | "name" | "op"; text: string };
-function tokens(formula: string): Token[] | null {
-  const out: Token[] = [];
-  const pattern = /\s*(?:(\d+(?:\.\d+)?)|([a-z_][a-z0-9_]*)|([-+*/()]))/y;
-  let at = 0;
-  while (at < formula.length) {
-    if (/^\s+$/.test(formula.slice(at))) break;
-    pattern.lastIndex = at;
-    const match = pattern.exec(formula);
-    if (!match) return null;
-    out.push(match[1] ? { kind: "num", text: match[1] } : match[2] ? { kind: "name", text: match[2] }
-      : { kind: "op", text: match[3] });
-    at = pattern.lastIndex;
-  }
-  return out;
-}
-
-/** + - * / and parentheses over named inputs and numbers, as exact fractions; null for anything else. */
-export function evaluate(formula: string, values: Record<string, Rat>): Rat | null {
-  const list = tokens(formula);
-  if (list === null) return null;
-  let at = 0;
-  const peek = () => list[at]?.text;
-  const fail = Symbol("fail");
-  const primary = (): Rat => {
-    const token = list[at++];
-    if (!token) throw fail;
-    if (token.kind === "num") return ofPlain(token.text) ?? (() => { throw fail; })();
-    if (token.kind === "name") { if (!(token.text in values)) throw fail; return values[token.text]; }
-    if (token.text === "-") return neg(primary());
-    if (token.text === "(") { const inner = sum(); if (list[at++]?.text !== ")") throw fail; return inner; }
-    throw fail;
-  };
-  const product = (): Rat => {
-    let left = primary();
-    while (peek() === "*" || peek() === "/") {
-      const op = list[at++].text;
-      const right = primary();
-      if (op === "/" && right.n === 0n) throw fail;
-      left = op === "*" ? mul(left, right) : div(left, right);
-    }
-    return left;
-  };
-  const sum = (): Rat => {
-    let left = product();
-    while (peek() === "+" || peek() === "-") {
-      const op = list[at++].text;
-      const right = product();
-      left = op === "+" ? add(left, right) : sub(left, right);
-    }
-    return left;
-  };
-  try {
-    const result = sum();
-    return at === list.length ? result : null;
-  } catch (error) {
-    if (error === fail) return null;
-    throw error;
-  }
-}
 
 // ---------------------------------------------------------------- the reader
 
@@ -178,6 +114,8 @@ const WITHHELD_FIELDS: Record<string, Set<string>> = {
   computed: new Set(["id", "kind", "metric", "unit", "period", "basis", "formula", "inputs", "decimals", "assumptions",
     "rests_on", "state", "problem", "value"]),
 };
+/** A 0.3 withheld figure keeps its classification too (company_core.IDENTIFYING with the classes). */
+const CLASSIFICATION = new Set(["non_gaap", "reference", "direction"]);
 /** What names a figure is shown even when it is withheld (and the page builds each figure's accessible label from it),
  * so it carries no percentage: a share or rate from a document is a figure of its own record. */
 const PERCENT = /\d\s*%/;
@@ -186,9 +124,15 @@ const BLOCK_KINDS: BlockKind[] = ["observation", "computed", "estimate", "compan
 /** Why a reply cannot be shown, naming the place; null when every check passes. */
 export function companyRefusal(body: unknown): string | null {
   if (!isRec(body)) return "the reply is not an object";
-  if (body.view_version !== COMPANY_VIEW_VERSION) return "view_version is not the version this page reads";
+  if (!(COMPANY_VIEW_VERSIONS as readonly unknown[]).includes(body.view_version)) {
+    return "view_version is not the version this page reads";
+  }
+  const v03 = body.view_version === COMPANY_VIEW_03;
   if (body.provider_called !== false) return "provider_called is not false";
-  if (!Array.isArray(body.sources) || body.sources.length !== 4) return "sources: expected the four documents";
+  if (v03 && !isText(body.company)) return "company: not a company id";
+  if (!Array.isArray(body.sources) || body.sources.length !== (v03 ? 5 : 4)) {
+    return `sources: expected the ${v03 ? "five" : "four"} documents`;
+  }
   const sources = new Map<string, Source>();
   for (const [at, source] of body.sources.entries()) {
     if (!isRec(source) || !isText(source.id) || !isText(source.title) || !isText(source.detail)
@@ -202,7 +146,7 @@ export function companyRefusal(body: unknown): string | null {
   const records = body.records as Record<string, unknown>;
   const passages = body.passages as Record<string, unknown>;
   for (const [id, value] of Object.entries(records)) {
-    const problem = recordRefusal(id, value, records, sources);
+    const problem = recordRefusal(id, value, records, sources, v03);
     if (problem) return `records.${id}: ${problem}`;
   }
   for (const [id, value] of Object.entries(passages)) {
@@ -211,11 +155,13 @@ export function companyRefusal(body: unknown): string | null {
     if (value.state === "available" && (!open || !isText(value.quote))) return `passages.${id}: shown without its source`;
     if (value.state !== "available" && value.quote !== null) return `passages.${id}: withheld but carries its quote`;
   }
-  return pageRefusal(body.page, records, passages) ?? scenarioPageRefusal(body.page as Record<string, unknown>);
+  const page = pageRefusal(body.page, records, passages);
+  if (page || !v03) return page ?? scenarioPageRefusal(body.page as Record<string, unknown>);
+  return referenceMixRefusal(records) ?? checksRefusal(body.checks, records) ?? page03Refusal(body.page, records);
 }
 
-function recordRefusal(id: string, value: unknown, records: Record<string, unknown>, sources: Map<string, Source>):
-  string | null {
+function recordRefusal(id: string, value: unknown, records: Record<string, unknown>, sources: Map<string, Source>,
+  v03: boolean): string | null {
   if (!isRec(value) || value.id !== id) return "not a record";
   if (value.state !== "available" && value.state !== "withheld") return "no state";
   if (value.kind === "assumption") {
@@ -233,9 +179,12 @@ function recordRefusal(id: string, value: unknown, records: Record<string, unkno
   for (const [field, text] of named) {
     if (typeof text === "string" && PERCENT.test(text)) return `its ${field} carries a percentage`;  // never the text
   }
+  const classified = v03 ? classificationRefusal(value) : null;
+  if (classified) return classified;
   if (value.state === "withheld") {
     const allowed = WITHHELD_FIELDS[String(value.kind)];
-    const extra = allowed ? Object.keys(value).filter((key) => !allowed.has(key)) : ["kind"];
+    const extra = allowed ? Object.keys(value).filter((key) => !allowed.has(key) && !(v03 && CLASSIFICATION.has(key)))
+      : ["kind"];
     if (extra.length > 0) return `withheld but carries ${extra.join(", ")}`;  // names the fields, never their text
     if (value.value !== null || (value.kind === "published" && (value.display !== null || value.quote !== null))) {
       return "withheld but carries a value";
@@ -256,6 +205,9 @@ function recordRefusal(id: string, value: unknown, records: Record<string, unkno
   if (!isText(value.formula) || !isRec(value.inputs) || typeof value.decimals !== "number" || value.decimals < 0) {
     return "no formula, inputs or places";
   }
+  // A 0.3 computed figure is sent at its stated places ("-381", "45.60"); FCX's 0.2 figures keep their stated digits.
+  const places = typeof value.value === "string" ? (value.value.split(".")[1] ?? "").length : -1;
+  if (v03 && places !== value.decimals) return "its value is not at its stated places";
   const inputs: Record<string, Rat> = {};
   const used: Record<string, unknown>[] = [];
   for (const [name, ref] of Object.entries(value.inputs)) {
@@ -266,6 +218,11 @@ function recordRefusal(id: string, value: unknown, records: Record<string, unkno
     if (exact === null) return `input ${name} has no exact value`;
     inputs[name] = exact;
     used.push(input);
+  }
+  if (v03 && formulaNames(String(value.formula))?.has("days") && !("days" in value.inputs)) {
+    const days = periodDays(period);
+    if (days === null) return "it names days but its period has no start and end dates";
+    inputs.days = int(days);
   }
   const result = evaluate(String(value.formula), inputs);
   const stated = ofPlain(value.value);
@@ -337,10 +294,25 @@ function pageRefusal(page: unknown, records: Record<string, unknown>, passages: 
   return walk(page, "page");
 }
 
-export async function fetchCompany(signal: AbortSignal): Promise<Loaded<CompanyView>> {
+/** The version each company's address reads: FCX's company-research-0.2 only, as before; Valero's 0.4 only. */
+const PINNED_VERSIONS = new Map<string, string>([["fcx", COMPANY_VIEW_VERSION], ["valero", COMPANY_VIEW_03]]);
+
+/** Why a reply cannot be read at a company's address before the reader runs: another version than the address's, or
+ * a 0.4 reply naming another company; null when it may be read. */
+function pinRefusal(id: string, body: unknown): string | null {
+  const pinned = PINNED_VERSIONS.get(id);
+  if (pinned === undefined || !isRec(body)) return null;
+  if (body.view_version !== pinned) return "view_version is not the version this page reads";
+  if (pinned === COMPANY_VIEW_03 && body.company !== id) return "company is not the company this page reads";
+  return null;
+}
+
+/** One company's reply: GET /api/companies/<id>. FCX's address reads company-research-0.2 only, as before; Valero's
+ * reads company-research-0.4 naming Valero only (rendering it is the Valero page's, not this reader's). */
+export async function fetchCompany(id: string, signal: AbortSignal): Promise<Loaded<CompanyView>> {
   let response: Response;
   try {
-    response = await fetch("/api/companies/fcx", { signal, headers: { Accept: "application/json" } });
+    response = await fetch(`/api/companies/${encodeURIComponent(id)}`, { signal, headers: { Accept: "application/json" } });
   } catch (error) {
     if (signal.aborted) throw error;
     return { state: "error", message: UNREACHABLE };
@@ -350,28 +322,17 @@ export async function fetchCompany(signal: AbortSignal): Promise<Loaded<CompanyV
     const message = isRec(body) && typeof body.detail === "string" ? body.detail : `Unexpected response (${response.status}).`;
     return { state: response.status === 503 ? "not-prepared" : "error", message };
   }
-  const refusal = companyRefusal(body);
+  const refusal = pinRefusal(id, body) ?? companyRefusal(body);
   if (refusal) return { state: "error", message: `The reply was refused: ${refusal}.` };
-  return { state: "ready", data: body as CompanyView };
+  // The server binds display approval to the page and facts it actually read. The original packet's
+  // review fields describe its history and cannot grant approval, even if the packet is edited.
+  const day = response.headers.get("X-Company-Display-Approved-On");
+  const displayApprovedOn = day && /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day)) &&
+    new Date(day).toISOString().slice(0, 10) === day ? day : null;
+  return { state: "ready", data: { ...body as CompanyView, displayApprovedOn } };
 }
 
 // ---------------------------------------------------------------- how figures read
-
-const MINUS = "−";
-const grouped = (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
-/** The figure's magnitude as shown and its sign: a published figure as printed, a computed one at its own digits. */
-export function magnitude(record: FigureRecord): { text: string; negative: boolean } {
-  if (record.kind === "published") {
-    const display = record.display ?? "";
-    const negative = display.startsWith("(") && display.endsWith(")");  // the records print a negative in parentheses
-    return { text: (negative ? display.slice(1, -1) : display).replace(/%$/, ""), negative };
-  }
-  const value = record.value ?? "";
-  const negative = value.startsWith("-");
-  const [whole, fraction] = value.replace(/^-/, "").split(".");
-  return { text: grouped(whole) + (fraction ? `.${fraction}` : ""), negative };
-}
 
 const DOLLAR_UNITS: Record<string, string> = {
   "USD millions": " million", "USD billions": " billion", "USD per pound": "", "USD per pound of copper": "",

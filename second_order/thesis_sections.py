@@ -416,9 +416,11 @@ def _all_used(elements: _Elements) -> None:
     check(not idle, "sources", f"lists sources that no figure or passage comes from: {idle}")
 
 
-def check_sections(raw: dict, figures: dict, passages: dict, sources: dict) -> None:
+def check_sections(raw: dict, figures: dict, passages: dict, sources: dict, extra=None) -> None:
     """Check a version's sections against its figures, passages and sources (each by id), all of which, with the top
-    level and the view, thesis_schema has already checked. Raises ThesisRefused (500)."""
+    level and the view, thesis_schema has already checked. ``extra`` (thesis-0.2: thesis_chain.check_parts) checks a
+    later schema's own parts against the same record, ids and claims before every item is required to be used.
+    Raises ThesisRefused (500)."""
     elements = _Elements(figures, passages, sources)
     elements.used.update(raw["view"]["cites"])  # The view, checked by thesis_schema, uses what it cites.
     taken = set()
@@ -431,4 +433,6 @@ def check_sections(raw: dict, figures: dict, passages: dict, sources: dict) -> N
     _log(raw, reasons + risks)
     _price_record(raw["price_record"], elements)
     _plain(raw["plain"])
+    if extra is not None:
+        extra(raw, elements, taken, reasons + risks + [item["id"] for item in raw["conditions"]])
     _all_used(elements)

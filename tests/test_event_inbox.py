@@ -8,7 +8,6 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
-import socket
 import tempfile
 import threading
 import unittest
@@ -411,6 +410,17 @@ class RefreshTests(Folder):
         states = {source["key"]: source for source in result["sources"]}
         self.assertEqual((states["bls-empsit"]["state"], states["bls-cpi"]["state"]), ("not_requested", "not_requested"))
         self.assertIn(event_inbox.CONTACT_ENV, states["bls-cpi"]["last_attempt"]["detail"])
+        self.assertNotIn("restart the server", states["bls-cpi"]["last_attempt"]["detail"])
+
+    def test_a_fetcher_built_from_a_reader_with_no_contact_does_not_request_bls(self):
+        network = Network(standard())
+        fetcher = FeedFetcher.from_environment(lambda: (None, None))
+        fetcher.transport = httpx.MockTransport(network)
+        result = refresh(self.inbox, fetcher, clock())
+        self.assertEqual(network.urls(), [FED, EIA, WTO])
+        states = {source["key"]: source for source in result["sources"]}
+        self.assertEqual(states["bls-cpi"]["state"], "not_requested")
+        self.assertNotIn("restart the server", states["bls-cpi"]["last_attempt"]["detail"])
 
     def test_an_unreadable_record_is_reported_and_left_alone(self):
         refresh(self.inbox, Network(standard()).fetcher(), clock())

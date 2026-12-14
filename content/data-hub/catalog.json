@@ -1,0 +1,913 @@
+{
+  "version": "data-hub-catalog-0.1",
+  "families": [
+    {
+      "id": "eia-prices",
+      "title": "EIA spot prices",
+      "prefix": "eia",
+      "reader": "eia-prices",
+      "terms_ref": "content/fuels/sources.json",
+      "use_classes": [
+        {
+          "class": "context",
+          "basis": "spec 4300; AGENTS.md rule 6"
+        }
+      ],
+      "freshness": {
+        "desk_family": "fuel-prices"
+      },
+      "refresh": [
+        {
+          "command": "python -m second_order fuels refresh",
+          "requests": "The 5 price series (1 page each), then the 15 weekly series. A price abort sends no weekly request.",
+          "writes": "data/fuels/snapshots/<sha>.json (0.2) and data/fuels/weekly/<sha>.json (0.1, speaks for all fifteen)",
+          "then_changes": "The Fuels page, manual events' \"newer data is held\", the Desk's fuel-prices family. A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+          "key": "EIA key (EIA_API_KEY, else the stored key)",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order fuels status",
+          "requests": "Nothing.",
+          "writes": "Nothing.",
+          "then_changes": "Nothing.",
+          "key": "No key",
+          "cost": "free"
+        }
+      ],
+      "series": [
+        {
+          "hub_id": "eia:RBRTE",
+          "source_id": "RBRTE",
+          "label": "Brent spot",
+          "unit": "usd_per_bbl",
+          "frequency": "daily",
+          "about": {
+            "file": "content/fuels/sources.json",
+            "key": "RBRTE"
+          },
+          "calendars": [
+            "uk-lse"
+          ],
+          "used_by": [
+            "/fuels",
+            "/events/event/",
+            "content/events/refinery-runs-and-distillate",
+            "/israel",
+            "second_order/israel_view.py"
+          ],
+          "plumbing": [
+            "content/fuels/sources.json",
+            "second_order/fuels_sources.py",
+            "second_order/israel_sources.py",
+            "content/israel"
+          ]
+        },
+        {
+          "hub_id": "eia:RWTC",
+          "source_id": "RWTC",
+          "label": "WTI spot (Cushing)",
+          "unit": "usd_per_bbl",
+          "frequency": "daily",
+          "about": {
+            "file": "content/fuels/sources.json",
+            "key": "RWTC"
+          },
+          "calendars": [
+            "sifma-us",
+            "cme-energy"
+          ],
+          "used_by": [
+            "/fuels",
+            "second_order/fuels_view.py"
+          ],
+          "plumbing": [
+            "content/fuels/sources.json",
+            "second_order/fuels_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:EER_EPMRU_PF4_Y35NY_DPG",
+          "source_id": "EER_EPMRU_PF4_Y35NY_DPG",
+          "label": "NY Harbor conventional regular gasoline spot",
+          "unit": "usd_per_gal",
+          "frequency": "daily",
+          "about": {
+            "file": "content/fuels/sources.json",
+            "key": "EER_EPMRU_PF4_Y35NY_DPG"
+          },
+          "calendars": [
+            "sifma-us",
+            "cme-energy"
+          ],
+          "used_by": [
+            "/fuels",
+            "/events/event/",
+            "content/events/refinery-runs-and-distillate"
+          ],
+          "plumbing": [
+            "content/fuels/sources.json",
+            "second_order/fuels_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:EER_EPD2DXL0_PF4_Y35NY_DPG",
+          "source_id": "EER_EPD2DXL0_PF4_Y35NY_DPG",
+          "label": "NY Harbor ULSD spot",
+          "unit": "usd_per_gal",
+          "frequency": "daily",
+          "about": {
+            "file": "content/fuels/sources.json",
+            "key": "EER_EPD2DXL0_PF4_Y35NY_DPG"
+          },
+          "calendars": [
+            "sifma-us",
+            "cme-energy"
+          ],
+          "used_by": [
+            "/fuels",
+            "/events/event/",
+            "content/events/refinery-runs-and-distillate"
+          ],
+          "plumbing": [
+            "content/fuels/sources.json",
+            "second_order/fuels_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:RNGWHHD",
+          "source_id": "RNGWHHD",
+          "label": "Henry Hub natural gas spot",
+          "unit": "usd_per_mmbtu",
+          "frequency": "daily",
+          "about": {
+            "file": "content/fuels/sources.json",
+            "key": "RNGWHHD"
+          },
+          "calendars": [
+            "sifma-us",
+            "cme-energy"
+          ],
+          "used_by": [
+            "/fuels",
+            "second_order/fuels_view.py"
+          ],
+          "plumbing": [
+            "content/fuels/sources.json",
+            "second_order/fuels_sources.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eia-weekly",
+      "title": "EIA weekly supply",
+      "prefix": "eia",
+      "reader": "eia-weekly",
+      "terms_ref": "content/fuels/weekly-sources.json",
+      "use_classes": [
+        {
+          "class": "context",
+          "basis": "spec 4300; AGENTS.md rule 6"
+        }
+      ],
+      "freshness": {
+        "check_after_days": 7,
+        "data_within_days": 13,
+        "expected": null
+      },
+      "refresh": [
+        {
+          "command": "python -m second_order fuels refresh",
+          "requests": "The 5 price series (1 page each), then the 15 weekly series. A price abort sends no weekly request.",
+          "writes": "data/fuels/snapshots/<sha>.json (0.2) and data/fuels/weekly/<sha>.json (0.1, speaks for all fifteen)",
+          "then_changes": "The Fuels page, manual events' \"newer data is held\", the Desk's fuel-prices family. A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+          "key": "EIA key (EIA_API_KEY, else the stored key)",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order fuels refresh --weekly-only",
+          "requests": "The 15 weekly series.",
+          "writes": "data/fuels/weekly/<sha>.json (0.1)",
+          "then_changes": "The Fuels page, manual events' \"newer data is held\", the Desk's fuel-prices family. A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+          "key": "EIA key (EIA_API_KEY, else the stored key)",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order fuels refresh --weekly-only --series <id>",
+          "requests": "1 weekly series.",
+          "writes": "a one-series file (0.2) that speaks for that series only",
+          "then_changes": "The selected series in the Data Hub and any Fuels page or round that uses it. The four distillate flows feed the balance only. A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+          "key": "EIA key (EIA_API_KEY, else the stored key)",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order fuels refresh --weekly-only --series <id> --history-file --expect WEEK=VALUE",
+          "requests": "1 GET of https://www.eia.gov/dnav/pet/hist_xls/<id>w.xls. --expect is optional. Refuses WPULEUS3.",
+          "writes": "data/fuels/weekly-files/<sha>.xls and a 0.3 file",
+          "then_changes": "As for the one-series refresh. A round using the file shows \"From EIA's history file ...\". A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+          "key": "No key",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order fuels status",
+          "requests": "Nothing.",
+          "writes": "Nothing.",
+          "then_changes": "Nothing.",
+          "key": "No key",
+          "cost": "free"
+        }
+      ],
+      "series": [
+        {
+          "hub_id": "eia:WPULEUS3",
+          "source_id": "WPULEUS3",
+          "label": "Refinery utilization",
+          "unit": "percent",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WPULEUS3"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels",
+            "content/events/refinery-runs-and-distillate",
+            "/events/event/",
+            "/fuels/balance",
+            "content/balance/us-distillate-weekly/definition.json"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WGIRIUS2",
+          "source_id": "WGIRIUS2",
+          "label": "Gross inputs into refineries",
+          "unit": "kb_per_day",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WGIRIUS2"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels",
+            "content/events/refinery-runs-and-distillate",
+            "/events/event/"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WCRRIUS2",
+          "source_id": "WCRRIUS2",
+          "label": "Refiner net input of crude oil",
+          "unit": "kb_per_day",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WCRRIUS2"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WOCLEUS2",
+          "source_id": "WOCLEUS2",
+          "label": "Operable crude oil distillation capacity",
+          "unit": "kb_per_calendar_day",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WOCLEUS2"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels",
+            "/fuels/balance",
+            "content/balance/us-distillate-weekly/definition.json"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WGTSTUS1",
+          "source_id": "WGTSTUS1",
+          "label": "Total motor gasoline stocks",
+          "unit": "kb",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WGTSTUS1"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels",
+            "content/events/refinery-runs-and-distillate",
+            "/events/event/"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WGFSTUS1",
+          "source_id": "WGFSTUS1",
+          "label": "Finished motor gasoline stocks",
+          "unit": "kb",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WGFSTUS1"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WBCSTUS1",
+          "source_id": "WBCSTUS1",
+          "label": "Gasoline blending components stocks",
+          "unit": "kb",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WBCSTUS1"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WDISTUS1",
+          "source_id": "WDISTUS1",
+          "label": "Distillate fuel oil stocks (diesel fuels and fuel oils)",
+          "unit": "kb",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WDISTUS1"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels",
+            "/events/watch/",
+            "/events/record",
+            "content/events/refinery-runs-and-distillate",
+            "content/fuels/standing-round.json",
+            "content/fuels/expectation-trial.json",
+            "second_order/fuels_round_view.py",
+            "/events/event/",
+            "/fuels/balance",
+            "/events/mechanisms/distillate",
+            "content/balance/us-distillate-weekly/definition.json",
+            "content/analogues/method-wdistus1-0.1.json",
+            "/fuels/analogues"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py",
+            "second_order/fuels_standing.py",
+            "second_order/fuels_trial.py",
+            "second_order/analogues_method.py",
+            "second_order/__main__.py",
+            "second_order/analogue_core_method.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WD0ST_NUS_1",
+          "source_id": "WD0ST_NUS_1",
+          "label": "Distillate fuel oil, 15 ppm sulfur and under",
+          "unit": "kb",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WD0ST_NUS_1"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WD1ST_NUS_1",
+          "source_id": "WD1ST_NUS_1",
+          "label": "Distillate fuel oil, over 15 to 500 ppm sulfur",
+          "unit": "kb",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WD1ST_NUS_1"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WDGSTUS1",
+          "source_id": "WDGSTUS1",
+          "label": "Distillate fuel oil, over 500 ppm sulfur",
+          "unit": "kb",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WDGSTUS1"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WDIRPUS2",
+          "source_id": "WDIRPUS2",
+          "label": "Distillate fuel oil net production (refiners and blenders)",
+          "unit": "kb_per_day",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WDIRPUS2"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels/balance",
+            "/events/mechanisms/distillate",
+            "content/balance/us-distillate-weekly/definition.json"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WDIIMUS2",
+          "source_id": "WDIIMUS2",
+          "label": "Distillate fuel oil imports",
+          "unit": "kb_per_day",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WDIIMUS2"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels/balance",
+            "/events/mechanisms/distillate",
+            "content/balance/us-distillate-weekly/definition.json"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WDIEXUS2",
+          "source_id": "WDIEXUS2",
+          "label": "Distillate fuel oil exports",
+          "unit": "kb_per_day",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WDIEXUS2"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels/balance",
+            "/events/mechanisms/distillate",
+            "content/balance/us-distillate-weekly/definition.json"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        },
+        {
+          "hub_id": "eia:WDIUPUS2",
+          "source_id": "WDIUPUS2",
+          "label": "Distillate fuel oil product supplied",
+          "unit": "kb_per_day",
+          "frequency": "weekly",
+          "about": {
+            "file": "content/fuels/weekly-sources.json",
+            "key": "WDIUPUS2"
+          },
+          "calendars": [],
+          "used_by": [
+            "/fuels/balance",
+            "/events/mechanisms/distillate",
+            "content/balance/us-distillate-weekly/definition.json"
+          ],
+          "plumbing": [
+            "content/fuels/weekly-sources.json",
+            "second_order/fuels_weekly_sources.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h15",
+      "title": "Federal Reserve Board H.15 release packages",
+      "prefix": "h15",
+      "reader": "h15-package",
+      "terms_ref": "spec 1700",
+      "use_classes": [
+        {
+          "class": "context",
+          "basis": "spec 1700"
+        },
+        {
+          "class": "showcase",
+          "basis": "a board-h15 store snapshot, AGENTS.md rule 2"
+        }
+      ],
+      "freshness": {
+        "desk_family": "treasury-yields"
+      },
+      "refresh": [
+        {
+          "command": "python -m second_order serve --enable-market-retrieval",
+          "requests": "Then approve one plan on /market-context (POST /api/market-context/retrievals): 1 GET of the Board's FRB_h15_xml.zip per previewed, approved plan.",
+          "writes": "data/market-context/packages/<id>/ (zip, acquisition)",
+          "then_changes": "The market context pages and readiness.",
+          "key": "Keyless",
+          "cost": "free; off by default"
+        },
+        {
+          "command": "python -m second_order market-packages validate",
+          "requests": "Nothing (local).",
+          "writes": "One validation record per package and parser version.",
+          "then_changes": "Packages become importable.",
+          "key": "No key",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order market import-package --db data/real/second-order.db --package <id> --start <date>",
+          "requests": "Nothing (local).",
+          "writes": "One board-h15 store snapshot (reused when repeated).",
+          "then_changes": "The Desk's \"Treasury yields\" family and the showcase baselines.",
+          "key": "No key",
+          "cost": "free"
+        }
+      ],
+      "series": [
+        {
+          "hub_id": "h15:RIFLGFCY02_N.B",
+          "source_id": "RIFLGFCY02_N.B",
+          "observable_id": "yield:ust2y_cmt_h15",
+          "label": "2-year Treasury yield",
+          "unit": "percent",
+          "frequency": "daily",
+          "about": {
+            "file": "content/market-context/manifest.json",
+            "key": "RIFLGFCY02_N.B"
+          },
+          "calendars": [
+            "sifma-us"
+          ],
+          "used_by": [
+            "/market-context",
+            "second_order/research_readiness.py",
+            "content/market-context/cpi-2025-04-10.json",
+            "content/market-context/cpi-2025-05-13.json",
+            "content/market-context/cpi-2025-06-11.json",
+            "content/market-context/cpi-2025-07-15.json",
+            "content/market-context/empsit-2025-04-04.json",
+            "content/market-context/empsit-2025-05-02.json",
+            "content/market-context/empsit-2025-06-06.json",
+            "content/market-context/empsit-2025-07-03.json",
+            "content/market-context/fomc-2025-01-29.json",
+            "content/market-context/fomc-2025-03-19.json",
+            "content/market-context/fomc-2025-05-07.json",
+            "content/market-context/fomc-2025-06-18.json",
+            "second_order/h15_research.py",
+            "research/daily-h15/"
+          ],
+          "plumbing": [
+            "content/market-context/manifest.json",
+            "content/market-context/manifest-2.json",
+            "content/market-context/sources",
+            "second_order/insight_evidence.py",
+            "second_order/insight_rules.py",
+            "second_order/market_context.py",
+            "second_order/package_snapshots.py",
+            "second_order/registry.py",
+            "second_order/snapshots.py"
+          ]
+        },
+        {
+          "hub_id": "h15:RIFLGFCY10_N.B",
+          "source_id": "RIFLGFCY10_N.B",
+          "observable_id": "yield:ust10y_cmt_h15",
+          "label": "10-year Treasury yield",
+          "unit": "percent",
+          "frequency": "daily",
+          "about": {
+            "file": "content/market-context/manifest.json",
+            "key": "RIFLGFCY10_N.B"
+          },
+          "calendars": [
+            "sifma-us"
+          ],
+          "used_by": [
+            "/market-context",
+            "second_order/research_readiness.py",
+            "content/market-context/cpi-2025-04-10.json",
+            "content/market-context/cpi-2025-05-13.json",
+            "content/market-context/cpi-2025-06-11.json",
+            "content/market-context/cpi-2025-07-15.json",
+            "content/market-context/empsit-2025-04-04.json",
+            "content/market-context/empsit-2025-05-02.json",
+            "content/market-context/empsit-2025-06-06.json",
+            "content/market-context/empsit-2025-07-03.json",
+            "content/market-context/fomc-2025-01-29.json",
+            "content/market-context/fomc-2025-03-19.json",
+            "content/market-context/fomc-2025-05-07.json",
+            "content/market-context/fomc-2025-06-18.json",
+            "second_order/h15_research.py",
+            "research/daily-h15/"
+          ],
+          "plumbing": [
+            "content/market-context/manifest.json",
+            "content/market-context/manifest-2.json",
+            "content/market-context/sources",
+            "second_order/insight_evidence.py",
+            "second_order/insight_rules.py",
+            "second_order/market_context.py",
+            "second_order/package_snapshots.py",
+            "second_order/registry.py",
+            "second_order/snapshots.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fred",
+      "title": "FRED snapshots",
+      "prefix": "fred",
+      "reader": "store-snapshots",
+      "terms_ref": "spec 4300; changes 0.5.39",
+      "use_classes": [
+        {
+          "class": "showcase",
+          "basis": "showcase hypothesis cf8524e8"
+        }
+      ],
+      "restriction": "FRED's API terms, as this repo recorded them (spec 4300; changes 0.5.39), prohibit using the API in connection with software development and storing, caching or archiving FRED content (\"Prohibitions for FRED API\" (k) and (l)). The Hub therefore shows FRED's coverage only: no value, chart or revision, and no FRED command.",
+      "refresh": [],
+      "series": [
+        {
+          "hub_id": "fred:DGS2",
+          "source_id": "DGS2",
+          "label": "2-year Treasury constant maturity yield (FRED)",
+          "unit": "percent",
+          "frequency": "daily",
+          "about": {
+            "file": "content/market-context/manifest.json",
+            "key": "DGS2"
+          },
+          "calendars": [
+            "sifma-us"
+          ],
+          "used_by": [],
+          "plumbing": [
+            "content/market-context/manifest.json",
+            "content/market-context/manifest-2.json",
+            "second_order/market_context.py",
+            "second_order/registry.py",
+            "second_order/research_readiness.py",
+            "second_order/snapshots.py",
+            "second_order/__main__.py"
+          ]
+        },
+        {
+          "hub_id": "fred:DGS10",
+          "source_id": "DGS10",
+          "label": "10-year Treasury constant maturity yield (FRED)",
+          "unit": "percent",
+          "frequency": "daily",
+          "about": {
+            "file": "content/market-context/manifest.json",
+            "key": "DGS10"
+          },
+          "calendars": [
+            "sifma-us"
+          ],
+          "used_by": [],
+          "plumbing": [
+            "content/market-context/manifest.json",
+            "content/market-context/manifest-2.json",
+            "second_order/market_context.py",
+            "second_order/registry.py",
+            "second_order/research_readiness.py",
+            "second_order/snapshots.py",
+            "second_order/__main__.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cbs",
+      "title": "CBS consumer price index",
+      "prefix": "cbs",
+      "reader": "cbs-cpi",
+      "terms_ref": "second_order/cbs_cpi.py LICENCE_URL; changes 0.5.77",
+      "use_classes": [
+        {
+          "class": "context",
+          "basis": "spec change 0.5.77"
+        }
+      ],
+      "freshness": {
+        "check_after_days": 31,
+        "data_within_days": 46,
+        "expected": null
+      },
+      "refresh": [
+        {
+          "command": "python -m second_order cbs refresh",
+          "requests": "1 GET of the CBS price-index API for series 120010. --last N (1 to 24, default 3) sets how many months.",
+          "writes": "data/cbs/retrievals/NNNNNN.body and .json (write-once, read-only), lock data/cbs/locks/cbs-refresh.lock",
+          "then_changes": "The Events home release rows, the Israel filter and overview, and the Data Hub.",
+          "key": "No key",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order cbs refresh --series 120010",
+          "requests": "1 GET of the CBS price-index API for series 120010. --last N (1 to 24, default 3) sets how many months.",
+          "writes": "data/cbs/retrievals/NNNNNN.body and .json (write-once, read-only), lock data/cbs/locks/cbs-refresh.lock",
+          "then_changes": "The Events home release rows, the Israel filter and overview, and the Data Hub.",
+          "key": "No key",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order cbs refresh --series 140690",
+          "requests": "1 GET of the CBS price-index API for series 140690. --last N (1 to 24, default 3) sets how many months.",
+          "writes": "data/cbs/series/140690/retrievals/NNNNNN.body and .json (write-once, read-only), lock data/cbs/series/140690/locks/cbs-refresh.lock",
+          "then_changes": "The Israel overview and Data Hub.",
+          "key": "No key",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order cbs refresh --series 110045",
+          "requests": "1 GET of the CBS price-index API for series 110045. --last N (1 to 24, default 3) sets how many months.",
+          "writes": "data/cbs/series/110045/retrievals/NNNNNN.body and .json (write-once, read-only), lock data/cbs/series/110045/locks/cbs-refresh.lock",
+          "then_changes": "The Israel overview and Data Hub.",
+          "key": "No key",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order cbs refresh --series all",
+          "requests": "3 GETs of the CBS price-index API, one per series. --last N (1 to 24, default 3) sets how many months.",
+          "writes": "Separate write-once retrievals and locks under data/cbs and data/cbs/series/{140690,110045}.",
+          "then_changes": "The Events home release rows, the Israel filter and overview, and the Data Hub.",
+          "key": "No key",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order cbs status",
+          "requests": "Nothing.",
+          "writes": "Nothing.",
+          "then_changes": "Nothing.",
+          "key": "No key",
+          "cost": "free"
+        },
+        {
+          "command": "python -m second_order cbs status --series all",
+          "requests": "Nothing.",
+          "writes": "Nothing.",
+          "then_changes": "Nothing.",
+          "key": "No key",
+          "cost": "free"
+        }
+      ],
+      "series": [
+        {
+          "hub_id": "cbs:120010",
+          "source_id": "120010",
+          "label": "Consumer Price Index - General",
+          "unit": "index",
+          "frequency": "monthly",
+          "about": {
+            "file": "second_order/cbs_cpi.py",
+            "key": "SERIES_NAME"
+          },
+          "calendars": [],
+          "used_by": [
+            "second_order/desk_releases.py",
+            "frontend/src/components/ReleaseRow.tsx",
+            "/israel",
+            "second_order/israel_view.py",
+            "second_order/cbs_history.py",
+            "/israel/analogues",
+            "second_order/israel_analogues.py",
+            "content/israel-analogues"
+          ],
+          "plumbing": [
+            "second_order/cbs_cli.py",
+            "second_order/cbs_cpi.py",
+            "second_order/cbs_releases.py",
+            "content/desk/regions.json",
+            "second_order/israel_sources.py",
+            "content/israel",
+            "second_order/cbs_history_cli.py",
+            "content/israel-history/cbs-cpi-releases.json",
+            "content/israel-history/cbs-history-rules.json",
+            "content/israel-history/cpi-weights.json"
+          ]
+        },
+        {
+          "hub_id": "cbs:140690",
+          "source_id": "140690",
+          "label": "Vehicle fuel, charging and oils",
+          "unit": "index",
+          "frequency": "monthly",
+          "about": {
+            "file": "second_order/cbs_cpi.py",
+            "key": "140690"
+          },
+          "calendars": [],
+          "used_by": [
+            "/israel",
+            "second_order/israel_view.py",
+            "second_order/cbs_history.py"
+          ],
+          "plumbing": [
+            "second_order/cbs_cli.py",
+            "second_order/cbs_cpi.py",
+            "second_order/israel_sources.py",
+            "content/israel",
+            "second_order/cbs_history_cli.py",
+            "content/israel-history/cbs-cpi-releases.json",
+            "content/israel-history/cbs-history-rules.json",
+            "content/israel-history/cpi-weights.json",
+            "content/israel-history/regimes.json"
+          ]
+        },
+        {
+          "hub_id": "cbs:110045",
+          "source_id": "110045",
+          "label": "Consumer price index excluding energy",
+          "unit": "index",
+          "frequency": "monthly",
+          "about": {
+            "file": "second_order/cbs_cpi.py",
+            "key": "110045"
+          },
+          "calendars": [],
+          "used_by": [
+            "/israel",
+            "second_order/israel_view.py",
+            "second_order/cbs_history.py"
+          ],
+          "plumbing": [
+            "second_order/cbs_cli.py",
+            "second_order/cbs_cpi.py",
+            "second_order/israel_sources.py",
+            "content/israel",
+            "second_order/cbs_history_cli.py",
+            "content/israel-history/cbs-cpi-releases.json",
+            "content/israel-history/cbs-history-rules.json",
+            "content/israel-history/cpi-weights.json",
+            "content/israel-history/regimes.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

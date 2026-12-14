@@ -1,0 +1,25 @@
+{
+ "n": 3,
+ "approval_id": "aluminum-open-01",
+ "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/myb1-2022-alumi-ERT.xlsx",
+ "kind": "xlsx",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "05a2cd524194754b140a3df91a7a51dc8bbbd2f81f0766e1c81d7f334d317378",
+ "bytes": 108433,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/usgs-myb2022-aluminum-tables/myb1-2022-alumi-ERT.xlsx",
+ "dispatched_at": "2026-11-16T23:39:59.321490+02:00",
+ "body_completed_at": "2026-11-16T23:40:00.966459+02:00",
+ "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+ "named_headers": {
+  "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "last-modified": "Wed, 26 Feb 2025 14:50:44 GMT",
+  "etag": "\"2e18fbc06c0e803dc361c0b4456e62ab\"",
+  "content-length": "108433"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

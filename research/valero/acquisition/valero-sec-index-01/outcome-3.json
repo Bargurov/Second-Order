@@ -1,0 +1,23 @@
+{
+ "n": 3,
+ "approval_id": "valero-sec-index-01",
+ "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/index.json",
+ "kind": "json",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "fc443b69907a1b51994b0a32033e0c3223146cdea32f8879cf551b71bd2fd803",
+ "bytes": 1781,
+ "hash_kind": "complete_response",
+ "retained": "data/company-sources/valero/sec-edgar-meta/index-8k-2026-10-22-000162828026066795.json",
+ "dispatched_at": "2026-11-16T21:37:42.442859+02:00",
+ "body_completed_at": "2026-11-16T21:37:43.706317+02:00",
+ "media_type": "application/json",
+ "named_headers": {
+  "content-type": "application/json",
+  "content-encoding": "gzip"
+ },
+ "contact_declared": true,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 4194304
+}

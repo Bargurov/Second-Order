@@ -1,0 +1,50 @@
+.mg-page {max-width:1120px; margin:0 auto 6rem; overflow-wrap:anywhere; line-height:1.5; color:var(--ink,#232621)}
+.mg-page nav,.mg-tools {display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin:1rem 0}
+.mg-page nav a:first-child {margin-right:auto}
+.mg-page a {color:var(--accent,#1d4b5b); text-underline-offset:.2em}
+.mg-page h1,.mg-page h2,.mg-lead,.mg-page .mg-center {font-family:Georgia,serif; font-weight:400; line-height:1.16; text-wrap:pretty}
+.mg-page h1 {font-size:clamp(2rem,4vw,3.6rem); margin:.45rem 0}
+.mg-page h2 {font-size:1.48rem; margin:.55rem 0 1rem}
+.mg-page button,.mg-page input,.mg-page select {max-width:100%; min-height:44px; background:#fbf9f3; color:inherit; border:1px solid #aca99d; font:inherit; font-size:.93rem; padding:.5rem .72rem; border-radius:3px}
+.mg-page button,.mg-page summary {cursor:pointer}
+.mg-page :focus-visible {outline:3px solid #ad5521; outline-offset:2px}
+.mg-page button:hover,.mg-page button[aria-pressed=true] {background:#e2ebe8; box-shadow:inset 0 0 0 1px #285054}
+.mg-page summary,.mg-page nav a {padding:.76rem 0; font-weight:600}
+.mg-page details,.mg-tools {border-top:1px solid #bcb8af}
+.mg-tools {padding-top:1rem; gap:.5rem}
+.mg-tools label {display:flex; align-items:center; max-width:100%; gap:.5rem; font-size:.9rem; flex-wrap:wrap}
+.mg-tools select {min-width:0; max-width:min(100%,31rem)}
+.mg-page small,.mg-label,.mg-pin {font:600 .76rem/1.4 ui-monospace,monospace; color:var(--line-ink,#315355); display:block}
+.mg-page small,.mg-label {text-transform:uppercase; letter-spacing:.06em}
+.mg-page [data-kind=hypothesis] {--line-ink:#845619; stroke-dasharray:6 4}
+.mg-page [data-kind=missing] {--line-ink:#973624; stroke-dasharray:2 4}
+.mg-page [data-kind=supported],.mg-page [data-kind=accounting] {--line-ink:#176152}
+.mg-page [data-kind=context] {--line-ink:#58556d; stroke-dasharray:4 4}
+.mg-page [role=status] {color:#95392a}
+.mg-guide,.mg-cite {font-size:.92rem}
+.mg-map {display:grid; grid-template-columns:28% 9% 26% 9% 28%; align-items:center; margin:2.4rem 0 1.5rem}
+.mg-map svg {width:100%;height:100%; min-height:0; fill:none; overflow:visible}
+.mg-map path {stroke:var(--line-ink,#577172)}
+.mg-page .mg-center {background:#193e46; color:#fffaf0; padding:1.45rem .9rem; font-size:clamp(1.18rem,2.3vw,1.9rem)}
+.mg-center small,.mg-center span {color:#d5e4df; font: .8rem/1.3 ui-monospace,monospace; display:block; margin:.45rem 0}
+.mg-side {position:relative; display:grid; gap:9px; grid-auto-rows:1fr; min-width:0}
+.mg-side .mg-label {position:absolute; bottom:calc(100% + 5px)}
+.mg-branch {display:grid; grid-template-columns:1fr 44px; border-left:3px solid var(--line-ink,#577172)}
+.mg-branch button {text-align:left; line-height:1.3; min-width:0}
+.mg-branch button+button {text-align:center; font-size:1.3rem; padding:0; border-left:0}
+.mg-branch strong,.mg-branch span {display:block}
+.mg-reader {display:grid; grid-template-columns:32% 1fr; gap:1.5rem; padding:1.25rem; background:#fbf9f3; border-top:3px solid var(--line-ink,#315355); margin-bottom:1.5rem}
+.mg-reader p:first-child {margin-top:0}
+.mg-lead {font-size:1.3rem; line-height:1.4}
+.mg-cite {border-left:2px solid #a9b8b2; padding-left:.85rem; margin:1rem 0}
+.mg-index>button {display:block; width:100%; text-align:left; margin-bottom:.3rem}
+@media(max-width:750px) {
+ .mg-map,.mg-reader {display:flex; flex-direction:column; align-items:stretch; gap:1.1rem}
+ .mg-map {margin-top:1rem}
+ .mg-map svg {display:none}
+ .mg-side {display:flex; flex-direction:column}
+ .mg-side .mg-label {position:static}
+ .mg-page .mg-center {order:-1; padding:.5rem}
+ .mg-tools label {width:100%}
+ .mg-reader {padding:.9rem}
+}

@@ -1,9 +1,5 @@
-import type { CSSProperties } from "react";
-import { fetchLibrary, useLoad, type Loaded } from "../api";
-import {
-  LIBRARY_CATEGORIES, categoryCounts, filtersHref, latestPerCategory, publishedDay, sectorCounts, sectorLabel,
-  type LibraryRow, type LibrarySector,
-} from "../library";
+import type { Loaded } from "../api";
+import { filtersHref, publishedDay, sectorLabel, type LibraryRow, type LibrarySector } from "../library";
 import { Link } from "../router";
 import "../library.css";
 
@@ -59,50 +55,5 @@ export function LibraryState({ library, onRetry }: { library: Exclude<Loaded<unk
       <p>The case library could not be read: {library.message}</p>
       <button type="button" className="button" onClick={onRetry}>Try again</button>
     </div>
-  );
-}
-
-/**
- * The Tracker's compact entry point: the latest case in each topic and links into the full, searchable library, by
- * topic and by sector. It loads on its own, with or without prepared Dossiers or runtime records.
- */
-export function CaseLibrarySection({ style }: { style?: CSSProperties }) {
-  const [library, retry] = useLoad(fetchLibrary, "library");
-  return (
-    <section id="case-library" className="card tracker-section library-section reveal" style={style}
-      aria-labelledby="case-library-title">
-      <div className="tracker-section-head">
-        <h2 id="case-library-title">Case library</h2>
-        <span className="tracker-count">
-          {library.state === "ready" ? `${library.data.cases.length} cases · editorial, never scored` : "Editorial"}
-        </span>
-      </div>
-      {library.state !== "ready" ? <LibraryState library={library} onRetry={retry} /> : (
-        <>
-          <p className="card-note">{library.data.introduction}</p>
-          <LibraryLabels labels={library.data.labels} />
-          <p className="library-latest-note">The latest case in each topic:</p>
-          <CaseLibraryList rows={latestPerCategory(library.data.cases)} sectors={library.data.sectors} />
-          <nav className="library-more" aria-label="Browse the case library">
-            <Link to="/library">Browse all {library.data.cases.length} cases</Link>
-            {LIBRARY_CATEGORIES.map((item) => (
-              <Link key={item.slug} to={filtersHref({ category: item.slug })}>
-                {item.label} ({categoryCounts(library.data.cases, "")[item.slug]})
-              </Link>
-            ))}
-          </nav>
-          {library.data.sectors.length > 0 && (
-            <nav className="library-more library-more-sectors" aria-label="Browse the case library by sector">
-              <span>By sector:</span>
-              {library.data.sectors.map((item) => (
-                <Link key={item.slug} to={filtersHref({ sector: item.slug })}>
-                  {item.label} ({sectorCounts(library.data.cases, library.data.sectors, "")[item.slug]})
-                </Link>
-              ))}
-            </nav>
-          )}
-        </>
-      )}
-    </section>
   );
 }

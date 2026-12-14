@@ -4,8 +4,8 @@
 // time the feed does not state stays unknown. Filtering what is already shown sends nothing; only a deliberate search
 // is sent, and it is counted by the server.
 import {
-  INTERESTS, SEARCH_RULES, newRequestKey, type Interest, type Interests, type Limits, type NewsEntry, type NewsSource,
-  type NewsSourceKey, type Published, type QuotaNow, type SearchForm,
+  INTERESTS, SEARCH_RULES, newRequestKey, type Interest, type Interests, type InterestTerms, type Limits, type NewsEntry,
+  type NewsSource, type NewsSourceKey, type Published, type QuotaNow, type SearchForm,
 } from "../contracts/news.ts";
 import type { SourceFields } from "./recovery.ts";
 import { dayLabel, inUtc, inZone } from "./time.ts";
@@ -97,6 +97,15 @@ export function selection(interests: Interests, chosen: ReadonlySet<Interest>): 
 }
 
 export const sameSelection = (a: Interest[], b: Interest[]): boolean => a.length === b.length && a.every((slug, index) => slug === b[index]);
+
+const quoted = (terms: string[]) => terms.map((term) => `“${term}”`);
+
+/** news-interests-0.3, briefly, under an interest's terms: when its context terms count. Null when it has none. */
+export function contextText(row: InterestTerms): string | null {
+  if (row.context_terms.length === 0) return null;
+  const pair = row.context_pair.map((group) => quoted(group).join(" or ")).join(" with ");
+  return `Also ${quoted(row.context_terms).join(", ")} beside one of these${pair ? `; or ${pair}` : ""}.`;
+}
 
 // ---------------------------------------------------------------- search (counted by the server)
 

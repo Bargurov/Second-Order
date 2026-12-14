@@ -1,0 +1,79 @@
+{
+ "version": "metals-history-sources-0.1",
+ "publishers": [
+  {
+   "id": "usgs",
+   "name": "U.S. Geological Survey, National Minerals Information Center",
+   "terms": {
+    "statement": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain; not all information, illustrations or photographs on the site are, and third-party content inside a publication is not covered.",
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "read_on": "2026-12-13"
+   },
+   "credit": "U.S. Geological Survey",
+   "excluded": [
+    {
+     "document": "usgs-mis-cu",
+     "table": "T11",
+     "rows": null,
+     "columns": null,
+     "owner": "third-party",
+     "source_as_printed": "Source: S&P Global Platts Metals Week. (the 2025 issue; earlier issues print \"Platts Metals Week\")",
+     "why": "Refined copper prices belong to their provider (S&P Global Platts Metals Week); every row and column of the table is excluded."
+    },
+    {
+     "document": "usgs-mis-cu",
+     "table": "T12",
+     "rows": null,
+     "columns": null,
+     "owner": "third-party",
+     "source_as_printed": "Source: Fastmarkets-AMM. (the 2025 issue; earlier issues print \"American Metal Market\")",
+     "why": "Scrap buying prices belong to their provider (Fastmarkets-AMM); every row and column of the table is excluded."
+    },
+    {
+     "document": "usgs-mis-cu",
+     "table": "T1",
+     "rows": [
+      "COMEX",
+      "U.S. producer cathode"
+     ],
+     "columns": null,
+     "owner": "third-party",
+     "source_as_printed": null,
+     "why": "The price rows of the salient statistics table repeat the third-party prices of T11. The row labels are those the 2025 issue is reported to print (a paraphrase in the research notes, not a transcription); the labels of earlier printings and their printed source are not established, so an extraction must exclude the table's price rows by their position and unit, whatever they are called."
+    },
+    {
+     "document": "usgs-mis-cu",
+     "table": "T10",
+     "rows": null,
+     "columns": [
+      "COMEX",
+      "LME"
+     ],
+     "owner": "third-party",
+     "source_as_printed": "COMEX: \"Commodity Exchange Inc.\"; LME: \"London Metal Exchange Ltd., U.S. warehouses\" (the 2025 issue)",
+     "why": "Exchange warehouse stocks are exchange data, not a USGS survey."
+    },
+    {
+     "document": "usgs-mis-cu",
+     "table": "T10",
+     "rows": null,
+     "columns": [
+      "Total refined"
+     ],
+     "owner": "mixed",
+     "source_as_printed": null,
+     "why": "The total includes the COMEX and LME stocks, so it mixes survey and exchange data and is never used as an input. The printed source of the column is not established."
+    },
+    {
+     "document": "usgs-mis-cu",
+     "table": "T8",
+     "rows": null,
+     "columns": null,
+     "owner": "mixed",
+     "source_as_printed": "Primary refined copper production plus copper in old scrap plus refined imports for consumption minus refined exports minus refined stock change during period. (the table's printed definition, 2025 issue)",
+     "why": "Apparent consumption is computed through the refined stock change, which includes the exchange stocks, so every column mixes survey and exchange data and none is used as an input."
+    }
+   ]
+  }
+ ]
+}

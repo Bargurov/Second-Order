@@ -11,6 +11,7 @@ import { formatDay, formatUtc } from "../format";
 import { guardLeaving } from "../leave";
 import { DISCARD_QUESTION } from "../review";
 import { Link, navigate } from "../router";
+import { DRAFT_BASE, isAnalyzePath } from "../routes";
 import { DraftFreezeFlag } from "./DraftFreeze";
 import { DraftMap } from "./DraftMap";
 import { HumanReview } from "./HumanReview";
@@ -43,8 +44,9 @@ export function DraftsSection({ search, prepared, style }: {
   const onDirtyChange = useCallback((dirty: boolean) => {
     unsaved.current = dirty;
   }, []);
-  // Leaving the Tracker (a link, Back or Forward) would discard an unsaved review; changing ?draft= does not.
-  useEffect(() => guardLeaving((pathname) => (unsaved.current && pathname !== "/" ? DISCARD_QUESTION : null)), []);
+  // Leaving the Analyze an event page (a link, Back or Forward) would discard an unsaved review; changing ?draft= or
+  // ?inbox= on it does not.
+  useEffect(() => guardLeaving((pathname) => (unsaved.current && !isAnalyzePath(pathname) ? DISCARD_QUESTION : null)), []);
 
   useEffect(() => {
     if (drafts.state === "ready") setKnown(drafts.data);
@@ -63,7 +65,7 @@ export function DraftsSection({ search, prepared, style }: {
     if (id !== selected) {
       if (unsaved.current && !window.confirm(DISCARD_QUESTION)) return false;
       setSelected(id);  // The review being left reports itself clean as it unmounts.
-      navigate(`/?draft=${id}`, { replace: true });
+      navigate(`${DRAFT_BASE}?draft=${id}`, { replace: true });
     }
     setNotice(null);
     setMoveFocus(true);

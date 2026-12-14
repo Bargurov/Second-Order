@@ -1,0 +1,130 @@
+/* One round of the EIA weekly expectation trial (/events/watch/<round id>): the state in words, the owner's expectation
+   of record beside the figure, the times each under its own label, the form, the records and the closing. A state is
+   always a word; colour only repeats it. Every line wraps, so nothing scrolls sideways at 375 pixels, and every button
+   is at least 44 pixels high. */
+.rd-page { max-width: 1120px; min-width: 0; }
+.rd-back { margin: 10px 0 0; font: 500 12px/1.4 var(--mono); }
+.rd-back a { display: inline-flex; align-items: center; min-height: 44px; }
+.rd-synthetic { margin: 6px 0 12px; }
+.rd-head { padding: 4px 0 18px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.rd-head h1 { margin: 6px 0 10px; font: 400 clamp(28px, 4vw, 40px)/1.1 var(--serif); letter-spacing: -0.01em;
+  overflow-wrap: anywhere; }
+.rd-state { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0;
+  font: 400 13px/1.5 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.rd-state > span:last-child { min-width: 0; }
+.rd-tag { display: inline-block; padding: 1px 8px; border: 1px solid var(--accent); color: var(--accent);
+  font: 500 11px/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.rd-tag[data-tag="figure_held"], .rd-tag[data-tag="closed"] { border-color: var(--supported); color: var(--supported); }
+.rd-tag[data-tag="postponed"] { border-color: var(--inconclusive); color: var(--inconclusive); }
+.rd-tag[data-tag="withheld"], .rd-tag[data-tag="behind"], .rd-tag[data-tag="no_value"], .rd-tag[data-tag="not_held"],
+.rd-tag[data-tag="already_held"] { border-color: var(--stamp); color: var(--stamp); }
+.rd-missed { margin: 8px 0 0; padding: 4px 8px; border-left: 3px solid var(--stamp); font-size: 14px; }
+.rd-command { max-width: 640px; margin: 10px 0 0; }
+.rd-head .desk-owner { max-width: 72ch; margin-top: 10px; }
+
+.rd-columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 26px 36px; margin-top: 22px; }
+.rd-main { flex: 999 1 540px; min-width: 0; }
+.rd-aside { display: flex; flex: 1 1 340px; flex-direction: column; gap: 18px; min-width: 0; }
+.rd-pair { display: flex; flex-wrap: wrap; align-items: stretch; gap: 18px; }
+.rd-pair > .rd-card { flex: 1 1 280px; }
+
+.rd-card { min-width: 0; padding: 14px 16px; border: 1px solid var(--ink); background: var(--paper-raised);
+  overflow-wrap: anywhere; }
+.rd-card h2 { margin: 0 0 8px; font: 400 21px/1.2 var(--serif); }
+.rd-kicker, .rd-card h2.rd-kicker { margin: 0; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-3); }
+.rd-card h2.rd-kicker { color: var(--accent); }
+.rd-when { margin-top: 12px; }
+.rd-quote { margin: 8px 0 0; padding: 12px 14px; border: 1px dashed var(--rule-strong); background: var(--paper);
+  font: italic 400 18px/1.5 var(--serif); }
+.rd-badge { display: inline-block; margin: 10px 0 0; padding: 2px 8px; border: 1px solid var(--supported);
+  color: var(--supported); font: 500 12px/1.5 var(--mono); }
+.rd-meta { margin: 6px 0 0; font: 400 12px/1.5 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.rd-line { margin: 8px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+.rd-card .rd-value { margin: 8px 0 0; font: 400 clamp(40px, 6vw, 56px)/1 var(--serif); }
+.rd-unit { display: block; margin-top: 6px; font: 400 13px/1.4 var(--mono); color: var(--ink-2); }
+.rd-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.rd-later { margin: 12px 0 0; padding: 0 0 0 10px; border-left: 1px solid var(--rule); list-style: none; }
+.rd-later > li { padding: 4px 0; }
+
+.rd-time-list { margin: 0; }
+/* The label above its time: the times sit in the narrow column, and a time with its three places needs the width. */
+.rd-time { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 0;
+  border-bottom: 1px solid var(--rule); font-size: 14px; }
+.rd-time:last-child { border-bottom: 0; }
+.rd-time dt { font: 500 10.5px/1.7 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.rd-time dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.rd-src { display: block; font: 400 11.5px/1.5 var(--mono); color: var(--ink-3); }
+
+.rd-form { margin-top: 22px; padding: 14px 16px; }
+.rd-form h2 { margin: 0 0 6px; font: 400 23px/1.2 var(--serif); }
+.rd-form .desk-field { margin-top: 10px; }
+.rd-form input[type="date"] { display: block; max-width: 100%; min-height: 44px; margin-top: 4px; font: inherit; }
+.rd-window { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--accent); background: var(--accent-soft);
+  font-size: 13.5px; }
+.rd-kept { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--rule-strong); font-size: 13.5px; }
+.rd-kept p { margin: 0; }
+.rd-kept .rd-kept-words { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rd-kept .desk-actions { margin-top: 8px; }
+
+.rd-records, .rd-close, .rd-steps { min-width: 0; margin-top: 30px; }
+.rd-records h2, .rd-steps h2 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--ink);
+  font: 400 23px/1.2 var(--serif); }
+.rd-close { padding: 14px 16px; border: 1px solid var(--ink); }
+.rd-close h2 { margin: 0 0 6px; font: 400 23px/1.2 var(--serif); }
+.rd-steps ol { margin: 0; padding-left: 22px; font-size: 14px; }
+.rd-steps li { padding: 4px 0; overflow-wrap: anywhere; }
+
+/* What was held: the panel before entry and part 1, marked when a refresh changed it after a save was tried. */
+.rd-held { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--rule-strong); background: var(--paper); }
+.rd-held.is-changed { border: 2px solid var(--accent); }
+.rd-held .rd-line { margin-top: 6px; }
+.rd-when-saved { margin-top: 6px; }
+.rd-mark { color: var(--accent); font-size: 13px; }
+.rd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The five years and the value on one strip: the band from the lowest to the highest year, a tick per year. */
+.rd-strip { position: relative; height: 22px; margin: 10px 0 2px; border-bottom: 1px solid var(--rule-strong); }
+.rd-strip > span { position: absolute; top: 0; bottom: 0; }
+.rd-strip-band { background: var(--accent-soft); }
+.rd-strip-year { width: 1px; background: var(--ink-3); }
+.rd-strip-value { width: 3px; margin-left: -1px; background: var(--ink); }
+
+/* The three lanes: one row per instant, the time in its own lane's column. */
+.rd-times { margin-top: 30px; }
+.rd-time-line { margin: 6px 0; font-size: 14px; }
+.rd-time-line > span, .rd-lanes td > span { display: block; }
+.rd-time-label { font: 500 10.5px/1.7 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-2); }
+.rd-lanes { width: 100%; margin: 8px 0; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+.rd-lanes th { padding: 6px 8px; border-bottom: 1px solid var(--ink); text-align: left;
+  font: 500 10.5px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.rd-lanes td { padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; }
+.rd-lane-tag { width: fit-content; margin-top: 4px; padding: 0 6px; border: 1px solid var(--ink-3);
+  font: 500 11px/1.6 var(--mono); color: var(--ink-2); }
+
+/* The verdict's words: radios a finger can take. */
+.rd-verdict { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--rule-strong); }
+.rd-verdict legend { padding: 0 4px; font-weight: 600; }
+.rd-verdict-word { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.rd-verdict-word input { width: 20px; height: 20px; margin: 0; }
+.rd-verdict-record { margin-top: 18px; }
+
+/* Every button, and every link that looks like one, is at least 44 pixels high at every width. */
+.rd-page .desk-button, .rd-page .fu-copy { display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; }
+
+/* Under 600 px each lane row reads as a block: its lane's name and tag with the time, the empty lanes not shown. */
+@media (max-width: 600px) {
+  .rd-lanes thead { display: none; }
+  .rd-lanes, .rd-lanes tbody, .rd-lanes tr { display: block; }
+  .rd-lanes td { display: block; padding: 8px 0; }
+  .rd-lanes td.is-empty { display: none; }
+  .rd-lanes td.is-here::before { content: attr(data-lane-name); display: block; font: 500 10.5px/1.7 var(--mono);
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+}
+
+@media (max-width: 640px) {
+  .rd-head h1 { font-size: 28px; }
+  .rd-quote { font-size: 17px; }
+  .rd-card, .rd-form, .rd-close { padding: 12px; }
+}

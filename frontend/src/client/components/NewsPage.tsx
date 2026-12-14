@@ -7,7 +7,7 @@ import { Link, navigate } from "../../router";
 import { useClient, zoneOf } from "../context";
 import { outcomeOf } from "../controller.ts";
 import {
-  coverageText, filtered, NO_FILTER, offerPaste, pasteOffer, quotaText, sameSelection, searchKey, searchProblem,
+  contextText, coverageText, filtered, NO_FILTER, offerPaste, pasteOffer, quotaText, sameSelection, searchKey, searchProblem,
   selection, sourceStateText, type NewsFilter, type SearchBody, type SentSearch,
 } from "../newsView.ts";
 import { href } from "../paths.ts";
@@ -179,7 +179,8 @@ function InterestsPanel({ interests, sources, onSaved }: {
               <span><span className="client-interest-label">{row.label}</span>
                 <span className="client-sub">{row.sources.length > 0
                   ? `${row.sources.map((key) => sources[key]?.label ?? key).join(", ")}; also entries naming `
-                  : "Entries naming "}{row.terms.map((term) => `“${term}”`).join(", ")}</span></span>
+                  : "Entries naming "}{row.terms.map((term) => `“${term}”`).join(", ")}</span>
+                {contextText(row) && <span className="client-sub" data-context-rule>{contextText(row)}</span>}</span>
             </label>
           ))}
         </fieldset>

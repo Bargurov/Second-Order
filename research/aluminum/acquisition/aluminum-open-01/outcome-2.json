@@ -1,0 +1,25 @@
+{
+ "n": 2,
+ "approval_id": "aluminum-open-01",
+ "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf",
+ "kind": "pdf",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "ffc39426bfd2b1da97aa98080316cff077fda202ba004b9584301ee76cda1b5d",
+ "bytes": 140987,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/usgs-mcs2026-bauxite-alumina/mcs2026-bauxite-alumina.pdf",
+ "dispatched_at": "2026-11-16T23:39:55.901329+02:00",
+ "body_completed_at": "2026-11-16T23:39:57.314238+02:00",
+ "media_type": "application/pdf",
+ "named_headers": {
+  "content-type": "application/pdf",
+  "last-modified": "Thu, 05 Feb 2026 23:48:43 GMT",
+  "etag": "\"226bb-64a1c500f8cc0\"",
+  "content-length": "140987"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

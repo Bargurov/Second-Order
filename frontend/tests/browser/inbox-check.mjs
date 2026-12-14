@@ -1,11 +1,14 @@
-// Browser acceptance check for the Event Inbox, in one headless Chrome against tests/review_browser_server.py with
-// --simulated-feeds: SYNTHETIC feeds behind the five allowlisted URLs, served by an in-process fake installed at
-// startup. The journey: an empty inbox -> Refresh events -> choose an entry -> check its metadata -> enter the
-// published text and a verified time -> preview the exact request -> approve one local mock -> save a human review ->
-// reload and find the saved result. Then a mock refusal, an entry with no feed timestamp, protection of unsaved edits
-// and of a loaded preview, no switching while an action is in flight, a second refresh in which one source fails and
-// one entry's title changes (saved captures unchanged), and a reload served from the local cache. No model, provider
-// or real feed is contacted, and the page requests nothing outside the local server.
+// Browser acceptance check for the Event Inbox's entries on the Events home (/), in one headless Chrome against
+// tests/review_browser_server.py with --simulated-feeds: SYNTHETIC feeds behind the five allowlisted URLs, served by an
+// in-process fake installed at startup, on a server without accounts (the local operator), whose one Refresh requests
+// the five official feeds only. The entries are dated September and October 2026, so the home lists them under Older
+// events; the one without a feed timestamp is placed by its first sighting, in the feed. The journey: an empty home ->
+// Refresh -> choose an entry -> check its metadata -> enter the published text and a verified time -> preview the
+// exact request -> approve one local mock -> save a human review -> reload and find the saved result. Then a mock
+// refusal, an entry with no feed timestamp, protection of unsaved edits and of a loaded preview, no switching while an
+// action is in flight, a second refresh in which one source fails and one entry's title changes (saved captures
+// unchanged), and a reload served from the local cache. No model, provider or real feed is contacted, and the page
+// requests nothing outside the local server.
 //
 //   cd frontend; npm run build; npm run test:browser:inbox
 import { spawn } from "node:child_process";
@@ -33,6 +36,9 @@ const STATEMENT_LINK = "https://www.federalreserve.gov/newsevents/pressreleases/
 const CPI = "Simulated: CPI rises 0.4 percent in August";
 const PAYROLL = "Simulated: Payroll employment changes little in September";
 const NO_TIME = "Simulated: Employment Situation entry without a timestamp";
+const NEVER = "No feed has been requested on this machine yet. Refresh requests each connected feed once; there is no "
+  + "charge.";  // The home before any refresh (desk.ts NEVER_REFRESHED).
+const FED = "Board of Governors of the Federal Reserve System";  // The Source menu's value for the Fed.
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const until = async (condition, timeout = 10000) => {
@@ -138,6 +144,14 @@ try {
     if (message.method === "Fetch.requestPaused") held.push(message.params.requestId);
   });
   const posts = (part) => requests.filter((request) => request.method === "POST" && request.url.includes(part)).length;
+  // window.confirm: answered from `answer`, each question recorded; leaving the page itself is always allowed.
+  let answer = false;
+  const questions = [];
+  listeners.push((message) => {
+    if (message.method !== "Page.javascriptDialogOpening") return;
+    questions.push(message.params.message);
+    void send("Page.handleJavaScriptDialog", { accept: message.params.type === "beforeunload" ? true : answer });
+  });
   await send("Page.enable");
   await send("Runtime.enable");
   await send("Network.enable");
@@ -146,13 +160,63 @@ try {
     await send("Page.navigate", { url: base + path });
     await waitFor("document.readyState === 'complete'");
   };
-  const entries = () => evaluate(`[...document.querySelectorAll(".inbox-item h3")].map((h) => h.textContent)`);
-  const sourceStates = () => evaluate(`Object.fromEntries([...document.querySelectorAll(".inbox-source")]
-    .map((li) => [li.dataset.source, li.dataset.state]))`);
-  const choose = (title) => evaluate(`(() => { const li = [...document.querySelectorAll(".inbox-item")]
-    .find((e) => e.querySelector("h3").textContent === ${JSON.stringify(title)});
-    const button = li?.querySelector(".inbox-analyze"); if (!button || button.disabled) return false; button.click(); return true; })()`);
-  const analyzeEnabled = () => evaluate(`[...document.querySelectorAll(".inbox-analyze")].some((b) => !b.disabled)`);
+  const homeReady = `!!document.querySelector('article[data-page="home"] #desk-sources')`;
+  const headlineOf = `(li) => li.querySelector("[data-headline]")?.textContent.replace(/\\s*↗\\s*$/, "").trim()`;
+  /** The rows' headlines: those of the feed, or those under Older events (`older`), in order. */
+  const entries = (older = false) => evaluate(`[...document.querySelectorAll("li[data-home-item]")]
+    .filter((li) => (li.closest("#home-older") !== null) === ${older}).map(${headlineOf})`);
+  /** Shows every row the feed lists: the default view opens on its first view (dated rows first; undated rows fill it
+   * only while no dated row is held back), and Show more adds the rest. */
+  const showFeed = async () => {
+    for (let i = 0; i < 10 && await evaluate(`!!document.querySelector("button[data-show-more]")`); i++) {
+      await click("button[data-show-more]");
+      await sleep(100);
+    }
+  };
+  /** Opens Older events and shows every row it lists. */
+  const showOlder = async () => {
+    await evaluate(`(() => { const d = document.querySelector("#home-older"); if (d && !d.open) d.querySelector("summary")
+      .click(); return true; })()`);
+    await waitFor(`!!document.querySelector("#home-older .home-older-body")`);
+    for (let i = 0; i < 10 && await evaluate(`!!document.querySelector("button[data-older-more]")`); i++) {
+      await click("button[data-older-more]");
+      await sleep(100);
+    }
+  };
+  /** Every row's headline, the feed's then Older events', with every row shown. */
+  const allEntries = async () => { await showFeed(); await showOlder(); return [...await entries(), ...await entries(true)]; };
+  /** One row, by its headline, wherever it is listed; every row is shown first. */
+  const rowOf = async (title) => { await showFeed(); await showOlder(); return `[...document.querySelectorAll("li[data-home-item]")]
+    .find((li) => (${headlineOf})(li) === ${JSON.stringify(title)})`; };
+  const openSources = async () => {
+    await evaluate(`(() => { const d = document.querySelector("#desk-sources"); if (d && !d.open) d.querySelector("summary")
+      .click(); return true; })()`);
+    return waitFor(`document.querySelector("#desk-sources")?.open === true`);
+  };
+  /** Each feed's state as the sources fold lists it. */
+  const sourceStates = async () => {
+    await openSources();
+    return evaluate(`Object.fromEntries([...document.querySelectorAll("#desk-sources li[data-source]")]
+      .map((li) => [li.dataset.source, li.dataset.sourceState]))`);
+  };
+  const sourceLine = async (key) => { await openSources(); return text(`#desk-sources li[data-source="${key}"] .desk-meta`); };
+  /** An official feed's recorded-request line, from its card in Sources and data (the Event Inbox read; Ruling 15). */
+  const retrievalOf = async (key) => {
+    await openSources();
+    return text(`#desk-sources li[data-inbox-source="${key}"] .inbox-source-retrieval`);
+  };
+  const refreshLines = async () => { await openSources(); return text("#desk-sources .desk-refresh-lines"); };
+  // The Events home, by the Analyze an event page's link back when it is shown (as a reader goes), else by address.
+  const toInbox = async () => {
+    if (await evaluate(`location.pathname === "/" && ${homeReady}`)) return true;
+    if (await evaluate(`!!document.querySelector("a.analyze-back")`)) await click("a.analyze-back");
+    else await open("/");
+    return waitFor(`location.pathname === "/" && document.querySelectorAll("li[data-home-item]").length > 0`);
+  };
+  // Analyze on an entry's row, which opens the Analyze an event page with it.
+  const choose = async (title) => (await toInbox()) && evaluate(`(() => { const li = ${await rowOf(title)};
+    const button = li?.querySelector("button[data-analyze]"); if (!button || button.disabled) return false; button.click();
+    return true; })()`);
   const formValues = () => evaluate(`({
     headline: document.querySelector('.intake-form input:not([type="url"]):not([type="date"]):not([type="time"]):not([type="checkbox"])')?.value,
     url: document.querySelector('.intake-form input[type="url"]')?.value,
@@ -169,59 +233,97 @@ try {
 
   // 1. A first visit: nothing cached, nothing requested, nothing written.
   await open("/");
-  check("the Tracker shows the Event inbox, never refreshed, with nothing held",
-    await waitFor(`!!document.querySelector(".event-inbox .inbox-sources")`) &&
-    Object.values(await sourceStates()).every((state) => state === "never_refreshed") && (await entries()).length === 0 &&
-    (await text(".event-inbox")).includes("never been refreshed"));
+  check("the Events home shows its feed, never refreshed, with nothing held",
+    await waitFor(`${homeReady} && !!document.querySelector('[data-empty="never-refreshed"]')`) &&
+    Object.values(await sourceStates()).every((state) => state === "never_refreshed") &&
+    Object.keys(await sourceStates()).length === 5 && (await entries()).length === 0 &&
+    (await text('[data-empty="never-refreshed"]')) === NEVER);
+  check("before any refresh there is no counter and no Show more, and the one fault line says the publisher feeds are "
+    + "read on a server with accounts", !(await evaluate(`!!document.querySelector("[data-home-count]")`)) &&
+    !(await evaluate(`!!document.querySelector("button[data-show-more]")`)) && JSON.stringify(await evaluate(
+      `[...document.querySelectorAll("p[data-fault]")].map((p) => p.dataset.fault)`)) === JSON.stringify(["not_read"]));
   await sleep(300);
   check("loading the page requested no feed and wrote no inbox record",
     feedRequests().length === 0 && !existsSync(join(served, "event-inbox")) && posts("/api/") === 0);
 
-  // 2. Refresh events: the five listed feeds, once each, with the operator's contact; nothing else.
-  await click(".inbox-refresh");
-  check("Refresh events shows every entry the simulated feeds list",
-    await waitFor(`document.querySelectorAll(".inbox-item").length === 5`, 15000));
+  // 2. Refresh: the five listed feeds, once each, with the operator's contact; nothing else.
+  await click("button[data-refresh]");
+  const refreshDone = await waitFor(`!!document.querySelector("[data-refresh-outcome]") &&
+    !document.querySelector("button[data-refresh]").disabled && !!document.querySelector("[data-home-count]")`, 15000);
+  // The window holds one row, without a readable date; no dated row is held back, so it fills the first view (Ruling 14).
+  check("the feed opens on its one row without a readable publication date, with no Show more and no line saying it "
+    + "follows", refreshDone && JSON.stringify(await entries()) === JSON.stringify([NO_TIME]) &&
+    !(await evaluate(`!!document.querySelector("button[data-show-more]") || !!document.querySelector("p[data-undated-count]")`)) &&
+    (await text("[data-count-line]")) === "Showing 1 of 1 in the last 14 days, newest first", await text("[data-home-count]"));
+  check("Refresh shows every entry the simulated feeds list, in the feed and under Older events",
+    (await allEntries()).length === 5, JSON.stringify(await allEntries()));
   const firstRequests = feedRequests();
   check("the refresh requested exactly the five allowlisted feeds, once each, as an identified non-browser client",
     JSON.stringify(firstRequests.map((r) => r.url)) === JSON.stringify(FEEDS) &&
     firstRequests.every((r) => r.method === "GET" && r.user_agent.includes("contact: simulated-operator@example.invalid") &&
       !r.user_agent.includes("Mozilla")), JSON.stringify(firstRequests));
-  check("each source reports its successful retrieval, never as live",
+  check("each source reports its successful retrieval, with no fault line but the publisher feeds'",
     Object.values(await sourceStates()).every((state) => state === "ok") &&
-    (await text(".inbox-sources")).includes("as of that refresh, not live"));
-  check("entries are ordered by their feed timestamps, the one without a timestamp last",
-    JSON.stringify(await entries()) === JSON.stringify(["Simulated: Minutes of the Federal Open Market Committee",
-      PAYROLL, STATEMENT, CPI, NO_TIME]), JSON.stringify(await entries()));
-  const statement = await evaluate(`(() => { const li = [...document.querySelectorAll(".inbox-item")]
-    .find((e) => e.querySelector("h3").textContent === ${JSON.stringify(STATEMENT)});
-    const a = li.querySelector(".inbox-item-meta a");
-    return { meta: li.querySelector(".inbox-item-meta").textContent, href: a.getAttribute("href"), target: a.target, rel: a.rel,
-             time: li.querySelector(".inbox-item-time").textContent, fresh: li.querySelector(".inbox-item-fresh").textContent }; })()`);
-  check("an entry shows its category, publisher, official link, raw feed timestamp and retrieval time",
-    statement.meta.includes("Monetary policy") && statement.meta.includes("Board of Governors of the Federal Reserve System") &&
-    statement.href === STATEMENT_LINK && statement.target === "_blank" && statement.rel === "noreferrer" &&
-    statement.time.includes("Feed timestamp (RSS pubDate): Wed, 16 Sep 2026 18:00:00 GMT = 2026-09-16 18:00 UTC") &&
-    statement.time.includes("Not a verified release time") && /^Retrieved \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC\. First retrieved \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC: when this inbox first saw it, not when it was published\.$/.test(statement.fresh),
-    JSON.stringify(statement));
-  const fedCard = await text('.inbox-source[data-source="fed-monetary"] .inbox-source-retrieval');
-  check("each source states its recorded request: status, complete body, hash, kept copy, validators, parser, counts",
-    /^Request 1, \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC: HTTP 200, body received complete, [\d,]+ bytes \(SHA-256 [0-9a-f]{12}…\), kept privately\. The response gave no cache validators\. Parsed by event-inbox-parser-0\.1\. Entries: 2 new, 0 unchanged, 0 changed\. 1 recorded request\.$/
-      .test(fedCard), fedCard);
-  const refreshed = await text(".inbox-message");
-  check("the refresh says what each source added and that nothing was triaged or analyzed",
-    refreshed.includes("Nothing was triaged or analyzed.") && refreshed.includes("Federal Reserve: monetary policy press releases: 2 new, 0 unchanged, 0 changed."),
-    refreshed);
-  check("every entry states its held text and, from local records, that it is not processed",
-    await waitFor(`[...document.querySelectorAll(".inbox-item")].every((li) =>
-      li.querySelector(".inbox-item-text")?.textContent.startsWith("Held text: the headline") &&
-      li.querySelector(".inbox-item-processing")?.textContent === "Not processed")`));
+    /^Requested \d{1,2} [A-Z][a-z]{2} 2026, \d{2}:\d{2} UTC · 2 new · 0 changed$/.test(await sourceLine("fed-monetary")) &&
+    JSON.stringify(await evaluate(`[...document.querySelectorAll("p[data-fault]")].map((p) => p.dataset.fault)`))
+      === JSON.stringify(["not_read"]), await sourceLine("fed-monetary"));
+  check("Older events lists the dated entries by their feed timestamps; the one without a timestamp is placed by its "
+    + "first sighting, in the feed", JSON.stringify(await entries(true)) === JSON.stringify([
+    "Simulated: Minutes of the Federal Open Market Committee", PAYROLL, STATEMENT, CPI]) &&
+    JSON.stringify(await entries()) === JSON.stringify([NO_TIME]), JSON.stringify([await entries(), await entries(true)]));
+  // Read before the overview visit: a reload clears them.
+  const refreshed = `${await text("[data-refresh-outcome]")} ${await refreshLines()}`;
+  const statement = await evaluate(`(() => { const li = ${await rowOf(STATEMENT)};
+    return { source: li.querySelector("[data-row-source]").textContent, published: li.querySelector("[data-published]")
+      .textContent, topic: li.querySelector("[data-topic]").textContent,
+      href: li.querySelector("a[data-open-event]").getAttribute("href") }; })()`);
+  check("an entry's row shows its source, the feed's date and its topic, and links to its overview",
+    statement.source.includes("Federal Reserve") && statement.published === "Published 16 Sep 2026, 18:00 UTC" &&
+    statement.topic === "Monetary policy" && statement.href.startsWith("/events/"), JSON.stringify(statement));
+  check("no row claims a processing state before any is recorded",
+    !(await evaluate(`!!document.querySelector("li[data-home-item] [data-processing]")`)));
+  await open(statement.href);
+  await waitFor(`!!document.querySelector(".overview-facts")`);
+  const facts = await text(".overview-facts");
+  check("its overview shows the publisher, official link, raw feed timestamp, retrieval time and held text",
+    facts.includes("Board of Governors of the Federal Reserve System") && facts.includes(STATEMENT_LINK) &&
+    facts.includes("Wed, 16 Sep 2026 18:00:00 GMT (RSS pubDate) = 2026-09-16 18:00 UTC") &&
+    /retrieved \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC/.test(facts) && facts.includes("Held text: the headline") &&
+    facts.includes("when this inbox first saw the entry, not when it was published"), facts);
+  await open("/");
+  await waitFor(`document.querySelectorAll("li[data-home-item]").length > 0`);
+  check("the refresh says when it finished, that each feed was requested once, and what each source added",
+    /^Refresh finished \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} UTC\. Each feed was requested once: 5 updated\./.test(refreshed) &&
+    refreshed.includes("Federal Reserve: monetary policy press releases: 2 new, 0 unchanged, 0 changed."), refreshed);
   check("each requested source has one write-once retrieval record and its response kept beside the inbox",
     ["bls-cpi", "bls-empsit", "eia-todayinenergy", "fed-monetary", "wto-news"].every((key) =>
       JSON.stringify(folder("event-inbox", "acquisitions", key)) === JSON.stringify(["000001.json"]) &&
       folder("event-inbox", "raw", key).length === 1));
-  check("an entry without a feed timestamp says so",
-    (await evaluate(`[...document.querySelectorAll(".inbox-item")].find((e) => e.querySelector("h3").textContent ===
-      ${JSON.stringify(NO_TIME)}).textContent`)).includes("The feed gives no timestamp for this entry."));
+  const fedCard = await retrievalOf("fed-monetary");
+  check("each official feed states its recorded request in Sources and data: status, complete body, hash, kept copy, "
+    + "validators, parser, counts",
+  /^Request 1, \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC: HTTP 200, body received complete, [\d,]+ bytes \(SHA-256 [0-9a-f]{12}…\), kept privately\. The response gave no cache validators\. Parsed by event-inbox-parser-0\.1\. Entries: 2 new, 0 unchanged, 0 changed\. 1 recorded request\.$/
+    .test(fedCard), fedCard);
+  const cards = await evaluate(`[...document.querySelectorAll("#desk-sources li[data-inbox-source]")].map((li) =>
+    li.dataset.inboxSource)`);
+  check("Sources and data holds a card for each of the five official feeds, with the retention statement under them",
+    JSON.stringify(cards) === JSON.stringify(["fed-monetary", "bls-empsit", "bls-cpi", "eia-todayinenergy", "wto-news"])
+    && (await text("#desk-sources .desk-retrievals .inbox-retention")).startsWith("Each source keeps at most ")
+    && (await text("#desk-sources .desk-retrievals .inbox-retention")).includes("nothing there expires or is deleted."),
+  JSON.stringify(cards));
+  const noTime = await evaluate(`(() => { const li = ${await rowOf(NO_TIME)};
+    return [li.querySelector("[data-published]").textContent, li.querySelector("[data-first-seen]")?.textContent ?? ""]; })()`);
+  check("an entry without a feed timestamp says so, with its first sighting apart",
+    noTime[0] === "Publication date not stated" && /^First seen \d{1,2} [A-Z][a-z]{2} 2026, \d{2}:\d{2} UTC$/.test(noTime[1]),
+    JSON.stringify(noTime));
+  await setValue("select[data-filter-publisher]", FED);
+  check("a filter matching nothing in the feed says so, with no Show more, and counts its rows under Older events",
+    await waitFor(`!!document.querySelector('[data-empty="filtered"]')`) &&
+    !(await evaluate(`!!document.querySelector("button[data-show-more]")`)) &&
+    (await text("[data-count-line]")) === "Showing 0 of 0 · 2 under Older events", await text("[data-count-line]"));
+  await click("button[data-clear-filters]");
+  check("clearing it shows the entries again", await waitFor(`location.search === "" &&
+    document.querySelectorAll("li[data-home-item]").length > 0`) && (await allEntries()).length === 5);
 
   // 3. Choosing an entry fills only the headline and official link; the form is complete only with the operator's work.
   await send("Emulation.setTimezoneOverride", { timezoneId: "Pacific/Pago_Pago" });
@@ -275,18 +377,11 @@ try {
     readFileSync(join(served, "intake", folder("intake")[0], "request.json"))
       .equals(readFileSync(join(served, "tracker-attempts", folder("tracker-attempts")[0], "request.json"))));
 
-  // 5. Choosing another entry while a preview is loaded asks first; keeping changes nothing, replacing clears approvals.
+  // 5. Back to the inbox with a saved preview open: it is saved, so nothing is asked; another entry starts the form afresh.
+  questions.length = 0;
+  check("going back over a saved preview asks nothing", await toInbox() && questions.length === 0, JSON.stringify(questions));
   await choose(CPI);
-  check("leaving a loaded preview needs confirmation",
-    await waitFor(`!!document.querySelector(".intake-replace")`) && (await text(".intake-replace")).includes("A saved preview is open") &&
-    await evaluate(`!!document.querySelector(".intake-preview")`));
-  await click(".intake-replace-keep");
-  check("keeping the current work leaves the preview as it was",
-    await waitFor(`!document.querySelector(".intake-replace")`) && await evaluate(`!!document.querySelector(".intake-preview")`));
-  await choose(CPI);
-  await waitFor(`!!document.querySelector(".intake-replace")`);
-  await click(".intake-replace-accept");
-  check("replacing starts the form from the new entry and leaves the saved capture in Saved events",
+  check("another entry starts the form from it, approvals cleared, the earlier capture kept in Saved events",
     await waitFor(`!document.querySelector(".intake-preview") && !!document.querySelector(".intake-origin")`) &&
     (await formValues()).headline === CPI && folder("intake").length === 1 &&
     await waitFor(`document.querySelectorAll(".intake-saved-list li").length === 1`));
@@ -310,17 +405,19 @@ try {
 
   // 7. The saved review survives a reload, and the inbox is read again from its cache only.
   const requestsBefore = feedRequests().length;
-  await open(`/?draft=${draft}`);
+  await open(`/events/analyze?draft=${draft}`);
   check("after a reload the review is still saved",
     await waitFor(`document.querySelector(".review-dirty")?.textContent === "All changes saved · version 1"`) &&
     (await value(notes)) === "Reviewed after choosing the event from the inbox.");
+  await open("/");
   check("the reload shows the cached entries without requesting any feed",
-    await waitFor(`document.querySelectorAll(".inbox-item").length === 5`) && feedRequests().length === requestsBefore);
-  const chips = () => evaluate(`Object.fromEntries([...document.querySelectorAll(".inbox-item")].map((li) =>
-    [li.querySelector("h3").textContent, li.querySelector(".inbox-item-processing")?.textContent]))`);
+    await waitFor(`document.querySelectorAll("li[data-home-item]").length > 0`) && (await allEntries()).length === 5 &&
+    feedRequests().length === requestsBefore);
+  const chips = () => evaluate(`Object.fromEntries([...document.querySelectorAll("li[data-home-item]")].map((li) =>
+    [(${headlineOf})(li), li.querySelector("[data-processing]")?.textContent]))`);
   check("each entry's processing is read from local records: captured entries name their saved events, the rest stay not processed",
-    await waitFor(`!!document.querySelector(".inbox-item-processing")`) && (await chips())[STATEMENT] === "1 saved event" && (await chips())[CPI] === "1 saved event" &&
-    (await chips())[PAYROLL] === "Not processed" && (await chips())[NO_TIME] === "Not processed", JSON.stringify(await chips()));
+    await waitFor(`!!document.querySelector("li[data-home-item] [data-processing]")`) && (await chips())[STATEMENT] === "1 saved event" && (await chips())[CPI] === "1 saved event" &&
+    (await chips())[PAYROLL] === undefined && (await chips())[NO_TIME] === undefined, JSON.stringify(await chips()));
 
   // 8. An entry with no feed timestamp: no suggestion, and the operator's own time is used.
   await choose(NO_TIME);
@@ -330,13 +427,16 @@ try {
     (await text(".intake-origin-suggestion")).includes("The feed gives no timestamp") &&
     (await formValues()).date === "" && (await formValues()).time === "");
   await setValue(".intake-form textarea", "Simulated employment text typed by the operator.");
-  // 9. Unsaved edits are protected.
-  await choose(PAYROLL);
-  check("choosing another entry over unsaved edits asks first",
-    await waitFor(`(document.querySelector(".intake-replace")?.textContent ?? "").includes("unsaved edits")`));
-  await click(".intake-replace-keep");
-  check("keeping the edits leaves them in place",
-    (await formValues()).text === "Simulated employment text typed by the operator." && (await formValues()).headline === NO_TIME);
+  // 9. Unsaved edits are protected: leaving the form for the inbox asks first, and staying keeps them.
+  answer = false;
+  questions.length = 0;
+  await click("a.analyze-back");
+  await sleep(200);
+  check("leaving the form with unsaved edits asks first",
+    questions.includes("Discard your unsaved edits to Analyze an event?"), JSON.stringify(questions));
+  check("staying keeps the edits in place, on the same page",
+    (await formValues()).text === "Simulated employment text typed by the operator." && (await formValues()).headline === NO_TIME &&
+    await evaluate(`location.pathname === "/events/analyze"`));
   await setValue('.intake-form input[type="date"]', "2026-09-04");
   await setValue('.intake-form input[type="time"]', "08:30");
   await setValue(".intake-time select", "-04:00");
@@ -344,35 +444,44 @@ try {
   await send("Fetch.enable", { patterns: [{ urlPattern: "*/api/intake", requestStage: "Request" }] });
   await click(".intake-form button[type=submit]");
   const pausedCapture = await until(() => held.length > 0);
-  check("while the capture is in flight, no entry can be chosen", pausedCapture &&
-    await waitFor(`[...document.querySelectorAll(".inbox-analyze")].every((b) => b.disabled)`) &&
+  check("while the capture is in flight, no preview is shown yet", pausedCapture &&
     await evaluate(`!document.querySelector(".intake-preview")`));
   for (const requestId of held.splice(0)) await send("Fetch.continueRequest", { requestId });
   await send("Fetch.disable");
   check("the operator's own time is previewed without a feed suggestion",
-    await preview(false) && (await text(".intake-time-supplied strong")) === "2026-09-04T08:30:00-04:00" &&
-    await analyzeEnabled());
+    await preview(false) && (await text(".intake-time-supplied strong")) === "2026-09-04T08:30:00-04:00");
 
   // 11. A second refresh: one source fails and keeps its earlier entry; a changed title never touches saved captures.
   const saved = captureHashes();
-  await click(".inbox-refresh");
-  check("a partly failed refresh says so", await waitFor(`(document.querySelector(".inbox-message")?.textContent ?? "").includes("did not refresh")`, 15000));
+  check("with the capture saved, the way back to the inbox asks nothing", (questions.length = 0, await toInbox()) &&
+    questions.length === 0, JSON.stringify(questions));
+  await click("button[data-refresh]");
+  check("a partly failed refresh says so", await waitFor(`(document.querySelector("[data-refresh-outcome]")?.textContent ?? "")
+    .includes("did not refresh") && !document.querySelector("button[data-refresh]").disabled`, 15000),
+    await text("[data-refresh-outcome]"));
+  await waitFor(`!!document.querySelector('p[data-fault="failed"]')`);
   const states = await sourceStates();
-  const cpiCard = await text('.inbox-source[data-source="bls-cpi"]');
-  check("the failed source keeps its last good entry, marked as from an earlier retrieval, with the error shown",
-    states["bls-cpi"] === "failed" && states["fed-monetary"] === "ok" && cpiCard.includes("HTTP 503") &&
-    (await entries()).includes(CPI) && (await evaluate(`[...document.querySelectorAll(".inbox-item")].find((e) =>
-      e.querySelector("h3").textContent === ${JSON.stringify(CPI)}).textContent`)).includes("did not succeed"), cpiCard);
-  check("the edited title appears in the inbox", (await entries()).includes(`${STATEMENT} (title edited in the feed)`));
-  const second = await text(".inbox-message");
+  const cpiLine = await sourceLine("bls-cpi");
+  const cpiDetails = await evaluate(`(${await rowOf(CPI)})?.querySelector('[data-detail="retrieved"]')?.textContent ?? ""`);
+  check("the failed source keeps its last good entry, retrieved at its last successful request, with the error shown",
+    states["bls-cpi"] === "failed" && states["fed-monetary"] === "ok" && cpiLine.endsWith("The last request failed.") &&
+    (await allEntries()).includes(CPI) && cpiDetails.endsWith("at its feed's latest successful request") &&
+    (await text('p[data-fault="failed"]')).startsWith("BLS: the last request failed; entries shown are from "),
+    JSON.stringify({ cpiLine, cpiDetails, fault: await text('p[data-fault="failed"]') }));
+  check("the edited title appears on the home", (await allEntries()).includes(`${STATEMENT} (title edited in the feed)`));
+  const second = `${await text("[data-refresh-outcome]")} ${await refreshLines()}`;
   check("the second refresh reports the changed entry, the reused ones and the failed source",
     second.includes("Federal Reserve: monetary policy press releases: 0 new, 1 unchanged, 1 changed.") &&
     second.includes("BLS: Consumer Price Index: did not refresh (HTTP 503); its earlier entries are kept."), second);
-  const cpiRetrieval = await text('.inbox-source[data-source="bls-cpi"] .inbox-source-retrieval');
-  check("the failed request is recorded as such, beside the earlier one",
+  const cpiRetrieval = await retrievalOf("bls-cpi");
+  check("the failed request is recorded as such, beside the earlier one, and its card in Sources and data says so",
     /^Request 2, .*: HTTP 503, not retrieved\. HTTP 503 from the publisher\..* 2 recorded requests\.$/.test(cpiRetrieval) &&
     JSON.stringify(folder("event-inbox", "acquisitions", "bls-cpi")) === JSON.stringify(["000001.json", "000002.json"]),
-    cpiRetrieval);
+  cpiRetrieval);
+  const edited = await evaluate(`(${await rowOf(`${STATEMENT} (title edited in the feed)`)})
+    ?.querySelector("[data-detail-version]")?.textContent ?? ""`);
+  check("the edited entry's Details give its new version with when it was seen (spec 6.2)",
+    /^version 2 of 2, seen \d{1,2} [A-Z][a-z]{2} 2026, \d{2}:\d{2} UTC$/.test(edited), edited);
   check("saved captures and their requests are byte-for-byte unchanged by the refresh",
     JSON.stringify(captureHashes()) === JSON.stringify(saved) && Object.keys(saved).length >= 9, Object.keys(saved).length);
   check("only the two refreshes reached the feeds: ten requests to the allowlisted URLs",
@@ -381,9 +490,9 @@ try {
   // 12. Reads only, and nothing outside the local server.
   const writes = requests.filter((r) => r.method !== "GET").map((r) => new URL(r.url).pathname.replace(/\/api\/intake\/[^/]+\//, "/api/intake/*/")
     .replace(/\/api\/drafts\/[^/]+\//, "/api/drafts/*/"));
-  const allowed = new Set(["/api/inbox/refresh", "/api/intake", "/api/intake/*/mock-drafts", "/api/drafts/*/reviews"]);
-  check("every write was an explicit action: two refreshes, three captures, two mocks, one review",
-    writes.every((path) => allowed.has(path)) && posts("/api/inbox/refresh") === 2 && writes.filter((p) => p === "/api/intake").length === 3 &&
+  const allowed = new Set(["/api/desk/refresh", "/api/intake", "/api/intake/*/mock-drafts", "/api/drafts/*/reviews"]);
+  check("every write was an explicit action: two refreshes (the home's one Refresh), three captures, two mocks, one review",
+    writes.every((path) => allowed.has(path)) && posts("/api/desk/refresh") === 2 && writes.filter((p) => p === "/api/intake").length === 3 &&
     writes.filter((p) => p.endsWith("mock-drafts")).length === 2 && writes.filter((p) => p.endsWith("reviews")).length === 1,
     JSON.stringify(writes));
   const outside = requests.filter(({ url }) => !url.startsWith(base) && !url.startsWith("data:") && url !== "about:blank");

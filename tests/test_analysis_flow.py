@@ -10,8 +10,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from second_order.analysis_flow import (FLOW_VERSION, MODEL, FlowRefused, capture_from_form, dispatch_mock,
-                                        preview_capture)
+from second_order.analysis_flow import FLOW_VERSION, MODEL, FlowRefused, capture_from_form, dispatch_mock
 from second_order.api import create_app
 from second_order.draft_catalog import listing, tracker_dir
 from second_order.draft_views import DRAFT_VIEW_VERSION

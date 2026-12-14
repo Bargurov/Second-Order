@@ -30,8 +30,8 @@ export function MarketContextListPage() {
         <p className="lede">
           Private, local context for Federal Reserve monetary-policy and BLS employment and inflation releases: the
           Federal Reserve Board's daily 2-year and 10-year yields from 14 days before to 14 days after each event's New
-          York calendar date, with descriptive changes in basis points. Start from a Federal Reserve or BLS entry in the
-          Event Inbox on the <Link to="/">Tracker</Link>, or from a saved event below.
+          York calendar date, with descriptive changes in basis points. Start from a Federal Reserve or BLS entry in
+          {" "}<Link to="/">Events</Link>, or from a saved event below.
         </p>
         <p className="event-context-meaning">
           Descriptive observations only: not an intraday reaction, a causal attribution, a hypothesis confirmation, a
@@ -60,7 +60,7 @@ function Listing({ listing }: { listing: ContextListing }) {
         {listing.events.length === 0 ? (
           <p className="event-context-state">
             No event has market context yet. Choose Market context on a Federal Reserve or BLS entry in the Event Inbox,
-            confirm its context date, and it is listed here. Saved Tracker events whose official link is a Federal
+            confirm its context date, and it is listed here. Saved events whose official link is a Federal
             Reserve monetary-policy or BLS employment or inflation release are listed automatically.
           </p>
         ) : (

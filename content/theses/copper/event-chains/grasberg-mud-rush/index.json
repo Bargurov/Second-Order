@@ -7,6 +7,12 @@
    "file": "v1.json",
    "sha256": "7fe0d786d02cc06a8a1e950b5441c9579b4f8a6418699d47785bdb1b4aeb2f4e",
    "published_on": "2026-11-11"
+  },
+  {
+   "version": 2,
+   "file": "v2.json",
+   "sha256": "3b870bf02d1003583c3924ce1bf18afb2767adb16796999e7be608cf24f1c50d",
+   "published_on": "2026-11-18"
   }
  ]
 }

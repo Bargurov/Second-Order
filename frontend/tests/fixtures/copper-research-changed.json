@@ -1,5 +1,5 @@
 {
-  "view_version": "copper-research-view-0.1",
+  "view_version": "copper-research-view-0.2",
   "provider_called": false,
   "desk": {
     "pages": [
@@ -7,7 +7,7 @@
         "id": "thesis",
         "title": "Copper thesis",
         "path": "/theses/copper",
-        "what": "The physical balance, its reasons and risks, with their sources.",
+        "what": "Expanding power grids and electric vehicle production can raise copper demand. New mines and recycling can help meet it.",
         "status": "Version 1, published 2026-11-02.",
         "problem": null
       },
@@ -15,15 +15,15 @@
         "id": "tools",
         "title": "Copper tools",
         "path": "/theses/copper/tools",
-        "what": "The coverage calculator and the producer comparison.",
+        "what": "Test how much demand mine supply could cover under different assumptions. Compare producers’ costs after by-product credits.",
         "status": null,
         "problem": null
       },
       {
         "id": "fcx",
-        "title": "FCX company page",
+        "title": "Freeport-McMoRan (FCX)",
         "path": "/companies/fcx",
-        "what": "How the copper price reaches Freeport-McMoRan's cash flow.",
+        "what": "Lower sales volumes can offset a higher copper price. Trace both through Freeport-McMoRan’s revenue and cash flow.",
         "status": "4 documents, 4 verified on this machine; the latest is dated 2026-11-06.",
         "problem": null
       },
@@ -31,7 +31,7 @@
         "id": "metals",
         "title": "Metals comparison",
         "path": "/metals",
-        "what": "Production, reserves and their concentration, metal by metal.",
+        "what": "A country’s share of annual production can differ from its share of reserves. Compare how concentrated each is across metals.",
         "status": null,
         "problem": null
       },
@@ -39,7 +39,7 @@
         "id": "events",
         "title": "Event chains",
         "path": "/theses/copper/events",
-        "what": "Past events, the sources' own words, and your reviews and readings.",
+        "what": "A disruption at one mine can reduce local output. Check whether the sources show how much other mines made up for the loss.",
         "status": "1 chain: 1 awaiting your review. 1 not available now.",
         "problem": null
       }
@@ -231,6 +231,20 @@
           "ref": "fcx:10q-2026q3",
           "name": "the FCX 10-Q",
           "state": "verified"
+        }
+      ],
+      "basis_documents": [
+        {
+          "ref": "fcx:10k-2025",
+          "name": "the FCX 10-K",
+          "state": "verified",
+          "detail": "The retained file matches its acquisition record: address, retrieval time, size and SHA-256."
+        },
+        {
+          "ref": "fcx:10q-2026q3",
+          "name": "the FCX 10-Q",
+          "state": "verified",
+          "detail": "The retained file matches its acquisition record: address, retrieval time, size and SHA-256."
         }
       ]
     }

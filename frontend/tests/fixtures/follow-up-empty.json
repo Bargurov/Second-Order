@@ -1,0 +1,45 @@
+{
+  "view_version": "follow-up-view-0.2",
+  "item_id": "eia-todayinenergy:2a2d67884b035117ce49",
+  "held": true,
+  "current": {
+    "content_sha256": "92237f2551f0c1509c052352b36722c6db772c9cdd70072161a808452e144f2a",
+    "version": 1,
+    "versions": 1,
+    "title": "Synthetic refinery margins article",
+    "excerpt": "Synthetic: refinery margins widened across the coastal region during the week",
+    "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+    "feed_timestamp_raw": "Wed, 07 Oct 2026  09:00:00 EST"
+  },
+  "versions": [
+    {
+      "title": "Synthetic refinery margins article",
+      "title_truncated": false,
+      "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+      "excerpt": "Synthetic: refinery margins widened across the coastal region during the week",
+      "excerpt_truncated": false,
+      "excerpt_repeats_title": false,
+      "feed_timestamp": {
+        "raw": "Wed, 07 Oct 2026  09:00:00 EST",
+        "origin": "RSS pubDate",
+        "instant_utc": null,
+        "suggestion": null,
+        "problem": "The feed's timestamp names EST (UTC-05:00), but US Eastern time was UTC-04:00 then, so the zone contradicts the date and its time is ambiguous."
+      },
+      "content_sha256": "92237f2551f0c1509c052352b36722c6db772c9cdd70072161a808452e144f2a",
+      "first_seen_at": "2026-11-11T15:00:00+00:00",
+      "last_seen_at": "2026-11-11T15:00:00+00:00"
+    }
+  ],
+  "archive": {
+    "state": "ok",
+    "problem": null
+  },
+  "records": [],
+  "thread": null,
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": null
+  }
+}

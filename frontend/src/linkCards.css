@@ -1,0 +1,307 @@
+/* The link-card review page (/link-cards/<anchor id>) as an editorial research page (spec section 4600), in the order every card reads:
+   the header with one text tab per card; the hypothesis; the mechanism; the key evidence; what remains uncertain;
+   what would weaken it; the details in ruled rows; the owner's review in a quiet column beside it (below it on a narrow
+   screen). Type, colour and rules come from the site (styles.css); nothing here draws a box around a box. */
+.lc-page { padding: 30px 0 14px; }
+.lc-page p { overflow-wrap: break-word; }
+.lc-kicker { margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-3); }
+.lc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- The header: crumbs, title, the report, the tabs. */
+.lc-crumbs { display: flex; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 20px;
+  margin-bottom: 12px; }
+.lc-crumbs .library-crumbs { margin: 0; }
+.lc-readonly { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -12px 0;
+  color: var(--ink-3); font: 500 11px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap; }
+.lc-readonly:hover { color: var(--ink); }
+.lc-head h1 { margin: 0; font: 400 38px/1.12 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
+.lc-report { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.lc-report-pub { color: var(--ink); font-weight: 500; }
+.lc-report a { color: var(--accent); }
+.lc-report time { font: 400 12.5px/1 var(--mono); color: var(--ink-3); white-space: nowrap; }
+.lc-narrow { display: none; }
+
+.lc-tabs { display: flex; flex-wrap: wrap; gap: 0 36px; margin-top: 24px; border-bottom: 1px solid var(--rule-strong); }
+.lc-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; min-height: 44px;
+  margin-bottom: -1px; padding: 10px 0 11px; border: 0; border-bottom: 2px solid transparent; background: none;
+  color: var(--ink-2); font: 500 15.5px/1.3 var(--sans); text-align: left; cursor: pointer; }
+.lc-tab:hover .lc-tab-title { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong);
+  text-underline-offset: 4px; }
+.lc-tab.is-current { border-bottom-color: var(--ink); color: var(--ink); }
+.lc-tab.is-current:hover .lc-tab-title { text-decoration: none; }
+.lc-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lc-tab-meta { font: 400 11.5px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lc-tab-meta.is-decided { color: var(--ink-2); }
+.lc-tab-meta.is-rejected { color: var(--stamp); }
+
+.lc-banner { margin: 18px 0 0; padding: 8px 0 8px 14px; border-left: 2px solid var(--stamp); font-size: 14px;
+  color: var(--ink); }
+
+/* ---- The two columns: the research, and the review beside it. */
+.lc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 296px; column-gap: 56px; align-items: start;
+  margin-top: 30px; }
+.lc-main { min-width: 0; max-width: 728px; }
+.lc-review { min-width: 0; padding-left: 28px; border-left: 1px solid var(--rule); }
+
+/* ---- 1, 2. The hypothesis. */
+.lc-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 12px;
+  font: 500 11px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.lc-ai { padding: 2px 7px; border: 1px dashed var(--stamp); color: var(--stamp); }
+.lc-claim { margin: 0; max-width: 700px; font: 400 21px/1.48 var(--serif); color: var(--ink); text-wrap: pretty; }
+.lc-by { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin: 12px 0 0; font-size: 13px;
+  color: var(--ink-3); }
+.lc-by a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
+.lc-by.is-after { display: none; }
+
+/* ---- The sections of the reading layer. */
+.lc-section { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.lc-section > h3 { margin: 0 0 14px; font: 400 21px/1.25 var(--serif); color: var(--ink); }
+.lc-prose { max-width: 66ch; margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.lc-note { max-width: 66ch; margin: 12px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-3); }
+
+/* ---- 3. The mechanism: a drawn flow where the card version was drawn, then every step in the card's words. */
+.lc-flow { margin: 2px 0 18px; }
+.lc-flow ol { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 0; margin: 0; padding: 0;
+  list-style: none; }
+.lc-flow-item { display: flex; align-items: flex-start; }
+.lc-flow-name { font: 400 25px/1.1 var(--serif); color: var(--ink); white-space: nowrap; }
+.lc-flow-link { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 0 14px; padding-top: 12px; }
+.lc-flow-arrow { position: relative; display: block; width: 72px; height: 1px; background: var(--ink-2); }
+.lc-flow-arrow::after { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px;
+  border-top: 1px solid var(--ink-2); border-right: 1px solid var(--ink-2); transform: rotate(45deg); }
+.lc-flow-step { font: 500 10.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+
+.lc-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.lc-step { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline;
+  padding: 9px 0 10px; border-bottom: 1px solid var(--rule); }
+.lc-step-n { font: 500 12px/1 var(--mono); color: var(--ink-3); }
+.lc-step-text { margin: 0; max-width: 60ch; font-size: 15.5px; line-height: 1.55; }
+.lc-step-ev { display: flex; flex-direction: column; align-items: flex-end; gap: 0; justify-self: end; text-align: right; }
+.lc-step-ref { font-size: 13px; white-space: nowrap; }
+.lc-step-open { font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--inconclusive);
+  white-space: nowrap; }
+.lc-step > .lc-src-panel { grid-column: 2 / -1; }
+.lc-step:target { background: var(--paper-raised); }
+
+/* ---- The source control, discreet, and its place opened in line. */
+.lc-src { display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; margin: -12px -6px; padding: 12px 6px;
+  border: 0; background: none; color: var(--accent); font: 400 13px/1.3 var(--sans); text-align: right; cursor: pointer;
+  white-space: nowrap; }
+.lc-src-k { font: 500 10.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.lc-src-name { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.lc-src:hover .lc-src-name { text-decoration-style: solid; }
+.lc-src[aria-expanded="true"] .lc-src-name { text-decoration-style: solid; color: var(--ink); }
+.lc-src:focus-visible, .lc-src-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lc-src-panel { margin: 10px 0 4px; padding: 4px 0 4px 16px; border-left: 2px solid var(--accent); font-size: 13.5px;
+  line-height: 1.5; color: var(--ink-2); }
+.lc-src-panel[hidden] { display: none; }
+.lc-src-panel p { margin: 4px 0; overflow-wrap: anywhere; }
+.lc-src-row + .lc-src-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.lc-src-about { color: var(--ink); font-weight: 600; }
+.lc-src-pub cite { font-style: italic; }
+.lc-src-loc { color: var(--ink); }
+.lc-src-loc .lc-kicker { display: inline; margin-right: 6px; }
+.lc-src-check { color: var(--ink-3); }
+.lc-src-calc { padding-top: 8px; border-top: 1px solid var(--rule); color: var(--ink-2); }
+.lc-src-panel .lc-states { margin: 4px 0; font: 400 15.5px/1.5 var(--serif); color: var(--ink); }
+.lc-date { white-space: nowrap; }
+.lc-src-close { min-height: 44px; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--ink-2);
+  font: 500 13px/1 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---- 4. The key evidence: one row per figure, the figure large, what it measures, a thin graphic of the share
+   alone, its whole, period and scope; the source discreet at the right. */
+.lc-rows { border-top: 1px solid var(--rule); }
+.lc-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; grid-template-areas: "fig what src" "kind body body";
+  column-gap: 24px; padding: 14px 0 15px; border-bottom: 1px solid var(--rule); }
+.lc-row.is-passage { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "what src" "body body"; }
+.lc-fig { grid-area: fig; margin: 0; font: 400 38px/0.95 var(--serif); letter-spacing: -0.01em; color: var(--ink);
+  font-variant-numeric: lining-nums; white-space: nowrap; }
+.lc-fig-about { font-size: 0.42em; letter-spacing: 0; color: var(--ink-2); }
+.lc-fig-kind { grid-area: kind; align-self: start; margin-top: 7px; font: 500 10.5px/1.35 var(--mono);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lc-what { grid-area: what; margin: 0; font: 500 16px/1.4 var(--sans); color: var(--ink); text-wrap: pretty; }
+.lc-row-src { grid-area: src; justify-self: end; }
+.lc-row-body { grid-area: body; min-width: 0; }
+.lc-meter { position: relative; display: flex; height: 8px; margin: 12px 0 10px; }
+.lc-meter-fill { flex: none; background: var(--accent); }
+.lc-meter-rest { flex: 1; background: var(--paper-sunk); box-shadow: inset 0 0 0 1px var(--rule); }
+.lc-meter-rest.is-unknown { background: transparent; box-shadow: none; border: 1px dashed var(--rule-strong);
+  border-left: 0; }
+.lc-parts { display: flex; justify-content: space-between; gap: 4px 16px; margin: 12px 0 -6px;
+  font: 400 12px/1.35 var(--mono); color: var(--ink-2); }
+.lc-parts b { font-weight: 500; color: var(--ink); }
+.lc-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin: 0; font-size: 13.5px;
+  line-height: 1.45; color: var(--ink-2); }
+.lc-facts dt { font: 500 10.5px/1.95 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lc-facts dd { margin: 0; }
+.lc-row > .lc-src-panel { grid-column: 1 / -1; margin-top: 12px; }
+.lc-wholes { max-width: 66ch; margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.lc-wholes strong { color: var(--ink); font-weight: 600; }
+.lc-what.lc-passage { max-width: 62ch; font: 400 18px/1.5 var(--serif); }
+.lc-attrib { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.lc-attrib cite { font-style: italic; }
+.lc-facts.lc-locator { margin-top: 8px; }
+
+/* ---- 5. What remains uncertain: the card's own questions, set apart by an ochre rule, never a bubble. */
+.lc-q { max-width: 66ch; margin: 0 0 16px; padding: 2px 0 2px 16px; border-left: 2px solid var(--inconclusive); }
+.lc-q:last-child { margin-bottom: 0; }
+.lc-q-ask { margin: 0; font: 400 18.5px/1.42 var(--serif); color: var(--ink); }
+.lc-q-more { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.lc-q-about { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+
+/* ---- 7. The details: ruled rows, closed. */
+.lc-more { border-bottom: 1px solid var(--rule); }
+.lc-more:first-of-type { border-top: 1px solid var(--rule); }
+.lc-more summary { position: relative; display: block; min-height: 48px; padding: 13px 0 11px 26px; cursor: pointer;
+  list-style: none; }
+.lc-more summary::-webkit-details-marker { display: none; }
+.lc-more summary::before { content: "+"; position: absolute; left: 0; top: 16px; font: 400 16px/1 var(--mono);
+  color: var(--ink-3); }
+.lc-more-title { margin-right: 12px; }
+.lc-more[open] summary::before { content: "\2212"; }
+.lc-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lc-more-title { font: 500 15px/1.35 var(--sans); color: var(--ink); }
+.lc-more-count { font: 400 12.5px/1.35 var(--mono); color: var(--ink-3); }
+.lc-more-body { padding: 0 0 18px 26px; font-size: 14.5px; line-height: 1.55; }
+.lc-more-body h4 { margin: 14px 0 6px; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-3); }
+.lc-more-body h4:first-child { margin-top: 2px; }
+.lc-list { margin: 0; padding-left: 20px; max-width: 66ch; }
+.lc-list li { margin: 6px 0; }
+.lc-items { margin: 0; padding: 0; list-style: none; }
+.lc-item { padding: 10px 0; border-top: 1px solid var(--rule); }
+.lc-item:first-child { border-top: 0; padding-top: 2px; }
+.lc-item p { margin: 2px 0; overflow-wrap: anywhere; }
+.lc-item-title { font-weight: 600; color: var(--ink); }
+.lc-item-tags { font: 400 12px/1.4 var(--mono); color: var(--ink-3); }
+.lc-item .lc-facts { margin-top: 6px; }
+.lc-item .lc-states { font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.lc-item:target { background: var(--paper-raised); }
+.lc-id { font: 400 11.5px/1.4 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.lc-missing { font-style: italic; color: var(--ink-3); }
+
+/* ---- 8. The owner's review: quiet, beside the research. */
+.lc-state { margin: 4px 0 0; font: 400 21px/1.25 var(--serif); color: var(--ink); }
+.lc-state.is-rejected { color: var(--stamp); }
+.lc-why { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.lc-why strong { color: var(--ink); font-weight: 600; }
+.lc-enable { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.lc-enable summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none;
+  font: 500 13.5px/1.3 var(--sans); color: var(--accent); }
+.lc-enable summary::-webkit-details-marker { display: none; }
+.lc-enable summary::after { content: "+"; margin-left: auto; font: 400 15px/1 var(--mono); color: var(--ink-3); }
+.lc-enable[open] summary::after { content: "\2212"; }
+.lc-enable-body { padding: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.lc-enable-body p { margin: 0 0 8px; }
+.lc-enable-body code { display: block; padding: 8px 10px; background: var(--paper-sunk); color: var(--ink);
+  font: 400 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lc-form { margin: 16px 0 0; }
+.lc-form .lc-hint { margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+.lc-choices { margin: 0; padding: 0; border: 0; }
+.lc-choices legend { padding: 0; margin-bottom: 4px; }
+.lc-choice { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; min-height: 44px;
+  padding: 7px 0; border-top: 1px solid var(--rule); cursor: pointer; }
+.lc-choice:last-child { border-bottom: 1px solid var(--rule); }
+.lc-choice input { margin: 3px 0 0; accent-color: var(--ink); }
+.lc-choice strong { display: block; font: 500 14.5px/1.35 var(--sans); color: var(--ink); }
+.lc-choice > span { display: block; }
+.lc-choice .lc-help { display: block; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.lc-field { display: block; margin-top: 14px; font: 500 13px/1.4 var(--sans); color: var(--ink); }
+.lc-field textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 8px 10px;
+  border: 1px solid var(--rule-strong); border-radius: 0; background: var(--paper-raised); color: var(--ink);
+  font: 400 14px/1.5 var(--sans); resize: vertical; }
+.lc-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lc-count, .lc-public { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
+.lc-public { margin-top: 2px; }
+.lc-save { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+.lc-save .button { min-height: 44px; }
+.lc-save .button:disabled { border-color: var(--rule-strong); color: var(--ink-3); background: transparent; cursor: default; }
+.lc-problem { margin: 8px 0 0; font-size: 13px; color: var(--stamp); }
+.lc-message { margin: 8px 0 0; font-size: 13px; color: var(--ink); }
+.lc-message.is-unconfirmed { padding: 4px 0 4px 12px; border-left: 2px solid var(--stamp); }
+.lc-message p { margin: 0 0 8px; }
+.lc-message .button, .lc-banner .button { min-height: 44px; }
+.lc-history { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.lc-history h3 { margin: 0 0 10px; }
+.lc-records { margin: 0; padding: 0; list-style: none; }
+.lc-record { padding: 10px 0 10px 12px; border-left: 2px solid var(--stamp); }
+.lc-record + .lc-record { margin-top: 10px; }
+.lc-record.is-superseded, .lc-record.is-earlier_revision { border-left: 2px dashed var(--rule-strong); }
+.lc-record p { margin: 2px 0; overflow-wrap: anywhere; }
+.lc-record-head { display: flex; flex-direction: column; gap: 1px; }
+.lc-record-what { font: 500 14px/1.35 var(--sans); color: var(--ink); }
+.lc-record-state { font: 400 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.lc-record-meta { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.lc-record-reason { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.lc-record details summary { display: flex; align-items: center; min-height: 44px; margin: -6px 0 -10px; cursor: pointer;
+  font-size: 12.5px; color: var(--ink-3); }
+.lc-sentence { max-width: 66ch; margin: 22px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-3); }
+
+/* ---- Narrower: the review below the research, the evidence rows still side by side. */
+@media (max-width: 1100px) {
+  .lc-layout { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .lc-main { max-width: 760px; }
+  .lc-review { max-width: 760px; margin-top: 40px; padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--ink); }
+  .lc-review-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+  .lc-review-inner > div + div > .lc-history { margin-top: 0; padding-top: 0; border-top: 0; }
+}
+@media (max-width: 900px) {
+  .lc-review-inner { display: block; }
+  .lc-review-inner > div + div > .lc-history { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); }
+}
+
+/* ---- The phone: a compact header, so the hypothesis and the first key item come on the first screen. */
+@media (max-width: 640px) {
+  .lc-page { padding-top: 10px; }
+  .lc-crumbs { min-height: 18px; margin-bottom: 4px; }
+  .lc-crumbs .library-crumbs, .lc-readonly { font-size: 12px; letter-spacing: 0.06em; }
+  .lc-head h1 { font-size: 22px; line-height: 1.18; }
+  .lc-report { margin-top: 2px; font-size: 13.5px; }
+  .lc-report time { font-size: 12px; }
+  .lc-wide { display: none; }
+  .lc-narrow { display: inline; }
+  .lc-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; margin-top: 8px; }
+  .lc-tab { gap: 2px; padding: 4px 0 5px; font-size: 14.5px; line-height: 1.25; }
+  .lc-tab-title { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .lc-tab-meta { font-size: 12px; line-height: 1.25; letter-spacing: 0.04em; }
+  .lc-layout { margin-top: 12px; }
+  .lc-marks { margin-bottom: 5px; font-size: 12px; letter-spacing: 0.06em; }
+  .lc-ai { padding: 0 6px; }
+  .lc-claim { font-size: 16px; line-height: 1.38; }
+  .lc-by.is-top { display: none; }
+  .lc-by.is-after { display: flex; margin-top: 16px; }
+  .lc-section { margin-top: 8px; padding-top: 8px; }
+  .lc-section > h3 { margin-bottom: 6px; font-size: 17px; line-height: 1.15; }
+  .lc-flow { margin-bottom: 10px; }
+  .lc-flow-name { font-size: 20px; }
+  .lc-flow-link { margin: 0 8px; padding-top: 9px; }
+  .lc-flow-arrow { width: 34px; }
+  .lc-flow-step { font-size: 12px; letter-spacing: 0.02em; }
+  .lc-step { grid-template-columns: 22px minmax(0, 1fr); }
+  .lc-step-ev { grid-column: 2; flex-direction: row; flex-wrap: wrap; gap: 0 14px; justify-self: start; text-align: left;
+    margin-top: 2px; }
+  .lc-step-open, .lc-src-k, .lc-flow-step { font-size: 12px; }
+  .lc-step-ref, .lc-step-open { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
+  /* A flex box lays out no lone space between its items: .lc-step-ref keeps its words in one span (LinkCardEvidence). */
+  .lc-src { font-size: 13.5px; }
+  /* A figure and the caption that says what it is side by side, so both reach the first screen. */
+  .lc-row { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "fig what" "kind src" "body body";
+    column-gap: 14px; padding: 6px 0 14px; }
+  .lc-row.is-passage { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "what what" ". src" "body body"; }
+  .lc-fig { font-size: 34px; line-height: 1; }
+  .lc-what { font-size: 14px; line-height: 1.32; }
+  .lc-what.lc-passage { font-size: 16px; line-height: 1.45; }
+  .lc-fig-kind { grid-column: 1 / -1; grid-row: 2; align-self: center; margin-top: 4px; font-size: 12px;
+    letter-spacing: 0.04em; }
+  .lc-row-src { grid-column: 2; grid-row: 2; align-self: center; margin-top: 4px; }
+  .lc-meter { margin-top: 8px; }
+  .lc-parts { flex-direction: column; gap: 0; margin: 8px 0 -4px; font-size: 12px; }
+  .lc-facts { grid-template-columns: minmax(0, 1fr); font-size: 14px; }
+  .lc-facts dt { margin-top: 4px; font-size: 12px; line-height: 1.4; }
+  .lc-q-ask { font-size: 17px; }
+  .lc-q-about, .lc-more-count, .lc-record-state, .lc-record-meta, .lc-count, .lc-kicker, .lc-id, .lc-item-tags,
+  .lc-more-body h4 { font-size: 12px; }
+  .lc-more-body { padding-left: 0; }
+}

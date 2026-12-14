@@ -1,0 +1,24 @@
+{
+ "n": 5,
+ "approval_id": "aluminum-open-01",
+ "url": "https://www.energy.gov/sites/prod/files/2017/12/f46/Aluminum_bandwidth_study_2017.pdf",
+ "kind": "pdf",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "b27c873f05705940ac971dc9abcca99046be9ef68f057e913031e5cbc888e47f",
+ "bytes": 1801766,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/doe-bandwidth-aluminum-2017/Aluminum_bandwidth_study_2017.pdf",
+ "dispatched_at": "2026-11-16T23:40:06.558830+02:00",
+ "body_completed_at": "2026-11-16T23:40:14.057608+02:00",
+ "media_type": "application/pdf",
+ "named_headers": {
+  "content-type": "application/pdf",
+  "last-modified": "Mon, 11 Dec 2017 19:24:42 GMT",
+  "content-length": "1801766"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

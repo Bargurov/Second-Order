@@ -16,9 +16,13 @@ import tempfile
 import unittest
 from unittest import mock
 
+from fastapi.testclient import TestClient
+
 import account_fakes
 import fuels_fakes
-from second_order import fuels_crack, fuels_mechanisms, fuels_notes, fuels_snapshots, fuels_view
+import manual_event_fakes
+from round_world import write_proposed_trial
+from second_order import fuels_crack, fuels_mechanisms, fuels_notes, fuels_snapshots, fuels_sources, fuels_view, manual_event_view
 from second_order.api import create_app
 from second_order.fuels_eia import refresh
 
@@ -104,7 +108,7 @@ class Reads(Fuels):
     def test_the_view_on_the_synthetic_snapshot(self):
         v = self.get()
         b = v["barrel"]
-        self.assertEqual(v["view_version"], "fuels-view-0.5")
+        self.assertEqual(v["view_version"], "fuels-view-0.7")
         self.assertEqual((b["state"], b["basket"]["shown"], b["crack"]["shown"], b["inputs"]["brent"]["shown"]),
                          ("computed", "112.00", "32.00", "80.00"))
         # EIA's API gives no publication date: none is shown, and none is inferred.
@@ -264,7 +268,7 @@ class Stage2(Fuels):
     def test_situation_is_computed_on_the_positive_world(self):
         v = self.get()
         s = v["situation"]
-        self.assertEqual((v["view_version"], s["state"], s["date"]), ("fuels-view-0.5", "computed", "2026-11-03"))
+        self.assertEqual((v["view_version"], s["state"], s["date"]), ("fuels-view-0.7", "computed", "2026-11-03"))
         self.assertTrue(self.STAGE1_KEYS <= set(v))
         previous = s["windows"][0]
         self.assertEqual((previous["id"], previous["from"]), ("previous", "2026-11-02"))
@@ -297,9 +301,102 @@ class Stage2(Fuels):
 
     def test_events_are_not_connected(self):
         e = self.get()["events"]
-        self.assertEqual((e["state"], e["schema"]), ("not_connected", "fuels-event-0.1"))
+        self.assertEqual((e["state"], e["schema"]), ("not_connected", "fuels-event-0.2"))
+        self.assertEqual(e["items"], [])
         self.assertIn("No verified current events are connected", e["text"])
         self.assertIn("general possible explanations", e["text"])  # as the E legend calls them
+
+
+class ManualEvents(unittest.TestCase):
+    """The events part (fuels-event-0.2): an event is listed only when it is a fuels event and verifies, with the
+    cites summaries gives it; reading it changes nothing else on the page."""
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.folders = self.world()
+        # Never the committed trial file or the private round ledger: the page reads a proposed no-rounds trial, so
+        # the fixture stays the same whether or not the owner has activated the trial.
+        self.trial = write_proposed_trial(self.root / "proposed-trial.json")
+
+    def world(self, name: str = "world", **options):
+        folders = manual_event_fakes.write_event_world(self.root / name, **options)
+        for file in (fuels_sources.SOURCES_FILE, "drivers.json", "transmission.json", "weekly-sources.json"):
+            shutil.copyfile(fuels_sources.CONTENT_DIR / file, folders.fuels_content / file)
+        return folders
+
+    def served(self, folders=None, events_dir=None) -> dict:
+        f = folders or self.folders
+        r = self.root / "server"
+        client = TestClient(create_app(r / "prepared", None, r / "drafts", r / "reviews", r / "intake", r / "attempts",
+                                       triage=r / "triage", links=r / "links", market=r / "market",
+                                       related_records=r / "related", enrichment_sources=r / "es",
+                                       snapshot_sources=r / "snap", snapshot_index=r / "index",
+                                       follow_ups_dir=r / "follow-ups", event_follow_ups_dir=r / "event-follow-ups", research_notes_dir=r / "notes",
+                                       chain_records_dir=r / "chain-records", event_chain_records=r / "event-chains",
+                                       inbox=f.inbox, fuels_content=f.fuels_content, fuels_snapshots=f.fuels_snapshots,
+                                       fuels_weekly=f.fuels_weekly, manual_events_dir=events_dir or f.events,
+                                       round_trial=self.trial, round_notes_dir=r / "release-rounds"),
+                            base_url="http://127.0.0.1:8137")
+        reply = client.get("/api/fuels")
+        self.assertEqual(reply.status_code, 200, reply.text)
+        return reply.json()
+
+    def test_not_connected_without_an_event(self):
+        empty = self.root / "none"
+        empty.mkdir()
+        part = self.served(events_dir=empty)["events"]
+        self.assertEqual((part["state"], part["schema"], part["items"]), ("not_connected", "fuels-event-0.2", []))
+        self.assertIn("No verified current events are connected", part["text"])
+
+    def test_a_verifying_event_is_connected_with_its_cites(self):
+        part = self.served()["events"]
+        summary = manual_event_view.summaries(self.folders)["events"][0]
+        self.assertEqual((part["state"], part["schema"]), ("connected", "fuels-event-0.2"))
+        self.assertEqual(len(part["items"]), 1)
+        item = part["items"][0]
+        self.assertEqual(set(item), {"id", "title", "path", "version", "update", "cites", "cited_by_version"})
+        for key in ("id", "title", "path", "version", "update", "cites", "cited_by_version"):
+            self.assertEqual(item[key], summary[key], key)
+        self.assertEqual((item["version"], [v["version"] for v in item["cited_by_version"]]), (2, [1, 2]))
+        self.assertEqual(item["path"], f"/events/event/{manual_event_fakes.EVENT_ID}")
+        self.assertNotIn("No verified current events", part["text"])
+
+    def test_an_unverified_event_is_not_listed(self):
+        unheld = self.world("unheld", members_held=False)
+        self.assertFalse(manual_event_view.summaries(unheld)["events"][0]["verifies"])
+        part = self.served(unheld)["events"]
+        self.assertEqual((part["state"], part["items"]), ("not_connected", []))
+
+    def test_barrel_and_crack_history_are_the_same_with_and_without_events(self):
+        empty = self.root / "none"
+        empty.mkdir()
+        with_event, without = self.served(), self.served(events_dir=empty)
+        for key in ("barrel", "crack_history", "series", "snapshot"):
+            self.assertEqual(with_event[key], without[key], key)
+        self.assertEqual(with_event["view_version"], "fuels-view-0.7")
+
+    def test_unreadable_events_leave_the_page_served(self):
+        good = self.served()
+        for error in (OSError("C:/secret/path"), ValueError("secret"), KeyError("secret")):
+            with mock.patch.object(manual_event_view, "summaries", side_effect=error):
+                page = self.served()
+            self.assertEqual(page["events"], {"state": "not_connected", "schema": "fuels-event-0.2", "items": [],
+                                              "text": "The manual events could not be read."})
+            self.assertNotIn("secret", json.dumps(page))
+            for key in ("barrel", "crack_history", "series", "snapshot"):
+                self.assertEqual(page[key], good[key], key)
+
+    def test_frontend_fixture_with_the_event(self):
+        """The reply the client's marks are tested against: this world's page with its event, captured from the producer."""
+        reply = self.served()
+        self.assertNotIn(str(self.root), json.dumps(reply, ensure_ascii=False))
+        path = FIXTURES / "fuels-view-event.json"
+        if os.environ.get(WRITE_FIXTURES) == "1":
+            path.write_bytes((json.dumps(reply, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+        else:
+            self.assertEqual(reply, json.loads(path.read_text(encoding="utf-8")),
+                             f"fuels-view-event.json is stale; regenerate it with {WRITE_FIXTURES}=1")
 
 
 class SyntheticMark(Fuels):

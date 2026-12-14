@@ -73,10 +73,6 @@ LOOKUP_ID = re.compile(r"lookup-[0-9a-f]{16}")
 USER_AGENT = "SecondOrder/0.1 (news coverage index lookups; explicit operator action)"
 
 
-class IndexRefused(ValueError):
-    pass
-
-
 def entry_id(url: str) -> str:
     return f"{SOURCE_KEY}:{hashlib.sha256(url.encode('utf-8')).hexdigest()[:20]}"
 

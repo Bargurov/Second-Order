@@ -222,12 +222,6 @@ export function sectorCounts(rows: LibraryRow[], sectors: readonly LibrarySector
     ...sectors.map((item) => [item.slug, found.filter((row) => row.sectors.includes(item.slug)).length])]);
 }
 
-/** The most recent case in each category, in publication order: the Tracker's compact view of the library. */
-export function latestPerCategory(rows: LibraryRow[]): LibraryRow[] {
-  const sorted = byPublication(rows);
-  return sorted.filter((row) => sorted.filter((other) => other.category === row.category).at(-1) === row);
-}
-
 export const categorySlug = slugOf;
 
 /** A sector slug's label, or the slug itself when the collection does not declare it. */

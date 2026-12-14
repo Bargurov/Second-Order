@@ -4,10 +4,9 @@ stable IDs and explicit, verified links; read from local records without fetchin
 SYNTHETIC feeds, model replies and Board replies, through counting fakes (an httpx MockTransport each), in temporary
 folders. Nothing reaches a network, reads a key or touches data/.
 """
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import stat
 from unittest.mock import patch
 

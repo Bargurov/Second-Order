@@ -53,6 +53,7 @@ from .context_lock import BundleBusy, bundle_write_lock
 ROOT = Path(__file__).resolve().parent.parent
 STORE_DIR = ROOT / "data" / "market-context"  # Runtime records; data/ is ignored by git.
 RETRIEVALS, ATTEMPTS, EVENTS, PACKAGES = "retrievals", "attempts", "events", "packages"
+LIFECYCLE_ATTEMPT_VERSION = "lifecycle-retrieval-attempt-0.1"  # outcome_retrieval's attempt records; held here so readers need not import it.
 LIFECYCLE_ATTEMPTS = "lifecycle-attempts"  # Outcome-data downloads approved from the Hypotheses page (lifecycle plans).
 RETRIEVAL_VERSION = "market-retrieval-0.1"
 ATTEMPT_VERSION = "market-retrieval-attempt-0.2"  # 0.2: attempts to download the release package.
@@ -356,6 +357,15 @@ def write_lock(store: Path):
             yield
     except BundleBusy:
         raise StoreBusy() from None
+
+
+def read_object(path: Path) -> dict | None:
+    """The JSON object a file holds; None when it is absent, unreadable, not UTF-8 JSON or not an object."""
+    try:
+        value = json.loads(path.read_bytes().decode("utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return value if isinstance(value, dict) else None
 
 
 def _read_only(path: Path) -> None:

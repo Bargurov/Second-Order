@@ -43,6 +43,8 @@ twelve SYNTHETIC entries built for headline triage, whose version 2 edits one ti
 trade feeds shaped like EIA's (ISO-8859-1, a fixed 09:00:00 EST time, no guid) and WTO's (a 00:00:00 GMT placeholder
 time, a full-article content element). Each lists an entry with an unusable link or bytes ISO-8859-1 does not print;
 version 2 drops one energy article and the trade feed answers HTTP 503.
+``--simulated-feeds many`` (news-first list check only) serves MANY_FEEDS: 58 SYNTHETIC entries across the five
+feeds for the paged list; version 2 has the energy and trade feeds answer HTTP 503 and drops the Fed feed's 3 oldest.
 
 Headline-triage records are always headline-triage/ inside the served folder. ``--simulated-triage`` (triage check
 only) replaces the server's placeholder simulation with an in-process fake that answers by the supplied titles (see
@@ -124,6 +126,13 @@ is served with no retained source, so both parts are withheld.
 ``retained`` reads data/company-sources/fcx read-only; ``changed``, ``release-changed`` and ``missing`` copy it below
 the root and change one byte of the Bagdad release or of the results release, or remove the results release;
 ``synthetic`` serves the SYNTHETIC FCX package. Without it no document is found, so every FCX figure is withheld.
+``--company-valero`` (see review_valero) serves Valero's research below the root, never from data/: ``synthetic`` is the
+SYNTHETIC package verified, ``missing`` lacks the results release, ``changed`` has one byte of the Houston release's
+exhibit changed, ``10q-missing`` lacks the third-quarter Form 10-Q. Without it no document is found, so every Valero
+figure is withheld.
+``--aluminum`` (see review_aluminum) serves the aluminium page's package: every mode but ``retained`` is the SYNTHETIC
+package below the root, never from data/; ``retained`` reads the committed research/aluminum and copper thesis over the
+data root ``--aluminum-data`` (default <repo>/data), read-only. Without it an empty package is served (503).
 ``--copper-events synthetic`` (copper-events check; needs ``--company-fcx synthetic`` and ``--metals synthetic``) writes
 the SYNTHETIC event-chain world of tests/event_chain_fakes.py below the root: a synthetic ``copper`` thesis in theses/
 (beside ``synthetic-copper`` when ``--thesis synthetic`` is given too) with its retained sources in thesis-sources/, the
@@ -133,11 +142,106 @@ then all read those same folders, in place of metals-content/ and fcx-synthetic/
 the root is what every page sees. Owner reviews and readings go to records/. tests/event_chain_browser_helpers.py
 publishes a chain's next version or edits a cited record below the same root. Without the option the event-chain routes
 keep their records in event-chain-records/ below the root. The world also holds one SYNTHETIC publication comparison,
-version 1, pinned against the same FCX package (copper-desk check); the owner's research notes always go to
-research-notes/ below the root, with or without the option.
+version 1, pinned against the same FCX package (copper-desk check); the owner's research notes go to
+research-notes/ below the root, with or without the option (research-notes/copper/ with ``--desk``).
+``--decision-sheet synthetic`` (decision-sheet check; needs ``--copper-events synthetic``) adds to that world the
+SYNTHETIC copper thesis version 2 (a draft) and magnitudes version 1 (a draft) pinning it, from tests/magnitudes_fakes.py,
+so GET /api/theses/copper/decision-sheet serves both; nothing else in the world changes.
 ``--rate-context synthetic`` (rate-path check) writes one SYNTHETIC workbook in the shape of the Atlanta Fed's MPT
 historical data, and its SHA-256, to rate-input/ below the root (see rate_fakes). It is only an input: nothing is
 retained or prepared until the check runs the explicit rate-context commands, and the server never does either.
+
+The Desk (GET /api/desk) and the follow-up routes always read below the root: the follow-ups ledger is follow-ups/
+there (research-notes/follow-ups/ with ``--desk``), and the feed contact comes from a reader installed here, never from
+the environment or the Windows registry: the simulated feeds' dummy contact, said to be the Windows user's, when
+``--simulated-feeds`` serves the feeds, and none otherwise or with ``--no-feed-contact`` (then the simulated fetcher
+carries none either, so the two BLS feeds are not requested). ``--desk`` (desk check; needs ``--copper-events
+synthetic``) serves the Desk's world: in research-notes/copper/, the copper notes ledger, two SYNTHETIC
+research-note-0.1 records about the world's one comparison (the later one follows the first and asks a question; every
+text a marked test value); in fuels-content/ and fuels-snapshots/, the committed fuels source terms, no note, and a
+SYNTHETIC snapshot requested on the clock's day whose five series end DESK_FUELS_DAYS days earlier; and in
+desk-content/, a fixed copy of the freshness rules and a SYNTHETIC pilot, which replace the committed ones
+(desk_freshness.RULES_PATH, pilot_ledger.DEFINITION) in this server process. The pilot is test_desk_view.PILOT with its
+three statements dated from the clock's day (DESK_PILOT_DAYS: one 14 days before, one 2 days after, inside the Desk's
+7-day due window and holding the marked SYNTHETIC note, and one 30 days after), so My tracking reads the same on any date;
+a restart with ``--keep-records`` keeps the pilot written on the first day. With ``--keep-records`` the fuels series
+are requested again on the clock's day and return the same data: one more snapshot whose series still end where the
+kept one's do. ``--desk-clock`` (an ISO instant with offset; default: now) is the clock of the Desk and of the follow-up
+routes; it starts there and advances with real time. With ``--simulated-feeds`` it pins the Events home's 14-day window
+over feeds whose entries carry fixed dates (the inbox-list and analyze-page checks). The general chains are always read
+from chains/ below the root and their records kept in chain-records/; ``--chains`` (chains check) writes its world there
+(chains_browser_world). The manual fuels events are always read from manual-events/ below the root, empty unless a
+world writes one there, never from the committed content/events, whose reports a SYNTHETIC Inbox does not hold.
+
+``--desk-publishers synthetic`` (desk check; needs ``--desk`` and ``--accounts synthetic``) gives the server a news desk
+over folders below the root (news_desk_fakes.desk_in) whose publishers are the five Event Inbox publishers (their entries
+are listed through it), the four SYNTHETIC publishers of tests/news_desk_fakes.py, one SYNTHETIC official publisher of
+energy statistics (DESK_OFFICE, so the window holds official entries whatever the date of the inbox's fixed SYNTHETIC
+feeds) and the registry's TechCrunch and PR Newswire, which content/desk/news.json lists only when chosen. Its fetcher may
+request only those publisher feeds, through a simulated network that answers each at its registered address with the
+SYNTHETIC RSS of DESK_PUBLISHER_FEEDS (every title says "Synthetic"; times are hours before the Desk's clock at startup):
+more reports than the Desk's first view, a third report of one publisher, the same headline from two SYNTHETIC
+publishers three hours apart, and a report thirty days old. It answers no other address, and every request it receives
+is appended to simulated-publishers/requests.jsonl. Without the option, a server with accounts gets the news desk
+create_app would build (the registry's publishers over newsroom/, news-feeds/, story-deeper/, news-texts/ and news-index/
+below the root) with a publisher fetcher that refuses every request (news_desk_fakes.desk_in with no network; see
+offline_desk), so neither the Desk's one Refresh nor the News desk's refresh can reach a real feed: each publisher feed
+then reads as failed. A server without accounts refreshes no publisher feed at all.
+
+``--trial-world NAME`` (round check; needs ``--fuels synthetic``) writes the EIA weekly expectation trial's SYNTHETIC
+world below the root (tests/round_world.py, write_browser_world): an approved two-round trial file read in place of the
+proposed one every other server reads, full SYNTHETIC weekly snapshots in fuels-weekly/ (so it cannot be combined with
+``--fuels-weekly``), for "null-then-number" one expectation already saved in research-notes/release-rounds/, and
+trial-clock.txt. That file, test-only and read by nothing in second_order, is then the server's clock for the Desk, the
+follow-up and round routes and the fuels view's rounds: the ISO instant it holds, advancing with real time from the
+moment its text was first read, so the check moves the server's clock by rewriting it. It cannot be combined with
+``--desk``, ``--home-world``, ``--chains``, ``--desk-clock`` or ``--keep-records``.
+``--trial-world record`` (record check) writes the call record's five SYNTHETIC rounds instead (round_world.write_record_world,
+the clock at 26 Nov 2026 12:00 UTC) and a Hebrew test expectation on the open round; its copper notes folder is
+research-notes/copper, as on a real machine, so the round ledger beside it is never read as a copper note.
+
+``--home-world synthetic`` (events-home check) writes the Events home's SYNTHETIC world of tests/test_desk_api.py
+(home_world, the world of frontend/tests/fixtures/desk-home.json) below the root: the five official feeds refreshed
+into event-inbox/ on 17 Nov 2026, the BIS fakes' chips record imported there from bis-sources/, the VOA, TechCrunch and
+Bank of Canada feeds refreshed that evening into news-feeds/ (the Bank of Canada release of 20 Oct is that publisher's
+only record and lies only under Older events), and a newsroom story in newsroom/ holding the Fed's October statement
+and a VOA article. Three more dated reports (HOME_MORE: one EIA article, one WTO notice, one VOA report) fill the
+first view's eight rows, two per publisher, so the entry with no stated date lies past the rows shown. One more
+imported entry, HOME_BROKEN_IMPORT, holds a version that is not readable JSON, so the Inbox read names it as an
+unreadable import. It implies
+``--desk-clock 2026-11-18T12:00:00Z`` and the simulated feeds' dummy contact. Every refresh's inbox feeds are the stored
+ones with one Fed entry more (test_desk_api.FOUND, published 2026-11-18T10:00:00Z with an official link), so the first
+Refresh adds that entry and every later one is identical; each request is appended to simulated-feeds/requests.jsonl.
+With accounts the news desk is the world's: with ``--desk-publishers synthetic`` its publisher network answers each of
+the three feeds exactly as at startup, and without it every publisher request is refused; either way each request made
+after startup is appended to simulated-publishers/requests.jsonl. Without accounts the home lists the Inbox records
+only. It cannot be combined with ``--desk``, ``--simulated-feeds``, ``--news``, ``--bis-snapshot`` or
+``--keep-records``. ``--home-regions broken`` (needs ``--home-world``) also writes home-content/regions.json below the
+root, a SYNTHETIC regions file that is not readable JSON, and this server process reads it in place of the committed
+content/desk/regions.json (news_region.REGIONS_PATH), so no row has a region and the home says why.
+``--cbs synthetic`` (cbs-release check; needs ``--home-world synthetic`` and ``--desk-clock 2031-07-18T12:00:00+00:00``) writes a SYNTHETIC CBS CPI world below root/cbs with the committed regions file: three
+retrievals by cbs_cpi.refresh over cbs_fakes' Network (no request leaves the machine) at 2031-07-15T06:02Z (months
+2031-04, 2031-05, 2031-06 on base "Average 2030"), 2031-07-16T06:02Z (2031-05 changed) and 2031-07-17T06:02Z (2031-05
+back to its first value), and one SYNTHETIC release record for 2031-06 (196/2031, 15 Jul 2031). ``cbs_dir`` is passed
+to the app; the default folder data/cbs is never read or written.
+
+``--manual-events synthetic`` (manual-event check; needs ``--home-world synthetic``, ``--fuels synthetic`` and
+``--fuels-weekly synthetic``) adds the manual event's own reports to the home's feeds (manual_event_fakes: four EIA
+entries, one WTO entry and VOA's repeat of the 10 Nov EIA report) and writes, in manual-events/ below the root, the
+SYNTHETIC event of manual_event_fakes.write_home_event over that inbox and the fuels snapshots the Fuels page reads:
+core reports of 10 Nov (in the 14-day window, also reported by VOA) and 28 Oct (before it); background reports of 2 Nov
+from EIA and from the WTO (its publisher's one report in the event), and one pinned at a version never held. Version 1
+cites the diesel price of 2 Nov in the --fuels snapshot; version 2 cites it on 3 Nov in a newer snapshot written beside
+it (retrieved 17 Nov), the newest one's latest date, and distillate stocks and gross inputs at the --fuels-weekly
+snapshot's latest week. ``--event-follow synthetic`` (event follow-up check; needs ``--manual-events synthetic`` and no
+``--accounts``, the local-operator mode round-check.mjs saves in) writes that event with version 1 only and stages its
+version 2, an identical refresh, snapshots of series it does not cite and a version 3 below root/staged/
+(tests/event_follow_review.py). The manual events' follow-up ledger is always below the root, beside the follow-ups
+(event-follow-ups/, or research-notes/event-follow-ups/ with ``--desk``), never the checkout's data/.
+``--event-replay SOURCE`` (event-follow-replay.mjs; no synthetic world, no ``--accounts``) serves copies of SOURCE's
+stored Inbox and fuels snapshots below root/data/, each verified by its SHA-256 (SOURCE is only read), with the
+committed event at version 1 in root/content/events/ and its later files staged below root/staged/
+(tests/event_follow_replay.py).
 
 Without ``--accounts`` the server runs in local-operator mode, exactly as before accounts existed. ``--accounts synthetic``
 (admin check) creates an accounts store in accounts/ below the root with one SYNTHETIC administrator and two SYNTHETIC
@@ -188,10 +292,13 @@ from draft_attempts import write_attempt  # noqa: E402
 from model_fixtures import THINKING, encoded, message, output_for, tool_call  # noqa: E402
 from market_fakes import SYNTHETIC_LABEL, FakeRelease, keep_package, release_data, release_zip  # noqa: E402
 from review_fcx import MODES as FCX_MODES, serve_fcx  # noqa: E402
+from review_valero import MODES as VALERO_MODES, serve_valero  # noqa: E402
+from review_aluminum import MODES as ALUMINUM_MODES, serve_aluminum  # noqa: E402
 from second_order import (analysis_flow, case_library, draft_catalog, event_inbox, headline_triage,  # noqa: E402
                           lifecycle, market_context, market_retrieval, policy_research, publication_import,
                           research_analysis, research_requests, thesis_schema, triage_flow, copper_inputs, metals_view,
-                          fuels_sources, company_research_view)
+                          fuels_sources, auth, desk_freshness, pilot_ledger)
+from round_world import CLOCK_FILE, STANDING_FILE, TRIAL_FILE, WORLDS, write_browser_world, write_proposed_trial  # noqa: E402
 from second_order.api import create_app  # noqa: E402
 from second_order.store import canonical  # noqa: E402
 from second_order.dossier import prepare  # noqa: E402
@@ -207,6 +314,7 @@ SYNTHETIC_METHOD = ("SYNTHETIC TEST DATA written by tests/review_browser_server.
                     "values in the Board's CSV format, not H.15 observations")
 SYNTHETIC_TOOL = "SYNTHETIC: nothing was downloaded; tests/review_browser_server.py wrote these rows"
 SYNTHETIC_REQUESTED = datetime(2026, 10, 5, 12, 0, 0, tzinfo=timezone.utc)
+HOME_CLOCK = datetime(2026, 11, 18, 12, 0, tzinfo=timezone.utc)  # --home-world's Desk clock (test_desk_api.HOME_NOW).
 SYNTHETIC_GAPS = {"empsit-2025-07-03": (date(2025, 7, 8), "10-year ND"), "cpi-2025-07-15": (date(2025, 7, 22), "no row")}
 SIMULATED = {  # Headline prefix -> the fake provider's answer: (HTTP status, body) or an exception to raise.
     "Simulated refusal": (200, encoded(message(model=MODEL, stop_reason="end_turn", content=[
@@ -479,6 +587,41 @@ SIMULATED_FEEDS = {  # URL -> (version 1, version 2): (status, body).
 }
 
 
+def _many_feeds() -> dict:
+    """MANY_FEEDS: 58 SYNTHETIC entries for the news-first list (Fed 14, BLS Employment 10, BLS CPI 10, EIA 12, WTO 12),
+    interleaved across the sources one hour apart, newest first from 16 Nov 2026 18:00 UTC, each on its source's host.
+    WTO entries carry the WTO feed's 00:00:00 GMT placeholder time on their day, as the real feed does, so the server
+    gives them no instant and lists all 12 after the 46 dated entries.
+    Version 2: EIA and WTO answer HTTP 503, and the Fed feed lists only its newest 11, so 3 become retained."""
+    counts = {"fed": 14, "empsit": 10, "cpi": 10, "eia": 12, "wto": 12}
+    entries: dict[str, list[tuple[int, datetime]]] = {key: [] for key in counts}
+    start, index = datetime(2026, 11, 16, 18, tzinfo=timezone.utc), 0
+    while any(len(entries[key]) < counts[key] for key in counts):
+        for key in counts:
+            if len(entries[key]) < counts[key]:
+                entries[key].append((len(entries[key]) + 1, start - timedelta(hours=index)))
+                index += 1
+    rfc = lambda moment: moment.strftime("%a, %d %b %Y %H:%M:%S GMT")  # noqa: E731
+    fed = [(f"Simulated: Fed many {n:02d}", f"https://www.federalreserve.gov/newsevents/pressreleases/monetary-many-{n:02d}.htm",
+            rfc(moment)) for n, moment in entries["fed"]]
+    atom = lambda key, label: _atom([(f"Simulated: {label} many {n:02d}",  # noqa: E731
+                                      f"https://www.bls.gov/news.release/archives/{key}_many_{n:02d}.htm",
+                                      f"{key}-many-{n:02d}", moment.isoformat(), f"Simulated excerpt {n:02d}.")
+                                     for n, moment in entries[key]])
+    eia = [(f"Simulated: EIA many {n:02d}", f"https://www.eia.gov/todayinenergy/detail.php?id=9{n:03d}", rfc(moment))
+           for n, moment in entries["eia"]]
+    wto = [(f"Simulated: WTO many {n:02d}", f"https://www.wto.org/english/news_e/news26_e/many_{n:02d}_e.htm",
+            moment.strftime("%a, %d %b %Y 00:00:00 GMT")) for n, moment in entries["wto"]]
+    outage = (503, b"Simulated outage")
+    return {event_inbox.SOURCES["fed-monetary"].feed_url: ((200, _rss(fed)), (200, _rss(fed[:11]))),
+            event_inbox.SOURCES["bls-empsit"].feed_url: ((200, atom("empsit", "Employment")),) * 2,
+            event_inbox.SOURCES["bls-cpi"].feed_url: ((200, atom("cpi", "CPI")),) * 2,
+            EIA_URL: ((200, _eia(eia)), outage), WTO_URL: ((200, _wto(wto)), outage)}
+
+
+MANY_FEEDS = _many_feeds()
+
+
 def _triage_rss(entries: list[tuple[str, str, str | None, str | None]]) -> bytes:
     """RSS items with an optional pubDate and description, for the triage feeds."""
     body = "".join(f"<item><title>{title}</title><link><![CDATA[{link}]]></link><guid><![CDATA[{link}]]></guid>"
@@ -664,7 +807,8 @@ def simulated_triage(record: Path, paid: bool) -> triage_flow.TriageSenders:
                                                                         client_factory=factory) if paid else None)
 
 
-def simulated_feeds(record: Path, feeds: dict | None = None) -> event_inbox.FeedFetcher:
+def simulated_feeds(record: Path, feeds: dict | None = None,
+                    contact: str | None = SIMULATED_CONTACT) -> event_inbox.FeedFetcher:
     record.mkdir(exist_ok=True)
     served: dict[str, int] = {}
     feeds = feeds or SIMULATED_FEEDS
@@ -680,7 +824,7 @@ def simulated_feeds(record: Path, feeds: dict | None = None) -> event_inbox.Feed
         served[url] = served.get(url, 0) + 1
         return httpx.Response(status, content=body, headers={"content-type": "text/xml" if status == 200 else "text/plain"})
 
-    return event_inbox.FeedFetcher(SIMULATED_CONTACT, httpx.MockTransport(handler))
+    return event_inbox.FeedFetcher(contact, httpx.MockTransport(handler))
 
 
 CONTEXT_FEEDS = {  # URL -> (version 1, version 2): (status, body). Dates inside and outside the committed coverage.
@@ -701,6 +845,19 @@ def market_clock(start: datetime):
     """A clock that starts at `start` and then advances with real time, so retrieval times stay distinct."""
     began = time.monotonic()
     return lambda: start + timedelta(seconds=time.monotonic() - began)
+
+
+def file_clock(path: Path):
+    """Test-only (--trial-world): the ISO instant `path` holds, advancing with real time from the moment that text was
+    first read, so the browser check moves the server's clock by rewriting the file. No product code reads it."""
+    seen = {"text": None, "instant": None, "at": 0.0}
+
+    def clock() -> datetime:
+        text = path.read_text(encoding="utf-8").strip()
+        if text != seen["text"]:
+            seen.update(text=text, instant=datetime.fromisoformat(text), at=time.monotonic())
+        return seen["instant"] + timedelta(seconds=time.monotonic() - seen["at"])
+    return clock
 
 
 def lifecycle_packages(market: Path) -> None:
@@ -882,6 +1039,246 @@ def copper_events_world(root: Path) -> None:
                                        [EVENT_CHAIN_DAY])
 
 
+def decision_sheet_world(root: Path) -> None:
+    """The SYNTHETIC copper thesis version 2 and magnitudes version 1, both drafts, added to the event-chain world."""
+    import event_chain_fakes
+    import magnitudes_fakes
+    folders = event_chain_fakes.world_folders(root)
+    magnitudes_fakes.write_thesis_v2(folders, None)
+    magnitudes_fakes.write_magnitudes(folders.theses, [magnitudes_fakes.magnitudes_v1(folders)], [None])
+
+
+DESK_FUELS_DAYS = 12  # --desk: the fuels series end this many days before the day they are requested.
+DESK_ACCOUNT = {"user_id": auth.LOCAL_IDENTITY.user_id, "username": auth.LOCAL_IDENTITY.username}
+
+
+def desk_copper_notes(root: Path, moment: datetime) -> None:
+    """Two SYNTHETIC research-note-0.1 records about the world's comparison in research-notes/copper/, saved the day
+    before ``moment`` as the copper route saves them: the later one follows the first and asks a question."""
+    import event_chain_fakes
+    from test_desk_view import COPPER_LATER, COPPER_NOTE, COPPER_QUESTION
+    from second_order import copper_research_view, research_notes
+    comparison = event_chain_fakes.WORLD_COMPARISON
+    subject = copper_research_view.subject(event_chain_fakes.world_folders(root), "comparison", comparison)
+
+    def save(parent: str | None, text: str, question: str | None, hours: int) -> dict:
+        body = {"parent_note_id": parent, "about": {"kind": "comparison", "id": comparison},
+                "subject_sha256": subject["sha256"], "follows": parent, "text": text, "expectation": None,
+                "question": question}
+        return research_notes.save(root / "research-notes" / "copper", subject,
+                                   research_notes.parse(json.dumps(body).encode("utf-8")), DESK_ACCOUNT,
+                                   lambda: moment - timedelta(hours=hours))
+    first = save(None, COPPER_NOTE, None, 26)
+    save(first["note_id"], COPPER_LATER, COPPER_QUESTION, 25)
+
+
+def desk_fuels(root: Path, moment: datetime, ends: date | None = None) -> None:
+    """A SYNTHETIC fuels snapshot in fuels-snapshots/, requested at ``moment``, whose five series end on ``ends``
+    (default: DESK_FUELS_DAYS days before moment's day, with an observation on that day even when it is a weekend).
+    fuels-content/ holds the committed source terms and no note."""
+    import fuels_fakes
+    from second_order import fuels_eia
+    content = root / "fuels-content"
+    if not content.is_dir():
+        (content / "notes").mkdir(parents=True)
+        for name in (fuels_sources.SOURCES_FILE, "drivers.json", "transmission.json", "weekly-sources.json"):
+            shutil.copyfile(fuels_sources.CONTENT_DIR / name, content / name)
+    ends = ends or moment.astimezone(timezone.utc).date() - timedelta(days=DESK_FUELS_DAYS)
+    data = fuels_fakes.datasets("positive", {series: ends for series in fuels_fakes.BASES})
+    for rows in data.values():
+        if rows[-1][0] != ends:
+            rows.append((ends, rows[-1][1]))
+    fuels_eia.refresh(root / "fuels-snapshots", fuels_sources.CONTENT_DIR, fuels_fakes.FAKE_KEY, None,
+                      fuels_fakes.FakeEia(data).client(), lambda: moment)
+
+
+def desk_fuels_again(root: Path, moment: datetime) -> None:
+    """The fuels series requested again at ``moment``, returning the same data: one more snapshot that ends where the
+    latest kept one ends."""
+    from second_order import fuels_view
+    page = fuels_view.view(root / "fuels-content", root / "fuels-snapshots")
+    desk_fuels(root, moment, date.fromisoformat(page["series"][0]["latest"]["date"]))
+
+
+DESK_PILOT_DAYS = (-14, 2, 30)  # --desk: the SYNTHETIC pilot's statements, in days from the clock's day.
+
+
+def desk_pilot(path: Path, day: date) -> None:
+    """test_desk_view.PILOT with its statements dated DESK_PILOT_DAYS from ``day`` (each keeps its note, so the one due
+    holds the marked SYNTHETIC note) and its start three days before the first, as PILOT's is."""
+    from test_desk_view import PILOT, write_pilot
+    days = [(day + timedelta(days=offset)).isoformat() for offset in DESK_PILOT_DAYS]
+    statements = [{**row, "date": when, "story_id": f"fomc-{when}"} for row, when in zip(PILOT["statements"], days)]
+    start = date.fromisoformat(days[0]) - timedelta(days=3)
+    write_pilot(path, statements=statements, start_utc=f"{start.isoformat()}T00:00:00+00:00")
+
+
+def desk_content(root: Path, write: bool, day: date) -> None:
+    """The fixed copy of the freshness rules and the SYNTHETIC pilot dated from ``day`` (desk_pilot) in desk-content/
+    (written when ``write``), read in place of the committed ones by this server process."""
+    from test_desk_view import write_rules
+    folder = root / "desk-content"
+    if write:
+        folder.mkdir()
+        desk_pilot(folder / "fomc-pilot.json", day)
+        write_rules(folder / "freshness.json")
+    pilot_ledger.DEFINITION, desk_freshness.RULES_PATH = folder / "fomc-pilot.json", folder / "freshness.json"
+
+
+DESK_LISTED_WHEN_CHOSEN = ("techcrunch", "prnewswire-business")  # content/desk/news.json: listed only when chosen.
+DESK_OFFICE = ("synthetic-energy-office", "Synthetic Energy Office", "official", "energy", "energy-office.example.org",
+               "Statistical release")  # news_desk_fakes._synthetic's arguments, as for its four publishers.
+DESK_SAME_HEADLINE = "Synthetic Republic announces 15% tariff on imported steel"
+DESK_PUBLISHER_FEEDS = {  # Publisher key -> (feed title, [(slug, title, hours before the Desk's clock, excerpt)]).
+    "synthetic-energy-office": ("Synthetic Energy Office", [
+        ("crude", "Synthetic Energy Office: crude oil inventories fell in the latest week", 1,
+         "SYNTHETIC: Commercial crude oil inventories fell by 2.1 million barrels. Refinery runs rose."),
+        ("gas", "Synthetic Energy Office: natural gas storage rose above its five-year average", 40,
+         "SYNTHETIC: Working gas in storage rose by 54 billion cubic feet.")]),
+    "synthetic-ledger": ("Synthetic Ledger", [
+        ("ports", "Synthetic Ledger: port volumes rose in October", 3, "SYNTHETIC: Volumes at the main port rose."),
+        ("freight", "Synthetic Ledger: freight rates eased", 10, "SYNTHETIC: Container freight rates eased."),
+        ("insurers", "Synthetic Ledger: shipping insurers raised premiums", 20,  # Its third report: after the first view.
+         "SYNTHETIC: Insurers raised premiums for one route.")]),
+    "synthetic-courier": ("Synthetic Courier", [
+        ("tariff-copy", DESK_SAME_HEADLINE, 2, "SYNTHETIC: The Republic confirmed the tariff on steel."),
+        ("stocks", "Synthetic Courier: stocks closed higher after a quiet session", 4,
+         "SYNTHETIC: Share prices rose slightly."),
+        ("bonds", "Synthetic Courier: bond yields held steady", 12, "SYNTHETIC: Yields barely moved.")]),
+    "synthetic-gazette": ("Synthetic Gazette", [
+        ("tariff", DESK_SAME_HEADLINE, 5, "SYNTHETIC: The Republic said it would impose a tariff on steel."),
+        ("containers", "Synthetic Gazette: container throughput reached a record", 6,
+         "SYNTHETIC: The port handled a record number of containers."),
+        ("strike", "Synthetic Gazette looks back at the port strike of last month", 30 * 24,
+         "SYNTHETIC: A look back at a strike. It ended after a week.")]),
+    "synthetic-maker": ("Synthetic Release Wire", [
+        ("results", "Synthetic Maker Corp. reports quarterly results", 8,
+         "SYNTHETIC: Synthetic Maker Corp. said its sales rose.")]),
+    "techcrunch": ("SYNTHETIC TechCrunch", [
+        ("startup", "Synthetic start-up raises a funding round", 7,
+         "SYNTHETIC: A start-up raised money. Its backers were not named.")]),
+    "prnewswire-business": ("SYNTHETIC PR Newswire", [
+        ("plant", "Synthetic Widgets Inc. announces a new plant", 9, None)]),
+}
+
+
+def desk_publishers(root: Path, moment: datetime):
+    """The news desk of ``--desk-publishers synthetic`` (see the notes): news_desk_fakes.desk_in over root, whose fetcher
+    may request only the chosen publishers' feeds, through a news_desk_fakes.Feeds network answering each with its feed
+    of DESK_PUBLISHER_FEEDS (times before ``moment``) and appending every request to simulated-publishers/requests.jsonl."""
+    import news_desk_fakes
+    office = news_desk_fakes._synthetic(*DESK_OFFICE)
+    everyone = news_desk_fakes.publishers({**news_desk_fakes.SYNTHETIC, office.key: office})
+    chosen = {key: publisher for key, publisher in everyone.items()
+              if key in event_inbox.SOURCES or publisher.synthetic or key in DESK_LISTED_WHEN_CHOSEN}
+    record = root / "simulated-publishers"
+    record.mkdir(exist_ok=True)  # A restarted launcher keeps the requests already recorded.
+
+    class Logged(news_desk_fakes.Feeds):
+        def __call__(self, request: httpx.Request) -> httpx.Response:
+            with (record / "requests.jsonl").open("a", encoding="utf-8") as log:
+                log.write(json.dumps({"url": str(request.url), "method": request.method,
+                                      "user_agent": request.headers.get("user-agent")}) + "\n")
+            return super().__call__(request)
+
+    answers = {}
+    for key, (title, rows) in DESK_PUBLISHER_FEEDS.items():
+        feed = chosen[key].feed
+        answers[feed.feed_url] = (200, news_desk_fakes.rss([
+            news_desk_fakes.item(feed.link_host, slug, headline, moment - timedelta(hours=hours), excerpt)
+            for slug, headline, hours, excerpt in rows], title))
+    return news_desk_fakes.desk_in(root, chosen, Logged(answers))
+
+
+def offline_desk(root: Path):
+    """A server with accounts and no ``--desk-publishers``: the news desk create_app would build by default (the
+    registry's publishers; root/newsroom, news-feeds, story-deeper, news-texts and news-index), whose publisher fetcher
+    refuses every request (news_desk_fakes.desk_in installs that transport when given no network)."""
+    import news_desk_fakes
+    from second_order import news_registry
+    return news_desk_fakes.desk_in(root, dict(news_registry.PUBLISHERS))
+
+
+HOME_BROKEN_IMPORT = "0123456789abcdef0bad"  # An imported BIS entry whose only version is not readable JSON.
+HOME_MORE = {  # The Events home world's three more dated reports (see the notes): (title, the feed's own stamp).
+    "eia": (("SYNTHETIC EIA article on winter heating fuel", "Tue, 10 Nov 2026  09:00:00 EST"),),
+    "wto": (("SYNTHETIC WTO members meet on fisheries subsidies", "Mon, 09 Nov 2026 00:00:00 GMT"),),
+    "voa": (("SYNTHETIC markets close a quiet week", datetime(2026, 11, 14, 16, 0, tzinfo=timezone.utc)),),
+}
+
+
+def home_world(root: Path, publishers: bool, event: bool = False):
+    """The world of ``--home-world synthetic`` (see the notes), written below ``root`` by test_desk_api.home_world with
+    HOME_MORE and HOME_BROKEN_IMPORT added, and what the server answers afterwards: the news desk over it, whose publisher network answers as
+    at startup when ``publishers`` and refuses otherwise, recording each request made after startup; and the inbox
+    feeds of every refresh, the stored ones with one Fed entry more. With ``event`` (``--manual-events synthetic``) the
+    feeds also hold the manual event's own reports (manual_event_fakes: HOME_EIA, HOME_WTO and VOA's HOME_VOA). Returns
+    (desk, feeds for simulated_feeds)."""
+    import manual_event_fakes
+    import news_desk_fakes
+    import test_desk_api as home
+    record = root / "simulated-publishers"
+    record.mkdir()
+    serving = []  # Empty while the world is written: its own refresh is neither recorded nor refused.
+
+    class Answered(news_desk_fakes.Feeds):
+        def __call__(self, request: httpx.Request) -> httpx.Response:
+            if serving:
+                with (record / "requests.jsonl").open("a", encoding="utf-8") as log:
+                    log.write(json.dumps({"url": str(request.url), "method": request.method,
+                                          "user_agent": request.headers.get("user-agent")}) + "\n")
+                if not publishers:
+                    raise httpx.ConnectError("the browser-check launcher answers no publisher feed", request=request)
+            return super().__call__(request)
+
+    eia = HOME_MORE["eia"] + (manual_event_fakes.HOME_EIA if event else ())
+    wto = HOME_MORE["wto"] + ((manual_event_fakes.HOME_WTO,) if event else ())
+    voa = HOME_MORE["voa"] + (manual_event_fakes.HOME_VOA if event else ())
+    stored = home.home_inbox_feeds(eia=eia, wto=wto)
+    desk = home.home_world(root, root / "event-inbox", stored, voa, Answered)
+    serving.append(True)
+    broken = root / "event-inbox" / "imports" / "bis-snapshot" / "entries" / HOME_BROKEN_IMPORT
+    broken.mkdir()
+    (broken / "1.json").write_text("{SYNTHETIC: not a readable record", encoding="utf-8")
+    found = home.home_inbox_feeds(home.FOUND, eia=eia, wto=wto)
+    return desk, {url: (answers[0], answers[0]) for url, answers in found.items()}
+
+
+def cbs_world(folder: Path) -> None:
+    """``--cbs synthetic``: the SYNTHETIC CBS CPI world of the notes, written below ``folder`` (the fake network answers
+    three times; nothing is requested)."""
+    from cbs_fakes import Network, answer, clock, month
+    from second_order import cbs_cpi, cbs_releases
+
+    def months(may: str) -> bytes:
+        return answer(month(2031, 4, "116.8", "0.4", "2.5"), month(2031, 5, may, "0.5", "2.7"),
+                      month(2031, 6, "117.9", "0.4", "2.8"))
+
+    first, changed = months("117.4"), months("117.5")
+    network = Network(first, changed, first)
+    moments = ["2031-07-15T06:02:00+00:00", "2031-07-15T06:02:02+00:00", "2031-07-16T06:02:00+00:00",
+               "2031-07-16T06:02:02+00:00", "2031-07-17T06:02:00+00:00", "2031-07-17T06:02:02+00:00"]
+    read = clock(*moments)
+    for _ in range(3):
+        cbs_cpi.refresh(folder, network, read)
+    text = ("SYNTHETIC test document, invented for the browser check: release 196/2031, Jerusalem, July 15, 2031. "
+            "The index for June 2031 is a fictional figure.")
+    cbs_releases.record(folder, "2031-06", "196/2031", date(2031, 7, 15),
+                        "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2031/196/10_31_196b.pdf",
+                        b"SYNTHETIC document bytes, release 196/2031", text,
+                        lambda: datetime(2031, 7, 17, 12, 0, tzinfo=timezone.utc))
+
+
+def broken_regions(root: Path) -> None:
+    """``--home-regions broken``: a SYNTHETIC regions file that is not readable JSON, in home-content/ below ``root``,
+    read by this server process in place of the committed one."""
+    from second_order import news_region
+    folder = root / "home-content"
+    folder.mkdir()
+    (folder / "regions.json").write_text("{SYNTHETIC: not a readable regions file", encoding="utf-8")
+    news_region.REGIONS_PATH = folder / "regions.json"
+
+
 def offline_feeds() -> event_inbox.FeedFetcher:
     def refuse(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("the browser-check launcher has no network", request=request)
@@ -900,7 +1297,8 @@ def main() -> None:
                         help="serve a folder an earlier run of this launcher prepared, keeping its records")
     parser.add_argument("--market-context", choices=("none", "synthetic", "committed"), default="none",
                         help="no bundle, a bundle of synthetic rows (not H.15 observations), or the committed bundle")
-    parser.add_argument("--simulated-feeds", nargs="?", const="inbox", choices=("inbox", "triage", "sources", "context"),
+    parser.add_argument("--simulated-feeds", nargs="?", const="inbox", choices=("inbox", "triage", "sources", "context",
+                                                                                   "many"),
                         default=None,
                         help="answer the five inbox feeds with synthetic versions (otherwise every feed request fails)")
     parser.add_argument("--simulated-triage", action="store_true",
@@ -938,12 +1336,27 @@ def main() -> None:
     parser.add_argument("--company-fcx", choices=FCX_MODES, default=None,
                         help="the FCX documents (see review_fcx): as retained (read-only), a changed or partial copy "
                              "(company check), or the SYNTHETIC package (copper check)")
+    parser.add_argument("--company-valero", choices=VALERO_MODES, default=None,
+                        help="the SYNTHETIC Valero package below the root (see review_valero): verified, with the "
+                             "results release missing, or with the Houston exhibit changed")
+    parser.add_argument("--aluminum", choices=ALUMINUM_MODES, default=None,
+                        help="the SYNTHETIC aluminium package below the root, or retained: the committed package over "
+                             "the retained files, read-only (see review_aluminum)")
+    parser.add_argument("--aluminum-data", type=Path, default=None,
+                        help="with --aluminum retained: the data root holding the retained files, read-only (default "
+                             "<repo>/data)")
     parser.add_argument("--copper-events", choices=("synthetic",), default=None,
                         help="synthetic: the SYNTHETIC event-chain world and one pinned chain below the root, served by "
                              "every page (needs --company-fcx synthetic and --metals synthetic; see the notes)")
+    parser.add_argument("--decision-sheet", choices=("synthetic",), default=None,
+                        help="synthetic: the SYNTHETIC copper thesis version 2 and magnitudes version 1, both drafts, "
+                             "added to the --copper-events world (needs --copper-events synthetic; see the notes)")
     parser.add_argument("--fuels", choices=("synthetic",), default=None,
                         help="synthetic: a SYNTHETIC fuels snapshot and note below the root (fuels_fakes); without it the "
                              "page reads the committed content and an empty snapshots folder, never data/fuels")
+    parser.add_argument("--fuels-weekly", choices=("synthetic",), default=None,
+                        help="synthetic: a SYNTHETIC weekly supply snapshot in fuels-weekly/ below the root (fuels_weekly_fakes); "
+                             "without it the weekly read finds no folder, never data/fuels/weekly")
     parser.add_argument("--accounts", choices=("none", "synthetic", "fresh"), default="none",
                         help="synthetic: an accounts store with SYNTHETIC accounts and terms (admin check); fresh: the "
                              "same accounts with no policy or allocation (entry journey; see notes)")
@@ -960,7 +1373,58 @@ def main() -> None:
                              "retained real retrieval (with --news-records; see the notes)")
     parser.add_argument("--news-records", type=Path, default=None,
                         help="with --news retained: a retained retrieval's folder, only read")
+    parser.add_argument("--desk", action="store_true",
+                        help="the Desk's SYNTHETIC world: copper notes, a fuels snapshot, fixed rules and pilot (desk "
+                             "check; needs --copper-events synthetic; see the notes)")
+    parser.add_argument("--desk-clock", type=datetime.fromisoformat, default=None,
+                        help="the clock of the Desk and the follow-up routes at startup, an ISO instant with offset")
+    parser.add_argument("--desk-publishers", choices=("synthetic",), default=None,
+                        help="synthetic: a news desk whose publisher feeds are SYNTHETIC, answered by a simulated network "
+                             "(desk and events-home checks; needs --desk or --home-world, and --accounts synthetic; see "
+                             "the notes)")
+    parser.add_argument("--trial-world", choices=WORLDS, default=None,
+                        help="the expectation trial's SYNTHETIC world and the test-only clock file (round check)")
+    parser.add_argument("--home-world", choices=("synthetic",), default=None,
+                        help="synthetic: the Events home's SYNTHETIC world (test_desk_api.home_world and three more "
+                             "reports) and its feeds, one Fed entry ahead of the stored ones (events-home check; see "
+                             "the notes)")
+    parser.add_argument("--home-regions", choices=("broken",), default=None,
+                        help="broken: the home reads a SYNTHETIC regions file that is not readable JSON (needs "
+                             "--home-world; see the notes)")
+    parser.add_argument("--manual-events", choices=("synthetic",), default=None,
+                        help="synthetic: a SYNTHETIC manual fuels event over the Events home's world, read from "
+                             "manual-events/ below the root (manual-event check; needs --home-world synthetic, --fuels "
+                             "synthetic and --fuels-weekly synthetic; see the notes)")
+    parser.add_argument("--cbs", choices=("synthetic",), default=None,
+                        help="synthetic: a SYNTHETIC CBS CPI world below root/cbs (cbs-release check; needs "
+                             "--home-world synthetic and --desk-clock; see the notes)")
+    parser.add_argument("--event-follow", choices=("synthetic",), default=None,
+                        help="synthetic: that event with version 1 only and its later files staged below root/staged/ "
+                             "(event follow-up check; needs --manual-events synthetic and no --accounts; see the notes)")
+    parser.add_argument("--event-replay", type=Path, default=None, metavar="SOURCE",
+                        help="copies of SOURCE's stored Inbox and fuels snapshots, verified, with the committed event "
+                             "at version 1 and its later files staged (event-follow-replay.mjs; see the notes)")
+    parser.add_argument("--no-feed-contact", action="store_true",
+                        help="neither the simulated fetcher nor the contact reader carries a contact")
+    parser.add_argument("--chains", action="store_true",
+                        help="the chains check's SYNTHETIC world: an Inbox entry, fuels files and one pinned general "
+                             "chain (chains_browser_world; needs --copper-events synthetic and --simulated-feeds)")
+    parser.add_argument("--data-hub", action="store_true",
+                        help="the Data Hub's SYNTHETIC view world (tests/data_hub_world.write_view_world) below root/data-hub, "
+                             "its folders served to /api/data with the world's fixed clock (data-hub check; needs nothing else)")
+    parser.add_argument("--israel", choices=("full", "no-boi", "never", "faults"), nargs="?", const="full",
+                        help="serve the Israel overview with SYNTHETIC figures and fictional source and case notes")
+    parser.add_argument("--israel-private-content", action="store_true",
+                        help="opt in to the private notes for a local review with --israel")
     args = parser.parse_args()
+    if args.israel_private_content and not args.israel:
+        parser.error("--israel-private-content requires --israel")
+    if args.israel and (args.data_hub or args.cbs or args.fuels or args.fuels_weekly or args.trial_world or args.desk
+                        or args.home_world or args.manual_events or args.chains or args.keep_records or args.accounts != "none"):
+        parser.error("--israel supplies its own local review world and clock")
+    if args.data_hub and (args.fuels or args.fuels_weekly or args.trial_world or args.desk or args.home_world or args.cbs
+                          or args.manual_events or args.chains or args.keep_records or args.accounts != "none"):
+        parser.error("--data-hub writes its own fuels, market, store, CBS and round folders: use it alone")
     if args.usage_policy != "none" and args.accounts == "none":
         parser.error("--usage-policy needs --accounts")
     if args.news != "none" and args.simulated_feeds:
@@ -977,6 +1441,50 @@ def main() -> None:
         parser.error("--copper-events synthetic needs --company-fcx synthetic and --metals synthetic")
     if args.copper_events and args.thesis not in (None, "synthetic"):
         parser.error("--copper-events synthetic serves its own synthetic copper thesis, not a retained --thesis folder")
+    if args.decision_sheet and args.copper_events != "synthetic":
+        parser.error("--decision-sheet synthetic needs --copper-events synthetic")
+    if args.desk and (args.copper_events != "synthetic" or args.fuels):
+        parser.error("--desk needs --copper-events synthetic and writes its own fuels world (no --fuels)")
+    if args.desk_clock is not None and (not (args.desk or args.home_world or args.simulated_feeds)
+                                        or args.desk_clock.tzinfo is None):
+        parser.error("--desk-clock needs --desk, --home-world or --simulated-feeds and an ISO instant with an offset")
+    if args.desk_publishers and (not (args.desk or args.home_world) or args.accounts != "synthetic"):
+        parser.error("--desk-publishers synthetic needs --desk or --home-world, and --accounts synthetic")
+    if args.home_world and (args.desk or args.simulated_feeds or args.news != "none" or args.bis_snapshot
+                            or args.keep_records):
+        parser.error("--home-world writes its own inbox, publisher feeds and BIS import: no --desk, --simulated-feeds, "
+                     "--news, --bis-snapshot or --keep-records")
+    if args.home_regions and not args.home_world:
+        parser.error("--home-regions broken needs --home-world")
+    if args.cbs and not (args.home_world and args.desk_clock):
+        parser.error("--cbs synthetic needs --home-world synthetic and --desk-clock")
+    if args.manual_events and not (args.home_world and args.fuels and args.fuels_weekly):
+        parser.error("--manual-events synthetic needs --home-world synthetic, --fuels synthetic and --fuels-weekly "
+                     "synthetic")
+    if args.event_follow and (not args.manual_events or args.accounts != "none"):
+        parser.error("--event-follow synthetic needs --manual-events synthetic and no --accounts (the local-operator "
+                     "mode round-check.mjs saves in)")
+    if args.event_replay and (args.home_world or args.manual_events or args.fuels or args.fuels_weekly or args.desk
+                              or args.trial_world or args.chains or args.copper_events or args.simulated_feeds
+                              or args.news != "none" or args.keep_records or args.accounts != "none"):
+        parser.error("--event-replay serves copies of stored data: no synthetic world (--home-world, --manual-events, "
+                     "--fuels, --fuels-weekly, --desk, --trial-world, --chains, --copper-events, --simulated-feeds, "
+                     "--news), no --keep-records and no --accounts")
+    if args.trial_world and (args.fuels != "synthetic" or args.fuels_weekly or args.desk or args.home_world
+                             or args.chains or args.desk_clock or args.keep_records):
+        parser.error("--trial-world needs --fuels synthetic and writes its own weekly snapshots, trial file and clock: "
+                     "no --fuels-weekly, --desk, --home-world, --chains, --desk-clock or --keep-records")
+    if args.chains and (args.copper_events != "synthetic" or args.simulated_feeds != "inbox" or args.fuels
+                        or args.desk):
+        parser.error("--chains needs --copper-events synthetic and --simulated-feeds inbox, and writes its own fuels "
+                     "world (no --fuels, no --desk)")
+    if args.aluminum_data is not None and args.aluminum != "retained":
+        parser.error("--aluminum-data is read only by --aluminum retained")
+    if args.chains:  # Its world and its feeds (see tests/chains_browser_world.py).
+        import chains_browser_world
+    hub_options = {}  # --data-hub: the world's folders and clock replace the app's own for the Data Hub's reads.
+    desk_start = args.desk_clock or (HOME_CLOCK if args.home_world else datetime.now(timezone.utc))
+    home = None  # The Events home's news desk and inbox feeds (--home-world).
     if args.keep_records:
         if not (args.root / "prepared-drafts").is_dir():
             parser.error("--keep-records needs a folder that an earlier run of this launcher prepared")
@@ -1017,6 +1525,13 @@ def main() -> None:
             copper_fakes.write_catalog(args.root / "copper-inputs", copper_fakes.catalog(copper_sources))
         if args.copper_events == "synthetic":  # Its world holds the metals sources and the FCX package served.
             copper_events_world(args.root)
+            if args.decision_sheet == "synthetic":
+                decision_sheet_world(args.root)
+            if args.desk:
+                desk_copper_notes(args.root, desk_start)
+                desk_fuels(args.root, desk_start)
+            if args.chains:
+                chains_browser_world.write(args.root)
         elif args.metals == "synthetic":
             import metals_fakes
             metals_sources = metals_fakes.write_sources(args.root / "metals-sources")
@@ -1027,9 +1542,15 @@ def main() -> None:
             # The committed research notes: against these synthetic figures and with no thesis sources, its measured
             # links resolve to what the synthetic files hold and its cited passages stay unverified.
             shutil.copyfile(metals_view.METALS_DIR / "research.json", args.root / "metals-content" / "research.json")
+        fuels_snapshot = weekly_snapshot = None  # The SYNTHETIC snapshots' ids, which --manual-events cites.
         if args.fuels == "synthetic":
             import fuels_fakes
-            fuels_fakes.write_world(args.root)
+            fuels_snapshot = fuels_fakes.write_world(args.root)["snapshot_id"]
+        if args.fuels_weekly == "synthetic":
+            import fuels_weekly_fakes
+            weekly_snapshot = fuels_weekly_fakes.write_weekly_snapshot(args.root / "fuels-weekly")
+        if args.trial_world:
+            write_browser_world(args.root, args.trial_world, args.root / "research-notes" / "release-rounds")
         if args.accounts != "none":
             synthetic_accounts(args.root / "accounts" / "accounts.db", terms=args.accounts == "synthetic")
         if args.usage_policy == "synthetic":
@@ -1039,10 +1560,53 @@ def main() -> None:
             news_fakes.refreshed(args.root / "event-inbox")
         elif args.news == "retained":
             retained_news(args.root, args.news_records)
+        if args.home_world:
+            home = home_world(args.root, args.desk_publishers is not None, args.manual_events is not None)
+            if args.home_regions == "broken":
+                broken_regions(args.root)
+        if args.cbs == "synthetic":
+            cbs_world(args.root / "cbs")
+        if args.israel:
+            import israel_world
+            from second_order import israel_sources
+            state = args.israel if args.israel in ("never", "faults") else "ok"
+            world = israel_world.write_world(args.root / "israel", with_boi=args.israel != "no-boi",
+                                             cbs=state, boi=state, brent="refused" if state == "faults" else state)
+            hub_options = {"cbs_dir": world["cbs_root"], "boi_dir": world["boi_root"],
+                           "israel_content": israel_sources.CONTENT_DIR if args.israel_private_content else world["content"],
+                           "fuels_content": world["fuels_content"], "fuels_snapshots": world["fuels_snapshots"],
+                           "fuels_synthetic": True, "desk_clock": lambda: datetime(2026, 12, 14, 9, tzinfo=timezone.utc)}
+        if args.data_hub:
+            import data_hub_world
+            hub = data_hub_world.write_view_world(args.root / "data-hub")
+            folders, uses = hub["folders"], hub["uses"]
+            hub_options = {"fuels_content": folders.fuels_content, "fuels_snapshots": folders.fuels_snapshots,
+                           "fuels_weekly": folders.fuels_weekly, "market": folders.market, "store": folders.store,
+                           "cbs_dir": folders.cbs, "manual_events_dir": uses.events, "round_trial": uses.trial,
+                           "round_standing": uses.standing, "round_notes_dir": uses.round_notes,
+                           "desk_clock": lambda: hub["now"]}
+        if args.event_follow == "synthetic":  # Version 1 in place, the later files staged (see the notes).
+            import event_follow_review
+            event_follow_review.write(args.root, fuels_snapshot, weekly_snapshot)
+        elif args.manual_events == "synthetic":  # Over the home's inbox and the fuels snapshots the Fuels page reads.
+            import manual_event_fakes
+            manual_event_fakes.write_home_event(args.root / "manual-events", args.root / "event-inbox",
+                                                args.root / "fuels-snapshots", fuels_snapshot, weekly=weekly_snapshot,
+                                                wto=True)
+        if args.event_replay:  # Copies of the stored data, verified, or nothing is served (see the notes).
+            import event_follow_replay
+            try:
+                event_follow_replay.stage(args.event_replay, args.root)
+            except event_follow_replay.ReplayRefused as problem:
+                parser.error(f"--event-replay: {problem}")
         if args.rate_context == "synthetic":
             import rate_fakes
             digest = rate_fakes.write(args.root / "rate-input" / "synthetic-mpt.xlsx")
             (args.root / "rate-input" / "sha256.txt").write_bytes(digest.encode("ascii"))
+    if args.desk:  # The fixed rules and pilot are read in place of the committed ones, also on a restart.
+        if args.keep_records:
+            desk_fuels_again(args.root, desk_start)
+        desk_content(args.root, not args.keep_records, desk_start.astimezone(timezone.utc).date())
     if args.findings:  # SYNTHETIC Table 7.6 files, also on a restart: bind the definitions to the stand-in PDF here.
         import electricity_fakes
         from second_order import electricity_evidence
@@ -1062,10 +1626,17 @@ def main() -> None:
     paid = simulated_sender(args.root / "simulated-provider", gate) if args.simulated_provider else None
     context = market_context.BUNDLE_DIR if args.market_context == "committed" else args.root / "market-context"
     chosen = {"inbox": SIMULATED_FEEDS, "triage": TRIAGE_FEEDS, "sources": SOURCES_FEEDS,
-              "context": CONTEXT_FEEDS}.get(args.simulated_feeds)
-    feeds = simulated_feeds(args.root / "simulated-feeds", chosen) if args.simulated_feeds else offline_feeds()
+              "context": CONTEXT_FEEDS, "many": MANY_FEEDS}.get(args.simulated_feeds)
+    chosen = chains_browser_world.feeds(SIMULATED_FEEDS) if args.chains else chosen
+    chosen = home[1] if home else chosen
+    contact = SIMULATED_CONTACT if (args.simulated_feeds or home) and not args.no_feed_contact else None
+    feeds = simulated_feeds(args.root / "simulated-feeds", chosen, contact) if args.simulated_feeds or home \
+        else offline_feeds()
     publisher = None if args.news == "none" else simulated_publisher(
         args.root / "simulated-publisher", synthetic_pages() if args.news == "synthetic" else None)
+    # The news desk: SYNTHETIC publisher feeds, or with accounts the default one whose fetcher refuses every request.
+    news_desk = None if args.accounts == "none" else home[0] if home else desk_publishers(args.root, desk_start) \
+        if args.desk_publishers else offline_desk(args.root)
     triage = (simulated_triage(args.root / "simulated-triage", args.simulated_paid_triage)
               if args.simulated_triage or args.simulated_paid_triage else None)
     start = ASSESSMENT_NOW if args.assessment else args.market_clock
@@ -1092,9 +1663,15 @@ def main() -> None:
         fcx_research, fcx_sources, chain_records = world.research, world.company_sources, world.records
     else:
         fcx_research, fcx_sources = serve_fcx(args.root, args.company_fcx)  # Reuses a copy a kept root already holds.
-    app = create_app(args.root / "prepared", ROOT / "frontend" / "dist", args.root / "prepared-drafts",
+    valero_research, valero_sources = serve_valero(args.root, args.company_valero)
+    aluminum_research, aluminum_data, aluminum_thesis = serve_aluminum(args.root, args.aluminum, args.aluminum_data)
+    replay = None  # --event-replay: the copies and the event below the root.
+    if args.event_replay:
+        import event_follow_replay
+        replay = event_follow_replay.folders(args.root)
+    app = (lambda *a, **kw: create_app(*a, **(kw | hub_options)))(args.root / "prepared", ROOT / "frontend" / "dist", args.root / "prepared-drafts",
                      args.root / "reviews", args.root / "intake", args.root / "tracker-attempts", paid=paid,
-                     context=context, inbox=args.root / "event-inbox", feeds=feeds,
+                     context=context, inbox=replay.inbox if replay else args.root / "event-inbox", feeds=feeds,
                      triage=args.root / "headline-triage", triage_senders=triage, market=args.root / "market-store",
                      market_fetcher=board, market_clock=clock, links=args.root / "event-links",
                      store=args.root / "store" / "research.db",
@@ -1111,13 +1688,37 @@ def main() -> None:
                      copper_sources_dir=args.root / "copper-sources" if args.copper_tools in (None, "synthetic")
                      else Path(args.copper_tools), copper_scenarios_dir=args.root / "copper-scenarios",
                      metals_dir=metals_dir, metals_sources_dir=metals_sources,
-                     fuels_content=args.root / "fuels-content" if args.fuels else fuels_sources.CONTENT_DIR,
-                     fuels_snapshots=args.root / "fuels-snapshots", fuels_synthetic=args.fuels == "synthetic",
+                     fuels_content=args.root / "fuels-content" if args.fuels or args.desk or args.chains
+                     else fuels_sources.CONTENT_DIR,
+                     fuels_snapshots=replay.fuels_snapshots if replay else args.root / "fuels-snapshots",
+                     fuels_weekly=replay.fuels_weekly if replay else args.root / "fuels-weekly",
+                     fuels_synthetic=args.fuels == "synthetic" or args.desk or args.chains,
+                     chains_content=args.root / "chains", chain_records_dir=args.root / "chain-records",
+                     manual_events_dir=replay.events if replay else args.root / "manual-events",
+                     event_follow_ups_dir=args.root / ("research-notes/event-follow-ups" if args.desk
+                                                       else "event-follow-ups"),
                      company_research_dir=fcx_research, company_sources_dir=fcx_sources,
-                     event_chain_records=chain_records, research_notes_dir=args.root / "research-notes",
+                     valero_research_dir=valero_research, valero_sources_dir=valero_sources,
+                     aluminum_research_dir=aluminum_research, aluminum_data_dir=aluminum_data,
+                     aluminum_copper_thesis=aluminum_thesis,
+                     event_chain_records=chain_records,
+                     cbs_dir=args.root / "cbs" if args.cbs else None, israel_content=args.root / "no-israel-notes",
+                     research_notes_dir=args.root / "research-notes" / "copper" if args.desk or args.trial_world == "record"
+                     else args.root / "research-notes",
                      accounts=args.root / "accounts" / "accounts.db" if args.accounts != "none" else None,
                      client_static=ROOT / "frontend" / "dist-client", publication_fetcher=publisher,
-                     **({"accounts_clock": controls.clock} if controls else {}))
+                     **({"accounts_clock": controls.clock} if controls else {}),
+                     **({"desk": news_desk} if news_desk is not None else {}),
+                     contact_reader=lambda: (contact, "windows_user" if contact else None),
+                     follow_ups_dir=args.root / ("research-notes/follow-ups" if args.desk else "follow-ups"),
+                     round_notes_dir=args.root / "research-notes" / "release-rounds",
+                     round_trial=args.root / TRIAL_FILE if args.trial_world
+                     else write_proposed_trial(args.root / "proposed-trial.json"),
+                     round_standing=args.root / STANDING_FILE
+                     if args.trial_world and (args.root / STANDING_FILE).exists() else None,
+                     desk_clock=file_clock(args.root / CLOCK_FILE) if args.trial_world
+                     else market_clock(desk_start) if args.desk_clock or home
+                     else lambda: datetime.now(timezone.utc))
     if controls is not None:
         integration_controls.serve(controls, args.controls)
     uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")

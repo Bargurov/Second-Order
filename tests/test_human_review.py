@@ -311,8 +311,26 @@ class HumanReviewTests(unittest.TestCase):
                                   # Event chains: the owner's review and reading, each one append-only record.
                                   "/api/theses/copper/event-chains/{chain_id}/reviews": {"POST"},
                                   "/api/theses/copper/event-chains/{chain_id}/readings": {"POST"},
+                                  # Link cards: the owner's decision, one append-only record.
+                                  "/api/link-cards/{anchor}/cards/{card_id}/decisions": {"POST"},
                                   # Copper research: the owner's note, one append-only record.
                                   "/api/theses/copper/research/notes": {"POST"},
+                                  # Desk: the owner's note on an Inbox entry, and an explicit closing; each one record.
+                                  "/api/events/inbox/{item_id}/notes": {"POST"},
+                                  "/api/desk/follow-ups/closings": {"POST"},
+                                  # The expectation trial: a note on a round and its closing; each one record.
+                                  "/api/watch/rounds/{round_id}/notes": {"POST"},
+                                  "/api/watch/rounds/{round_id}/closings": {"POST"},
+                                  # Explicit write-once storage of the server's analogue report.
+                                  "/api/analogues/{series_id}/reports": {"POST"},
+                                  # A manual event's follow-up: the owner's note and closing, one event-ledger record each.
+                                  "/api/events/manual/{event_id}/notes": {"POST"},
+                                  "/api/events/manual/{event_id}/closings": {"POST"},
+                                  # Desk: the one explicit refresh of every connected feed (desk-refresh-0.1).
+                                  "/api/desk/refresh": {"POST"},
+                                  # General chains: the owner's review and reading, each one append-only record.
+                                  "/api/chains/{chain_id}/reviews": {"POST"},
+                                  "/api/chains/{chain_id}/readings": {"POST"},
                                   # Related Cases: the explicit local check of one event against the historical cases.
                                   "/api/related-cases/events/{kind}/{event_id}/matches": {"POST"},
                                   # The retained BIS snapshot: open it (its index, once), preview an import (writes

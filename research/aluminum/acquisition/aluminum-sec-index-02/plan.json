@@ -1,0 +1,75 @@
+{
+ "approval_id": "aluminum-sec-index-02",
+ "approved_on": "2026-11-16",
+ "owner_approval": "The owner approved on 2026-11-16, in chat, after the review of the aluminium scope (be1a81b): to proceed to acquiring the sources already approved (decision D2, the core set: S1, S2, S3 as the two selected Minerals Yearbook workbooks only, S5 six Century Aluminum filings, S6 Alcoa's FY2025 10-K and Q3 2026 10-Q, S7 the DOE bandwidth study, S8 EIA context documents, S9 the JRC report, S15 the Crown, Ball and Ford 10-Ks for 2025), each file with an acquisition record and verification, reusing an existing source when possible; no page build, no change to the W rule in code, no change to the live server, no access to keys, no merge or push. Optional sources (S4, S11, S12, S16, S17), additional prices and data copied from IAI are not part of this package.",
+ "scope": "A second run of step 1 for the four folder indexes that returned HTTP 503 (a generic SEC error page) in aluminum-sec-index-01 (outcomes 1, 2, 4 and 8). Same approval, same URLs and targets, a longer pause.",
+ "access_rules": {
+  "sec": "https://www.sec.gov/os/accessing-edgar-data: automated access must declare a contact in the User-Agent and stay below ten requests per second. The contact is read at request time from the user-level SECOND_ORDER_FEED_CONTACT and is written nowhere."
+ },
+ "declare_contact": true,
+ "request_headers": {
+  "Accept": "application/json",
+  "Accept-Encoding": "gzip, deflate"
+ },
+ "limits": {
+  "connect_timeout_s": 15,
+  "read_timeout_s": 60,
+  "request_network_deadline_s": 180,
+  "pause_s": 6,
+  "error_excerpt_bytes": 400
+ },
+ "resources": [
+  {
+   "n": 1,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000110465922073515/index.json",
+   "target": "data/sector-sources/aluminum/sec-edgar-index/0001104659-22-073515-index.json",
+   "max_body_bytes": 2097152,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "EDGAR folder index of Century Aluminum 8-K filed 2022-06-22 (Hawesville idling release) (S5)",
+   "source": "cenx-8k-2022-06-22",
+   "retry_of": "aluminum-sec-index-01 outcome-1"
+  },
+  {
+   "n": 2,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000094915725000024/index.json",
+   "target": "data/sector-sources/aluminum/sec-edgar-index/0000949157-25-000024-index.json",
+   "max_body_bytes": 2097152,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "EDGAR folder index of Century Aluminum 10-K for 2024 (S5)",
+   "source": "cenx-10k-2024",
+   "retry_of": "aluminum-sec-index-01 outcome-2"
+  },
+  {
+   "n": 3,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000110465926009212/index.json",
+   "target": "data/sector-sources/aluminum/sec-edgar-index/0001104659-26-009212-index.json",
+   "max_body_bytes": 2097152,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "EDGAR folder index of Century Aluminum 8-K filed 2026-02-02 (Hawesville sale) (S5)",
+   "source": "cenx-8k-2026-02-02",
+   "retry_of": "aluminum-sec-index-01 outcome-4"
+  },
+  {
+   "n": 4,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/index.json",
+   "target": "data/sector-sources/aluminum/sec-edgar-index/0001193125-26-437885-index.json",
+   "max_body_bytes": 2097152,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "EDGAR folder index of Alcoa 10-Q for Q3 2026 (S6)",
+   "source": "aa-10q-2026q3",
+   "retry_of": "aluminum-sec-index-01 outcome-8"
+  }
+ ]
+}

@@ -1,5 +1,7 @@
-"""Committed theses (thesis-0.1): strict loading of a thesis's index and version files, the version chain, and the
-catalog.
+"""Committed theses (thesis-0.1 and thesis-0.2): strict loading of a thesis's index and version files, the version
+chain, and the catalog. A thesis-0.2 file holds thesis-0.1's fields and the four parts thesis_chain checks (the supply
+chain table, the two readings, dated observations and references outside the retained set); its fields decide which
+schema it must name, a thesis-0.1 file keeps exactly its own rules, and a later version never goes back to 0.1.
 
 Layout. content/theses/<id>/index.json (thesis-index-0.1) lists the versions in order: {version, file: "v<n>.json",
 sha256, published_on}. The SHA-256 is of the loaded file's canonical JSON (bis_snapshot.canonical), so a CRLF checkout
@@ -30,7 +32,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from . import bis_snapshot, thesis_sections
+from . import bis_snapshot, thesis_chain, thesis_sections
 from .thesis_arithmetic import decimal_of, shown_value
 from .thesis_rules import CONFIDENCE, ThesisRefused, author_text, check, free_text, held_to, invalid, no_figures
 from .thesis_sections import ID, PERIOD, YEAR, day, fields, ident, items, shown
@@ -63,6 +65,7 @@ SOURCE_FIELDS = {"id", "kind", "origin", "publisher", "title", "series", "editio
                  "approval_id", "attempt", "folder", "name", "sha256", "bytes", "retrieved_at", "terms",
                  "transcription", "encoding"}
 TERMS_FIELDS = {"licence", "note"}
+SELECTION_FIELDS = {"record", "page_sha256", "page_bytes", "paragraphs"}  # A selection source's own facts.
 TRANSCRIPTION_FIELDS = {"pages", "method"}
 FIGURE_FIELDS = {"id", "source", "measure", "unit", "value", "as_shown", "year", "period", "basis", "scenario",
                  "locator"}
@@ -109,13 +112,37 @@ def _quote(value: object, where: str) -> str:
     return quote
 
 
-def _source(item: object, number: int, sources: dict, prepared_on: str) -> dict:
+def _selection(value: object, item: dict, where: str) -> None:
+    """A selection's own facts: its record, the page's SHA-256 and size (never the kept file's: two hashes), and the
+    paragraphs it keeps, in page order, each with the page's heading above it or null."""
+    chosen = fields(value, SELECTION_FIELDS, where)
+    _count(chosen["record"], f"{where}.record")
+    check(isinstance(chosen["page_sha256"], str) and bool(SHA256.fullmatch(chosen["page_sha256"])) and
+          chosen["page_sha256"] != item["sha256"], f"{where}",
+          "expected the SHA-256 of the page as received, which is not the kept selection's")
+    _count(chosen["page_bytes"], f"{where}.page_bytes")
+    kept = chosen["paragraphs"]
+    check(isinstance(kept, list) and bool(kept) and
+          all(isinstance(entry, dict) and set(entry) == {"paragraph", "heading"} and type(entry["paragraph"]) is int
+              and (entry["heading"] is None or (isinstance(entry["heading"], str) and bool(entry["heading"]) and
+                                                len(entry["heading"]) <= 300))
+              for entry in kept) and
+          all(earlier["paragraph"] < later["paragraph"] for earlier, later in zip(kept, kept[1:])) and
+          kept[0]["paragraph"] >= 1, f"{where}",
+          "expected the kept paragraphs in page order, each {paragraph, heading}")
+
+
+def _source(item: object, number: int, sources: dict, prepared_on: str, selections: bool = False) -> dict:
     where = f"sources[{number}]"
-    fields(item, SOURCE_FIELDS, where)
+    chosen = isinstance(item, dict) and item.get("origin") == "selection"
+    fields(item, SOURCE_FIELDS | {"selection"} if chosen else SOURCE_FIELDS, where)
     ident(item["id"], f"{where}.id", sources)
     where = f"sources[{item['id']}]"
     check(item["kind"] in KINDS, f"{where}.kind", f"expected one of {list(KINDS)}")
     check(item["origin"] in ORIGINS, f"{where}.origin", f"expected one of {list(ORIGINS)}")
+    if chosen:  # A selection of an acquired page's sentences, kept without the page (thesis_sources).
+        check(selections, f"{where}.origin", "a selection is read only by a thesis-0.2 version")
+        check(item["kind"] == "html", f"{where}.kind", "a selection keeps sentences of an HTML page")
     for field, limit in (("publisher", 200), ("title", 400), ("series", 120), ("edition", 60)):
         free_text(item[field], f"{where}.{field}", limit)
     # Ruling R16: an ordering key, never shown as a date. The day the publisher states for the edition (on the retained
@@ -153,13 +180,15 @@ def _source(item: object, number: int, sources: dict, prepared_on: str) -> dict:
         check(item["encoding"] in CSV_ENCODINGS, f"{where}.encoding", f"expected one of {list(CSV_ENCODINGS)}")
     else:
         check(item["encoding"] is None, f"{where}.encoding", "only a CSV source declares an encoding")
+    if chosen:
+        _selection(item["selection"], item, f"{where}.selection")
     return item
 
 
-def _sources(value: object, prepared_on: str) -> dict:
+def _sources(value: object, prepared_on: str, selections: bool = False) -> dict:
     sources = {}
     for number, item in enumerate(items(value, "sources", 1)):
-        source = _source(item, number, sources, prepared_on)
+        source = _source(item, number, sources, prepared_on, selections)
         sources[source["id"]] = source
     for key, problem in ((("folder", "name"), "names one retained file twice"),
                          (("approval_id", "attempt"), "names one acquisition attempt twice")):
@@ -176,6 +205,9 @@ def _locator(value: object, where: str, source: dict, as_shown: str | None) -> N
     if kind in ("html", "pdf"):
         key = "paragraph" if kind == "html" else "page"
         _count(value[key], f"{where}.{key}")
+        if source["origin"] == "selection":
+            check(value[key] in [kept["paragraph"] for kept in source["selection"]["paragraphs"]], f"{where}.{key}",
+                  f"is not a paragraph its selection keeps (source {source['id']})")
         quote = _quote(value["quote"], f"{where}.quote")
         check(as_shown is None or as_shown in quote, f"{where}.quote",
               f"does not show the figure as printed, {as_shown}")
@@ -256,8 +288,11 @@ def _transcribed_pages(sources: dict, figures: dict, passages: dict) -> None:
 
 
 def _check_version(raw: object, thesis_id: str, version: int) -> dict:
-    fields(raw, FIELDS, "thesis")
-    check(raw["thesis_version"] == THESIS_VERSION, "thesis_version", f"expected {THESIS_VERSION}")
+    # The fields decide the schema a file must name: thesis-0.1's 24, or thesis-0.2's 24 and thesis_chain.FIELDS.
+    later = isinstance(raw, dict) and set(raw) == FIELDS | thesis_chain.FIELDS
+    fields(raw, FIELDS | thesis_chain.FIELDS if later else FIELDS, "thesis")
+    expected = thesis_chain.THESIS_VERSION if later else THESIS_VERSION
+    check(raw["thesis_version"] == expected, "thesis_version", f"expected {expected} for a file with these fields")
     check(raw["id"] == thesis_id, "id", "does not match its folder")
     check(type(raw["version"]) is int and raw["version"] == version, "version", "does not match its index entry")
     check(raw["previous_version"] is None if version == 1 else
@@ -270,7 +305,7 @@ def _check_version(raw: object, thesis_id: str, version: int) -> dict:
     confidence = fields(raw["confidence"], CONFIDENCE_FIELDS, "confidence")
     check(confidence["level"] in CONFIDENCE, "confidence.level", f"expected one of {list(CONFIDENCE)}")
     no_figures(author_text(confidence["basis"], "confidence.basis"), "confidence.basis")
-    sources = _sources(raw["sources"], prepared_on)
+    sources = _sources(raw["sources"], prepared_on, later)  # A selection is read only by thesis-0.2 (later).
     figures = {}
     for number, item in enumerate(items(raw["figures"], "figures", 1)):
         figures[_figure(item, number, figures, sources)["id"]] = item
@@ -279,7 +314,7 @@ def _check_version(raw: object, thesis_id: str, version: int) -> dict:
     thesis_sections.statement(raw["view"], "view", figures, passages)
     # Ruling R15: the view is an element; one that cites nothing (not_stated) would read "checked" on nothing.
     check(bool(raw["view"]["cites"]), "view", thesis_sections.NOTHING)
-    thesis_sections.check_sections(raw, figures, passages, sources)
+    thesis_sections.check_sections(raw, figures, passages, sources, thesis_chain.check_parts if later else None)
     for number, claim in enumerate(items(raw["not_claimed"], "not_claimed", 1)):
         free_text(claim, f"not_claimed[{number}]", 300)
     provenance = fields(raw["provenance"], PROVENANCE_FIELDS, "provenance")
@@ -318,6 +353,8 @@ def _check_index(raw: object, thesis_id: str) -> dict:
 def _check_chain(previous: dict, published_on: str, current: dict) -> None:
     """Version n against version n-1, published on ``published_on``."""
     check(current["opened_on"] == previous["opened_on"], "opened_on", "differs from the previous version's")
+    check(previous["thesis_version"] == THESIS_VERSION or current["thesis_version"] != THESIS_VERSION,
+          "thesis_version", "a later version does not go back to an earlier schema")
     old, new = previous["log"], current["log"]
     check(bis_snapshot.canonical(new[:len(old)]) == bis_snapshot.canonical(old), "log",
           "does not keep the previous version's log as it was; earlier entries are never rewritten or dropped")

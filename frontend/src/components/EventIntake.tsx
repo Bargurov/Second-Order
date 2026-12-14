@@ -11,7 +11,9 @@ import {
   type IntakeFields, type MockOutcome,
 } from "../intake";
 import { researchHref } from "../eventOverview";
+import { guardLeaving } from "../leave";
 import { Link } from "../router";
+import { isAnalyzePath } from "../routes";
 import "../intake.css";
 
 const EMPTY: IntakeFields = {
@@ -38,17 +40,20 @@ const ATTEMPT_TEXT: Record<AttemptState["state"], string> = {
   invalid: "The recorded attempt does not verify, so it is not shown for review. It is reported, never repaired.",
 };
 
+/** Asked before leaving the Analyze an event page with edits not yet captured. */
+export const LEAVE_QUESTION = "Discard your unsaved edits to Analyze an event?";
+
 /**
  * ``prefill`` is an Event Inbox entry the operator chose (a new ``nonce`` per choice). It fills only the headline and
  * official link; a feed timestamp is offered as a suggestion to be checked, and the published text stays empty.
  * Unsaved edits or a loaded preview are replaced only after the operator confirms; nothing is replaced while an
- * action is in flight. ``onBusyChange`` tells the inbox when choosing another entry must wait.
+ * action is in flight. Leaving the Analyze an event page with edits not yet captured asks first (LEAVE_QUESTION); a
+ * captured event is saved and can be reopened from Saved events.
  */
-export function EventIntake({ onPrepared, style, prefill = null, onBusyChange }: {
+export function EventIntake({ onPrepared, style, prefill = null }: {
   onPrepared: (draftId: string) => void;
   style?: CSSProperties;
   prefill?: { nonce: number; item: InboxItem } | null;
-  onBusyChange?: (busy: boolean) => void;
 }) {
   const [fields, setFields] = useState(EMPTY);
   /** What was last filled in for the operator; the form has unsaved edits when it differs. */
@@ -59,7 +64,6 @@ export function EventIntake({ onPrepared, style, prefill = null, onBusyChange }:
   const [pending, setPending] = useState<InboxItem | null>(null);
   const [suggestionUsed, setSuggestionUsed] = useState(false);
   const [timeVerified, setTimeVerified] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
   const appliedNonce = useRef(0);
   const [preview, setPreview] = useState<IntakePreview | null>(null);
@@ -78,6 +82,9 @@ export function EventIntake({ onPrepared, style, prefill = null, onBusyChange }:
   const busy = useRef(false);  // One action at a time, even for two clicks delivered in one task.
   const selection = useRef(0);  // The newest capture, open, refresh or start-over; an older reply is dropped.
   const listing = useRef(0);
+  const unsaved = useRef(false);  // Edits not yet captured, which leaving the page would lose.
+  useEffect(() => { unsaved.current = preview === null && edited(fields, baseline); }, [fields, baseline, preview]);
+  useEffect(() => guardLeaving((pathname) => (unsaved.current && !isAnalyzePath(pathname) ? LEAVE_QUESTION : null)), []);
 
   const loadSaved = async () => {
     const token = ++listing.current;
@@ -154,13 +161,12 @@ export function EventIntake({ onPrepared, style, prefill = null, onBusyChange }:
     setPhase("idle");
     setMessage(null);
     void loadSaved();  // A capture just left behind is listed, ready to reopen.
-    sectionRef.current?.scrollIntoView({ block: "start" });
+    // The form opens at the top of its own page, below the way back; it takes focus without moving the page.
     window.setTimeout(() => textRef.current?.focus({ preventScroll: true }), 0);
   };
 
   const inFlight = phase === "capturing" || phase === "opening" || phase === "dispatching" || phase === "checking" ||
     phase === "publishing";
-  useEffect(() => { onBusyChange?.(inFlight); }, [inFlight]);
 
   useEffect(() => {
     if (!prefill || prefill.nonce === appliedNonce.current) return;
@@ -322,7 +328,7 @@ export function EventIntake({ onPrepared, style, prefill = null, onBusyChange }:
   // Approvable only from a verified, current preview whose recorded state allows an attempt.
   const approvable = mayApprove(attempt) && stale === null && phase !== "opening";
   return (
-    <section ref={sectionRef} className="card tracker-section event-intake reveal" style={style}
+    <section className="card tracker-section event-intake reveal" style={style}
       aria-labelledby="event-intake-title">
       <div className="tracker-section-head">
         <h2 id="event-intake-title">Analyze an event</h2>

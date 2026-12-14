@@ -13,7 +13,6 @@ from fractions import Fraction
 from second_order import copper_producers
 
 ENGINE_VERSION = "fuels-crack-0.1"
-GALLONS_PER_BARREL = 42
 BASKET_TEXT = "(2 × gasoline × 42 + 1 × diesel × 42) / 3"
 CRACK_TEXT = "3-2-1 basket value − Brent"
 

@@ -17,7 +17,8 @@ test("an overview has one address per Inbox entry or capture, apart from the res
   assert.deepEqual(matchRoute(overviewHref("inbox", ITEM)), { page: "event-overview", kind: "inbox", id: ITEM });
   assert.deepEqual(matchRoute(`/events/capture/${CAPTURE}/`), { page: "event-overview", kind: "capture", id: CAPTURE });
   assert.deepEqual(matchRoute("/events/capture/%E0%A4"), { page: "not-found", reason: "malformed" });
-  for (const path of ["/events", "/events/other/x", "/events/capture", "/events/capture/a/b"]) {
+  assert.deepEqual(matchRoute("/events"), { page: "events" });  // The Events page itself, not an overview.
+  for (const path of ["/events/other/x", "/events/capture", "/events/capture/a/b"]) {
     assert.deepEqual(matchRoute(path), { page: "not-found", reason: "unknown" }, path);
   }
   assert.deepEqual(matchRoute(`/h/${"a".repeat(64)}`), { page: "dossier", id: "a".repeat(64) });
@@ -25,7 +26,7 @@ test("an overview has one address per Inbox entry or capture, apart from the res
 
 test("the review screen returns to the overview it was opened from, and nowhere else", () => {
   const href = reviewFromOverview("d".repeat(64), "capture", CAPTURE);
-  assert.equal(href, `/?draft=${"d".repeat(64)}&from=%2Fevents%2Fcapture%2F${CAPTURE}`);
+  assert.equal(href, `/events/analyze?draft=${"d".repeat(64)}&from=%2Fevents%2Fcapture%2F${CAPTURE}`);
   const back = returnPath(href.slice(1));
   assert.equal(back, `/events/capture/${CAPTURE}`);
   assert.equal(returnLabel(back!), "← Back to the event overview");
@@ -93,6 +94,8 @@ test("the market section states every gap and never claims more than it holds", 
 
 test("analysis gaps point to the existing workflow and say nothing is sent", () => {
   assert.match(analysisGap("none", null), /nothing is sent without your approval/);
+  assert.match(analysisGap("none", null), /Saved events on the Analyze an event page/);  // Its own page since the move.
+  assert.doesNotMatch(analysisGap("none", null), /Events page/);
   assert.equal(analysisGap("incomplete", "An attempt was reserved."),
                "An attempt was started but did not finish; it is kept as recorded and is never sent again. An attempt was reserved.");
 });

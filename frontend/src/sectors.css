@@ -1,0 +1,39 @@
+/* The Sectors catalogue: one card per destination, all of one structure, in a grid that fills by the screen's width
+   (three columns on a desktop, two on a tablet, one on a phone). */
+.sx-header { margin-bottom: 0; padding-top: clamp(18px, 3vw, 34px); }
+.sx-lead { margin: 0; max-width: 60ch; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.sx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+  margin: clamp(24px, 3.5vw, 40px) 0 clamp(28px, 4vw, 48px);
+  padding: 0;
+  list-style: none;
+}
+.sx-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px 24px 20px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  box-shadow: 0 1px 0 var(--rule);
+}
+.sx-card:hover { border-color: var(--rule-strong); border-top-color: var(--ink); }
+.sx-card:focus-within { border-color: var(--accent); border-top-color: var(--accent); }
+.sx-name { margin: 0; font: 400 27px/1.15 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+.sx-line { flex: 1 1 auto; margin: 10px 0 20px; max-width: 46ch; font-size: 14.5px; line-height: 1.55;
+  color: var(--ink-2); }
+.sx-action {
+  align-self: flex-start;
+  padding: 5px 0 3px;
+  border-bottom: 1px solid currentColor;
+  font: 500 12px/1.5 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+}
+.sx-action::after { content: " →"; content: " →" / ""; }
+.sx-action:hover { color: var(--ink); }

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { COMPANIES, libraryMeta } from "../companies";
 import { Link } from "../router";
 import "../library.css";
 
@@ -13,22 +14,22 @@ export function CompanyList({ style }: { style?: CSSProperties }) {
              data-companies="">
       <div className="tracker-section-head">
         <h2 id="companies-title">Company research</h2>
-        <span className="tracker-count">One company</span>
+        <span className="tracker-count">Two companies</span>
       </div>
+      <p className="library-selection">
+        Each page checks the saved company documents when it opens. No valuation or recommendation.
+      </p>
       <ol className="policy-view-list">
-        <li className="policy-view-entry" data-company-card="fcx">
-          <p className="library-entry-meta">
-            <span className="library-category">Company</span>
-            <span>Copper producer · figures to 30 Sep 2026</span>
-          </p>
-          <Link to="/companies/fcx" className="library-entry-title">Freeport-McMoRan (FCX)</Link>
-          <p className="library-entry-summary">How the copper price reaches Freeport-McMoRan's cash flow, and what held
-            its volumes back in 2026.</p>
-          <p className="library-selection">
-            A research view, not a valuation or a recommendation. Each figure is checked against its retained company
-            document when the page is opened; the interpretation is AI-drafted and not reviewed by the owner.
-          </p>
-        </li>
+        {COMPANIES.map((company) => (
+          <li key={company.id} className="policy-view-entry" data-company-card={company.id}>
+            <p className="library-entry-meta">
+              <span className="library-category">Company</span>
+              <span>{libraryMeta(company)}</span>
+            </p>
+            <Link to={company.path} className="library-entry-title">{company.name} ({company.short})</Link>
+            <p className="library-entry-summary">{company.librarySummary}</p>
+          </li>
+        ))}
       </ol>
     </section>
   );

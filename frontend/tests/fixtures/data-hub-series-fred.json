@@ -1,0 +1,103 @@
+{
+ "about": {
+  "file": "content/market-context/manifest.json",
+  "key": "DGS2",
+  "label": "2-year Treasury constant maturity yield (FRED)"
+ },
+ "citations": [],
+ "compared_observations": [],
+ "first_held": {},
+ "header": {
+  "count": 32,
+  "family_id": "fred",
+  "family_title": "FRED snapshots",
+  "first": "2026-09-01",
+  "frequency": "daily",
+  "hub_id": "fred:DGS2",
+  "label": "2-year Treasury constant maturity yield (FRED)",
+  "last": "2026-10-14",
+  "newest_retrieved_at": "2026-10-17T00:00:00+00:00",
+  "nulls": null,
+  "observable_id": null,
+  "problem": null,
+  "refusal": null,
+  "requests": null,
+  "sentence": "Not offered: nothing is offered to refresh this series.",
+  "source_id": "DGS2",
+  "state": "not_offered",
+  "unit": "percent",
+  "vintages": 1
+ },
+ "hub_id": "fred:DGS2",
+ "observations": [],
+ "observations_basis": "selected_vintage",
+ "periods": null,
+ "plumbing": [
+  "content/market-context/manifest.json",
+  "content/market-context/manifest-2.json",
+  "second_order/market_context.py",
+  "second_order/registry.py",
+  "second_order/research_readiness.py",
+  "second_order/snapshots.py",
+  "second_order/__main__.py"
+ ],
+ "refresh": [],
+ "restriction": "FRED's API terms, as this repo recorded them (spec 4300; changes 0.5.39), prohibit using the API in connection with software development and storing, caching or archiving FRED content (\"Prohibitions for FRED API\" (k) and (l)). The Hub therefore shows FRED's coverage only: no value, chart or revision, and no FRED command.",
+ "revisions": null,
+ "selected": null,
+ "timeline": [
+  {
+   "kind": "snapshot",
+   "label": "snapshot retrieved 2026-10-17T00:00:00+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-17T00:00:00+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": null,
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "4c28ad663843552ad5b0ffd5035edc91c1cf0cb42a166f9a27b63ffababa33d9",
+   "window": [
+    "2026-09-01",
+    "2026-10-14"
+   ]
+  }
+ ],
+ "use_classes": [
+  {
+   "basis": "showcase hypothesis cf8524e8",
+   "class": "showcase"
+  }
+ ],
+ "uses": [],
+ "view_version": "data-hub-view-0.1",
+ "vintages": [
+  {
+   "count": 0,
+   "kind": "snapshot",
+   "label": "snapshot retrieved 2026-10-17T00:00:00+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-17T00:00:00+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": null,
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "4c28ad663843552ad5b0ffd5035edc91c1cf0cb42a166f9a27b63ffababa33d9",
+   "window": [
+    "2026-09-01",
+    "2026-10-14"
+   ]
+  }
+ ]
+}

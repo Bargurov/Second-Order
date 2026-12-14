@@ -1,0 +1,30 @@
+{
+ "approval_id": "valero-sec-locate-01",
+ "approved_on": "2026-11-16",
+ "owner_approval": "The owner approved on 2026-11-16, in chat, the research package for Valero Energy: to acquire from SEC EDGAR, under the project's procedure, sources S1 to S5 (the 2025 Form 10-K, the Q3 2026 Form 10-Q, the Q3 2026 results release, the Houston acquisition release and the full-year 2025 results release), each exhibit used (including EX-99.02 if used) with its own acquisition record and verification, using the existing SEC contact setting without exposing it, with no paid calls.",
+ "scope": "Step 1 of 3: one GET of the SEC's public submissions index for Valero Energy Corporation (CIK 0001035002), to confirm the accession numbers, forms and filing dates of the 2025 Form 10-K, the Form 10-Q for the quarter ended 2026-09-30 and the Forms 8-K of 2026-01-29, 2026-10-22 and 2026-10-30.",
+ "access_rules": {
+  "sec": "https://www.sec.gov/os/accessing-edgar-data: automated access must declare a contact in the User-Agent and stay below ten requests per second. The contact is read at request time from the user-level SECOND_ORDER_FEED_CONTACT and is written nowhere."
+ },
+ "request_headers": {
+  "Accept": "application/json",
+  "Accept-Encoding": "gzip, deflate"
+ },
+ "limits": {
+  "connect_timeout_s": 15,
+  "read_timeout_s": 60,
+  "request_network_deadline_s": 120,
+  "pause_s": 2,
+  "error_excerpt_bytes": 400
+ },
+ "resources": [
+  {
+   "n": 1,
+   "kind": "json",
+   "url": "https://data.sec.gov/submissions/CIK0001035002.json",
+   "target": "data/company-sources/valero/sec-edgar-meta/submissions-CIK0001035002.json",
+   "max_body_bytes": 16777216,
+   "accepted_media_types": ["application/json"]
+  }
+ ]
+}

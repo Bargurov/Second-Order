@@ -1,0 +1,152 @@
+{
+ "record_version": "manual-event-0.1",
+ "id": "refinery-runs-and-distillate",
+ "version": 3,
+ "previous_version": 2,
+ "title": "U.S. refineries: high run rates and a shift to middle distillates",
+ "domain": "fuels",
+ "prepared_by": "Claude (AI-drafted)",
+ "research_use": "excluded",
+ "members": [
+  {
+   "ref": "inbox:eia-todayinenergy:3993941242fcf8c5b020",
+   "content_sha256": "27dc63a35477218853173a5e176215818dd0d0228ec9fd807d1ade92aab2d902",
+   "role": "core"
+  },
+  {
+   "ref": "inbox:eia-todayinenergy:526cec034ccb484b9192",
+   "content_sha256": "b35d9af2d8b6fe136a80490ebbe4c788d781312f0597dcfc529392f694a80349",
+   "role": "core"
+  },
+  {
+   "ref": "inbox:eia-todayinenergy:11274263ec4ec7aa15ad",
+   "content_sha256": "aaee99c855810e9061baaa94242197c38853c2f66bdf5cec191b4ac17fc9718e",
+   "role": "core"
+  },
+  {
+   "ref": "inbox:eia-todayinenergy:73998ce676150f5cf0a3",
+   "content_sha256": "44f93a98c44df40283b56a09b076c5bc32e4e48323401a8fc222ddcc2fd95120",
+   "role": "core"
+  },
+  {
+   "ref": "inbox:eia-todayinenergy:e0e70cabf6c7a7a03e02",
+   "content_sha256": "4a154f1a9486991333557fbadb358b2decac7c58ab43b493deeeaecdaf4fb7e5",
+   "role": "background"
+  },
+  {
+   "ref": "inbox:eia-todayinenergy:aa6979c4c99abd0495ce",
+   "content_sha256": "5f64561a88aa97b1da21ba683d7148d4d919d9b570e74a95db7892e314963709",
+   "role": "background"
+  }
+ ],
+ "anchor": {
+  "member": "inbox:eia-todayinenergy:11274263ec4ec7aa15ad"
+ },
+ "reported": [
+  {
+   "member": "inbox:eia-todayinenergy:11274263ec4ec7aa15ad",
+   "quote": "The U.S. refinery fleet has run at higher-than-normal rates this year, with refinery utilization averaging more than 95% of capacity between May and September, the highest for those months since 1998.",
+   "period": "between May and September"
+  },
+  {
+   "member": "inbox:eia-todayinenergy:3993941242fcf8c5b020",
+   "quote": "Data from our latest Petroleum Supply Monthly—which includes data through August 2026—indicate refinery yields of gasoline have decreased significantly this year to support increased production of distillate fuel oil and jet fuel",
+   "period": "data through August 2026"
+  },
+  {
+   "member": "inbox:eia-todayinenergy:526cec034ccb484b9192",
+   "quote": "Global crude oil refinery inputs fell by 4.8 million barrels per day (b/d) in the second quarter of 2026 (2Q26), or 6%, following the start of conflict in late February in the Middle East, according to data from Kpler.",
+   "period": "the second quarter of 2026 (2Q26)"
+  },
+  {
+   "member": "inbox:eia-todayinenergy:73998ce676150f5cf0a3",
+   "quote": "Petroleum markets in the third quarter of 2026 (3Q26) were characterized by increasing prices for crude oil and petroleum products amid persistent conflict in the Middle East.",
+   "period": "the third quarter of 2026 (3Q26)"
+  }
+ ],
+ "measured": [
+  {
+   "kind": "price",
+   "series": "EER_EPD2DXL0_PF4_Y35NY_DPG",
+   "snapshot": "9278e6733ca15e27525480be0fbd205a8fcfca2412a2b75755b7e1a3dd937fd3",
+   "observed": "2026-11-11"
+  },
+  {
+   "kind": "price",
+   "series": "EER_EPMRU_PF4_Y35NY_DPG",
+   "snapshot": "9278e6733ca15e27525480be0fbd205a8fcfca2412a2b75755b7e1a3dd937fd3",
+   "observed": "2026-11-11"
+  },
+  {
+   "kind": "price",
+   "series": "RBRTE",
+   "snapshot": "9278e6733ca15e27525480be0fbd205a8fcfca2412a2b75755b7e1a3dd937fd3",
+   "observed": "2026-11-11"
+  },
+  {
+   "kind": "weekly",
+   "series": "WDISTUS1",
+   "snapshot": "220229c9970e30aa8ee72df9bc366b3eb960598d42b4dbefa0998a19ce212f78",
+   "observed": "2026-11-27"
+  },
+  {
+   "kind": "weekly",
+   "series": "WGTSTUS1",
+   "snapshot": "e24d4deb3eadc21b79d46f68321a5dd6c2b8e22fba81afc44e3a0057d6d904d0",
+   "observed": "2026-11-06"
+  },
+  {
+   "kind": "weekly",
+   "series": "WGIRIUS2",
+   "snapshot": "e24d4deb3eadc21b79d46f68321a5dd6c2b8e22fba81afc44e3a0057d6d904d0",
+   "observed": "2026-11-06"
+  }
+ ],
+ "not_measured": [
+  {
+   "what": "Refinery utilization",
+   "series": "WPULEUS3",
+   "why": "The figure the October report on run rates states. Refused when the weekly snapshot this version cites was retrieved: EIA's description of the series and the record's wording differed. No figure is shown until a refresh stores it."
+  },
+  {
+   "what": "Refinery yields by product, which the report on the shift to middle distillates takes from the Petroleum Supply Monthly",
+   "series": null,
+   "why": "No yield series is stored."
+  }
+ ],
+ "explanations": [
+  {
+   "text": "In one report, EIA says that high margins, particularly for diesel, gave refiners an incentive to raise run rates. In a separate report, EIA says that high margins for distillate fuel oil and jet fuel contributed to the shift in refinery yields from gasoline toward those fuels.",
+   "stated_by": [
+    {
+     "member": "inbox:eia-todayinenergy:11274263ec4ec7aa15ad",
+     "quote": "Tight global product supplies this year have boosted margins for petroleum products, particularly for diesel, incentivizing the increased run rates."
+    },
+    {
+     "member": "inbox:eia-todayinenergy:3993941242fcf8c5b020",
+     "quote": "Particularly high refinery margins for distillate fuel oil and jet fuel have contributed to shifts in the refinery yields of major products in 2026."
+    }
+   ]
+  },
+  {
+   "text": "Lower refinery activity outside the U.S. after the conflict began may explain part of why product supplies were tight worldwide. The two stored summaries report these developments separately: one reports the fall in global refinery inputs after the conflict began, the other the tight global product supplies.",
+   "stated_by": []
+  },
+  {
+   "text": "U.S. distillate inventories rose for four consecutive weeks through late November 2026 and were still below the five-year range in the final week. The inventory figures leave open whether higher U.S. distillate output contributed to those increases.",
+   "stated_by": []
+  }
+ ],
+ "links": {
+  "fuels": [
+   "#prices",
+   "#weekly",
+   "#barrel"
+  ],
+  "chain": {
+   "id": "eia-refinery-runs",
+   "version": 2
+  },
+  "before_after": null
+ }
+}

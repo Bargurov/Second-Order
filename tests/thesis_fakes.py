@@ -301,6 +301,50 @@ def write_sources(root: Path) -> Path:
     return root
 
 
+SELECTION_VERSION, SELECTION_RECORD_VERSION = "thesis-selection-0.1", "thesis-selection-record-0.1"  # Stated here.
+
+
+def selection_body(folder: str, page: bytes, paragraphs: list[tuple[int, str | None, list[str]]]) -> dict:
+    """A SYNTHETIC selection file's content: sentences kept from ``folder``'s page under their paragraph numbers."""
+    spec = SOURCES[folder]
+    return {"selection_version": SELECTION_VERSION,
+            "what": "SYNTHETIC: a selection of sentences from the page, not the whole page.",
+            "source": {"publisher": spec["publisher"], "title": spec["title"], "authors": ["Synthetic Author"],
+                       "date_printed": "13 February 2026", "url": url(folder), "licence": TERMS["licence"],
+                       "citation": f"{spec['publisher']} (2026), {spec['title']}", "attribution_paragraphs": [1, 2]},
+            "page": {"sha256": hashlib.sha256(page).hexdigest(), "bytes": len(page)},
+            "paragraphs": [{"paragraph": number, "heading": heading, "sentences": list(sentences)}
+                           for number, heading, sentences in paragraphs]}
+
+
+def select(root: Path, folder: str, paragraphs: list[tuple[int, str | None, list[str]]], change=None,
+           name: str = "selection.json", record: int = 1) -> dict:
+    """Keep a SYNTHETIC selection of ``folder``'s retained page (``change`` may edit the file's content first), write
+    its selection record beside the page's acquisition record, and return the source entry that names it (origin
+    selection). The page itself may then be removed: the selection does not need it."""
+    spec, page = SOURCES[folder], source_bytes(folder)
+    body = selection_body(folder, page, paragraphs)
+    if change:
+        change(body)
+    data = (json.dumps(body, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    (root / folder / name).write_bytes(data)
+    kept = [{"paragraph": number, "heading": heading} for number, heading, _ in paragraphs]
+    path = root / "acquisitions" / approval(folder) / f"selection-{record}.json"
+    path.write_text(json.dumps({
+        "record_version": SELECTION_RECORD_VERSION, "approval_id": approval(folder), "n": record,
+        "origin": "selection", "outcome": "complete", "url": url(folder),
+        "page": {"attempt": spec["attempt"], "sha256": hashlib.sha256(page).hexdigest(), "bytes": len(page),
+                 "hash_kind": "complete_response", "body_completed_at": retrieved_at(folder)},
+        "selection": {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "hash_kind": "selection_file",
+                      "retained": f"{RETAINED}/{folder}/{name}"},
+        "paragraphs": kept, "made_at": "2026-11-03T10:00:00+00:00", "method": "SYNTHETIC"}, indent=1) + "\n",
+        encoding="utf-8", newline="\n")
+    entry = next(item for item in source_entries(root) if item["id"] == folder)
+    return {**entry, "origin": "selection", "name": name, "sha256": hashlib.sha256(data).hexdigest(),
+            "bytes": len(data), "selection": {"record": record, "page_sha256": hashlib.sha256(page).hexdigest(),
+                                              "page_bytes": len(page), "paragraphs": kept}}
+
+
 def source_entries(root: Path) -> list[dict]:
     """The thesis file's ``sources[]`` entries for the files under ``root``, bound to their acquisition records."""
     entries = []

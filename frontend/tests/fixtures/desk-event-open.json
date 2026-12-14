@@ -1,0 +1,1245 @@
+{
+  "view_version": "desk-view-0.9",
+  "provider_called": false,
+  "today": "2026-11-20",
+  "contact": {
+    "state": "not_set",
+    "origin": null,
+    "problem": null
+  },
+  "news": {
+    "state": "ready",
+    "problem": null,
+    "window_days": 14,
+    "first_view": 8,
+    "per_publisher": 2,
+    "recent_days": 7,
+    "publishers_read": false,
+    "rules": {
+      "version": "desk-news-0.1",
+      "sha256": "7110e691438423e0ba64f2a617c88aa7fecca1cb02daa579a687ca2345ee6369",
+      "problem": null
+    },
+    "listed_only_when_chosen": [
+      "prnewswire-business",
+      "techcrunch"
+    ],
+    "items": [
+      {
+        "id": "event:refinery-runs-and-distillate",
+        "record": "event",
+        "entry_id": "event:refinery-runs-and-distillate",
+        "source": "manual-event:refinery-runs-and-distillate",
+        "publisher": "Manual event",
+        "short_name": "Manual event",
+        "title": "U.S. refineries: high run rates and a shift to middle distillates",
+        "at": "2026-11-18T05:56:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "topics": [
+          {
+            "interest": "energy",
+            "basis": "source",
+            "terms": []
+          }
+        ],
+        "region": null,
+        "path": "/events/event/refinery-runs-and-distillate",
+        "version": 2,
+        "versions": 2,
+        "update": {
+          "reason": "new_observation",
+          "on": "2026-11-18T05:56:00+00:00",
+          "what": "New observation: prices through 11 Nov 2026, and the first weekly supply figures, through the week ending 6 Nov 2026."
+        },
+        "times": {
+          "published": {
+            "first": "2026-11-04T14:00:00+00:00",
+            "last": "2026-11-05T14:00:00+00:00",
+            "count": 2
+          },
+          "observed": {
+            "price": "2026-11-11",
+            "weekly": "2026-11-06"
+          },
+          "retrieved": "2026-11-18T05:56:00+00:00"
+        },
+        "chain": {
+          "id": "eia-refinery-runs",
+          "version": 2,
+          "path": "/events/chains/eia-refinery-runs"
+        },
+        "members": [
+          {
+            "id": "eia-todayinenergy:640932241c21a7f700c5",
+            "entry_id": "eia-todayinenergy:640932241c21a7f700c5",
+            "version_sha256": "0c0e71b51725c989fbfc0703ad71984190c2e7f58a4aaf9c0fd439fe979fb879",
+            "source": "eia-todayinenergy",
+            "publisher": "U.S. Energy Information Administration",
+            "short_name": "EIA",
+            "role": "official",
+            "kind": "Analysis article",
+            "title": "SYNTHETIC: U.S. refineries ran at high rates",
+            "link": "https://www.eia.gov/todayinenergy/detail.php?id=91001",
+            "summary": "SYNTHETIC excerpt: refinery runs stayed high between May and September while distillate output was strong.",
+            "summary_shortened": false,
+            "at": "2026-11-04T14:00:00+00:00",
+            "at_basis": "published",
+            "undated": false,
+            "first_seen_at": "2026-11-16T20:17:00+00:00",
+            "updated_at": null,
+            "topics": [
+              {
+                "interest": "energy",
+                "basis": "source",
+                "terms": []
+              }
+            ],
+            "display": "headline_excerpt",
+            "audience": "service",
+            "default_hidden": false,
+            "record": "inbox",
+            "analyze": true,
+            "triage": true,
+            "region": null,
+            "internal_path": "/events/inbox/eia-todayinenergy%3A640932241c21a7f700c5",
+            "follow": true,
+            "followed": false,
+            "chain": false,
+            "also": [],
+            "details": {
+              "raw": "Wed, 04 Nov 2026 14:00:00 GMT",
+              "element": "RSS pubDate",
+              "note": null,
+              "stated_later": false,
+              "stated_day": null,
+              "credit": "Source: U.S. Energy Information Administration",
+              "credit_visible": true,
+              "terms_url": "https://www.eia.gov/about/copyrights_reuse.php",
+              "version": 1,
+              "versions": 1,
+              "import_label": null
+            }
+          },
+          {
+            "id": "eia-todayinenergy:b7829d4ce96d3d22aa0c",
+            "entry_id": "eia-todayinenergy:b7829d4ce96d3d22aa0c",
+            "version_sha256": "bbe3b8d7b48eebdf39d0d997284a6168cdd338173c1fc377c1f36e2924f3eed1",
+            "source": "eia-todayinenergy",
+            "publisher": "U.S. Energy Information Administration",
+            "short_name": "EIA",
+            "role": "official",
+            "kind": "Analysis article",
+            "title": "SYNTHETIC: distillate share of refinery output grew",
+            "link": "https://www.eia.gov/todayinenergy/detail.php?id=91002",
+            "summary": "SYNTHETIC excerpt: refiners shifted toward middle distillates in the same months.",
+            "summary_shortened": false,
+            "at": "2026-11-05T14:00:00+00:00",
+            "at_basis": "published",
+            "undated": false,
+            "first_seen_at": "2026-11-16T20:17:00+00:00",
+            "updated_at": null,
+            "topics": [
+              {
+                "interest": "energy",
+                "basis": "source",
+                "terms": []
+              }
+            ],
+            "display": "headline_excerpt",
+            "audience": "service",
+            "default_hidden": false,
+            "record": "inbox",
+            "analyze": true,
+            "triage": true,
+            "region": null,
+            "internal_path": "/events/inbox/eia-todayinenergy%3Ab7829d4ce96d3d22aa0c",
+            "follow": true,
+            "followed": false,
+            "chain": false,
+            "also": [],
+            "details": {
+              "raw": "Thu, 05 Nov 2026 14:00:00 GMT",
+              "element": "RSS pubDate",
+              "note": null,
+              "stated_later": false,
+              "stated_day": null,
+              "credit": "Source: U.S. Energy Information Administration",
+              "credit_visible": true,
+              "terms_url": "https://www.eia.gov/about/copyrights_reuse.php",
+              "version": 1,
+              "versions": 1,
+              "import_label": null
+            }
+          }
+        ],
+        "background": [
+          {
+            "id": "eia-todayinenergy:cba16ea0d8747a725092",
+            "entry_id": "eia-todayinenergy:cba16ea0d8747a725092",
+            "version_sha256": "60bc8668d43791ff4fbfe6698cef90ccac57d6518ea0346e28fedb92c0da35ec",
+            "source": "eia-todayinenergy",
+            "publisher": "U.S. Energy Information Administration",
+            "short_name": "EIA",
+            "role": "official",
+            "kind": "Analysis article",
+            "title": "SYNTHETIC: background on diesel markets",
+            "link": "https://www.eia.gov/todayinenergy/detail.php?id=91003",
+            "summary": "SYNTHETIC excerpt: diesel supply depends on refinery configuration.",
+            "summary_shortened": false,
+            "at": "2026-11-02T14:00:00+00:00",
+            "at_basis": "published",
+            "undated": false,
+            "first_seen_at": "2026-11-16T20:17:00+00:00",
+            "updated_at": null,
+            "topics": [
+              {
+                "interest": "energy",
+                "basis": "source",
+                "terms": [
+                  {
+                    "term": "diesel",
+                    "field": "title"
+                  },
+                  {
+                    "term": "diesel",
+                    "field": "excerpt"
+                  }
+                ]
+              }
+            ],
+            "display": "headline_excerpt",
+            "audience": "service",
+            "default_hidden": false,
+            "record": "inbox",
+            "analyze": true,
+            "triage": true,
+            "region": null,
+            "internal_path": "/events/inbox/eia-todayinenergy%3Acba16ea0d8747a725092",
+            "follow": true,
+            "followed": false,
+            "chain": false,
+            "also": [],
+            "details": {
+              "raw": "Mon, 02 Nov 2026 14:00:00 GMT",
+              "element": "RSS pubDate",
+              "note": null,
+              "stated_later": false,
+              "stated_day": null,
+              "credit": "Source: U.S. Energy Information Administration",
+              "credit_visible": true,
+              "terms_url": "https://www.eia.gov/about/copyrights_reuse.php",
+              "version": 1,
+              "versions": 1,
+              "import_label": null
+            }
+          }
+        ],
+        "faults": []
+      }
+    ],
+    "older": [
+      {
+        "id": "wto-news:32de5add4d0365be3615",
+        "entry_id": "wto-news:32de5add4d0365be3615",
+        "version_sha256": "bc3bd40b54e88f874a587da3062ffbdbb7190a5f5c8227bc60b6448072b9a587",
+        "source": "wto-news",
+        "publisher": "World Trade Organization",
+        "short_name": "WTO",
+        "role": "official",
+        "kind": "News announcement",
+        "title": "SYNTHETIC: U.S. refineries ran at high rates",
+        "link": "https://www.wto.org/english/news_e/news26_e/synth_01oct26_e.htm",
+        "summary": "SYNTHETIC trade excerpt repeating the headline.",
+        "summary_shortened": false,
+        "at": "2026-11-04T16:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-16T20:17:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "source",
+            "terms": [
+              {
+                "term": "trade",
+                "field": "excerpt"
+              }
+            ]
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "inbox",
+        "analyze": true,
+        "triage": true,
+        "region": null,
+        "internal_path": "/events/inbox/wto-news%3A32de5add4d0365be3615",
+        "follow": true,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Wed, 04 Nov 2026 16:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "WTO news",
+          "credit_visible": true,
+          "terms_url": "https://www.wto.org/english/info_e/copyrights_permissions_e.htm",
+          "version": 1,
+          "versions": 1,
+          "import_label": null
+        }
+      }
+    ],
+    "facets": {
+      "types": {
+        "official": 1,
+        "news": 0,
+        "company": 0
+      },
+      "topics": [
+        {
+          "interest": "energy",
+          "label": "Energy",
+          "count": 1,
+          "older": 0
+        },
+        {
+          "interest": "trade",
+          "label": "Trade",
+          "count": 0,
+          "older": 1
+        }
+      ],
+      "publishers": [
+        {
+          "publisher": "U.S. Energy Information Administration",
+          "short_name": "EIA",
+          "count": 1,
+          "older": 0
+        },
+        {
+          "publisher": "World Trade Organization",
+          "short_name": "WTO",
+          "count": 0,
+          "older": 1
+        }
+      ]
+    },
+    "faults": [
+      {
+        "kind": "not_read",
+        "family": "publisher-feeds",
+        "sources": [],
+        "text": "The 16 publisher feeds are read on a server with accounts."
+      },
+      {
+        "kind": "stale",
+        "family": "official-feeds",
+        "sources": [
+          "fed-monetary",
+          "bls-empsit",
+          "bls-cpi",
+          "eia-todayinenergy",
+          "wto-news"
+        ],
+        "text": "The 5 inbox feeds were last refreshed on 16 Nov, 4 days ago."
+      }
+    ],
+    "sources": [
+      {
+        "key": "fed-monetary",
+        "label": "Federal Reserve: monetary policy press releases",
+        "state": "ok",
+        "requested_at": "2026-11-16T20:17:00+00:00",
+        "new": 0,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "bls-empsit",
+        "label": "BLS: The Employment Situation",
+        "state": "ok",
+        "requested_at": "2026-11-16T20:17:00+00:00",
+        "new": 0,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "bls-cpi",
+        "label": "BLS: Consumer Price Index",
+        "state": "ok",
+        "requested_at": "2026-11-16T20:17:00+00:00",
+        "new": 0,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "eia-todayinenergy",
+        "label": "EIA: Today in Energy",
+        "state": "ok",
+        "requested_at": "2026-11-16T20:17:00+00:00",
+        "new": 3,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "wto-news",
+        "label": "WTO: Latest news",
+        "state": "ok",
+        "requested_at": "2026-11-16T20:17:00+00:00",
+        "new": 1,
+        "changed": 0,
+        "reason": null
+      }
+    ],
+    "scopes": [
+      {
+        "source": "fed-monetary",
+        "code": "us",
+        "label": "U.S.",
+        "scope": "U.S. monetary policy, the whole feed",
+        "status": "proposed",
+        "approved_on": null,
+        "definitions": [
+          {
+            "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+            "quote": "Monetary policy in the United States comprises the Federal Reserve's actions and communications …"
+          },
+          {
+            "url": "https://www.federalreserve.gov/feeds/feeds.htm",
+            "quote": "Monetary Policy"
+          }
+        ]
+      },
+      {
+        "source": "bls-cpi",
+        "code": "us",
+        "label": "U.S.",
+        "scope": "U.S. national statistics",
+        "status": "proposed",
+        "approved_on": null,
+        "definitions": [
+          {
+            "url": "https://www.bls.gov/cpi/",
+            "quote": "a measure of the average change over time in the prices paid by urban consumers for a market basket of consumer goods and services"
+          },
+          {
+            "url": "https://www.bls.gov/cpi/",
+            "quote": "Indexes are available for the U.S. and various geographic areas."
+          }
+        ]
+      },
+      {
+        "source": "bls-empsit",
+        "code": "us",
+        "label": "U.S.",
+        "scope": "U.S. national statistics",
+        "status": "proposed",
+        "approved_on": null,
+        "definitions": [
+          {
+            "url": "https://www.bls.gov/news.release/empsit.tn.htm",
+            "quote": "conducted by the U.S. Census Bureau for the U.S. Bureau of Labor Statistics"
+          },
+          {
+            "url": "https://www.bls.gov/ces/",
+            "quote": "CES National Estimates produces data for the nation."
+          }
+        ]
+      },
+      {
+        "source": "census-indicators",
+        "code": "us",
+        "label": "U.S.",
+        "scope": "U.S. national statistics",
+        "status": "proposed",
+        "approved_on": null,
+        "definitions": [
+          {
+            "url": "https://www.census.gov/economic-indicators/",
+            "quote": "The U.S. Census Bureau's economic indicator surveys provide monthly and quarterly data …"
+          }
+        ]
+      }
+    ],
+    "regions_problem": null,
+    "events_problem": null
+  },
+  "follow_ups": {
+    "ledger": {
+      "state": "valid",
+      "problem": null,
+      "latest": null
+    },
+    "threads": {
+      "state": "ready",
+      "problem": null,
+      "items": []
+    },
+    "closed": {
+      "state": "ready",
+      "problem": null,
+      "items": []
+    },
+    "chains": {
+      "state": "ready",
+      "problem": null,
+      "items": [
+        {
+          "id": "synthetic-world-chain",
+          "title": "Synthetic sales, a halted pit and slow mine supply",
+          "waiting": "Awaiting your review",
+          "path": "/theses/copper/events"
+        }
+      ]
+    },
+    "hypotheses": {
+      "state": "ready",
+      "problem": null,
+      "items": [
+        {
+          "id": "fomc-2026-12-16",
+          "title": "FOMC pilot: statement of 2026-12-16",
+          "date": "2026-12-16",
+          "waiting": "The next scheduled statement of the approved pilot (SYNTHETIC: a test pilot's statement, not a scheduled one)",
+          "path": "/hypotheses"
+        }
+      ]
+    },
+    "rounds": {
+      "state": "ready",
+      "problem": null,
+      "items": []
+    },
+    "events": {
+      "state": "ready",
+      "problem": null,
+      "ledger": {
+        "state": "valid",
+        "problem": null,
+        "latest": "44b1b4be165d8cb27228e60068be6cddd52b1c99af2d94ebfa86caeff5ac688c"
+      },
+      "threads": [
+        {
+          "id": "refinery-runs-and-distillate",
+          "title": "U.S. refineries: high run rates and a shift to middle distillates",
+          "path": "/events/event/refinery-runs-and-distillate",
+          "state": "open",
+          "latest_note_id": "44b1b4be165d8cb27228e60068be6cddd52b1c99af2d94ebfa86caeff5ac688c",
+          "notes": 1,
+          "question": "TEST VALUE: does the draw go on?",
+          "expectation": "TEST VALUE: stocks stay below the usual range.",
+          "check_by": "2026-11-25",
+          "due": "due",
+          "opening_words": "TEST VALUE: watch whether the distillate draw goes on.",
+          "last_saved_at": "2026-11-20T09:00:00+00:00",
+          "closed": null,
+          "basis": {
+            "version": 1,
+            "sha256": "46427ef388515c7d9c1d3117b603bbc7a6775e2b933753e97731e80c5685c09a"
+          },
+          "basis_verifies": true,
+          "event": {
+            "version": 2,
+            "sha256": "85f7f354514645b556f346fec7c5232a8ea3ec32dc74d75dc97d97bd53ea1bd8"
+          },
+          "event_problem": null,
+          "since": [
+            {
+              "version": 2,
+              "reason": "new_observation",
+              "on": "2026-11-18T05:56:00+00:00",
+              "what": "New observation: prices through 11 Nov 2026, and the first weekly supply figures, through the week ending 6 Nov 2026."
+            }
+          ],
+          "update": {
+            "reason": "new_observation",
+            "on": "2026-11-18T05:56:00+00:00",
+            "what": "New observation: prices through 11 Nov 2026, and the first weekly supply figures, through the week ending 6 Nov 2026."
+          },
+          "line": "basis_changed",
+          "marks": [
+            "event updated since your note",
+            "saved on an earlier version of the event"
+          ]
+        }
+      ],
+      "closings": []
+    }
+  },
+  "status": {
+    "rules": {
+      "version": "desk-freshness-0.1",
+      "sha256": "0789e47bcaf9f71c5443e04d631ab106fe3915796b0d10821edc28f5598438e0"
+    },
+    "families": [
+      {
+        "id": "official-feeds",
+        "title": "Official event feeds",
+        "state": "refresh_due",
+        "coverage": {
+          "members": 5,
+          "held": 5,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "refresh_due",
+          "member": "fed-monetary"
+        },
+        "archive_problems": [],
+        "note": null,
+        "members": [
+          {
+            "id": "fed-monetary",
+            "title": "Federal Reserve: monetary policy press releases",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-16T20:17:00+00:00",
+            "attempted_at": "2026-11-16T20:17:00+00:00",
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 4,
+            "data_days": null,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-16, 4 days ago."
+          },
+          {
+            "id": "bls-empsit",
+            "title": "BLS: The Employment Situation",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-16T20:17:00+00:00",
+            "attempted_at": "2026-11-16T20:17:00+00:00",
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 4,
+            "data_days": null,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-16, 4 days ago."
+          },
+          {
+            "id": "bls-cpi",
+            "title": "BLS: Consumer Price Index",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-16T20:17:00+00:00",
+            "attempted_at": "2026-11-16T20:17:00+00:00",
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 4,
+            "data_days": null,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-16, 4 days ago."
+          },
+          {
+            "id": "eia-todayinenergy",
+            "title": "EIA: Today in Energy",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-16T20:17:00+00:00",
+            "attempted_at": "2026-11-16T20:17:00+00:00",
+            "data_through": "2026-11-05",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 4,
+            "data_days": 15,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-16, 4 days ago."
+          },
+          {
+            "id": "wto-news",
+            "title": "WTO: Latest news",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-16T20:17:00+00:00",
+            "attempted_at": "2026-11-16T20:17:00+00:00",
+            "data_through": "2026-11-04",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 4,
+            "data_days": 16,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-16, 4 days ago."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "button",
+          "label": "Refresh events",
+          "target": "refresh_events"
+        }
+      },
+      {
+        "id": "publisher-feeds",
+        "title": "Publisher feeds",
+        "state": "not_enabled",
+        "coverage": null,
+        "held_state": null,
+        "archive_problems": [],
+        "note": null,
+        "members": [],
+        "problem": null,
+        "action": {
+          "kind": "text",
+          "label": "The News desk is not enabled on this server",
+          "target": null
+        }
+      },
+      {
+        "id": "treasury-yields",
+        "title": "Treasury yields (H.15)",
+        "state": "nothing_retrieved",
+        "coverage": {
+          "members": 0,
+          "held": 0,
+          "not_held": []
+        },
+        "held_state": null,
+        "archive_problems": [],
+        "note": null,
+        "members": [],
+        "problem": null,
+        "action": {
+          "kind": "link",
+          "label": "Hypotheses: journal and freeze",
+          "target": "/hypotheses"
+        }
+      },
+      {
+        "id": "fuel-prices",
+        "title": "Fuel prices (EIA)",
+        "state": "cannot_read",
+        "coverage": null,
+        "held_state": null,
+        "archive_problems": [],
+        "note": null,
+        "members": [],
+        "problem": "FuelsRefused",
+        "action": {
+          "kind": "command",
+          "label": "Run the fuels refresh",
+          "target": "python -m second_order fuels refresh"
+        }
+      },
+      {
+        "id": "sector-data",
+        "title": "Sector data (USGS, IEA, World Bank)",
+        "state": "newer_expected",
+        "coverage": {
+          "members": 6,
+          "held": 6,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "newer_expected",
+          "member": "synthetic-iea-2021-report"
+        },
+        "archive_problems": [],
+        "note": null,
+        "members": [
+          {
+            "id": "synthetic-usgs-csv-2026",
+            "title": "Synthetic usgs-csv-2026",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-05T08:01:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-07-01",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 15,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-07-01",
+              "basis": "edition dated 2026-07-01 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-iea-dataset-2026",
+            "title": "Synthetic iea-dataset-2026",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-05T08:02:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-07-01",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 15,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-07-01",
+              "basis": "edition dated 2026-07-01 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-usgs-mcs",
+            "title": "Synthetic Mineral Commodity Summaries 2026: copper data release",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:01:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-01-30",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 18,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-01-30",
+              "basis": "edition dated 2026-01-30 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-iea-dataset",
+            "title": "Synthetic Critical Minerals Dataset 2026",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T08:01:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-07-15",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 18,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-07-15",
+              "basis": "edition dated 2026-07-15 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-worldbank-pink",
+            "title": "Synthetic Commodity Price Data (The Pink Sheet)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:03:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-11-02",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 18,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-11-02",
+              "basis": "edition dated 2026-11-02 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-iea-2021-report",
+            "title": "Synthetic report on minerals in clean energy transitions",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:04:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2021-05-05",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 18,
+            "data_days": null,
+            "expected_next": {
+              "date": "2022-05-05",
+              "basis": "edition dated 2021-05-05 + 12 months",
+              "passed": true
+            },
+            "state": "newer_expected",
+            "sentence": "By its usual schedule a newer publication is expected since 2022-05-05 (edition dated 2021-05-05 + 12 months). Not confirmed: nothing here asks the publisher."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "text",
+          "label": "An owner-approved acquisition",
+          "target": null
+        }
+      },
+      {
+        "id": "company-reports",
+        "title": "Company reports",
+        "state": "current",
+        "coverage": {
+          "members": 4,
+          "held": 4,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "current",
+          "member": "fcx-periodic"
+        },
+        "archive_problems": [],
+        "note": "Only annual reports are retained for the other companies",
+        "members": [
+          {
+            "id": "fcx-periodic",
+            "title": "FCX periodic report (10-K or 10-Q)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T00:40:48.989015+02:00",
+            "attempted_at": null,
+            "data_through": "2026-09-30",
+            "data_basis": null,
+            "published": "2026-11-06",
+            "edition_date": null,
+            "period_end": "2026-09-30",
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 10,
+            "data_days": 51,
+            "expected_next": {
+              "date": "2027-02-14",
+              "basis": "period ended 2026-09-30; the next quarter ends 2026-12-31; + 45 days",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "fcx-releases",
+            "title": "FCX news releases",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T00:41:00.844132+02:00",
+            "attempted_at": null,
+            "data_through": "2026-11-04",
+            "data_basis": null,
+            "published": "2026-11-04",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 10,
+            "data_days": 16,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-producer-10k",
+            "title": "Synthetic Producer Corp. annual report",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:05:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-02-13",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 18,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-02-13",
+              "basis": "edition dated 2026-02-13 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-maker-10k",
+            "title": "Synthetic Maker Inc. annual report",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:07:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-01-29",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 18,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-01-29",
+              "basis": "edition dated 2026-01-29 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "text",
+          "label": "An owner-approved acquisition",
+          "target": null
+        }
+      },
+      {
+        "id": "analyses",
+        "title": "Analyses",
+        "state": "partial_coverage",
+        "coverage": {
+          "members": 4,
+          "held": 3,
+          "not_held": [
+            {
+              "id": "fuels-note",
+              "title": "Fuels note",
+              "reason": "the record cannot be read"
+            }
+          ]
+        },
+        "held_state": {
+          "state": "newer_held",
+          "member": "thesis:copper"
+        },
+        "archive_problems": [],
+        "note": null,
+        "members": [
+          {
+            "id": "fuels-note",
+            "title": "Fuels note",
+            "file": "not_applicable",
+            "held": false,
+            "not_held_reason": "unreadable",
+            "requested_at": null,
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": null,
+            "data_days": null,
+            "expected_next": null,
+            "state": "cannot_verify",
+            "sentence": "Cannot be verified: the record cannot be read."
+          },
+          {
+            "id": "thesis:copper",
+            "title": "Synthetic copper: technology demand and the physical balance",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": null,
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": "2026-11-02",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": "2 FCX documents are dated after version 1 was published on 2026-11-02 (the 10-Q dated 2026-11-06, the news release dated 2026-11-04)",
+            "evidence_changed": null,
+            "note": null,
+            "path": "/theses/copper",
+            "archive": null,
+            "requested_days": null,
+            "data_days": null,
+            "expected_next": null,
+            "state": "newer_held",
+            "sentence": "Newer data is held: 2 FCX documents are dated after version 1 was published on 2026-11-02 (the 10-Q dated 2026-11-06, the news release dated 2026-11-04)."
+          },
+          {
+            "id": "chain:synthetic-world-chain",
+            "title": "Synthetic sales, a halted pit and slow mine supply",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": null,
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": "2026-11-09",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": "No newer data is held for what it rests on.",
+            "path": "/theses/copper/events",
+            "archive": null,
+            "requested_days": null,
+            "data_days": null,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "comparison:synthetic-annual-to-quarter",
+            "title": "Synthetic: the annual report against the quarterly report",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": null,
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": "2026-11-10",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": "No newer data is held for what it rests on.",
+            "path": "/copper/comparisons/synthetic-annual-to-quarter",
+            "archive": null,
+            "requested_days": null,
+            "data_days": null,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "text",
+          "label": "A new note or version is an authoring step; each analysis links to its page",
+          "target": null
+        }
+      }
+    ]
+  }
+}

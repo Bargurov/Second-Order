@@ -4,7 +4,7 @@
 // pages import it and never edit it. user-api-0.1 to 0.4 payloads are also read: 0.2 only adds codes, reasons and
 // fields, 0.3 only adds the account binding and its two refusals, 0.4 adds the news, interests, import and limits
 // routes (src/contracts/news.ts) and their refusals, and 0.5 adds the stories, topics and Go deeper routes
-// (src/contracts/stories.ts), the interests vocabulary news-interests-0.2 and their refusals.
+// (src/contracts/stories.ts), the interests vocabulary (news-interests-0.2, then 0.3 with metals) and their refusals.
 //
 // Account binding (0.3): a page names the account it was opened for in ACCOUNT_HEADER. Request helpers made with
 // `userApi(fetcher, { account })` send it on every user read and write and on sign-out, never on the session read or

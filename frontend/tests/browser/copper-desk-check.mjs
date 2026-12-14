@@ -5,10 +5,15 @@
 // accounts mode, signed in as the synthetic administrator, so every save goes through the account binding. The owner's
 // notes go to research-notes/ below the check's own folder. Every note text is a marked test value, never a view of
 // the owner's. The numbers:
-// 1. the top bar's "Copper" link reaches the desk; the existing copper pages keep their own section;
+// 1. the Sectors row holds one Metals entry (Metals, Fuels, Companies); the Metals page's deep research entry, Copper,
+//    stands before the picker with its pages behind a closed fold and opens the desk; Metals is current on every copper
+//    page; Back returns to the Metals page as the reader left it (a pick added in the picker, the By metal tab, a metal
+//    opened) and Forward to the desk; keyboard: Tab reaches the entry with a visible focus and Enter follows it; Enter
+//    and Space open and close the fold; with the metals read failing (503), the error panel still holds the entry;
 // 2. the desk's header sentence, verbatim;
 // 3. the five page links with their lines, as the view serves them;
-// 4. each of the five existing copper pages links back to the desk from its crumbs, beside the crumb it already had;
+// 4. each copper page's crumbs read Metals › Copper › its own name (the desk's end with Copper); Copper opens the desk
+//    and Metals the Metals page; the FCX page stays under Companies with its own link to the desk;
 // 5. the comparison link opens the comparison page; an unknown id and a malformed one say so;
 // 6. both lines of each row with their places, side by side; the row's fixed sentence; exactly two quotes a row and
 //    nothing that derives a change between them; the retained prices with their periods and the prices text;
@@ -23,7 +28,8 @@
 //    written in between;
 // 10. accounts: a POST without the binding gives 428 (one bound to another account 401), and the page always sends it;
 // 11. phone widths of 375 and 390 px: both pages load and do not scroll sideways, folds closed and open, a row's two
-//     lines stacked; the five existing copper pages do not scroll sideways with the new link in their crumbs;
+//     lines stacked; the copper pages do not scroll sideways with their crumbs; nor does the Metals page with its deep
+//     research fold closed and open, everything in it inside the screen;
 // 12. the only writes are the note saves, the committed tree is unchanged, only local requests are made, and no page
 //     error but the deliberate refusals.
 //
@@ -45,8 +51,8 @@ const DESK = "/copper";
 const COMPARISON = "synthetic-annual-to-quarter";  // tests/event_chain_fakes.py, WORLD_COMPARISON
 const PAGE = `${DESK}/comparisons/${COMPARISON}`;
 const TEN_Q = "10q-2026q3";
-const PAGE_SENTENCE = "One place for the copper research: its pages, what changed between two retained publications, "
-  + "and your own notes. Nothing here is a research score.";
+const PAGE_SENTENCE = "Refineries can use copper from mines or recovered scrap. Adding mine output to refined output "
+  + "counts some copper twice.";
 const PERSONAL_MARK = "Personal note: the owner's view. Not a source, not an AI draft, not part of any research score.";
 const PREPARED_MARK = "Prepared by the assistant from retained sources; not reviewed by the owner.";
 const HISTORICAL = "Historical: both publications were already retained when this comparison was prepared.";
@@ -56,12 +62,11 @@ const CLOSED = "Notes are not accepted while the comparison is in need of revali
   + `fcx:${TEN_Q} differs from its acquisition record.`;
 const PAGES = [["thesis", "/theses/copper"], ["tools", "/theses/copper/tools"], ["fcx", "/companies/fcx"],
   ["metals", "/metals"], ["events", "/theses/copper/events"]];
-// The five existing copper pages: the page's own element, and the crumb each already had before the desk's link.
-const COPPER_PAGES = [["thesis", "/theses/copper", 'article[data-thesis="copper"]', "← Case library", "/library#theses"],
-  ["tools", "/theses/copper/tools", 'article[data-tools="copper"]', "← Copper thesis", "/theses/copper"],
-  ["fcx", "/companies/fcx", 'article[data-company="fcx"]', "← Case library", "/library"],
-  ["metals", "/metals", "article[data-metals]", "← Case library", "/library"],
-  ["events", "/theses/copper/events", 'article[data-page="copper-events"]', "Copper thesis", "/theses/copper"]];
+// The copper pages beside the desk: the page's own element, and its own name, last in the trail Metals › Copper › name.
+const COPPER_PAGES = [["thesis", "/theses/copper", 'article[data-thesis="copper"]', "Thesis · version 1"],
+  ["version", "/theses/copper/versions/1", 'article[data-thesis="copper"]', "Thesis · version 1"],
+  ["tools", "/theses/copper/tools", 'article[data-tools="copper"]', "Tools"],
+  ["events", "/theses/copper/events", 'article[data-page="copper-events"]', "Event chains"]];
 // Owner values for this check only: marked test values, never the owner's view.
 const NOTE = "TEST VALUE, not the owner's view: the two lines may not be one measure; 85% against 80%.";
 const EXPECTATION = "TEST VALUE, not the owner's view: a move of 5% before the next report.";
@@ -139,6 +144,11 @@ try {
       sent.get(params.requestId).status = params.response.status;
     } else if (method === "Page.javascriptDialogOpening") {  // leaving with typed text asks first; the check leaves
       send("Page.handleJavaScriptDialog", { accept: true }).catch(() => undefined);
+    } else if (method === "Fetch.requestPaused") {  // step 1 only, while Fetch is enabled: the metals read answers 503
+      send("Fetch.fulfillRequest", { requestId: params.requestId, responseCode: 503,
+        responseHeaders: [{ name: "Content-Type", value: "application/json" }],
+        body: Buffer.from(JSON.stringify({ error: "TEST VALUE: the metals read is refused" })).toString("base64") })
+        .catch(() => undefined);
     }
   });
   await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable"); await send("Log.enable");
@@ -151,6 +161,11 @@ try {
   const page = `document.querySelector('article[data-page="copper-comparison"]')`;
   const deskReady = `!!${desk}?.querySelector('[data-part="write"]')`;
   const pageReady = `!!${page}?.querySelector("section[data-row]")`;
+  const metalsReady = `!!document.querySelector('article[data-metals] [data-deep-entry="copper"]')
+    && !!document.querySelector(".mt-picker-button")`;
+  /** A copper page's trail: each crumb's words, its link and whether it is the current page. */
+  const crumbsOf = (at) => evaluate(`[...((${at})?.querySelectorAll('nav[data-crumbs="copper"] li > *') ?? [])].map((e) =>
+    [e.textContent.trim(), e.getAttribute("href"), e.getAttribute("aria-current")])`);
   /** A fresh page (never a same-document change) that satisfies `wait`. */
   const load = async (path, wait) => {
     await send("Page.navigate", { url: "about:blank" });
@@ -161,7 +176,7 @@ try {
   const words = (expression) => evaluate(`(${expression})?.textContent.replace(/\\s+/g, " ").trim() ?? null`);
   const click = (expression) => evaluate(`(() => { const e = ${expression}; if (!e) return false; e.click();
     return true; })()`);
-  const navNow = () => evaluate(`[...document.querySelectorAll(".site-nav a")].map((a) => ({ text: a.textContent.trim(),
+  const navNow = () => evaluate(`[...document.querySelectorAll(".site-nav a, .site-subnav a")].map((a) => ({ text: a.textContent.trim(),
     href: a.getAttribute("href"), current: a.getAttribute("aria-current") }))`);
   const formOf = (at) => `${at}?.querySelector('form[data-form="note"]')`;
   const fieldOf = (at, name) => `${formOf(at)}?.querySelector('[data-field="${name}"]')`;
@@ -252,26 +267,110 @@ try {
     return null;
   };
 
-  // ---------------------------------------------------------------- 1. the top bar
-  await load("/library", `!!document.querySelector('.site-nav a[href="${DESK}"]')`);
-  const nav = (await navNow()).map((item) => item.text);
-  check("1. the top bar has a Copper link between Findings and Market context",
-    nav.indexOf("Copper") > 0 && nav[nav.indexOf("Copper") - 1] === "Findings"
-      && nav[nav.indexOf("Copper") + 1] === "Market context", nav.join());
-  await click(`document.querySelector('.site-nav a[href="${DESK}"]')`);
+  // ---------------------------------------------------------------- 1. the row, the Metals page's entry, Back
+  await load("/metals", metalsReady);
+  const row = await evaluate(`[...document.querySelectorAll(".site-subnav a")].map((a) => [a.textContent.trim(),
+    a.getAttribute("href"), a.getAttribute("aria-current")])`);
+  check("1. the Sectors row holds one Metals entry, Metals, Fuels and Companies, with Metals current; no copper item",
+    same(row.map(([text]) => text), ["Metals", "Fuels", "Companies"]) && same(row.map(([, , now]) => now), ["page", null, null])
+      && row[0][1] === "/metals" && !row.some(([text, href]) => /copper/i.test(text) || href === DESK), q(row));
+  const deep = await evaluate(`(() => { const box = document.querySelector("article[data-metals] [data-deep-research]");
+    const a = box?.querySelector("[data-deep-entry]"), b = box?.querySelector('[data-deep-entry="aluminum"]'), d = box?.querySelector("details");
+    return { boxes: document.querySelectorAll("[data-deep-research]").length, title: box?.querySelector("#mt-deep-title")?.textContent,
+      text: a?.textContent, href: a?.getAttribute("href"), text2: b?.textContent, href2: b?.getAttribute("href"), line: box?.querySelector(".mt-deep-line")?.textContent ?? "",
+      entries: box?.querySelectorAll("[data-deep-entry]").length, open: d?.open, summary: d?.querySelector("summary")?.textContent,
+      rendered: d?.querySelectorAll("[data-deep-page], .mt-deep-only").length ?? null,
+      beforePicker: !!(a && a.compareDocumentPosition(document.querySelector(".mt-picker-button")) & Node.DOCUMENT_POSITION_FOLLOWING),
+      crumbs: [...document.querySelectorAll("article[data-metals] nav.library-crumbs > *")].map((e) => [e.tagName,
+        e.textContent.trim(), e.getAttribute("href")]) }; })()`);
+  check("1. the Metals page holds two deep research entries, Copper then Aluminum, before the picker; its pages wait behind a closed "
+    + "fold; its crumbs no longer link the desk",
+  deep.boxes === 1 && deep.title === "Deep research" && deep.entries === 2 && deep.text === "Copper" && deep.href === DESK
+      && deep.text2 === "Aluminum" && deep.href2 === "/metals/aluminum"
+      && deep.line.startsWith("Mine supply, recycling") && deep.open === false && deep.rendered === 0 && deep.summary === "What the copper research holds" && deep.beforePicker
+      && same(deep.crumbs, [["A", "← Sectors", "/sectors"], ["SPAN", "Metals", null]]), q(deep));
+  // The reader changes the page before leaving it: a pick added in the picker, the By metal tab, cobalt opened.
+  await click(`document.querySelector(".mt-picker-button")`);
+  await waitFor(`!!document.querySelector('label[data-pick="gold"]')`, 5000);
+  await click(`document.querySelector('label[data-pick="gold"]')`);
+  await waitFor(`(new URLSearchParams(location.search).get("m") ?? "").split(",").includes("gold")`, 5000);
+  await click(`document.querySelector(".mt-done")`);
+  await click(`document.getElementById("mt-tab-by-metal")`);
+  await waitFor(`!!document.getElementById("mt-metal-tab-cobalt")`, 5000);
+  await click(`document.getElementById("mt-metal-tab-cobalt")`);
+  const leftChanged = await waitFor(`location.hash === "#by-metal:cobalt"
+    && !!document.querySelector('#mt-metal-panel[data-metal="cobalt"]')`, 5000);
+  const leaving = await evaluate(`({ search: location.search, hash: location.hash })`);
+  await click(`document.querySelector('[data-deep-entry="copper"]')`);
   const reached = await waitFor(`location.pathname === ${q(DESK)} && ${deskReady}`, 15000);
   const current = (await navNow()).filter((item) => item.current === "page");
-  check("1. clicking it opens the desk, with the link marked as the current page",
-    reached && same(current, [{ text: "Copper", href: DESK, current: "page" }])
-      && (await evaluate("document.title")) === "Copper desk · Second Order", q(await navNow()));
+  const deskTrail = await crumbsOf(desk);
+  check("1. the entry opens the desk: Sectors and Metals are current, and its crumbs read Metals › Copper, Copper current",
+    reached && same(current, [{ text: "Sectors", href: "/sectors", current: "page" },
+      { text: "Metals", href: "/metals", current: "page" }])
+      && (await evaluate("document.title")) === "Copper · Second Order"
+      && same(deskTrail, [["Metals", "/metals", null], ["Copper", null, "page"]]), q([current, deskTrail]));
+  await evaluate("history.back(); true");
+  const backed = await waitFor(`location.pathname === "/metals" && ${metalsReady}`, 15000);
+  const left = await evaluate(`({ search: location.search, hash: location.hash,
+    tab: document.querySelector('.mt-tabs [role="tab"][aria-selected="true"]')?.id ?? null,
+    count: document.querySelector(".mt-picker-button")?.textContent ?? "",
+    panel: document.querySelector("#mt-metal-panel")?.dataset.metal ?? null,
+    now: document.querySelector('.site-subnav a[aria-current="page"]')?.textContent.trim() ?? null })`);
+  check("1. Back returns to the Metals page as the reader left it: the pick added, the By metal tab and cobalt opened",
+    leftChanged && backed && left.search === leaving.search && left.search.includes("gold") && left.hash === "#by-metal:cobalt"
+      && left.tab === "mt-tab-by-metal" && left.panel === "cobalt" && left.count.includes("7 of 45") && left.now === "Metals",
+    q([leaving, left]));
+  await evaluate("history.forward(); true");
+  check("1. Forward opens the desk again", await waitFor(`location.pathname === ${q(DESK)} && ${deskReady}`, 15000));
+  await load("/metals", metalsReady);
+  await evaluate("document.activeElement?.blur(); window.scrollTo(0, 0); true");
+  const onEntry = await tabUntil((f) => f.tag === "a" && f.text === "Copper");
+  await press("Enter");
+  check("1. keyboard: Tab reaches the entry with a visible focus, and Enter opens the desk",
+    onEntry?.visible === true && await waitFor(`location.pathname === ${q(DESK)} && ${deskReady}`, 15000), q(onEntry));
+  await load("/metals", metalsReady);
+  await evaluate("document.activeElement?.blur(); window.scrollTo(0, 0); true");
+  const fold = `document.querySelector("[data-deep-research] details")`;
+  const onFold = await tabUntil((f) => f.tag === "summary");
+  await press("Enter");
+  const openedByEnter = await evaluate(`${fold}.open`) && await waitFor(`!!${fold}.querySelector("[data-deep-page]")`, 5000);
+  const inFold = await evaluate(`({ pages: [...${fold}.querySelectorAll("[data-deep-page] a")].map((x) => [x.textContent,
+    x.getAttribute("href")]), only: ${fold}.querySelector(".mt-deep-only")?.textContent ?? null })`);
+  const intoFold = await tabUntil((f) => f.tag === "a", 1);
+  await evaluate(`${fold}.querySelector("summary").focus(); true`);
+  await press("Space");
+  const closedBySpace = await waitFor(`!${fold}.open && ${fold}.querySelectorAll("[data-deep-page], .mt-deep-only").length === 0`,
+    5000);
+  check("1. keyboard: Tab reaches the fold with a visible focus; Enter opens it on the four copper pages and the sentence "
+    + "that only copper has deep research, Tab then reaches its first page, and Space closes it",
+  onFold?.visible === true && onFold.text === "What the copper research holds" && openedByEnter === true
+      && same(inFold.pages, [["Copper", DESK], ["Thesis", "/theses/copper"], ["Tools", "/theses/copper/tools"],
+        ["Event chains", "/theses/copper/events"]])
+      && inFold.only === "Copper and aluminum have deep research. The comparison on this page covers every metal in the picker."
+      && intoFold?.text === "Copper" && closedBySpace, q([onFold, inFold, intoFold]));
+  await send("Fetch.enable", { patterns: [{ urlPattern: "*/api/metals*", requestStage: "Request" }] });
+  const failed = await load("/metals", `!!document.querySelector('main [role="alert"]')`);
+  const errorPanel = await evaluate(`({ alert: document.querySelector('main [role="alert"]')?.textContent ?? "",
+    entries: [...document.querySelectorAll("[data-deep-entry]")].map((a) => a.getAttribute("href")) })`);
+  const fromError = (await click(`document.querySelector('[data-deep-entry="copper"]')`))
+    && await waitFor(`location.pathname === ${q(DESK)} && ${deskReady}`, 15000);
+  await send("Fetch.disable");
+  check("1. when the metals read fails, the page's error panel still holds the Copper and Aluminum entries, and Copper opens the desk",
+    failed && errorPanel.alert.startsWith("The metals comparison could not be read") && same(errorPanel.entries, [DESK, "/metals/aluminum"]) && fromError,
+    q(errorPanel));
+  await load(DESK, deskReady);
 
   // ---------------------------------------------------------------- 2. the header
   check("2. the header sentence is shown verbatim, under the kicker and the title",
     (await evaluate(`${desk}.querySelector('[data-sentence="page"]')?.textContent`)) === PAGE_SENTENCE
-      && (await words(`${desk}.querySelector(".kicker")`)) === "Copper research"
-      && (await words(`${desk}.querySelector("h1")`)) === "Copper desk");
+      && (await words(`${desk}.querySelector(".kicker")`)) === "Supply and demand"
+      && (await words(`${desk}.querySelector("h1")`)) === "Copper"
+      && (await words(`${desk}.querySelector("header")`)).includes("Nothing here is a research score."));
+  check("2. a labeled illustration shows one route from mine to wire",
+    await evaluate(`${desk}.querySelectorAll('figure[aria-label="One route to copper wire"] svg').length === 3`));
   const parts = await evaluate(`[...${desk}.querySelectorAll("section[data-part] > h2")].map((h) => h.textContent)`);
-  check("2. the desk's parts stand in order", same(parts, ["Pages", "What changed between two publications",
+  check("2. the research follows the overview without the old Pages list", same(parts, ["What changed between two publications",
     "Open questions", "My notes", "Write a note"]), q(parts));
 
   // ---------------------------------------------------------------- 3. the five pages
@@ -282,6 +381,10 @@ try {
     problem: li.querySelector('[data-line="problem"]')?.textContent ?? null }))`);
   check("3. the five pages are linked in order, each with what it is and its line as the view serves them",
     same(lines, first.desk.pages) && same(lines.map((item) => [item.id, item.path]), PAGES)
+      && lines.every((item, i) => item.what.length <= 160
+        && item.what.includes(["recycling", "mine supply", "cash flow", "reserves", "output"][i]))
+      && await evaluate(`[...${desk}.querySelectorAll("[data-desk-page]")].every(e =>
+        e.querySelector("a").getClientRects().length && e.querySelector('[data-line="what"]').getClientRects().length)`)
       && /^Version 1, published /.test(lines[0].status) && /^4 documents, 4 verified/.test(lines[2].status)
       && lines[4].status === "1 chain: 1 awaiting your review." && lines[1].status === null && lines[3].status === null, q(lines));
   check("3. with no note saved, the desk says so in both parts and offers the form",
@@ -291,24 +394,38 @@ try {
         `${{ thesis: "Thesis", chain: "Chain", comparison: "Comparison" }[item.kind]}: ${item.title}`))
       && first.subjects.length === 3, q(await formNow(desk)));
 
-  // ---------------------------------------------------------------- 4. the links back
-  const back = [];
-  for (const [id, path, article, crumb, crumbHref] of COPPER_PAGES) {
-    const link = `document.querySelector('${article} nav.library-crumbs a[data-desk-link]')`;
-    const loaded = await load(path, `!!${link}`);
-    const shown = await evaluate(`[...(${link})?.closest("nav").children ?? []].map((e) => [e.tagName, e.textContent.trim(),
-      e.getAttribute("href")])`);
+  // ---------------------------------------------------------------- 4. the crumbs of the copper pages
+  const trails = [];
+  for (const [id, path, article, name] of COPPER_PAGES) {
+    const at = `document.querySelector('${article}')`;
+    const loaded = await load(path, `!!${at}?.querySelector('nav[data-crumbs="copper"]')`);
+    const trail = await crumbsOf(at);
+    const label = await evaluate(`${at}.querySelector('nav[data-crumbs="copper"]').getAttribute("aria-label")`);
     const section = (await navNow()).filter((item) => item.current === "page").map((item) => item.text);
-    const went = (await click(link)) && await waitFor(`location.pathname === ${q(DESK)} && ${deskReady}`, 15000);
-    back.push({ id, loaded, shown, section, went, crumb: [crumb, crumbHref] });
+    const went = (await click(`${at}.querySelector('nav[data-crumbs="copper"] a[href="${DESK}"]')`))
+      && await waitFor(`location.pathname === ${q(DESK)} && ${deskReady}`, 15000);
+    trails.push({ id, loaded, trail, label, section, went, name });
   }
-  check("4. each of the five existing copper pages holds one \"Copper desk\" link in its crumbs, between the crumb it "
-    + "already had and the page's own name, and it opens the desk",
-  back.every((item) => item.loaded && item.went && item.shown.length === 3
-      && same(item.shown[0], ["A", ...item.crumb]) && same(item.shown[1], ["A", "Copper desk", DESK])
-      && item.shown[2][0] === "SPAN" && item.shown[2][1] !== ""), q(back));
-  check("1. the existing copper pages keep the Library section, not the Copper one",
-    back.every((item) => same(item.section, ["Library"])), q(back.map((item) => [item.id, item.section])));
+  check("4. each copper page's crumbs read Metals › Copper › its own name, the name being the current page, and Copper "
+    + "opens the desk",
+  trails.every((item) => item.loaded && item.went && item.label === "Breadcrumb"
+      && same(item.trail, [["Metals", "/metals", null], ["Copper", DESK, null], [item.name, null, "page"]])), q(trails));
+  check("1. on every copper page the Sectors row marks Metals",
+    trails.every((item) => same(item.section, ["Sectors", "Metals"])), q(trails.map((item) => [item.id, item.section])));
+  const tools = `document.querySelector('article[data-tools="copper"]')`;
+  await load("/theses/copper/tools", `!!${tools}?.querySelector('nav[data-crumbs="copper"]')`);
+  check("4. the trail's Metals opens the Metals page",
+    (await click(`${tools}.querySelector('nav[data-crumbs="copper"] a[href="/metals"]')`))
+      && await waitFor(`location.pathname === "/metals" && location.search === "" && ${metalsReady}`, 15000));
+  const fcxLink = `document.querySelector('article[data-company="fcx"] nav.library-crumbs a[data-desk-link]')`;
+  const fcxLoaded = await load("/companies/fcx", `!!${fcxLink}`);
+  const fcx = { crumbs: await evaluate(`[...(${fcxLink}).closest("nav").children].map((e) => [e.tagName, e.textContent.trim(),
+    e.getAttribute("href")])`), section: (await navNow()).filter((item) => item.current === "page").map((item) => item.text) };
+  check("4. the FCX page stays under Companies, its crumbs ← Sectors, Copper and its name",
+    fcxLoaded && same(fcx.section, ["Sectors", "Companies"]) && fcx.crumbs.length === 3
+      && same(fcx.crumbs[0], ["A", "← Sectors", "/sectors"]) && same(fcx.crumbs[1], ["A", "Copper", DESK])
+      && fcx.crumbs[2][0] === "SPAN", q(fcx));
+  await load(DESK, deskReady);
 
   // ---------------------------------------------------------------- 5. the comparison link
   const listed = await evaluate(`[...${desk}.querySelectorAll("[data-comparison]")].map((li) => ({
@@ -324,16 +441,16 @@ try {
       later: "Later: the FCX 10-Q, dated 2026-11-06 (signature date).", line: "State: Available." }]), q(listed));
   await click(`${desk}.querySelector('[data-comparison] a')`);
   const opened = await waitFor(`location.pathname === ${q(PAGE)} && ${pageReady}`, 15000);
-  const crumbs = await evaluate(`[...${page}.querySelector("nav.library-crumbs").children].map((e) => [e.tagName, e.textContent,
-    e.getAttribute("href")])`);
+  const crumbs = await crumbsOf(page);
   check("5. its link opens the comparison page: the crumbs, the kicker, the title, the historical sentence, the mark",
-    opened && same(crumbs, [["A", "Copper desk", DESK], ["SPAN", served1.title, null]])
+    opened && same(crumbs, [["Metals", "/metals", null], ["Copper", DESK, null], [served1.title, null, "page"]])
       && (await words(`${page}.querySelector(".kicker")`)) === "Copper research · what changed"
       && (await words(`${page}.querySelector("h1")`)) === served1.title
       && (await words(`${page}.querySelector('[data-sentence="historical"]')`)) === HISTORICAL
       && (await words(`${page}.querySelector('[data-mark="prepared"]')`)) === PREPARED_MARK
       && (await words(`${page}.querySelector('header [data-line="state"]')`)) === "State: Available."
-      && same((await navNow()).filter((item) => item.current === "page").map((item) => item.text), ["Copper"]), q(crumbs));
+      && same((await navNow()).filter((item) => item.current === "page").map((item) => item.text),
+        ["Sectors", "Metals"]), q(crumbs));
   const publications = await evaluate(`[...${page}.querySelectorAll('[data-part="publications"] [data-publication]')].map((e) =>
     [...e.children].map((c) => c.textContent))`);
   check("5. both publications: Earlier and Later, each with its name, title, date and document state",
@@ -347,7 +464,7 @@ try {
       href: s.querySelector("a")?.getAttribute("href") }; })()`);
   await load(`${DESK}/comparisons/Not_An_Id`, `!!document.querySelector("#missing-title")`);
   check("5. an id the view does not hold says so with a link back, and a malformed id is the not-found page",
-    same(missing, { text: ["No comparison has this id.", "Copper desk"], href: DESK })
+    same(missing, { text: ["No comparison has this id.", "Copper"], href: DESK })
       && !(await evaluate(`!!document.querySelector('[data-page="copper-comparison"]')`)), q(missing));
 
   // ---------------------------------------------------------------- 6. the rows and the prices
@@ -648,12 +765,25 @@ try {
           && row.later.top > row.earlier.top && row.earlier.right <= width && row.later.right <= width), q([sizes, stacked]));
     const crumbed = [];
     for (const [id, path, article] of COPPER_PAGES) {
-      const loaded = await load(path, `!!document.querySelector('${article} nav.library-crumbs a[data-desk-link]')`);
+      const loaded = await load(path, `!!document.querySelector('${article} nav[data-crumbs="copper"]')`);
       await sleep(300);
       crumbed.push({ id, loaded, over: await evaluate(overflow) });
     }
-    check(`11. at ${width} px the five existing copper pages, with the desk's link in their crumbs, do not scroll sideways`,
+    check(`11. at ${width} px the copper pages, with their crumbs Metals › Copper › the page, do not scroll sideways`,
       crumbed.every((item) => item.loaded === true && item.over <= 0), q(crumbed));
+    const inside = `(() => { const w = document.documentElement.clientWidth;
+      return [...document.querySelectorAll("[data-deep-research], [data-deep-research] *")].every((e) => {
+        const r = e.getBoundingClientRect(); return (r.width === 0 && r.height === 0) || (r.left >= -0.5 && r.right <= w + 0.5); }); })()`;
+    const metalsLoaded = await load("/metals", metalsReady);
+    await sleep(300);
+    const closed = { over: await evaluate(overflow), inside: await evaluate(inside) };
+    await evaluate(`document.querySelector("[data-deep-research] details").open = true; true`);
+    await waitFor(`!!document.querySelector("[data-deep-research] [data-deep-page]")`, 5000);
+    await sleep(200);
+    const open = { over: await evaluate(overflow), inside: await evaluate(inside) };
+    check(`11. at ${width} px the Metals page does not scroll sideways, its deep research fold closed and open, and `
+      + "everything in it stays inside the screen",
+    metalsLoaded && closed.over <= 0 && closed.inside && open.over <= 0 && open.inside, q([closed, open]));
   }
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
@@ -688,9 +818,10 @@ try {
       && existsSync(join(repo, "data", "research-notes")) === repoNotes);
   const outside = requests.filter((r) => !r.url.startsWith(base) && !r.url.startsWith("data:") && !r.url.startsWith("about:"));
   check("12. only requests to the local server", outside.length === 0, outside.map((r) => r.url).join());
-  // The browser logs the deliberate refusals above (the 409s, the 428 and the 401) as failed loads of exactly those
-  // addresses; each is attributed to its URL and set aside, as is the favicon probe.
-  const deliberate = (e) => /status of (409|428|401)/.test(e.text) && e.url.includes(`${API}/notes`);
+  // The browser logs the deliberate refusals above (the 409s, the 428, the 401 and step 1's 503) as failed loads of
+  // exactly those addresses; each is attributed to its URL and set aside, as is the favicon probe.
+  const deliberate = (e) => (/status of (409|428|401)/.test(e.text) && e.url.includes(`${API}/notes`))
+    || (/status of 503/.test(e.text) && e.url.endsWith("/api/metals"));
   const real = errors.filter((e) => !e.url.endsWith("/favicon.ico") && !deliberate(e));
   check("12. no page errors", real.length === 0, real.map((e) => `${e.text} @ ${e.url}`).join(" | "));
   close();

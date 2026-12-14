@@ -1,0 +1,110 @@
+{
+ "approval_id": "valero-sec-docs-01",
+ "approved_on": "2026-11-16",
+ "owner_approval": "The owner approved on 2026-11-16, in chat, the research package for Valero Energy: to acquire from SEC EDGAR, under the project's procedure, sources S1 to S5 (the 2025 Form 10-K, the Q3 2026 Form 10-Q, the Q3 2026 results release, the Houston acquisition release and the full-year 2025 results release), each exhibit used (including EX-99.02 if used) with its own acquisition record and verification, using the existing SEC contact setting without exposing it, with no paid calls.",
+ "scope": "Step 3 of 3: one GET of each document named by the folder indexes of step 2 (valero-sec-index-01): the 10-K's and the 10-Q's primary documents, and each 8-K's cover document and exhibit 99.01. The covers are retained to verify each exhibit's designation. The 8-K filed 2026-10-30 also lists exhibit 99.02 (a10302026exh9902transactio.htm, a wrapper of four slide images); the research does not use it, so under the owner's rule it is not requested.",
+ "access_rules": {
+  "sec": "https://www.sec.gov/os/accessing-edgar-data: automated access must declare a contact in the User-Agent and stay below ten requests per second. The contact is read at request time from the user-level SECOND_ORDER_FEED_CONTACT and is written nowhere."
+ },
+ "request_headers": {
+  "Accept": "text/html",
+  "Accept-Encoding": "gzip, deflate"
+ },
+ "limits": {
+  "connect_timeout_s": 15,
+  "read_timeout_s": 60,
+  "request_network_deadline_s": 120,
+  "pause_s": 2,
+  "error_excerpt_bytes": 400
+ },
+ "resources": [
+  {
+   "n": 1,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm",
+   "target": "data/company-sources/valero/sec-10k-2025/vlo-20251231.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Form 10-K for 2025, primary document (S1)"
+  },
+  {
+   "n": 2,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm",
+   "target": "data/company-sources/valero/sec-10q-2026q3/vlo-20260930.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Form 10-Q for the quarter ended 2026-09-30, primary document (S2)"
+  },
+  {
+   "n": 3,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/vlo-20261022.htm",
+   "target": "data/company-sources/valero/sec-8k-2026-10-22/vlo-20261022.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Form 8-K of 2026-10-22, cover document (items 2.02, 9.01)"
+  },
+  {
+   "n": 4,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm",
+   "target": "data/company-sources/valero/sec-8k-2026-10-22/a9302026exh9901earningsrel.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Form 8-K of 2026-10-22, exhibit document (third-quarter 2026 earnings release) (S3)"
+  },
+  {
+   "n": 5,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026068387/vlo-20261029.htm",
+   "target": "data/company-sources/valero/sec-8k-2026-10-30/vlo-20261029.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Form 8-K filed 2026-10-30, cover document (items 7.01, 8.01, 9.01)"
+  },
+  {
+   "n": 6,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026068387/a10302026exh9901pressrelea.htm",
+   "target": "data/company-sources/valero/sec-8k-2026-10-30/a10302026exh9901pressrelea.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Form 8-K filed 2026-10-30, exhibit document (Houston acquisition press release) (S4)"
+  },
+  {
+   "n": 7,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026003974/vlo-20260129.htm",
+   "target": "data/company-sources/valero/sec-8k-2026-01-29/vlo-20260129.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Form 8-K of 2026-01-29, cover document (items 2.02, 9.01)"
+  },
+  {
+   "n": 8,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026003974/a12312025exh9901earningsre.htm",
+   "target": "data/company-sources/valero/sec-8k-2026-01-29/a12312025exh9901earningsre.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Form 8-K of 2026-01-29, exhibit document (fourth-quarter and full-year 2025 earnings release) (S5)"
+  }
+ ]
+}

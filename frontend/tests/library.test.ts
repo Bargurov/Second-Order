@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { fetchLibrary, fetchLibraryCase } from "../src/api.ts";
 import {
-  LIBRARY_CATEGORIES, LIBRARY_VIEW_VERSION, categoryCounts, filterCases, filtersHref, formatDay, latestPerCategory,
+  LIBRARY_CATEGORIES, LIBRARY_VIEW_VERSION, categoryCounts, filterCases, filtersHref, formatDay,
   publishedDay, publishedLocal, readFilters, sectorCounts, sectorLabel, unknownSector,
   type LibraryRow, type LibrarySector,
 } from "../src/library.ts";
@@ -216,9 +216,4 @@ test("category counts follow the search, so each control says how many cases it 
   assert.deepEqual(categoryCounts(ROWS, ""), { all: 4, "monetary-policy": 1, employment: 1, inflation: 2, ...sectorTopics });
   assert.deepEqual(categoryCounts(ROWS, "april"),
                    { all: 2, "monetary-policy": 0, employment: 1, inflation: 1, ...sectorTopics });
-});
-
-test("the Tracker's compact view shows the latest case in each category, in publication order", () => {
-  assert.deepEqual(ids(latestPerCategory(ROWS)), ["fomc-2025-01-29", "empsit-2025-05-02", "cpi-2025-05-13"]);
-  assert.deepEqual(ids(latestPerCategory([...ROWS].reverse())), ["fomc-2025-01-29", "empsit-2025-05-02", "cpi-2025-05-13"]);
 });

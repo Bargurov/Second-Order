@@ -18,7 +18,7 @@ from fastapi.testclient import TestClient
 
 import g17_fakes
 from g17_fakes import DURABLE, MACHINERY, MINING, NONDURABLE, SCENARIO, VEHICLES
-from second_order import g17_evidence as evidence, g17_insights, g17_rules as rules
+from second_order import g17_evidence as evidence, g17_rules as rules
 from second_order.api import create_app
 
 BASE = "http://127.0.0.1:8137"

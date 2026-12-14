@@ -25017,6 +25017,16 @@
    "quote": "During the ramp-up period of the Grasberg Block Cave underground mine and until PTFI’s operations return to normalized levels, a portion of PTFI's production and delivery costs will be recognized as idle facility costs, which are non-inventoriable."
   },
   {
+   "id": "q3-p-gbc-mill-throughput",
+   "source": "10q-2026q3",
+   "page": 43,
+   "printed_page": "43",
+   "location": "Part I, Item 2 > Operations > Indonesia > Grasberg Block Cave Ramp-Up",
+   "topic": "mud_rush",
+   "quote": "In third-quarter 2026, mill throughput averaged 141 thousand metric tons of ore per day (approximately 67% of capacity), including 70 thousand metric tons of ore per day from the Grasberg Block Cave underground mine.",
+   "added_by": "the assistant, for event chain grasberg-mud-rush version 3, checked against the SEC copy"
+  },
+  {
    "id": "q3-p-gbc-capacity-targets",
    "source": "10q-2026q3",
    "page": 43,
@@ -25700,6 +25710,16 @@
    "location": "Items 1. and 2. Business and Properties > Operations > Indonesia > Grasberg Minerals District Mud Rush Incident",
    "topic": "mud_rush",
    "quote": "Based on current estimates, PTFI expects approximately 85% of its total production at normal operating rates to be restored in the second half of 2026."
+  },
+  {
+   "id": "k25-ptfi-normal-rates",
+   "source": "10k-2025",
+   "page": 26,
+   "printed_page": "24",
+   "location": "Items 1. and 2. Business and Properties > Operations > Indonesia > Grasberg Minerals District",
+   "topic": "assets",
+   "quote": "At normal operating rates, PTFI’s underground operations produce approximately 1.7 billion pounds of copper and 1.3 million ounces of gold per year",
+   "added_by": "the assistant, for event chain grasberg-mud-rush version 3, checked against the SEC copy"
   },
   {
    "id": "k25-mud-rush-force-majeure",

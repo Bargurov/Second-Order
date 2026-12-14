@@ -1,0 +1,24 @@
+{
+ "n": 8,
+ "approval_id": "aluminum-open-01",
+ "url": "https://www.eia.gov/todayinenergy/detail.php?id=16211",
+ "kind": "html",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "6043d5a14a092485f6f5aad0a6f44c416bcebebf92dc6a0a3167829c85be5c76",
+ "bytes": 56299,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/eia-tie-16211/detail-16211.html",
+ "dispatched_at": "2026-11-16T23:40:28.611020+02:00",
+ "body_completed_at": "2026-11-16T23:40:30.112861+02:00",
+ "media_type": "text/html",
+ "named_headers": {
+  "content-type": "text/html; charset=UTF-8",
+  "content-encoding": "gzip",
+  "content-length": "14898"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

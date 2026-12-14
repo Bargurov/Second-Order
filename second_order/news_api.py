@@ -11,7 +11,6 @@ page, and only on a server started with publication import enabled.
 from dataclasses import dataclass
 import hashlib
 import json
-from pathlib import Path
 import re
 from typing import Callable
 
@@ -97,11 +96,7 @@ def add_routes(app: FastAPI, context: user_research.UserResearch | None, check_w
             raise auth.ContractError(403, "forbidden")
         return identity
 
-    def call(action):
-        try:
-            return action()
-        except AccountsRefused as exc:
-            raise auth.ContractError(exc.status, exc.code, str(exc), **exc.extra) from None
+    call = auth.call
 
     def gated() -> None:
         """News, interests and searches need a usage policy: without one nothing counted is allowed."""
@@ -236,9 +231,3 @@ def add_routes(app: FastAPI, context: user_research.UserResearch | None, check_w
         identity = user(request)
         analysis = call(lambda: user_research.read_analysis(context, identity, analysis_id))["analysis"]
         return {"contract": CONTRACT, "quality": research_quality.for_user_analysis(analysis)}
-
-
-def default_folders(inbox: Path, intake: Path) -> publication_import.Folders:
-    """The import records beside the intake folder, so a server over another intake folder never reads this machine's
-    import records."""
-    return publication_import.Folders(inbox=inbox, imports=intake.parent / publication_import.IMPORTS_DIR.name)

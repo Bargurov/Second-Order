@@ -1,0 +1,40 @@
+{
+  "version": "data-hub-calendars-0.1",
+  "library": "pandas_market_calendars",
+  "library_version": "5.4.0",
+  "calendars": [
+    {
+      "id": "sifma-us",
+      "label": "SIFMA",
+      "library_calendar": "SIFMAUS",
+      "via": "market_calendar",
+      "source": {
+        "title": "pandas_market_calendars 5.4.0, calendar 'SIFMAUS'",
+        "url": "https://pypi.org/project/pandas-market-calendars/5.4.0/",
+        "read_on": "2026-12-13"
+      }
+    },
+    {
+      "id": "uk-lse",
+      "label": "London Stock Exchange",
+      "library_calendar": "LSE",
+      "via": null,
+      "source": {
+        "title": "pandas_market_calendars 5.4.0, calendar 'LSE'",
+        "url": "https://pypi.org/project/pandas-market-calendars/5.4.0/",
+        "read_on": "2026-12-13"
+      }
+    },
+    {
+      "id": "cme-energy",
+      "label": "CME Globex energy",
+      "library_calendar": "CMEGlobex_Energy",
+      "via": null,
+      "source": {
+        "title": "pandas_market_calendars 5.4.0, calendar 'CMEGlobex_Energy'",
+        "url": "https://pypi.org/project/pandas-market-calendars/5.4.0/",
+        "read_on": "2026-12-13"
+      }
+    }
+  ]
+}

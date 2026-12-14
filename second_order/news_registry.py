@@ -20,14 +20,15 @@ feed, and its material is used only when they allow that use. Nothing here fetch
 are the Event Inbox's own (event_inbox.SOURCES) and stay there as supporting evidence; every other connected feed,
 official or not (news-registry-0.2 adds four official publishers whose terms allow reuse with a credit), is read by
 news_feeds into its own cache. A publisher whose entries span many subjects has no ``interest``: each entry's interests
-are found by its words alone.
+are found by its words alone. news-registry-0.6 (2026-12-06) records three metals publishers examined for the owner's
+metals coverage: USGS news releases (connected, public domain), the IEA's news and commentaries (no documented feed)
+and ICSG (no feed, and reproduction needs its prior permission).
 """
 from dataclasses import dataclass
 
 from . import event_inbox
 
-REGISTRY_VERSION = "news-registry-0.5"
-ROLES = ("official", "news", "company")
+REGISTRY_VERSION = "news-registry-0.6"
 ROLE_LABEL = {"official": "Official release", "news": "News report", "company": "Company statement"}
 DISPLAY = ("headline_excerpt", "headline")
 MATERIAL = ("permitted", "none")
@@ -179,7 +180,23 @@ IPS_ECONOMY = event_inbox.Source(
     attribution="IPS News Agency (ipsnews.net)", keep_raw=False, excerpts=False, full_text_element=True,
     excluded_credits=("External Source",))
 
+# news-registry-0.6 (2026-12-06): metals coverage. The USGS links this feed from its national news releases page; the
+# feed itself was not requested (the owner's instruction: no real refresh), so it is connected on SYNTHETIC tests only.
+USGS_NEWS = event_inbox.Source(
+    "usgs-news", "USGS: national news releases", "U.S. Geological Survey", "Earth science",
+    "https://www.usgs.gov/news/national-news-release/feed",
+    "https://www.usgs.gov/news/news-releases/national-news-releases",
+    "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "www.usgs.gov", False,
+    kind="News release", attribution="Credit: U.S. Geological Survey", keep_raw=False,
+    own_credits=("U.S. Geological Survey", "USGS", "United States Geological Survey", "US Geological Survey"))
+# Item rights (2026-12-07, owner): the USGS's terms make its own work public domain but not "non-USGS" material in its
+# pages, so each entry's credits are read (feed_credits): only an entry credited to the USGS alone, with no rights
+# notice, keeps its excerpt and is material. The real feed's metadata was not seen (it was never requested), so an
+# entry crediting no one keeps only its headline and link: the conservative default.
+
 CHECKED = "Read 2026-10-25 (official pages; no sign-up, credential or purchase)."
+CHECKED_METALS = ("Read 2026-12-06 (the publisher's own pages and robots.txt; no sign-up, credential, purchase or feed "
+                  "request).")
 CHECKED_NEWSROOMS = "Read 2026-10-26 (the publisher's own pages and robots.txt; no sign-up, credential or purchase)."
 OFFICIAL_FEED_NOTE = ("An official release: the publisher's own words, credited and linked. Its headline and the "
                       "feed's excerpt may be material for a shared brief or a deeper analysis.")
@@ -444,6 +461,59 @@ PUBLISHERS = {publisher.key: publisher for publisher in (
               "attribution and forbid automated collection without permission; the feed host's robots.txt disallows "
               "everything; most links go to other publishers.",
               agreement="Yahoo's permission for automated collection, and each linked publisher's terms."),
+    # news-registry-0.6 (2026-12-06): the metals publishers the owner asked to be examined.
+    Publisher("usgs-news", "U.S. Geological Survey", "official", None, "public_feed", "public_page",
+              "headline_excerpt", "permitted", "connected", USGS_NEWS.terms_url,
+              f"{CHECKED_METALS} {USGS_NEWS.terms_url}: \"USGS-authored or produced data and information are "
+              "considered to be in the U.S. Public Domain\", with the credit \"Credit: U.S. Geological Survey\"; "
+              "non-USGS images and graphics need their holders' permission. "
+              "https://www.usgs.gov/news/news-releases/national-news-releases links \"Subscribe (RSS feed)\" to "
+              "/news/national-news-release/feed; robots.txt (User-agent: *) disallows only admin, search and account "
+              "paths and sets no crawl delay. No key or fee.",
+              attribution="Credit: U.S. Geological Survey", feed=USGS_NEWS,
+              material_basis=("USGS-authored information is in the U.S. public domain, credited to the USGS "
+                              f"({USGS_NEWS.terms_url}); images are never imported. Only an entry the feed credits to "
+                              "the USGS alone, with no rights notice, is used."),
+              note=("An official release: the publisher's own words, credited and linked. Entry by entry, only an "
+                    "entry the feed credits to the USGS alone, with no rights notice, keeps its excerpt and may be "
+                    "material for a shared brief or a deeper analysis; one crediting another creator, the USGS with "
+                    "another, or no one, or carrying a rights notice, keeps only its headline and link and is never "
+                    "material. The real feed's credits are not yet known (it was never requested); if it states none, "
+                    "every entry is headline and link only. Connected on 2026-12-06 and tested on SYNTHETIC feeds "
+                    "only: the operator's next explicit refresh will be its first request. Its releases span every "
+                    "earth science, so each entry's interests come from its words; a minerals release naming none of "
+                    "the metals terms is not marked metals.")),
+    Publisher("iea-news", "International Energy Agency (news and commentaries)", "official", None, "none",
+              "public_page", "headline_excerpt", "permitted", "not_connected", "https://www.iea.org/terms",
+              f"{CHECKED_METALS} https://www.iea.org/terms: IEA material (text, reports, articles, graphs) is "
+              "\"licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence\", excluding logos, "
+              "photos and images, joint works with third parties, the Oil Market Report and datasets; other uses go to "
+              "Rights@iea.org; the terms say nothing of feeds or automated access, and AI agents on the IEA's own sites "
+              "have terms of their own. https://www.iea.org/news (news, commentaries and press releases) offers no RSS "
+              "or Atom feed: only e-mail newsletters and podcasts.",
+              attribution="Source: International Energy Agency (IEA), licensed under CC BY 4.0",
+              agreement=("A machine-readable channel from the IEA for its news and commentaries (none is documented); "
+                         "its terms already allow IEA-authored text with credit."),
+              material_basis=("IEA-authored text under CC BY 4.0, credited with the licence and changes indicated; "
+                              "logos, photos, joint and third-party material excluded (https://www.iea.org/terms)."),
+              note=("Not connected: the IEA documents no feed or other machine-readable channel for its news and "
+                    "commentaries, and reading its pages would be scraping. Its own text could be shown and used with "
+                    "credit if it publishes one. The copper thesis keeps sentences of one commentary through its own "
+                    "approval (copper-iea-commentary-01), not through the news.")),
+    Publisher("icsg", "International Copper Study Group (ICSG)", "official", "metals", "none", "public_page",
+              "headline", "none", "needs_agreement", "https://icsg.org/copyright/",
+              f"{CHECKED_METALS} https://icsg.org/copyright/ (the same notice, read again there 2026-12-07): \"No "
+              "part of this site may be reproduced by any "
+              "means without the prior permission of the International Copper Study Group\"; \"Reasonable extracts are "
+              "permitted for the purpose of comment or review\", with ICSG acknowledged as the source. "
+              "https://icsg.org/press-releases/ lists its press releases (the latest on 23 Nov 2026) with no RSS or "
+              "Atom feed; \"Subscribe to Press Release\" leads to its contact page.",
+              attribution="Source: International Copper Study Group (ICSG)",
+              agreement=("ICSG's prior permission to reproduce its press-release headlines in this service, and a "
+                         "machine-readable channel (none is published)."),
+              note=("Not connected: no feed is published, and its notice forbids reproduction without prior "
+                    "permission. Its forecast appears only as a checked, attributed link in the copper thesis; nothing "
+                    "of it is listed in the news or sent to a model.")),
 )}
 
 

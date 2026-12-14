@@ -43,6 +43,7 @@ ADAPTER_VERSION = "fuels-eia-0.1"
 EIA_API = "https://api.eia.gov/v2"
 HISTORY_DAYS = 400
 PAGE_ROWS = 5000  # EIA's documented maximum per JSON reply
+FREQUENCIES = ("daily", "weekly")
 ABORT_STATUSES = {401, 403, 429}  # the key or the rate limit, not the series
 _PLAIN = re.compile(r"-?[0-9]+(\.[0-9]+)?")  # ASCII digits only
 _CODE = re.compile(r"[A-Z][A-Z0-9_]{1,59}")
@@ -122,14 +123,22 @@ def _warned(payload: dict) -> bool:
     return any(key in place for place in places for key in ("warning", "warnings"))
 
 
-def _rows(get, record: dict, start: date, end: date) -> tuple[list[dict], dict]:
+def _fridays(start: date, end: date) -> int:
+    """The Fridays from start to end, both included."""
+    first = start + timedelta(days=(4 - start.weekday()) % 7)
+    return (end - first).days // 7 + 1 if first <= end else 0
+
+
+def _rows(get, record: dict, start: date, end: date, frequency: str = "daily") -> tuple[list[dict], dict]:
     """Every row of one series in the window, and what the replies said of it; SeriesRefused unless it came whole."""
     series_id = record["series_id"]
-    base = {"frequency": "daily", "data[0]": "value", "facets[series][]": series_id, "start": start.isoformat(),
+    base = {"frequency": frequency, "data[0]": "value", "facets[series][]": series_id, "start": start.isoformat(),
             "end": end.isoformat(), "sort[0][column]": "period", "sort[0][direction]": "asc",
             "length": str(PAGE_ROWS)}
     rows, hashes, total, versions = [], [], None, set()
-    days = (end - start).days + 1  # a daily series holds at most one row per day of the window
+    # a daily series holds at most one row per day of the window, a weekly one one per Friday
+    days = (end - start).days + 1 if frequency == "daily" else _fridays(start, end)
+    unit = "days" if frequency == "daily" else "Fridays"
     while True:
         payload = get(record["eia_route"], {**base, "offset": str(len(rows))}, series_id)
         hashes.append(hashlib.sha256(store.canonical(payload).encode("utf-8")).hexdigest())
@@ -138,8 +147,8 @@ def _rows(get, record: dict, start: date, end: date) -> tuple[list[dict], dict]:
             raise SeriesRefused(f"EIA's reply for {series_id} has no response")
         if _warned(payload):
             raise SeriesRefused(f"EIA's reply for {series_id} carries a warning, so it may not be whole")
-        if response.get("frequency") != "daily":
-            raise SeriesRefused(f"EIA's reply for {series_id} is not daily: {_quoted(response.get('frequency'))}")
+        if response.get("frequency") != frequency:
+            raise SeriesRefused(f"EIA's reply for {series_id} is not {frequency}: {_quoted(response.get('frequency'))}")
         stated = _count(response.get("total"))
         if stated is None:
             raise SeriesRefused(f"EIA's reply for {series_id} states no row count")
@@ -148,7 +157,7 @@ def _rows(get, record: dict, start: date, end: date) -> tuple[list[dict], dict]:
         total = stated
         if total > days:
             raise SeriesRefused(f"EIA states {total} rows for {series_id}, more than the requested window can hold "
-                                f"({days} days)")
+                                f"({days} {unit})")
         data = response.get("data")
         if not isinstance(data, list) or not all(isinstance(row, dict) for row in data):
             raise SeriesRefused(f"EIA's reply for {series_id} has no list of rows")
@@ -169,7 +178,7 @@ def _rows(get, record: dict, start: date, end: date) -> tuple[list[dict], dict]:
     return rows, {"pages": len(hashes), "total": total, "api_version": version, "responses_sha256": hashes}
 
 
-def _observations(rows: list[dict], record: dict, start: date, end: date) -> list[list]:
+def _observations(rows: list[dict], record: dict, start: date, end: date, frequency: str = "daily") -> list[list]:
     series_id, out, previous = record["series_id"], [], None
     for row in rows:
         if row.get("series") != series_id:
@@ -187,6 +196,8 @@ def _observations(rows: list[dict], record: dict, start: date, end: date) -> lis
             day = None
         if day is None:
             raise SeriesRefused(f"EIA's reply for {series_id} has a period that is not a day")
+        if frequency == "weekly" and day.weekday() != 4:
+            raise SeriesRefused(f"EIA's reply for {series_id} has a week that does not end on a Friday")
         if not start <= day <= end:
             raise SeriesRefused(f"EIA's reply for {series_id} has a day outside the requested window")
         if previous is not None and day <= previous:
@@ -205,6 +216,35 @@ def _entry(state: str, problem: str | None, record: dict, metadata: dict | None,
             "release_dates": [], "observations": observations, "responses_sha256": hashes}
 
 
+class Requests:
+    """Calls EIA for one refresh: `get(route, params, series_id)` fetches a page and counts it in `.count`."""
+
+    def __init__(self, client: httpx.Client, api_key: str):
+        self.client, self.api_key, self.count = client, api_key, 0
+
+    def __call__(self, route: str, params: dict, series_id: str) -> dict:
+        self.count += 1
+        return fetch(self.client, route, params, self.api_key, series_id)
+
+
+def collect(get, records: list[dict], start: date, end: date, frequency: str) -> dict[str, dict]:
+    """Series id to entry for each record, a refused series included with its reason and no observations."""
+    entries = {}
+    for record in records:
+        series_id = record["series_id"]
+        metadata, hashes = None, []
+        try:
+            rows, said = _rows(get, record, start, end, frequency)
+            hashes = said.pop("responses_sha256")
+            metadata = {"route": record["eia_route"], "series": series_id, "description": record["eia_description"],
+                        "units": record["eia_units"], "frequency": frequency, **said}
+            entries[series_id] = _entry("stored", None, record, metadata,
+                                        _observations(rows, record, start, end, frequency), hashes)
+        except SeriesRefused as exc:
+            entries[series_id] = _entry("refused", str(exc), record, metadata, [], hashes)
+    return entries
+
+
 def refresh(snapshots: Path, content: Path, api_key: str, observation_start: date | None = None,
             client: httpx.Client | None = None, clock=lambda: datetime.now(timezone.utc)) -> dict:
     """Fetch the five series up to today's New York date and append one snapshot. Returns no values."""
@@ -215,29 +255,11 @@ def refresh(snapshots: Path, content: Path, api_key: str, observation_start: dat
     observation_start = observation_start or retrieved_on - timedelta(days=HISTORY_DAYS)
     if observation_start >= retrieved_on:
         raise ImportRefused("The observation start must precede the retrieval date")
-    entries, requests = {}, 0
     own_client = client is None
     client = client or httpx.Client(timeout=30.0)
-
-    def get(route: str, params: dict, series_id: str) -> dict:
-        nonlocal requests
-        requests += 1
-        return fetch(client, route, params, api_key, series_id)
-
+    requests = Requests(client, api_key)
     try:
-        for record in sources["series"]:
-            series_id = record["series_id"]
-            metadata, hashes = None, []
-            try:
-                rows, said = _rows(get, record, observation_start, retrieved_on)
-                hashes = said.pop("responses_sha256")
-                metadata = {"route": record["eia_route"], "series": series_id,
-                            "description": record["eia_description"], "units": record["eia_units"],
-                            "frequency": "daily", **said}
-                entries[series_id] = _entry("stored", None, record, metadata,
-                                            _observations(rows, record, observation_start, retrieved_on), hashes)
-            except SeriesRefused as exc:
-                entries[series_id] = _entry("refused", str(exc), record, metadata, [], hashes)
+        entries = collect(requests, sources["series"], observation_start, retrieved_on, "daily")
     finally:
         if own_client:
             client.close()
@@ -257,4 +279,4 @@ def refresh(snapshots: Path, content: Path, api_key: str, observation_start: dat
                               "first_date": obs[0][0] if obs else None, "last_date": obs[-1][0] if obs else None,
                               "publication_date": None}
     return {"snapshot_id": snapshot_id, "created": created, "retrieved_on": retrieved_on.isoformat(),
-            "retrieved_at": retrieved_at, "requests": requests, "series": summary}
+            "retrieved_at": retrieved_at, "requests": requests.count, "series": summary}

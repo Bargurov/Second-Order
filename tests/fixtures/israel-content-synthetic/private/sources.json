@@ -1,0 +1,203 @@
+{
+  "sources_version": "israel-sources-0.1",
+  "prepared_on": "2031-01-02",
+  "records": [
+    {
+      "key": "cbs:120010",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "120010",
+      "name": "Consumer Price Index - General",
+      "name_he": "מדד המחירים לצרכן - כללי",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=120010&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), מדד המחירים לצרכן - כללי, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    {
+      "key": "cbs:140690",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "140690",
+      "name": "Fuel, chagingand and oils for vehicles",
+      "name_he": "דלק, הטענה ושמנים לכלי רכב",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=140690&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), דלק, הטענה ושמנים לכלי רכב, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    {
+      "key": "cbs:110045",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "110045",
+      "name": "The index, excluding energy",
+      "name_he": "המדד ללא אנרגיה",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=110045&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), המדד ללא אנרגיה, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    {
+      "key": "boi:RER_USD_ILS",
+      "publisher": "SYNTHETIC publisher (a stand-in for the Bank of Israel, invented for tests)",
+      "identifier": "RER_USD_ILS",
+      "name": "SYNTHETIC dollar rate (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC shekels per dollar",
+      "frequency": "daily",
+      "request_form": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?format=csv&labels=both&locale=en&lastNObservations=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_research_use",
+      "credit": "Source: Bank of Israel, representative exchange rate RER_USD_ILS, retrieved through its series database. The Bank of Israel does not endorse this page.",
+      "permission": {
+        "state": "unresolved",
+        "text": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization."
+      },
+      "fixing": {
+        "quote": "SYNTHETIC quotation about the dollar rate, invented for tests: no publisher wrote these words.",
+        "url": "https://example.invalid/synthetic/boi-notes",
+        "read_on": "2031-01-02"
+      },
+      "target_range": null
+    },
+    {
+      "key": "boi:RER_EUR_ILS",
+      "publisher": "SYNTHETIC publisher (a stand-in for the Bank of Israel, invented for tests)",
+      "identifier": "RER_EUR_ILS",
+      "name": "SYNTHETIC euro rate (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC shekels per euro",
+      "frequency": "daily",
+      "request_form": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_EUR_ILS?format=csv&labels=both&locale=en&lastNObservations=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_research_use",
+      "credit": "Source: Bank of Israel, representative exchange rate RER_EUR_ILS, retrieved through its series database. The Bank of Israel does not endorse this page.",
+      "permission": {
+        "state": "unresolved",
+        "text": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization."
+      },
+      "fixing": {
+        "quote": "SYNTHETIC quotation about the euro rate, invented for tests: no publisher wrote these words.",
+        "url": "https://example.invalid/synthetic/boi-notes",
+        "read_on": "2031-01-02"
+      },
+      "target_range": null
+    },
+    {
+      "key": "eia:RBRTE",
+      "publisher": "SYNTHETIC publisher (a stand-in for EIA, invented for tests)",
+      "identifier": "RBRTE",
+      "name": "SYNTHETIC Brent spot (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC dollars per barrel",
+      "frequency": "daily",
+      "request_form": "GET https://api.eia.gov/v2/petroleum/pri/spt/data/ with the series facet RBRTE, frequency=daily and data[0]=value",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_and_private_demo",
+      "credit": "Spot prices from the U.S. Energy Information Administration (EIA), retrieved through its open data API. EIA does not endorse this page.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    }
+  ]
+}

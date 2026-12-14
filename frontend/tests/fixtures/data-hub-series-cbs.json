@@ -1,0 +1,389 @@
+{
+ "about": {
+  "file": "second_order/cbs_cpi.py",
+  "key": "SERIES_NAME",
+  "label": "Consumer Price Index - General"
+ },
+ "citations": [],
+ "compared_observations": [],
+ "first_held": {
+  "2026-08": "2026-10-16T09:00:01+00:00",
+  "2026-09": "2026-10-16T09:00:01+00:00",
+  "2026-10": "2026-11-16T09:00:01+00:00"
+ },
+ "header": {
+  "count": 3,
+  "family_id": "cbs",
+  "family_title": "CBS consumer price index",
+  "first": "2026-08",
+  "frequency": "monthly",
+  "hub_id": "cbs:120010",
+  "label": "Consumer Price Index - General",
+  "last": "2026-10",
+  "newest_retrieved_at": "2026-11-16T09:00:01+00:00",
+  "nulls": 0,
+  "observable_id": null,
+  "problem": null,
+  "refusal": null,
+  "requests": 2,
+  "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest.",
+  "source_id": "120010",
+  "state": "current",
+  "unit": "index",
+  "vintages": 4
+ },
+ "hub_id": "cbs:120010",
+ "next_release": {
+  "at_utc": "2026-12-15T16:30:00+00:00",
+  "date": "2026-12-15",
+  "index_month": "2026-11",
+  "printed_label": "November 2026",
+  "source": {
+   "heading": "The price indices will be published at the following times during the next 12 months:",
+   "read_on": "2026-12-13",
+   "release": "362/2026",
+   "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2026/362/10_26_362e.pdf"
+  },
+  "time_israel": "18:30"
+ },
+ "observations": [
+  {
+   "period": "2026-08",
+   "value": "2.0"
+  },
+  {
+   "period": "2026-09",
+   "value": "2.3"
+  },
+  {
+   "period": "2026-10",
+   "value": "2.4"
+  }
+ ],
+ "observations_basis": "newest_version_per_period",
+ "periods": {
+  "counts": {
+   "held": 2,
+   "missing_in_comparable": 0,
+   "never_requested": 0,
+   "not_listed": 0,
+   "null_to_value": 0,
+   "outside_window": 2,
+   "provider_null": 0,
+   "refused": 0,
+   "revised": 1,
+   "unverifiable": 0,
+   "value_to_null": 0
+  },
+  "items": [
+   {
+    "condition": "revised",
+    "detail": {
+     "history": [
+      [
+       "2026-09:Average 2030:v1",
+       "2026-10-16T09:00:01+00:00",
+       "2.1"
+      ],
+      [
+       "2026-09:Average 2030:v2",
+       "2026-11-16T09:00:01+00:00",
+       "2.3"
+      ]
+     ]
+    },
+    "period": "2026-09"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-10",
+      "2026-10"
+     ]
+    },
+    "period": "2026-11"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-10",
+      "2026-10"
+     ]
+    },
+    "period": "2026-12"
+   }
+  ]
+ },
+ "plumbing": [
+  "second_order/cbs_cli.py",
+  "second_order/cbs_cpi.py",
+  "second_order/cbs_releases.py",
+  "content/desk/regions.json",
+  "second_order/israel_sources.py",
+  "content/israel",
+  "second_order/cbs_history_cli.py",
+  "content/israel-history/cbs-cpi-releases.json",
+  "content/israel-history/cbs-history-rules.json",
+  "content/israel-history/cpi-weights.json"
+ ],
+ "refresh": [
+  {
+   "command": "python -m second_order cbs refresh --series 120010",
+   "cost": "free",
+   "key": "No key",
+   "requests": "1 GET of the CBS price-index API for series 120010. --last N (1 to 24, default 3) sets how many months.",
+   "then_changes": "The Events home release rows, the Israel filter and overview, and the Data Hub.",
+   "writes": "data/cbs/retrievals/NNNNNN.body and .json (write-once, read-only), lock data/cbs/locks/cbs-refresh.lock"
+  },
+  {
+   "command": "python -m second_order cbs refresh --series all",
+   "cost": "free",
+   "key": "No key",
+   "requests": "3 GETs of the CBS price-index API, one per series. --last N (1 to 24, default 3) sets how many months.",
+   "then_changes": "The Events home release rows, the Israel filter and overview, and the Data Hub.",
+   "writes": "Separate write-once retrievals and locks under data/cbs and data/cbs/series/{140690,110045}."
+  },
+  {
+   "command": "python -m second_order cbs status --series all",
+   "cost": "free",
+   "key": "No key",
+   "requests": "Nothing.",
+   "then_changes": "Nothing.",
+   "writes": "Nothing."
+  }
+ ],
+ "restriction": null,
+ "revisions": {
+  "changed": [
+   [
+    "2026-09",
+    "2.1",
+    "2.3"
+   ]
+  ],
+  "common": 1,
+  "newer": "2026-09:Average 2030:v2",
+  "null_to_value": [],
+  "older": "2026-09:Average 2030:v1",
+  "only_newer": [],
+  "only_older": [],
+  "value_to_null": []
+ },
+ "selected": {
+  "count": 1,
+  "kind": "cbs_version",
+  "label": "version retrieved 2026-11-16T09:00:01+00:00",
+  "problem": null,
+  "provider_prepared": null,
+  "provider_prepared_note": null,
+  "published": null,
+  "published_basis": null,
+  "record_changed": false,
+  "retrieved_at": "2026-11-16T09:00:01+00:00",
+  "server_last_modified": null,
+  "server_last_modified_note": null,
+  "source": "api",
+  "state": "stored",
+  "terms_changed": false,
+  "vintage_id": "2026-10:Average 2030:v1",
+  "window": [
+   "2026-10",
+   "2026-10"
+  ]
+ },
+ "timeline": [
+  {
+   "kind": "cbs_version",
+   "label": "version retrieved 2026-10-16T09:00:01+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-16T09:00:01+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "2026-08:Average 2030:v1",
+   "window": [
+    "2026-08",
+    "2026-08"
+   ]
+  },
+  {
+   "kind": "cbs_version",
+   "label": "version retrieved 2026-10-16T09:00:01+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-16T09:00:01+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "2026-09:Average 2030:v1",
+   "window": [
+    "2026-09",
+    "2026-09"
+   ]
+  },
+  {
+   "kind": "cbs_version",
+   "label": "version retrieved 2026-11-16T09:00:01+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-11-16T09:00:01+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "2026-09:Average 2030:v2",
+   "window": [
+    "2026-09",
+    "2026-09"
+   ]
+  },
+  {
+   "kind": "cbs_version",
+   "label": "version retrieved 2026-11-16T09:00:01+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-11-16T09:00:01+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "2026-10:Average 2030:v1",
+   "window": [
+    "2026-10",
+    "2026-10"
+   ]
+  }
+ ],
+ "use_classes": [
+  {
+   "basis": "spec change 0.5.77",
+   "class": "context"
+  }
+ ],
+ "uses": [
+  "second_order/desk_releases.py",
+  "frontend/src/components/ReleaseRow.tsx",
+  "/israel",
+  "second_order/israel_view.py",
+  "second_order/cbs_history.py",
+  "/israel/analogues",
+  "second_order/israel_analogues.py",
+  "content/israel-analogues"
+ ],
+ "view_version": "data-hub-view-0.1",
+ "vintages": [
+  {
+   "count": 1,
+   "kind": "cbs_version",
+   "label": "version retrieved 2026-10-16T09:00:01+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-16T09:00:01+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "2026-08:Average 2030:v1",
+   "window": [
+    "2026-08",
+    "2026-08"
+   ]
+  },
+  {
+   "count": 1,
+   "kind": "cbs_version",
+   "label": "version retrieved 2026-10-16T09:00:01+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-16T09:00:01+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "2026-09:Average 2030:v1",
+   "window": [
+    "2026-09",
+    "2026-09"
+   ]
+  },
+  {
+   "count": 1,
+   "kind": "cbs_version",
+   "label": "version retrieved 2026-11-16T09:00:01+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-11-16T09:00:01+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "2026-09:Average 2030:v2",
+   "window": [
+    "2026-09",
+    "2026-09"
+   ]
+  },
+  {
+   "count": 1,
+   "kind": "cbs_version",
+   "label": "version retrieved 2026-11-16T09:00:01+00:00",
+   "problem": null,
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-11-16T09:00:01+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "2026-10:Average 2030:v1",
+   "window": [
+    "2026-10",
+    "2026-10"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "view_version": "decision-sheet-0.1",
+ "provider_called": false,
+ "today": "2026-12-08",
+ "watch_until": "2027-12-08",
+ "thesis": {
+  "id": "copper",
+  "version": 2,
+  "sha256": "49b87dddfe7b48be74420cd2781369b4e8e6bf75cc01d8dcaab55f2525a4fc72",
+  "draft": true,
+  "latest_published": 1,
+  "newer": null
+ },
+ "magnitudes": {
+  "state": "available",
+  "problem": null,
+  "version": 1,
+  "sha256": "00907a4e0a5a6d9e6b20f7bc390638269ea94711d315039ef5c7586e1d5c0cac",
+  "draft": true
+ },
+ "price": {
+  "headline": {
+   "ref": "fcx:r3-lme-avg-q3-2026",
+   "measure": "LME monthly average settlement copper price (as stated by FCX)",
+   "display": "6.40",
+   "unit": "USD per pound",
+   "period_end": "2026-09-30",
+   "problem": null
+  },
+  "through": "2026-09-30",
+  "days_old": 69,
+  "others": [
+   {
+    "ref": "fcx:q3-embedded-cu-market-price-2026-09-30",
+    "measure": "Embedded derivatives in provisional sales contracts: Copper — average market price",
+    "display": "6.55",
+    "unit": "USD per pound",
+    "period_end": "2026-09-30",
+    "problem": null
+   },
+   {
+    "ref": "fcx:r3-comex-avg-q3-2026",
+    "measure": "COMEX monthly average settlement copper price (as stated by FCX)",
+    "display": "6.48",
+    "unit": "USD per pound",
+    "period_end": "2026-09-30",
+    "problem": null
+   }
+  ],
+  "thesis_record": {
+   "ref": "copper:wb-copper-2026m10",
+   "measure": "Synthetic monthly copper price",
+   "display": "9,500",
+   "unit": "usd_per_tonne",
+   "period_end": null,
+   "problem": null
+  }
+ },
+ "tc": {
+  "text": {
+   "text": "Synthetic: the producer reports Synthetic copper sales were 4,120 million pounds in 2025..",
+   "problem": null
+  },
+  "quotes": [
+   {
+    "ref": "copper:producer-sales-2025",
+    "quote": "Synthetic copper sales were 4,120 million pounds in 2025.",
+    "problem": null
+   }
+  ]
+ },
+ "readings": {
+  "plain": "Synthetic: two readings of one observation, side by side.",
+  "logic_label": "Economic logic: reasoning, not a statement any source makes",
+  "topics": {
+   "supply-rigidity": "Supply rigidity",
+   "scarcity-rent": "Scarcity rent",
+   "shutdown-conditions": "Shutdown conditions"
+  },
+  "items": [
+   {
+    "id": "reading-mine-supply",
+    "title": "Synthetic constrained mine supply",
+    "logic": [
+     {
+      "topic": "supply-rigidity",
+      "text": "Synthetic: output that cannot respond quickly."
+     },
+     {
+      "topic": "scarcity-rent",
+      "text": "Synthetic: a scarce input earns more than its cost."
+     }
+    ],
+    "weakened_by": [
+     {
+      "text": "Synthetic: mine output rising faster.",
+      "refs": [
+       "mine-output-rising"
+      ]
+     },
+     {
+      "text": "Synthetic: projected supply above the threshold.",
+      "refs": [
+       "supply-above"
+      ]
+     }
+    ],
+    "items": [
+     {
+      "id": "usgs26-mine-2025",
+      "source": "usgs-2026"
+     }
+    ],
+    "sources": [
+     "usgs-2026"
+    ],
+    "state": "available",
+    "problems": [],
+    "not_found": [],
+    "statement": {
+     "status": "interpretation",
+     "text": "Synthetic reading: mines added little, with world mine production at 23,300 kt in 2025.",
+     "cites": [
+      "usgs26-mine-2025"
+     ],
+     "figures": [
+      {
+       "id": "usgs26-mine-2025",
+       "value": "23300",
+       "as_shown": "23,300",
+       "unit": "kt",
+       "year": "2025",
+       "period": null,
+       "basis": "Synthetic mine output",
+       "scenario": null,
+       "source": "usgs-2026",
+       "where": "row 6, column World mine production (kt)",
+       "measure": "Synthetic world mine production",
+       "quote": null
+      }
+     ],
+     "passages": []
+    }
+   },
+   {
+    "id": "reading-smelting-capacity",
+    "title": "Synthetic excess smelting capacity",
+    "logic": [
+     {
+      "topic": "shutdown-conditions",
+      "text": "Synthetic: a plant runs while revenue covers its variable costs."
+     }
+    ],
+    "weakened_by": [
+     {
+      "text": "Synthetic: capacity cut with fees still low.",
+      "refs": []
+     }
+    ],
+    "items": [
+     {
+      "id": "producer-sales-2025",
+      "source": "sec-producer-2025"
+     }
+    ],
+    "sources": [
+     "sec-producer-2025"
+    ],
+    "state": "available",
+    "problems": [],
+    "not_found": [],
+    "statement": {
+     "status": "interpretation",
+     "text": "Synthetic reading: one producer's sales reached 4,120 million pounds in 2025.",
+     "cites": [
+      "producer-sales-2025"
+     ],
+     "figures": [],
+     "passages": [
+      {
+       "id": "producer-sales-2025",
+       "source": "sec-producer-2025",
+       "quote": "Synthetic copper sales were 4,120 million pounds in 2025.",
+       "where": "paragraph 3"
+      }
+     ]
+    }
+   }
+  ],
+  "together": {
+   "id": "readings-together",
+   "items": [
+    {
+     "id": "iea26-demand-2030",
+     "source": "iea-2026"
+    }
+   ],
+   "sources": [
+    "iea-2026"
+   ],
+   "state": "available",
+   "problems": [],
+   "not_found": [],
+   "statement": {
+    "status": "interpretation",
+    "text": "Synthetic: both readings can hold at once; demand of 29,500 kt in 2030 does not decide between them.",
+    "cites": [
+     "iea26-demand-2030"
+    ],
+    "figures": [
+     {
+      "id": "iea26-demand-2030",
+      "value": "29500",
+      "as_shown": "29,500",
+      "unit": "kt",
+      "year": "2030",
+      "period": null,
+      "basis": null,
+      "scenario": "Synthetic STEPS",
+      "source": "iea-2026",
+      "where": "sheet Copper, cell E5",
+      "measure": "Synthetic total demand",
+      "quote": null
+     }
+    ],
+    "passages": []
+   }
+  }
+ },
+ "sheet_readings": [
+  {
+   "reading": "reading-mine-supply",
+   "thresholds": [
+    {
+     "text": "Synthetic: mine output above 22,900 kt would weaken this reading.",
+     "problem": null
+    }
+   ],
+   "magnitude": {
+    "text": "Synthetic: normal-rate output is 3.37% of the world.",
+    "problem": null
+   }
+  },
+  {
+   "reading": "reading-smelting-capacity",
+   "thresholds": [],
+   "magnitude": null
+  }
+ ],
+ "observations": {
+  "plain": "Synthetic: dated observations, kept apart from the structural view.",
+  "items": [
+   {
+    "id": "obs-price",
+    "items": [
+     {
+      "id": "wb-copper-2026m10",
+      "source": "worldbank"
+     }
+    ],
+    "sources": [
+     "worldbank"
+    ],
+    "state": "available",
+    "problems": [],
+    "not_found": [],
+    "as_of": "October 2026",
+    "statement": {
+     "status": "stated",
+     "text": "The synthetic monthly price was 9,500 USD per tonne in October 2026.",
+     "cites": [
+      "wb-copper-2026m10"
+     ],
+     "figures": [
+      {
+       "id": "wb-copper-2026m10",
+       "value": "9500",
+       "as_shown": "9,500",
+       "unit": "usd_per_tonne",
+       "year": "2026",
+       "period": "2026M10",
+       "basis": null,
+       "scenario": null,
+       "source": "worldbank",
+       "where": "sheet Monthly Prices, cell B8",
+       "measure": "Synthetic monthly copper price",
+       "quote": null
+      }
+     ],
+     "passages": []
+    }
+   }
+  ],
+  "through": {
+   "id": "observations-through",
+   "items": [
+    {
+     "id": "wb-copper-2026m10",
+     "source": "worldbank"
+    }
+   ],
+   "sources": [
+    "worldbank"
+   ],
+   "state": "available",
+   "problems": [],
+   "not_found": [],
+   "statement": {
+    "status": "interpretation",
+    "text": "Synthetic: the saved observations reach 2 November 2026; the price is the monthly average of October 2026.",
+    "cites": [
+     "wb-copper-2026m10"
+    ],
+    "figures": [
+     {
+      "id": "wb-copper-2026m10",
+      "value": "9500",
+      "as_shown": "9,500",
+      "unit": "usd_per_tonne",
+      "year": "2026",
+      "period": "2026M10",
+      "basis": null,
+      "scenario": null,
+      "source": "worldbank",
+      "where": "sheet Monthly Prices, cell B8",
+      "measure": "Synthetic monthly copper price",
+      "quote": null
+     }
+    ],
+    "passages": []
+   }
+  },
+  "separate": [
+   "synthetic-balance-link"
+  ]
+ },
+ "grasberg": {
+  "sentence": {
+   "text": "Synthetic: about 3.37% of world mine output in 2024.",
+   "problem": null
+  },
+  "basis": {
+   "text": "Synthetic: 771.1 kt at normal rates against 22,900 kt.",
+   "problem": null
+  },
+  "scale_note": {
+   "text": "Synthetic: the 2023 world mine output was 22,400 kt.",
+   "problem": null
+  },
+  "chain_note": {
+   "text": "Synthetic: see the chain for how a halt reaches users.",
+   "problem": null
+  },
+  "not_measured": {
+   "text": "Synthetic: smelting capacity of 800,000 t is not turned into a loss.",
+   "problem": null
+  },
+  "method": [
+   {
+    "text": "Synthetic: the pounds are converted to kt, then divided by the world figure.",
+    "problem": null
+   }
+  ],
+  "loss": {
+   "label": {
+    "text": "Synthetic: output lost to a halt is not measured here.",
+    "problem": null
+   },
+   "why": {
+    "text": "Synthetic: a halt can be made up later, so the loss depends on the period chosen.",
+    "problem": null
+   },
+   "missing": {
+    "text": "Synthetic: no retained source states the size of the loss.",
+    "problem": null
+   },
+   "examples": [
+    {
+     "text": "Synthetic: one year's output fell, another's did not.",
+     "problem": null
+    }
+   ]
+  }
+ },
+ "watch": [
+  {
+   "id": "synthetic-output-watch",
+   "observation": {
+    "text": "Synthetic: world mine output for the next year.",
+    "problem": null
+   },
+   "expected": {
+    "text": "Synthetic: output near 22,900 kt.",
+    "problem": null
+   },
+   "expected_basis": {
+    "text": "Synthetic: the last figure held.",
+    "problem": null
+   },
+   "held_now": {
+    "text": "Synthetic: 22,900 kt in 2024.",
+    "problem": null
+   },
+   "against_a": {
+    "text": "Synthetic: a rise would count against the first reading.",
+    "problem": null
+   },
+   "against_b": {
+    "text": "Synthetic: a fall would count against the second reading.",
+    "problem": null
+   }
+  }
+ ]
+}

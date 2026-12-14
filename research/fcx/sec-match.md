@@ -78,6 +78,20 @@ them ("a.Includes"). The 10-K's page texts, read the same way, do the same.
 - **The filing dates** are read from the EDGAR submissions record (fcx-sec-locate-02): 2026-11-06 for the 10-Q,
   2026-10-27 and 2026-11-04 for the Forms 8-K. Each equals the date already recorded.
 
+## Passages added after the match
+
+Two passages were added to `facts.json` on 2026-11-11 for version 3 of the Grasberg event chain. Each is marked
+`added_by` and was checked word for word on its SEC page, with whitespace normalised as above:
+
+- `q3-p-gbc-mill-throughput`: the 10-Q, page 43 (printed 43), the sentence on third-quarter mill throughput as a share
+  of capacity; it is the quote of the record `q3-ptfi-mill-capacity-pct-q3-2026`, which this match classed exact.
+- `k25-ptfi-normal-rates`: the 10-K (retained from SEC EDGAR under copper-sec-01, so outside this match), page 26
+  (printed 24), the sentence on PTFI's underground output at normal operating rates, up to "per year"; it is the quote
+  of the records `k25-ptfi-normal-rate-copper` and `k25-ptfi-normal-rate-gold`.
+
+The tool walks the items of the earlier `facts.json` only, so a repeat still counts the 755 items above and does not
+cover these two.
+
 ## How to repeat it
 
 From the repository root, with the retained files present:

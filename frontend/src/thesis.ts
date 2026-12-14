@@ -1,13 +1,14 @@
 // Committed theses (/api/theses/:id and /api/theses/:id/versions/:n): one version of a thesis, every figure and passage
 // checked by the server against the retained sources on this machine, each element given a state, and what is not
-// available withheld (thesis-view-0.1, second_order/thesis_view.py). Replies are read fail-closed: an element's state
+// available withheld (thesis-view-0.1, second_order/thesis_view.py; a thesis-0.2 reply is thesis-view-0.2, whose own
+// parts thesisChain.ts reads with this reader's checks). Replies are read fail-closed: an element's state
 // must follow from its sources' states and the items not found where cited; a withheld element shows its frame only;
 // statuses, gaps, weeks of demand, costs and shares must follow from the figures they come from, compared as exact
 // decimals (BigInt, never floating point); a figure must read the same wherever it is shown; counts must reconcile
 // with the states; and the versions, the draft flag and the publication date must agree. Each refusal names its place
 // and rule, never a value. Nothing here requests anything outside this server.
 import type { Loaded } from "./api";
-import { formatDay, monthLabel } from "./format.ts";
+import { CHAIN_KEYS, CHAIN_THESIS_VERSION, CHAIN_VIEW_VERSION, chainElements, checkChain } from "./thesisChain.ts";
 import {
   abs, difference, displayedPattern, displayedValue, halfEven, plainDecimal, pow10, printed, scaled, sign, type Dec,
 } from "./thesisNumbers.ts";
@@ -27,7 +28,7 @@ export const CONFIDENCE_LEVELS = ["low", "medium", "high"] as const;
 export const PLAIN_KEYS = ["view", "balance", "differs", "reasons", "risks", "conditions", "exposure", "log",
   "price"] as const;
 const KINDS = ["html", "xlsx", "csv", "pdf"] as const;
-const ORIGINS = ["get", "owner_download"] as const;
+const ORIGINS = ["get", "owner_download", "selection"] as const;
 const GAPS = ["computed", "not_computed"] as const;
 const ROW_KINDS = ["historical", "projection"] as const;
 const COMPARES = ["revision", "period"] as const;
@@ -112,8 +113,11 @@ export interface ThesisSource {
   id: string; publisher: string; title: string; edition: string; edition_date: string; url: string; kind: SourceKind;
   origin: (typeof ORIGINS)[number]; terms: { licence: string; note: string };
   transcription: { pages: number[]; method: string } | null; retrieved_at: string; sha256: string;
-  state: SourceState; detail: string;
+  state: SourceState; detail: string; selection?: SourceSelection;
 }
+/** A selection's own facts (origin selection): the page as received, apart from the kept file's sha256 above. */
+export interface SourceSelection { record: number; page_sha256: string; page_bytes: number;
+  paragraphs: { paragraph: number; heading: string | null }[] }
 export interface LogEntry { date: string; kind: (typeof LOG_KINDS)[number]; text: string; refs: string[] }
 export interface ThesisView {
   view_version: string; thesis_version: string; id: string; version: number;
@@ -550,8 +554,10 @@ function moved(e: Rec, where: string, ctx: Context): Shown {
 // ---------------------------------------------------------------- the reply
 
 function source(value: unknown, index: number, ctx: Context): ThesisSource {
+  const selected = (value as Rec | null)?.origin === "selection";  // Only a selection carries its own facts.
   const s = rec(value, ["id", "publisher", "title", "edition", "edition_date", "url", "kind", "origin", "terms",
-    "transcription", "retrieved_at", "sha256", "state", "detail"], `sources[${index}]`);
+    "transcription", "retrieved_at", "sha256", "state", "detail", ...(selected ? ["selection"] : [])],
+  `sources[${index}]`);
   need(isText(s.id) && ID.test(s.id), `sources[${index}].id`, "expected a lower-case id");
   const where = `sources[${s.id}]`;
   need(!ctx.sources.has(s.id), `${where}.id`, "is listed twice");
@@ -577,6 +583,18 @@ function source(value: unknown, index: number, ctx: Context): ThesisSource {
   need(isText(s.retrieved_at) && !Number.isNaN(Date.parse(s.retrieved_at)), `${where}.retrieved_at`,
     "expected a time");
   need(typeof s.sha256 === "string" && SHA.test(s.sha256), `${where}.sha256`, "expected a SHA-256");
+  if (selected) {
+    const c = rec(s.selection, ["record", "page_sha256", "page_bytes", "paragraphs"], `${where}.selection`);
+    need(kind === "html" && Number.isInteger(c.record) && (c.record as number) >= 1 && Number.isInteger(c.page_bytes)
+      && (c.page_bytes as number) >= 1 && typeof c.page_sha256 === "string" && SHA.test(c.page_sha256) &&
+      c.page_sha256 !== s.sha256, `${where}.selection`, "expected an HTML page's own SHA-256 and size, and its record");
+    list(c.paragraphs, `${where}.selection.paragraphs`, 1).forEach((item, i, all) => {
+      const kept = rec(item, ["paragraph", "heading"], `${where}.selection.paragraphs[${i}]`);
+      need(Number.isInteger(kept.paragraph) && (kept.paragraph as number) > (i ? (all[i - 1] as Rec).paragraph as
+        number : 0) && (kept.heading === null || isText(kept.heading)), `${where}.selection.paragraphs[${i}]`,
+      "expected kept paragraphs in page order, each with its heading or null");
+    });
+  }
   oneOf(s.state, SOURCE_STATES, `${where}.state`);
   ctx.sources.set(s.id, s as unknown as ThesisSource);
   return s as unknown as ThesisSource;
@@ -613,9 +631,11 @@ const TOP_KEYS = ["view_version", "thesis_version", "id", "version", "versions",
   "reasons", "risks", "conditions", "exposure", "price_record", "log", "plain", "not_claimed", "provenance", "counts"];
 
 function check(body: unknown, id: string, version: number | null): void {
-  const v = rec(body, TOP_KEYS, "reply");
-  need(v.view_version === THESIS_VIEW_VERSION, "view_version", `expected ${THESIS_VIEW_VERSION}`);
-  need(v.thesis_version === THESIS_VERSION, "thesis_version", `expected ${THESIS_VERSION}`);
+  const later = isRec(body) && body.thesis_version === CHAIN_THESIS_VERSION;  // thesis-0.2 adds its parts (thesisChain)
+  const v = rec(body, later ? [...TOP_KEYS, ...CHAIN_KEYS] : TOP_KEYS, "reply");
+  const viewVersion = later ? CHAIN_VIEW_VERSION : THESIS_VIEW_VERSION;
+  need(v.view_version === viewVersion, "view_version", `expected ${viewVersion}`);
+  need(later || v.thesis_version === THESIS_VERSION, "thesis_version", `expected ${THESIS_VERSION}`);
   need(v.provider_called === false, "provider_called", "expected false: a read calls nothing");
   versions(v, id, version);
   text(v.title, "title");
@@ -683,6 +703,9 @@ function check(body: unknown, id: string, version: number | null): void {
     need(opening.unit === latest.unit, where, `the opening is in ${opening.unit}, the latest in ${latest.unit}`);
     return [opening, latest];
   }));
+  if (later) add(...checkChain(v, { need, rec, text, oneOf, list, names, day, https: httpsAddress, caption,
+    claims: ctx.claims, statement: (value, where) => statement(value, where, ctx), ownId: (e, where) => ownId(e, where, ctx),
+    element: (value, section, index, shape, frame, content) => element(value, section, index, shape, ctx, frame, content) }));
   let last = "";
   list(v.log, "log", 1).forEach((value, index) => {
     const where = `log[${index}]`;
@@ -758,42 +781,9 @@ export async function fetchThesis(id: string, version: number | null,
 // ---------------------------------------------------------------- reading aids
 
 /** Every element in reply order: the view, the balance tables, differs, reasons, risks, conditions, the companies that
- * move the thesis and those it moves, and the price record. */
-export const elementsOf = (view: ThesisView): ThesisElement[] => [view.view, ...view.balance.tables,
+ * move the thesis and those it moves, the price record and, in a thesis-0.2 reply, its own parts' elements. */
+export const elementsOf = (view: ThesisView): (ThesisElement | ElementCheck)[] => [view.view, ...view.balance.tables,
   ...view.differs, ...view.reasons, ...view.risks, ...view.conditions, ...view.exposure.movers,
-  ...view.exposure.moved, view.price_record];
+  ...view.exposure.moved, view.price_record, ...chainElements(view)];
 
-/** "16 Nov 2026" for a YYYY-MM-DD day. */
-export const dayText = (value: string) => formatDay(`${value}T00:00:00Z`);
-
-/** A figure's period as a reader says it ("Oct 2026", "Q3 2026", "15 Oct 2026"), else its year, else "". */
-export function periodText(figure: Pick<Figure, "year" | "period">): string {
-  const period = figure.period;
-  if (period === null) return figure.year ?? "";
-  const year = Number(period.slice(0, 4));
-  if (period[4] === "M") return monthLabel(Date.UTC(year, Number(period.slice(5)) - 1, 1), true);
-  if (period[4] === "Q") return `${period.slice(4)} ${year}`;
-  return dayText(period);
-}
-
-const UNIT_TEXT: Record<Unit, string> = { kt: "kt", million_t: "million t", t: "t", kg: "kg",
-  kg_per_unit: "kg per unit", usd_per_tonne: "USD per tonne", usd_per_lb: "USD per lb",
-  usd_cents_per_lb: "US cents per pound", usd: "USD",
-  usd_million: "USD million", percent: "percent", count: "" };
-
-/** "22,900 kt · Synthetic USGS 2026 · 2024": a figure as its source prints it, with its unit, its source by publisher
- * and edition (required, so a raw source id is never reader text) and its period or year. A printed "$" or "%" already
- * names the unit. */
-export function figureText(figure: Figure, source: Pick<ThesisSource, "publisher" | "edition">): string {
-  let unit = UNIT_TEXT[figure.unit];
-  if (figure.as_shown.startsWith("$")) unit = unit.replace(/^USD ?/, "");
-  if (figure.as_shown.endsWith("%") && figure.unit === "percent") unit = "";
-  return [unit ? `${figure.as_shown} ${unit}` : figure.as_shown, `${source.publisher} ${source.edition}`,
-    periodText(figure)].filter((part) => part !== "").join(" · ");
-}
-
-/** "transcribed from the page image (pages 1, 2 of the PDF)": the method used, verbatim (R17), else null. */
-export function transcriptionText(source: Pick<ThesisSource, "transcription">): string | null {
-  const t = source.transcription, s = t && t.pages.length > 1 ? "s" : "";
-  return t ? `${t.method} (page${s} ${t.pages.join(", ")} of the PDF)` : null;
-}
+export { dayText, figureText, periodText, transcriptionText } from "./thesisText.ts";

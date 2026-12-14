@@ -1,0 +1,153 @@
+{
+ "analysis": {
+  "captures": [],
+  "state": "none",
+  "unreadable_links": []
+ },
+ "history": {
+  "history_version": "event-history-0.1",
+  "limitations": [
+   "This server was started without a research store, so frozen hypotheses were not checked.",
+   "Keyword matches (Related Cases), related-research links and opening a page are not processing steps and are not listed here.",
+   "No local record verifies billing: an estimate is a planning upper bound made before sending, and a usage-derived cost comes from the token counts the provider reported. The Console is authoritative."
+  ],
+  "provider_called": false,
+  "state": "not_processed",
+  "steps": [
+   {
+    "rows": [
+     {
+      "at": "2026-10-25T09:32:20+00:00",
+      "cost": null,
+      "current": true,
+      "detail": "“Simulated: refineries run at high rates”. Feed timestamp Wed, 07 Oct 2026  09:00:00 EST (RSS pubDate). The feed's timestamp names EST (UTC-05:00), but US Eastern time was UTC-04:00 then, so the zone contradicts the date and its time is ambiguous. Headline as supplied; a feed excerpt as supplied (not the article). Seen in the feed from 2026-10-25T09:32:20+00:00 to 2026-10-25T09:32:20+00:00. Listed by 1 recorded retrieval, 1 with the response kept privately.",
+      "href": null,
+      "kept_responses": 1,
+      "label": "First retrieved",
+      "retrievals": 1,
+      "state": "retrieved",
+      "step": "source",
+      "tone": "info",
+      "version": 1
+     }
+    ],
+    "step": "source"
+   },
+   {
+    "rows": [],
+    "step": "triage"
+   },
+   {
+    "rows": [],
+    "step": "analysis"
+   },
+   {
+    "rows": [],
+    "step": "review"
+   },
+   {
+    "rows": [],
+    "step": "use"
+   }
+  ],
+  "summary": {
+   "captures": 0,
+   "drafts": 0,
+   "failed": 0,
+   "frozen": 0,
+   "model_triage": 0,
+   "research_requests": 0,
+   "research_results": 0,
+   "research_reviews": 0,
+   "retrievals": 1,
+   "reviews": 0,
+   "simulated_triage": 0,
+   "triage_requests": 0,
+   "uncertain": 0,
+   "versions": 1
+  }
+ },
+ "id": "eia-todayinenergy:2a2d67884b035117ce49",
+ "kind": "inbox",
+ "market": {
+  "event": {
+   "confirmation_stale": null,
+   "context": null,
+   "family_label": null,
+   "key": "inbox-eia-todayinenergy-2a2d67884b035117ce49",
+   "outside": "Energy and international-trade entries are outside this first slice. It pairs daily 2-year and 10-year Treasury yields only with Federal Reserve monetary-policy and BLS employment and inflation releases, and does not attach them to other topics.",
+   "problem": null,
+   "suggestion": null,
+   "suggestion_problem": null,
+   "supported": false
+  },
+  "href": "/market-context/inbox/eia-todayinenergy:2a2d67884b035117ce49",
+  "plan": null,
+  "problem": null,
+  "state": "unsupported",
+  "view": null
+ },
+ "not_a_dossier": "A private overview of one event's saved local records. It is not a research Dossier: nothing here is frozen, evaluated or scored, and it never enters research summaries.",
+ "overview_version": "event-overview-0.1",
+ "provider_called": false,
+ "source": {
+  "content_sha256": "59652a9c70c44de9aeacc41dffc16d49aa8d4dec2d7fbf06eb42acd2d157621b",
+  "entry": {
+   "attribution": "Source: U.S. Energy Information Administration",
+   "category": "Energy",
+   "content_sha256": "59652a9c70c44de9aeacc41dffc16d49aa8d4dec2d7fbf06eb42acd2d157621b",
+   "excerpt": "Simulated excerpt: refinery runs stayed high while product stocks rose over the week.",
+   "excerpt_repeats_title": false,
+   "excerpt_truncated": false,
+   "feed_timestamp": {
+    "instant_utc": null,
+    "origin": "RSS pubDate",
+    "problem": "The feed's timestamp names EST (UTC-05:00), but US Eastern time was UTC-04:00 then, so the zone contradicts the date and its time is ambiguous.",
+    "raw": "Wed, 07 Oct 2026  09:00:00 EST",
+    "suggestion": null
+   },
+   "first_seen_at": "2026-10-25T09:32:20+00:00",
+   "id": "eia-todayinenergy:2a2d67884b035117ce49",
+   "kind": "Analysis article",
+   "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+   "position": 1,
+   "publisher": "U.S. Energy Information Administration",
+   "retrieved_at": "2026-10-25T09:32:20+00:00",
+   "source": "eia-todayinenergy",
+   "stale": false,
+   "text": {
+    "excerpt": "as_supplied",
+    "title": "as_supplied"
+   },
+   "title": "Simulated: refineries run at high rates",
+   "title_truncated": false
+  },
+  "full_text_element": false,
+  "held": true,
+  "id": "eia-todayinenergy:2a2d67884b035117ce49",
+  "key": "inbox-eia-todayinenergy-2a2d67884b035117ce49",
+  "kind": "inbox",
+  "location": "current",
+  "note": "Feed metadata as the publisher's feed stated it when an explicit refresh retrieved it. The feed timestamp is not a verified publication instant, and no article text was downloaded.",
+  "versions": [
+   {
+    "content_sha256": "59652a9c70c44de9aeacc41dffc16d49aa8d4dec2d7fbf06eb42acd2d157621b",
+    "current": true,
+    "feed_timestamp_raw": "Wed, 07 Oct 2026  09:00:00 EST",
+    "first_seen_at": "2026-10-25T09:32:20+00:00",
+    "last_seen_at": "2026-10-25T09:32:20+00:00",
+    "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+    "number": 1,
+    "title": "Simulated: refineries run at high rates"
+   }
+  ]
+ },
+ "title": "Simulated: refineries run at high rates",
+ "triage": {
+  "fingerprint": "61c9c17e478834e134a40b877695755ea29a0354b9156b112a0543fd1399a435",
+  "modes": [],
+  "relations": [],
+  "state": "none",
+  "unreadable_requests": []
+ }
+}

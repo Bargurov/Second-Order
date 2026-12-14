@@ -1,0 +1,167 @@
+/* The Valero company page (/companies/valero), on company.css: what changed (three answers, the pointer and their
+   folds, with tables and bars), the reference caption, the non-GAAP mark, check rows, a withheld bridge cell's reason,
+   the three-measures card, the map legend, the refinery and region tables, and the differences recorded. Only the
+   site's tokens: paper and ink, square corners, 1px rules. Wide tables scroll inside their own frames; the page never
+   scrolls sideways. */
+
+/* The fixed caption under every company market reference, and its mark in the kinds. */
+.co-ref-caption { margin: 3px 0 10px; font: 400 11.5px/1.45 var(--mono); color: var(--stamp); max-width: 84ch;
+  overflow-wrap: anywhere; }
+.co-line > p.co-ref-caption, .co-change > p.co-ref-caption { margin: 2px 0 0; font: 400 11.5px/1.45 var(--mono);
+  color: var(--stamp); }
+.co-references .co-table-wrap { margin-bottom: 2px; }
+.co-ref-mark { display: inline-block; padding: 0 6px; border: 1px dashed var(--stamp); font: 600 10px/1.6 var(--mono);
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--stamp); white-space: nowrap; }
+
+/* A figure the company defines as non-GAAP. */
+.co-nongaap { display: inline-block; padding: 0 5px; border: 1px solid var(--rule-strong); font: 500 10px/1.55 var(--mono);
+  letter-spacing: 0.02em; color: var(--ink-2); background: var(--paper); white-space: nowrap; }
+.co-tile-unit .co-nongaap { display: block; width: fit-content; max-width: 100%; margin-top: 3px; white-space: normal; }
+
+/* Check rows: this project's subtotal beside the company's printed line, and the regions added. */
+.co-table tr.co-check-row th, .co-table tr.co-check-row td { background: var(--paper-sunk); font-size: 12.5px;
+  color: var(--ink-2); }
+.co-table tr.co-check-row th { font-weight: 400; font-style: italic; }
+.co-cell-why { display: block; min-width: 18ch; max-width: 30ch; margin-top: 2px; font: 400 11px/1.4 var(--sans);
+  color: var(--ink-3); text-align: left; white-space: normal; }
+.co-regions thead th .mt-sub, .co-refineries thead th .mt-sub { display: block; margin: 2px 0 0; text-transform: none;
+  letter-spacing: 0; font-weight: 400; color: var(--ink-3); }
+.co-refinery-state { min-width: 14em; font-size: 13px; color: var(--ink-2); }
+.co-refinery-state .co-quote-button { font-size: 12px; }
+.co-aspects td { min-width: 14em; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+
+/* The three measures that are not the same: words only, and the link to the fuels page. */
+.co-measures { margin: 22px 0 6px; border: 1px solid var(--ink); background: var(--paper-raised); }
+.co-measures-title { margin: 0; padding: 9px 12px; border-bottom: 1px solid var(--ink); font: 600 14px/1.35 var(--sans);
+  color: var(--ink); }
+.co-measures-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.co-measures-grid > div { min-width: 0; padding: 10px 12px; }
+.co-measures-grid > div + div { border-top: 1px solid var(--rule); }
+.co-measures-grid h3 { margin: 0 0 4px; font: 500 10.5px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink); }
+.co-measures-grid .co-line > p { font-size: 13.5px; color: var(--ink-2); }
+.co-measures-link { font-size: 13px; }
+.co-measures-rule { padding: 8px 12px 2px; border-top: 1px solid var(--rule); }
+.co-measures-rule .co-line > p { font-size: 13px; color: var(--stamp); }
+@media (min-width: 760px) {
+  .co-measures-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .co-measures-grid > div + div { border-top: 0; border-left: 1px solid var(--rule); }
+}
+
+/* The map's legend: the exposure map's line styles, no arrowheads. */
+.co-map-legend { margin: 2px 0 12px; }
+.co-line-sample { display: inline-block; width: 24px; margin-right: 6px; vertical-align: middle;
+  border-top: 2px solid var(--ink-2); }
+.co-line-sample[data-link="conditional"] { border-top-style: dashed; }
+.co-line-sample[data-link="not_measured"] { border-top-style: dotted; }
+
+/* The Houston card: the Bagdad card's three parts. */
+.co-deal { margin: 16px 0 6px; }
+.co-deal [data-stated] + [data-stated] { margin-top: 8px; }
+
+/* Differences recorded: each with its record, its stated assumption and that it is recorded as found. */
+.co-differences { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.co-difference { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.co-difference-text { margin: 0 0 6px; max-width: 84ch; font-size: 14px; line-height: 1.55; color: var(--ink); }
+.co-difference-terms { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 4px 12px;
+  margin: 0 0 6px; max-width: 92ch; font-size: 13px; line-height: 1.5; }
+.co-difference-terms dt { color: var(--ink-3); }
+.co-difference-terms dd { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.co-found { margin: 0; font: 500 11.5px/1.45 var(--mono); color: var(--ink-3); }
+
+@media (max-width: 640px) {
+  .co-difference-terms { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .co-difference-terms dd { margin-bottom: 6px; }
+}
+
+/* What changed (spec 2026-12-03): three answer cards in a grid (one column on a phone), the pointer, three folds. */
+.co-answers-part .co-section-head { margin-top: 22px; }
+.co-answers-sub { margin: 0 0 14px; max-width: 84ch; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.co-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.co-answer { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px 16px 14px;
+  border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--paper-raised); }
+.co-answer-kicker { margin: 0; font: 500 10.5px/1.45 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-2); }
+.co-answer-text { margin: 0; font: 400 19px/1.35 var(--serif); color: var(--ink); overflow-wrap: anywhere; }
+.co-answer-text .co-fig-text { font: inherit; }
+.co-mini { width: 100%; border-collapse: collapse; font-size: 13px; }
+.co-mini th { padding: 4px 0 4px 8px; font: 500 10px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); text-align: right; border-bottom: 1px solid var(--rule-strong); }
+.co-mini th:first-child, .co-mini tbody th { padding-left: 0; text-align: left; }
+.co-mini tbody th { font: 500 12px/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-2);
+  border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.co-mini td { padding: 6px 0 6px 8px; font: 400 13px/1.3 var(--mono); text-align: right; color: var(--ink);
+  border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.co-mini td:last-child { font-weight: 600; }
+.co-mini tr.co-row-why td, .co-detail-table tr.co-row-why td { padding: 2px 0 6px; font: 400 12px/1.4 var(--sans);
+  text-align: left; white-space: normal; }
+.co-mini .co-nowrap { white-space: nowrap; }
+.co-answer-source { margin: 0; font: 400 11px/1.5 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.co-answer .co-line { margin: 0; }
+.co-answer .co-line > p { font-size: 14px; }
+.co-answer .co-line[data-kind="note"] > p { font-size: 13px; color: var(--ink-2); }
+.co-answer-more { align-self: flex-start; margin-top: auto; padding: 0; border: 0; background: none;
+  font: 500 13px/1.4 var(--sans); color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-thickness: 1px; cursor: pointer; text-align: left; }
+.co-pointer { margin-top: 0; border-top: 0; }
+.co-answer-folds { margin-top: 18px; }
+.co-answer-fold { scroll-margin-top: 12px; }
+.co-answer-fold .mt-fold-body { padding: 2px 0 18px; }
+.co-answer-heading { margin: 18px 0 6px; font: 600 13.5px/1.4 var(--sans); color: var(--ink); }
+.co-first-after-top { margin-top: 10px; }
+
+/* A fold's tables: a group as a heading row, a subtotal ruled, a row's note and a withheld row's reason beneath. */
+.co-detail-table th[scope="row"] { min-width: 15em; font-weight: 400; white-space: normal; }
+.co-detail-table tr.co-subtotal th, .co-detail-table tr.co-subtotal td { font-weight: 600;
+  border-top: 1px solid var(--rule-strong); background: var(--paper); }
+.co-detail-table tr.co-group th { padding-top: 12px; font: 500 10px/1.4 var(--mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-3); text-align: left; }
+.co-detail-table tr.co-row-note td { font: 400 12.5px/1.45 var(--sans); color: var(--ink-2); white-space: normal; }
+.co-box-table { min-width: 0; }
+.co-direction { font: 400 11.5px/1.4 var(--mono); color: var(--ink-3); }
+
+/* Bars: one scale for every panel of a part; the label above its bar on a phone. */
+.co-bars { margin: 8px 0 14px; }
+.co-bars-panel + .co-bars-panel { margin-top: 14px; }
+.co-bars-title { margin: 8px 0 6px; font: 600 13.5px/1.4 var(--sans); color: var(--ink); }
+.co-bar-rows { margin: 0; padding: 0; list-style: none; }
+.co-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; }
+.co-bar-label { flex: 0 1 260px; min-width: 170px; font-size: 13px; line-height: 1.35; color: var(--ink); }
+.co-bar-track { position: relative; flex: 1 1 240px; height: 18px; background: var(--paper-sunk); }
+.co-bar { position: absolute; top: 0; bottom: 0; min-width: 2px; box-sizing: border-box; }
+.co-bar[data-role="driver"][data-adds="yes"] { background: var(--accent); }
+.co-bar[data-role="driver"][data-adds="no"] { border: 1.5px solid var(--accent); background: var(--paper-raised); }
+.co-bar[data-role="part"][data-adds="yes"] { background: var(--ink-2); }
+.co-bar[data-role="part"][data-adds="no"] { border: 1.5px solid var(--ink-2); background: var(--paper-raised); }
+.co-bar[data-role="open"] { border: 1.5px dashed var(--stamp); background: var(--contradicted-soft); }
+.co-bar[data-role="rounding"] { top: 8px; bottom: auto; height: 2px; background: var(--ink-3); }
+.co-bar[data-role="total"] { background: var(--ink); }
+.co-bar-value { flex: 0 0 auto; min-width: 9.5em; font: 500 12.5px/1.3 var(--mono); text-align: right; }
+.co-bars-why { margin: 4px 0 8px; }
+.co-bars-legend { margin-top: 6px; }
+.co-bar-sample { display: inline-block; width: 18px; height: 10px; margin-right: 6px; vertical-align: -1px;
+  box-sizing: border-box; background: var(--accent); }
+.co-bar-sample[data-role="part"] { background: var(--ink-2); }
+.co-bar-sample[data-role="open"] { border: 1.5px dashed var(--stamp); background: var(--contradicted-soft); }
+.co-bar-sample[data-role="rounding"] { height: 2px; vertical-align: 3px; background: var(--ink-3); }
+.co-bar-sample[data-role="total"] { background: var(--ink); }
+
+/* The two groupings side by side, stacked on a phone; the open question boxed in the stamp's dashes. */
+.co-boxes { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 14px; }
+.co-box { flex: 1 1 320px; min-width: 0; padding: 12px 14px; border: 1px solid var(--rule); background: var(--paper-raised); }
+.co-box-title { margin: 0 0 8px; font: 500 10.5px/1.45 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-2); }
+.co-open { margin: 14px 0 4px; padding: 10px 12px; border: 1px dashed var(--stamp); background: var(--paper-raised); }
+.co-open-label { margin: 0 0 4px; font: 600 10px/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--stamp); }
+.co-open .co-line { margin: 0; }
+
+@media (max-width: 640px) {
+  /* A withheld row's "Withheld" cells are wider than its figures: the period head wraps so the table stays in its card. */
+  .co-mini tbody th { white-space: normal; }
+  .co-bar-label { flex-basis: 100%; min-width: 0; }
+  .co-bar-track { flex: 1 1 120px; }
+  .co-bar-value { min-width: 0; }
+  .co-detail-table th[scope="row"] { min-width: 11em; }
+}

@@ -1,5 +1,5 @@
 {
-  "view_version": "metals-view-0.5",
+  "view_version": "metals-view-0.6",
   "provider_called": false,
   "deep": [
     "copper",
@@ -42,7 +42,7 @@
         "note": "Synthetic: made-up files for tests."
       },
       "retrieved_at": "2026-11-05T08:02:00+00:00",
-      "sha256": "60572543788ab5d348c8d7de34d027fd26f4af30cf63f77eb34cd6f8c5ac7012",
+      "sha256": "04756ae34e0ec083799d03efe2799631ff603506fe26ab1da1b1e43ce0b279c1",
       "state": "verified",
       "detail": "The retained file matches its acquisition record: attempt, address, retrieval time, size and SHA-256."
     }
@@ -2028,87 +2028,213 @@
         "demand": {
           "rows": [
             {
+              "label": "Solar PV",
+              "values": {
+                "2025": "1970",
+                "cps-2030": "2044",
+                "cps-2035": "1731",
+                "cps-2040": "1755",
+                "cps-2045": "1990",
+                "cps-2050": "2099",
+                "steps-2030": "2222",
+                "steps-2035": "2164",
+                "steps-2040": "2219",
+                "steps-2045": "2286",
+                "steps-2050": "2300",
+                "hd-2030": "2803",
+                "hd-2035": "2726",
+                "hd-2040": "2626",
+                "hd-2045": "2448",
+                "hd-2050": "2758"
+              }
+            },
+            {
+              "label": "Wind",
+              "values": {
+                "2025": "542",
+                "cps-2030": "673",
+                "cps-2035": "636",
+                "cps-2040": "523",
+                "cps-2045": "572",
+                "cps-2050": "652",
+                "steps-2030": "791",
+                "steps-2035": "734",
+                "steps-2040": "571",
+                "steps-2045": "615",
+                "steps-2050": "731",
+                "hd-2030": "1172",
+                "hd-2035": "1038",
+                "hd-2040": "919",
+                "hd-2045": "968",
+                "hd-2050": "1314"
+              }
+            },
+            {
+              "label": "Other low emissions power generation",
+              "values": {
+                "2025": "57.8",
+                "cps-2030": "123",
+                "cps-2035": "100",
+                "cps-2040": "99.7",
+                "cps-2045": "104",
+                "cps-2050": "105",
+                "steps-2030": "128",
+                "steps-2035": "108",
+                "steps-2040": "110",
+                "steps-2045": "113",
+                "steps-2050": "114",
+                "hd-2030": "166",
+                "hd-2035": "155",
+                "hd-2040": "135",
+                "hd-2045": "137",
+                "hd-2050": "121"
+              }
+            },
+            {
               "label": "Electric vehicles",
               "values": {
-                "2025": "10",
-                "cps-2030": "11",
-                "cps-2035": "12",
-                "cps-2040": "13",
-                "cps-2045": "14",
-                "cps-2050": "15",
-                "steps-2030": "16",
-                "steps-2035": "17",
-                "steps-2040": "18",
-                "steps-2045": "19",
-                "steps-2050": "20",
-                "hd-2030": "21",
-                "hd-2035": "22",
-                "hd-2040": "23",
-                "hd-2045": "24",
-                "hd-2050": "25"
+                "2025": "794",
+                "cps-2030": "1623",
+                "cps-2035": "2146",
+                "cps-2040": "2359",
+                "cps-2045": "2385",
+                "cps-2050": "2391",
+                "steps-2030": "1763",
+                "steps-2035": "2561",
+                "steps-2040": "3046",
+                "steps-2045": "3288",
+                "steps-2050": "3476",
+                "hd-2030": "2017",
+                "hd-2035": "3258",
+                "hd-2040": "4143",
+                "hd-2045": "4473",
+                "hd-2050": "4750"
+              }
+            },
+            {
+              "label": "Grid battery storage",
+              "values": {
+                "2025": "137",
+                "cps-2030": "180",
+                "cps-2035": "292",
+                "cps-2040": "369",
+                "cps-2045": "463",
+                "cps-2050": "512",
+                "steps-2030": "218",
+                "steps-2035": "350",
+                "steps-2040": "460",
+                "steps-2045": "565",
+                "steps-2050": "642",
+                "hd-2030": "281",
+                "hd-2035": "441",
+                "hd-2040": "610",
+                "hd-2045": "732",
+                "hd-2050": "859"
+              }
+            },
+            {
+              "label": "Electricity networks",
+              "values": {
+                "2025": "4544",
+                "cps-2030": "5637",
+                "cps-2035": "6398",
+                "cps-2040": "6693",
+                "cps-2045": "6572",
+                "cps-2050": "6430",
+                "steps-2030": "5713",
+                "steps-2035": "6449",
+                "steps-2040": "6631",
+                "steps-2045": "6484",
+                "steps-2050": "6316",
+                "hd-2030": "6002",
+                "hd-2035": "6924",
+                "hd-2040": "7181",
+                "hd-2045": "6987",
+                "hd-2050": "6815"
+              }
+            },
+            {
+              "label": "Hydrogen technologies",
+              "values": {
+                "2025": "0.00585",
+                "cps-2030": "0.0119",
+                "cps-2035": "0.0132",
+                "cps-2040": "0.0104",
+                "cps-2045": "0.01",
+                "cps-2050": "0.0137",
+                "steps-2030": "0.0119",
+                "steps-2035": "0.0132",
+                "steps-2040": "0.0104",
+                "steps-2045": "0.01",
+                "steps-2050": "0.0137",
+                "hd-2030": "0.083",
+                "hd-2035": "0.082",
+                "hd-2040": "0.0824",
+                "hd-2045": "0.115",
+                "hd-2050": "0.163"
               }
             },
             {
               "label": "Total energy technologies",
               "values": {
-                "2025": "10",
-                "cps-2030": "11",
-                "cps-2035": "12",
-                "cps-2040": "13",
-                "cps-2045": "14",
-                "cps-2050": "15",
-                "steps-2030": "16",
-                "steps-2035": "17",
-                "steps-2040": "18",
-                "steps-2045": "19",
-                "steps-2050": "20",
-                "hd-2030": "21",
-                "hd-2035": "22",
-                "hd-2040": "23",
-                "hd-2045": "24",
-                "hd-2050": "25"
+                "2025": "8003",
+                "cps-2030": "10232",
+                "cps-2035": "11296",
+                "cps-2040": "11822",
+                "cps-2045": "12081",
+                "cps-2050": "12174",
+                "steps-2030": "10765",
+                "steps-2035": "12364",
+                "steps-2040": "13073",
+                "steps-2045": "13362",
+                "steps-2050": "13559",
+                "hd-2030": "12302",
+                "hd-2035": "14552",
+                "hd-2040": "15668",
+                "hd-2045": "15828",
+                "hd-2050": "16572"
               }
             },
             {
               "label": "Other uses",
               "values": {
-                "2025": "30",
-                "cps-2030": "33",
-                "cps-2035": "36",
-                "cps-2040": "39",
-                "cps-2045": "42",
-                "cps-2050": "45",
-                "steps-2030": "48",
-                "steps-2035": "51",
-                "steps-2040": "54",
-                "steps-2045": "57",
-                "steps-2050": "60",
-                "hd-2030": "63",
-                "hd-2035": "66",
-                "hd-2040": "69",
-                "hd-2045": "72",
-                "hd-2050": "75"
+                "2025": "19772",
+                "cps-2030": "20560",
+                "cps-2035": "21063",
+                "cps-2040": "21757",
+                "cps-2045": "22999",
+                "cps-2050": "23714",
+                "steps-2030": "20605",
+                "steps-2035": "21158",
+                "steps-2040": "21911",
+                "steps-2045": "23218",
+                "steps-2050": "24014",
+                "hd-2030": "19665",
+                "hd-2035": "19742",
+                "hd-2040": "20051",
+                "hd-2045": "20945",
+                "hd-2050": "21495"
               }
             },
             {
               "label": "Total demand",
               "values": {
-                "2025": "40",
-                "cps-2030": "44",
-                "cps-2035": "48",
-                "cps-2040": "52",
-                "cps-2045": "56",
-                "cps-2050": "60",
-                "steps-2030": "64",
-                "steps-2035": "68",
-                "steps-2040": "72",
-                "steps-2045": "76",
-                "steps-2050": "80",
-                "hd-2030": "84",
-                "hd-2035": "88",
-                "hd-2040": "92",
-                "hd-2045": "96",
-                "hd-2050": "100"
+                "2025": "27775",
+                "cps-2030": "30792",
+                "cps-2035": "32359",
+                "cps-2040": "33580",
+                "cps-2045": "35080",
+                "cps-2050": "35888",
+                "steps-2030": "31370",
+                "steps-2035": "33522",
+                "steps-2040": "34984",
+                "steps-2045": "36579",
+                "steps-2050": "37572",
+                "hd-2030": "31967",
+                "hd-2035": "34294",
+                "hd-2040": "35719",
+                "hd-2045": "36773",
+                "hd-2050": "38066"
               }
             }
           ],
@@ -5498,6 +5624,1195 @@
         "technologies": null
       }
     ]
+  },
+  "demand": {
+    "engine": "metals-demand-0.1",
+    "state": "available",
+    "problem": null,
+    "copper": {
+      "figures": {
+        "mineral": "copper",
+        "unit": "kt",
+        "base_year": "2025",
+        "rows": [
+          {
+            "label": "Solar PV",
+            "row": 8,
+            "base": "1970",
+            "columns": {
+              "cps": {
+                "2030": "2044",
+                "2035": "1731",
+                "2040": "1755",
+                "2045": "1990",
+                "2050": "2099"
+              },
+              "steps": {
+                "2030": "2222",
+                "2035": "2164",
+                "2040": "2219",
+                "2045": "2286",
+                "2050": "2300"
+              },
+              "hd": {
+                "2030": "2803",
+                "2035": "2726",
+                "2040": "2626",
+                "2045": "2448",
+                "2050": "2758"
+              }
+            }
+          },
+          {
+            "label": "Wind",
+            "row": 9,
+            "base": "542",
+            "columns": {
+              "cps": {
+                "2030": "673",
+                "2035": "636",
+                "2040": "523",
+                "2045": "572",
+                "2050": "652"
+              },
+              "steps": {
+                "2030": "791",
+                "2035": "734",
+                "2040": "571",
+                "2045": "615",
+                "2050": "731"
+              },
+              "hd": {
+                "2030": "1172",
+                "2035": "1038",
+                "2040": "919",
+                "2045": "968",
+                "2050": "1314"
+              }
+            }
+          },
+          {
+            "label": "Other low emissions power generation",
+            "row": 10,
+            "base": "57.8",
+            "columns": {
+              "cps": {
+                "2030": "123",
+                "2035": "100",
+                "2040": "99.7",
+                "2045": "104",
+                "2050": "105"
+              },
+              "steps": {
+                "2030": "128",
+                "2035": "108",
+                "2040": "110",
+                "2045": "113",
+                "2050": "114"
+              },
+              "hd": {
+                "2030": "166",
+                "2035": "155",
+                "2040": "135",
+                "2045": "137",
+                "2050": "121"
+              }
+            }
+          },
+          {
+            "label": "Electric vehicles",
+            "row": 11,
+            "base": "794",
+            "columns": {
+              "cps": {
+                "2030": "1623",
+                "2035": "2146",
+                "2040": "2359",
+                "2045": "2385",
+                "2050": "2391"
+              },
+              "steps": {
+                "2030": "1763",
+                "2035": "2561",
+                "2040": "3046",
+                "2045": "3288",
+                "2050": "3476"
+              },
+              "hd": {
+                "2030": "2017",
+                "2035": "3258",
+                "2040": "4143",
+                "2045": "4473",
+                "2050": "4750"
+              }
+            }
+          },
+          {
+            "label": "Grid battery storage",
+            "row": 12,
+            "base": "137",
+            "columns": {
+              "cps": {
+                "2030": "180",
+                "2035": "292",
+                "2040": "369",
+                "2045": "463",
+                "2050": "512"
+              },
+              "steps": {
+                "2030": "218",
+                "2035": "350",
+                "2040": "460",
+                "2045": "565",
+                "2050": "642"
+              },
+              "hd": {
+                "2030": "281",
+                "2035": "441",
+                "2040": "610",
+                "2045": "732",
+                "2050": "859"
+              }
+            }
+          },
+          {
+            "label": "Electricity networks",
+            "row": 13,
+            "base": "4544",
+            "columns": {
+              "cps": {
+                "2030": "5637",
+                "2035": "6398",
+                "2040": "6693",
+                "2045": "6572",
+                "2050": "6430"
+              },
+              "steps": {
+                "2030": "5713",
+                "2035": "6449",
+                "2040": "6631",
+                "2045": "6484",
+                "2050": "6316"
+              },
+              "hd": {
+                "2030": "6002",
+                "2035": "6924",
+                "2040": "7181",
+                "2045": "6987",
+                "2050": "6815"
+              }
+            }
+          },
+          {
+            "label": "Hydrogen technologies",
+            "row": 14,
+            "base": "0.00585",
+            "columns": {
+              "cps": {
+                "2030": "0.0119",
+                "2035": "0.0132",
+                "2040": "0.0104",
+                "2045": "0.01",
+                "2050": "0.0137"
+              },
+              "steps": {
+                "2030": "0.0119",
+                "2035": "0.0132",
+                "2040": "0.0104",
+                "2045": "0.01",
+                "2050": "0.0137"
+              },
+              "hd": {
+                "2030": "0.083",
+                "2035": "0.082",
+                "2040": "0.0824",
+                "2045": "0.115",
+                "2050": "0.163"
+              }
+            }
+          },
+          {
+            "label": "Other uses",
+            "row": 16,
+            "base": "19772",
+            "columns": {
+              "cps": {
+                "2030": "20560",
+                "2035": "21063",
+                "2040": "21757",
+                "2045": "22999",
+                "2050": "23714"
+              },
+              "steps": {
+                "2030": "20605",
+                "2035": "21158",
+                "2040": "21911",
+                "2045": "23218",
+                "2050": "24014"
+              },
+              "hd": {
+                "2030": "19665",
+                "2035": "19742",
+                "2040": "20051",
+                "2045": "20945",
+                "2050": "21495"
+              }
+            }
+          }
+        ],
+        "subtotal": {
+          "label": "Total energy technologies",
+          "row": 15,
+          "base": "8003",
+          "columns": {
+            "cps": {
+              "2030": "10232",
+              "2035": "11296",
+              "2040": "11822",
+              "2045": "12081",
+              "2050": "12174"
+            },
+            "steps": {
+              "2030": "10765",
+              "2035": "12364",
+              "2040": "13073",
+              "2045": "13362",
+              "2050": "13559"
+            },
+            "hd": {
+              "2030": "12302",
+              "2035": "14552",
+              "2040": "15668",
+              "2045": "15828",
+              "2050": "16572"
+            }
+          }
+        },
+        "total": {
+          "label": "Total demand",
+          "row": 17,
+          "base": "27775",
+          "columns": {
+            "cps": {
+              "2030": "30792",
+              "2035": "32359",
+              "2040": "33580",
+              "2045": "35080",
+              "2050": "35888"
+            },
+            "steps": {
+              "2030": "31370",
+              "2035": "33522",
+              "2040": "34984",
+              "2045": "36579",
+              "2050": "37572"
+            },
+            "hd": {
+              "2030": "31967",
+              "2035": "34294",
+              "2040": "35719",
+              "2045": "36773",
+              "2050": "38066"
+            }
+          }
+        },
+        "shares": {
+          "Solar PV": "7.1",
+          "Wind": "2.0",
+          "Other low emissions power generation": "0.2",
+          "Electric vehicles": "2.9",
+          "Grid battery storage": "0.5",
+          "Electricity networks": "16.4",
+          "Hydrogen technologies": "under 0.1",
+          "Other uses": "71.2"
+        },
+        "columns": {
+          "cps": {
+            "2030": {
+              "rise": "3017",
+              "factor": "10.2",
+              "parts": {
+                "Solar PV": "2.5",
+                "Wind": "4.3",
+                "Other low emissions power generation": "2.2",
+                "Electric vehicles": "27.5",
+                "Grid battery storage": "1.4",
+                "Electricity networks": "36.2",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "26.1"
+              },
+              "falls": [],
+              "excess": "48.0"
+            },
+            "2035": {
+              "rise": "4584",
+              "factor": "7.1",
+              "parts": {
+                "Solar PV": "-5.2",
+                "Wind": "2.1",
+                "Other low emissions power generation": "0.9",
+                "Electric vehicles": "29.5",
+                "Grid battery storage": "3.4",
+                "Electricity networks": "40.4",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "28.2"
+              },
+              "falls": [
+                "Solar PV"
+              ],
+              "excess": "7.0"
+            },
+            "2040": {
+              "rise": "5805",
+              "factor": "5.8",
+              "parts": {
+                "Solar PV": "-3.7",
+                "Wind": "-0.3",
+                "Other low emissions power generation": "0.7",
+                "Electric vehicles": "27.0",
+                "Grid battery storage": "4.0",
+                "Electricity networks": "37.0",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "34.2"
+              },
+              "falls": [
+                "Solar PV",
+                "Wind"
+              ],
+              "excess": "-24.3"
+            },
+            "2045": {
+              "rise": "7305",
+              "factor": "4.8",
+              "parts": {
+                "Solar PV": "0.3",
+                "Wind": "0.4",
+                "Other low emissions power generation": "0.6",
+                "Electric vehicles": "21.8",
+                "Grid battery storage": "4.5",
+                "Electricity networks": "27.8",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "44.2"
+              },
+              "falls": [],
+              "excess": "5.0"
+            },
+            "2050": {
+              "rise": "8113",
+              "factor": "4.4",
+              "parts": {
+                "Solar PV": "1.6",
+                "Wind": "1.4",
+                "Other low emissions power generation": "0.6",
+                "Electric vehicles": "19.7",
+                "Grid battery storage": "4.6",
+                "Electricity networks": "23.2",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "48.6"
+              },
+              "falls": [],
+              "excess": "15.0"
+            }
+          },
+          "steps": {
+            "2030": {
+              "rise": "3595",
+              "factor": "8.7",
+              "parts": {
+                "Solar PV": "7.0",
+                "Wind": "6.9",
+                "Other low emissions power generation": "2.0",
+                "Electric vehicles": "27.0",
+                "Grid battery storage": "2.3",
+                "Electricity networks": "32.5",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "23.2"
+              },
+              "falls": [],
+              "excess": "70.0"
+            },
+            "2035": {
+              "rise": "5747",
+              "factor": "5.8",
+              "parts": {
+                "Solar PV": "3.4",
+                "Wind": "3.3",
+                "Other low emissions power generation": "0.9",
+                "Electric vehicles": "30.7",
+                "Grid battery storage": "3.7",
+                "Electricity networks": "33.1",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "24.1"
+              },
+              "falls": [],
+              "excess": "2.0"
+            },
+            "2040": {
+              "rise": "7209",
+              "factor": "4.9",
+              "parts": {
+                "Solar PV": "3.5",
+                "Wind": "0.4",
+                "Other low emissions power generation": "0.7",
+                "Electric vehicles": "31.2",
+                "Grid battery storage": "4.5",
+                "Electricity networks": "28.9",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "29.7"
+              },
+              "falls": [],
+              "excess": "-36.0"
+            },
+            "2045": {
+              "rise": "8804",
+              "factor": "4.2",
+              "parts": {
+                "Solar PV": "3.6",
+                "Wind": "0.8",
+                "Other low emissions power generation": "0.6",
+                "Electric vehicles": "28.3",
+                "Grid battery storage": "4.9",
+                "Electricity networks": "22.0",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "39.1"
+              },
+              "falls": [],
+              "excess": "-10.0"
+            },
+            "2050": {
+              "rise": "9797",
+              "factor": "3.8",
+              "parts": {
+                "Solar PV": "3.4",
+                "Wind": "1.9",
+                "Other low emissions power generation": "0.6",
+                "Electric vehicles": "27.4",
+                "Grid battery storage": "5.2",
+                "Electricity networks": "18.1",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "43.3"
+              },
+              "falls": [],
+              "excess": "21.0"
+            }
+          },
+          "hd": {
+            "2030": {
+              "rise": "4192",
+              "factor": "7.6",
+              "parts": {
+                "Solar PV": "19.9",
+                "Wind": "15.0",
+                "Other low emissions power generation": "2.6",
+                "Electric vehicles": "29.2",
+                "Grid battery storage": "3.4",
+                "Electricity networks": "34.8",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "-2.6"
+              },
+              "falls": [
+                "Other uses"
+              ],
+              "excess": "139.1"
+            },
+            "2035": {
+              "rise": "6519",
+              "factor": "5.3",
+              "parts": {
+                "Solar PV": "11.6",
+                "Wind": "7.6",
+                "Other low emissions power generation": "1.5",
+                "Electric vehicles": "37.8",
+                "Grid battery storage": "4.7",
+                "Electricity networks": "36.5",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "-0.5"
+              },
+              "falls": [
+                "Other uses"
+              ],
+              "excess": "-9.9"
+            },
+            "2040": {
+              "rise": "7944",
+              "factor": "4.5",
+              "parts": {
+                "Solar PV": "8.3",
+                "Wind": "4.7",
+                "Other low emissions power generation": "1.0",
+                "Electric vehicles": "42.2",
+                "Grid battery storage": "6.0",
+                "Electricity networks": "33.2",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "3.5"
+              },
+              "falls": [],
+              "excess": "-53.9"
+            },
+            "2045": {
+              "rise": "8998",
+              "factor": "4.1",
+              "parts": {
+                "Solar PV": "5.3",
+                "Wind": "4.7",
+                "Other low emissions power generation": "0.9",
+                "Electric vehicles": "40.9",
+                "Grid battery storage": "6.6",
+                "Electricity networks": "27.2",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "13.0"
+              },
+              "falls": [],
+              "excess": "-82.9"
+            },
+            "2050": {
+              "rise": "10291",
+              "factor": "3.7",
+              "parts": {
+                "Solar PV": "7.7",
+                "Wind": "7.5",
+                "Other low emissions power generation": "0.6",
+                "Electric vehicles": "38.4",
+                "Grid battery storage": "7.0",
+                "Electricity networks": "22.1",
+                "Hydrogen technologies": "under 0.1",
+                "Other uses": "16.7"
+              },
+              "falls": [],
+              "excess": "46.2"
+            }
+          }
+        },
+        "base_excess": "41.8",
+        "range": {
+          "Solar PV": {
+            "2030": {
+              "low": [
+                "cps",
+                "2044"
+              ],
+              "high": [
+                "hd",
+                "2803"
+              ]
+            },
+            "2035": {
+              "low": [
+                "cps",
+                "1731"
+              ],
+              "high": [
+                "hd",
+                "2726"
+              ]
+            },
+            "2040": {
+              "low": [
+                "cps",
+                "1755"
+              ],
+              "high": [
+                "hd",
+                "2626"
+              ]
+            },
+            "2045": {
+              "low": [
+                "cps",
+                "1990"
+              ],
+              "high": [
+                "hd",
+                "2448"
+              ]
+            },
+            "2050": {
+              "low": [
+                "cps",
+                "2099"
+              ],
+              "high": [
+                "hd",
+                "2758"
+              ]
+            }
+          },
+          "Wind": {
+            "2030": {
+              "low": [
+                "cps",
+                "673"
+              ],
+              "high": [
+                "hd",
+                "1172"
+              ]
+            },
+            "2035": {
+              "low": [
+                "cps",
+                "636"
+              ],
+              "high": [
+                "hd",
+                "1038"
+              ]
+            },
+            "2040": {
+              "low": [
+                "cps",
+                "523"
+              ],
+              "high": [
+                "hd",
+                "919"
+              ]
+            },
+            "2045": {
+              "low": [
+                "cps",
+                "572"
+              ],
+              "high": [
+                "hd",
+                "968"
+              ]
+            },
+            "2050": {
+              "low": [
+                "cps",
+                "652"
+              ],
+              "high": [
+                "hd",
+                "1314"
+              ]
+            }
+          },
+          "Other low emissions power generation": {
+            "2030": {
+              "low": [
+                "cps",
+                "123"
+              ],
+              "high": [
+                "hd",
+                "166"
+              ]
+            },
+            "2035": {
+              "low": [
+                "cps",
+                "100"
+              ],
+              "high": [
+                "hd",
+                "155"
+              ]
+            },
+            "2040": {
+              "low": [
+                "cps",
+                "99.7"
+              ],
+              "high": [
+                "hd",
+                "135"
+              ]
+            },
+            "2045": {
+              "low": [
+                "cps",
+                "104"
+              ],
+              "high": [
+                "hd",
+                "137"
+              ]
+            },
+            "2050": {
+              "low": [
+                "cps",
+                "105"
+              ],
+              "high": [
+                "hd",
+                "121"
+              ]
+            }
+          },
+          "Electric vehicles": {
+            "2030": {
+              "low": [
+                "cps",
+                "1623"
+              ],
+              "high": [
+                "hd",
+                "2017"
+              ]
+            },
+            "2035": {
+              "low": [
+                "cps",
+                "2146"
+              ],
+              "high": [
+                "hd",
+                "3258"
+              ]
+            },
+            "2040": {
+              "low": [
+                "cps",
+                "2359"
+              ],
+              "high": [
+                "hd",
+                "4143"
+              ]
+            },
+            "2045": {
+              "low": [
+                "cps",
+                "2385"
+              ],
+              "high": [
+                "hd",
+                "4473"
+              ]
+            },
+            "2050": {
+              "low": [
+                "cps",
+                "2391"
+              ],
+              "high": [
+                "hd",
+                "4750"
+              ]
+            }
+          },
+          "Grid battery storage": {
+            "2030": {
+              "low": [
+                "cps",
+                "180"
+              ],
+              "high": [
+                "hd",
+                "281"
+              ]
+            },
+            "2035": {
+              "low": [
+                "cps",
+                "292"
+              ],
+              "high": [
+                "hd",
+                "441"
+              ]
+            },
+            "2040": {
+              "low": [
+                "cps",
+                "369"
+              ],
+              "high": [
+                "hd",
+                "610"
+              ]
+            },
+            "2045": {
+              "low": [
+                "cps",
+                "463"
+              ],
+              "high": [
+                "hd",
+                "732"
+              ]
+            },
+            "2050": {
+              "low": [
+                "cps",
+                "512"
+              ],
+              "high": [
+                "hd",
+                "859"
+              ]
+            }
+          },
+          "Electricity networks": {
+            "2030": {
+              "low": [
+                "cps",
+                "5637"
+              ],
+              "high": [
+                "hd",
+                "6002"
+              ]
+            },
+            "2035": {
+              "low": [
+                "cps",
+                "6398"
+              ],
+              "high": [
+                "hd",
+                "6924"
+              ]
+            },
+            "2040": {
+              "low": [
+                "steps",
+                "6631"
+              ],
+              "high": [
+                "hd",
+                "7181"
+              ]
+            },
+            "2045": {
+              "low": [
+                "steps",
+                "6484"
+              ],
+              "high": [
+                "hd",
+                "6987"
+              ]
+            },
+            "2050": {
+              "low": [
+                "steps",
+                "6316"
+              ],
+              "high": [
+                "hd",
+                "6815"
+              ]
+            }
+          },
+          "Hydrogen technologies": {
+            "2030": {
+              "low": [
+                "cps",
+                "0.0119"
+              ],
+              "high": [
+                "hd",
+                "0.083"
+              ]
+            },
+            "2035": {
+              "low": [
+                "cps",
+                "0.0132"
+              ],
+              "high": [
+                "hd",
+                "0.082"
+              ]
+            },
+            "2040": {
+              "low": [
+                "cps",
+                "0.0104"
+              ],
+              "high": [
+                "hd",
+                "0.0824"
+              ]
+            },
+            "2045": {
+              "low": [
+                "cps",
+                "0.01"
+              ],
+              "high": [
+                "hd",
+                "0.115"
+              ]
+            },
+            "2050": {
+              "low": [
+                "cps",
+                "0.0137"
+              ],
+              "high": [
+                "hd",
+                "0.163"
+              ]
+            }
+          },
+          "Other uses": {
+            "2030": {
+              "low": [
+                "hd",
+                "19665"
+              ],
+              "high": [
+                "steps",
+                "20605"
+              ]
+            },
+            "2035": {
+              "low": [
+                "hd",
+                "19742"
+              ],
+              "high": [
+                "steps",
+                "21158"
+              ]
+            },
+            "2040": {
+              "low": [
+                "hd",
+                "20051"
+              ],
+              "high": [
+                "steps",
+                "21911"
+              ]
+            },
+            "2045": {
+              "low": [
+                "hd",
+                "20945"
+              ],
+              "high": [
+                "steps",
+                "23218"
+              ]
+            },
+            "2050": {
+              "low": [
+                "hd",
+                "21495"
+              ],
+              "high": [
+                "steps",
+                "24014"
+              ]
+            }
+          }
+        },
+        "arrows": {
+          "Solar PV": "mixed",
+          "Wind": "mixed",
+          "Other low emissions power generation": "up",
+          "Electric vehicles": "up",
+          "Grid battery storage": "up",
+          "Electricity networks": "up",
+          "Hydrogen technologies": "up",
+          "Other uses": "mixed"
+        },
+        "order": [
+          "Electric vehicles",
+          "Other uses",
+          "Electricity networks",
+          "Solar PV",
+          "Wind"
+        ],
+        "smaller": [
+          "Grid battery storage",
+          "Other low emissions power generation",
+          "Hydrogen technologies"
+        ],
+        "checks": {
+          "seven_rows": true,
+          "adds_up": true
+        }
+      },
+      "text": {
+        "Electric vehicles": {
+          "drawing": "ev-cutaway",
+          "sentence": "An electric car runs on electric motors, and copper, which conducts electricity well, carries their current through the cables and the motor windings.",
+          "backing_line": "Backed by Tesla’s description of its own cars (10-K for 2025, p. 3) and Southern Copper on copper’s conductivity (10-K for 2025, p. 5). The three steps behind the sentence, with the quotes, are in the opened plate.",
+          "backs": [
+            "tsla-powertrain",
+            "tsla-motors",
+            "tsla-battery",
+            "scco-conductivity"
+          ],
+          "key": [
+            "Left circle · a motor, cut open: its windings in gold. General illustration, not from any source’s drawing.",
+            "Right circle, and the lines to each axle · a cable, cut through: its core in gold. General illustration.",
+            "Under the floor · the battery pack. Not marked as copper: no retained source says what copper it holds.",
+            "Arrows · current flows from the battery to a motor at each axle."
+          ],
+          "steps": [
+            {
+              "label": "It runs on current",
+              "sentence": "Tesla describes its cars as using an electric powertrain; it offers dual motor vehicles with two electric motors, and three in certain versions, and it tests battery cells, packs and systems.",
+              "backs": [
+                "tsla-powertrain",
+                "tsla-motors",
+                "tsla-battery"
+              ]
+            },
+            {
+              "label": "Copper carries the current",
+              "sentence": "Copper conducts electricity well, so it is a main material for electrical products, motors among them.",
+              "backs": [
+                "scco-conductivity",
+                "fcx-additional-copper"
+              ]
+            },
+            {
+              "label": "Tesla lists copper among its raw materials",
+              "sentence": "Tesla lists copper among the raw materials its products use. It does not say which parts hold it or how much.",
+              "backs": [
+                "tsla-raw-materials"
+              ]
+            }
+          ]
+        },
+        "Other uses": {
+          "drawing": "crate",
+          "lead": "{share}% of all copper demand in 2025 sits in one row the IEA calls Other uses.",
+          "explanation": "The source prints it as one combined row, set apart from the seven energy technologies it lists one by one and their subtotal, and does not say what it holds. So no reason is given and nothing is drawn inside the crate.",
+          "subtotal_clause": "Sheet 1 prints “Total energy technologies”, {subtotal} kt, then “Other uses”, {other} kt; the two make the printed total, {total} kt.",
+          "after": "Other sources cut copper use by end market, by other totals: under Other cuts, below."
+        },
+        "Electricity networks": {
+          "drawing": "cu-networks",
+          "sentence": "Transformers and buried cables carry current on copper, which conducts well and resists corrosion.",
+          "backing_line": "Backed by Southern Copper, 10-K for 2025, p. 5: conductivity, resistance to corrosion, “components for power transmission and generation”.",
+          "backs": [
+            "scco-conductivity"
+          ]
+        },
+        "Solar PV": {
+          "drawing": "cu-solar",
+          "sentence": "A panel makes current, and the cables and the inverter that carry it away use copper.",
+          "backing_line": "Backed by Freeport-McMoRan, 10-K for 2025, p. 4: the company’s stated belief that wind and solar use four to five times the copper of fossil-fuel power.",
+          "backs": [
+            "fcx-renewables"
+          ]
+        },
+        "Wind": {
+          "drawing": "cu-wind",
+          "sentence": "A turbine’s generator makes current, and cables carry it down the tower and away; both use copper.",
+          "backing_line": "Backed by Freeport-McMoRan, 10-K for 2025, p. 4: the same stated belief about wind and solar.",
+          "backs": [
+            "fcx-renewables"
+          ]
+        }
+      },
+      "passages": {
+        "tsla-powertrain": {
+          "id": "tsla-powertrain",
+          "source": "sec-tsla-2025",
+          "title": null,
+          "publisher": null,
+          "edition": null,
+          "edition_date": null,
+          "page": 3,
+          "paragraph": 173,
+          "label": "A carmaker describing its own products",
+          "note": null,
+          "quote": null,
+          "state": "unavailable",
+          "problem": "The copper thesis cannot be read, so its passages are not shown"
+        },
+        "tsla-motors": {
+          "id": "tsla-motors",
+          "source": "sec-tsla-2025",
+          "title": null,
+          "publisher": null,
+          "edition": null,
+          "edition_date": null,
+          "page": 3,
+          "paragraph": 173,
+          "label": "A carmaker describing its own products",
+          "note": null,
+          "quote": null,
+          "state": "unavailable",
+          "problem": "The copper thesis cannot be read, so its passages are not shown"
+        },
+        "tsla-battery": {
+          "id": "tsla-battery",
+          "source": "sec-tsla-2025",
+          "title": null,
+          "publisher": null,
+          "edition": null,
+          "edition_date": null,
+          "page": 3,
+          "paragraph": 174,
+          "label": "A carmaker describing its own products",
+          "note": "Tesla speaks for its own vehicles only. It does not mention copper here.",
+          "quote": null,
+          "state": "unavailable",
+          "problem": "The copper thesis cannot be read, so its passages are not shown"
+        },
+        "tsla-raw-materials": {
+          "id": "tsla-raw-materials",
+          "source": "sec-tsla-2025",
+          "title": null,
+          "publisher": null,
+          "edition": null,
+          "edition_date": null,
+          "page": 7,
+          "paragraph": 236,
+          "label": null,
+          "note": "Tesla’s products include energy storage as well as cars, so the sentence is not about cars alone. It is the only mention of copper in the report.",
+          "quote": null,
+          "state": "unavailable",
+          "problem": "The copper thesis cannot be read, so its passages are not shown"
+        },
+        "scco-conductivity": {
+          "id": "scco-conductivity",
+          "source": "sec-scco-2025",
+          "title": null,
+          "publisher": null,
+          "edition": null,
+          "edition_date": null,
+          "page": 5,
+          "paragraph": 160,
+          "label": null,
+          "note": null,
+          "quote": null,
+          "state": "unavailable",
+          "problem": "The copper thesis cannot be read, so its passages are not shown"
+        },
+        "fcx-additional-copper": {
+          "id": "fcx-additional-copper",
+          "source": "sec-fcx-2025",
+          "title": null,
+          "publisher": null,
+          "edition": null,
+          "edition_date": null,
+          "page": 4,
+          "paragraph": 211,
+          "label": "A copper producer’s stated belief",
+          "note": "Both figures in the passage are the company’s, one about motors in general and one comparing cars; neither number on the plate uses them. The passage names charging stations, but the IEA’s sheet does not say whether its row counts them, so none is drawn.",
+          "quote": null,
+          "state": "unavailable",
+          "problem": "The copper thesis cannot be read, so its passages are not shown"
+        },
+        "fcx-renewables": {
+          "id": "fcx-renewables",
+          "source": "sec-fcx-2025",
+          "title": null,
+          "publisher": null,
+          "edition": null,
+          "edition_date": null,
+          "page": 4,
+          "paragraph": 211,
+          "label": "A copper producer’s stated belief",
+          "note": null,
+          "quote": null,
+          "state": "unavailable",
+          "problem": "The copper thesis cannot be read, so its passages are not shown"
+        }
+      }
+    }
   },
   "research": {
     "engine": "metals-research-0.3",

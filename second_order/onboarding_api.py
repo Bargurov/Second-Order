@@ -12,7 +12,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 
 from . import auth, credit_terms, registration
-from .accounts import Accounts, AccountsRefused
+from .accounts import Accounts
 from .analysis_flow import FlowRefused, strict_object
 
 CONTRACT = auth.ONBOARDING_CONTRACT
@@ -27,11 +27,7 @@ def add_routes(app: FastAPI, accounts: Accounts | None, check_write: Callable, r
             raise auth.ContractError(503, "accounts_unavailable")
         return accounts
 
-    def call(action):
-        try:
-            return action()
-        except AccountsRefused as exc:
-            raise auth.ContractError(exc.status, exc.code, str(exc), **exc.extra) from None
+    call = auth.call
 
     @app.get("/api/public/credit-terms")
     def get_credit_terms() -> dict:

@@ -10,8 +10,11 @@ the user's own paste.
 
 Relevance is deterministic and visible (news-interests-0.1): an entry concerns an interest when its source's topic is
 that interest, or when one of the interest's fixed terms appears in its title or excerpt as whole words, case-insensitive.
-Each match names its term and field. There is no score, ranking or model; the order is the inbox's own (stated
-instants first, newest first). A search reads the same cache with the same word rule.
+news-interests-0.3 adds metals and context terms: words with another common sense ("concentrate", "treatment charges")
+count only beside one of the interest's own terms in the same entry, or together as the interest's pair (one context
+term from each of its groups: a treatment charge with a concentrate). Each match names its term and field. There is no
+score, ranking or model; the order is the inbox's own (stated instants first, newest first). A search reads the same
+cache with the same word rule.
 
 Nothing here fetches, writes or calls a model, and nothing is projected that belongs to the operator or another account:
 no headline triage, processing index, explicitly imported snapshot records, other accounts' imports or raw file paths.
@@ -27,7 +30,7 @@ from .accounts import Identity
 from .user_research import refused
 
 VIEW_VERSION = "user-news-view-0.1"
-VOCABULARY_VERSION = "news-interests-0.2"
+VOCABULARY_VERSION = "news-interests-0.3"
 SEARCH_VERSION = "user-news-search-0.1"
 RETAINED_SHOWN = 50  # Retained (archived) entries shown per source, most recently seen first; the rest are counted.
 MAX_RESULTS = 100
@@ -43,8 +46,10 @@ WORD = re.compile(r"[^\W_]+")
 class Interest:
     slug: str
     label: str
-    sources: tuple[str, ...]  # Sources whose every entry concerns this interest.
+    sources: tuple[str, ...]  # Sources whose every entry concerns this interest (a Desk source too: CBS's CPI).
     terms: tuple[str, ...]  # Whole-word phrases that make any other entry concern it.
+    context: tuple[str, ...] = ()  # Whole-word phrases that count only beside one of ``terms`` in the same entry,
+    pair: tuple[tuple[str, ...], ...] = ()  # or together: one phrase of ``context`` from each group.
 
 
 INTERESTS = (
@@ -53,7 +58,7 @@ INTERESTS = (
               "Federal Open Market Committee", "discount rate")),
     Interest("employment", "Employment", ("bls-empsit",),
              ("employment", "unemployment", "payroll", "payrolls", "jobs", "labor market", "labor force", "wages")),
-    Interest("inflation", "Inflation", ("bls-cpi",),
+    Interest("inflation", "Inflation", ("bls-cpi", "cbs-cpi"),
              ("inflation", "consumer price index", "consumer prices", "CPI", "price index")),
     Interest("energy", "Energy", ("eia-todayinenergy",),
              ("energy", "oil", "crude oil", "natural gas", "electricity", "gasoline", "diesel", "coal", "LNG",
@@ -71,9 +76,20 @@ INTERESTS = (
     Interest("companies", "Companies", (),
              ("acquisition", "acquires", "merger", "earnings", "quarterly results", "IPO", "CEO", "layoffs",
               "dividend", "revenue")),
+    # news-interests-0.3 (owner, 2026-12-06): metals, from the owner's terms with their plurals and the exchange's name.
+    # "concentrate" and "treatment charges" also name orange juice and hospital bills, so they count only beside a term,
+    # or (owner, 2026-12-07) together: a treatment charge with a concentrate is the smelting trade, whatever the metal.
+    Interest("metals", "Metals", (),
+             ("copper", "smelter", "smelters", "TC/RC", "TC/RCs", "cathode", "cathodes", "ore grade", "ore grades",
+              "mine output", "LME", "London Metal Exchange"),
+             ("concentrate", "concentrates", "treatment charge", "treatment charges"),
+             (("treatment charge", "treatment charges"), ("concentrate", "concentrates"))),
 )
 BY_SLUG = {interest.slug: interest for interest in INTERESTS}
-SOURCE_INTEREST = {source: interest.slug for interest in INTERESTS for source in interest.sources}
+# A user's news reads the Event Inbox only, so its vocabulary and its sources' interests name the inbox's sources only
+# (the Events home's CBS months are not in it).
+SOURCE_INTEREST = {source: interest.slug for interest in INTERESTS for source in interest.sources
+                   if source in event_inbox.SOURCES}
 # A credit the user view adds where the inbox states none: verified on 2026-10-14 at the source's terms page
 # (https://www.federalreserve.gov/disclaimer.htm: the Board's information is in the public domain; "Please cite to the
 # Board as the source of the information"). The operator's inbox view is unchanged.
@@ -102,9 +118,14 @@ def _has_phrase(haystack: list[str], phrase: list[str]) -> bool:
 def vocabulary() -> dict:
     return {"vocabulary_version": VOCABULARY_VERSION,
             "rule": ("An entry concerns an interest when its source's topic is that interest, or when one of the "
-                     "interest's terms appears in its title or excerpt as whole words, ignoring case."),
-            "interests": [{"interest": interest.slug, "label": interest.label, "sources": list(interest.sources),
-                           "terms": list(interest.terms)} for interest in INTERESTS]}
+                     "interest's terms appears in its title or excerpt as whole words, ignoring case. A context term "
+                     "counts only beside one of the interest's terms in the same entry, or when the entry holds context "
+                     "terms of its pair together, one from each group."),
+            "interests": [{"interest": interest.slug, "label": interest.label,
+                           "sources": [source for source in interest.sources if source in event_inbox.SOURCES],
+                           "terms": list(interest.terms), "context_terms": list(interest.context),
+                           "context_pair": [list(group) for group in interest.pair]}
+                          for interest in INTERESTS]}
 
 
 def validate_interests(value: object) -> list[str]:
@@ -123,6 +144,13 @@ def topics(source: str, title: str, excerpt: str | None) -> list[dict]:
     for interest in INTERESTS:
         terms = [{"term": term, "field": field} for term in interest.terms for field, held in fields
                  if _has_phrase(held, words(term))]
+        # A context term counts only beside one of the interest's own terms, or with one of each group of its pair
+        # (news-interests-0.3), anywhere in the same entry.
+        context = [{"term": term, "field": field} for term in interest.context for field, held in fields
+                   if _has_phrase(held, words(term))]
+        paired = bool(interest.pair) and all(any(row["term"] in group for row in context) for group in interest.pair)
+        if terms or paired:
+            terms += context
         if source in interest.sources:
             found.append({"interest": interest.slug, "basis": "source", "terms": terms})
         elif terms:

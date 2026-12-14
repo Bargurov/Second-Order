@@ -150,7 +150,7 @@ try {
     await waitFor("document.readyState === 'complete'");
   };
   const captureEvent = async (headline, source = SOURCE) => {
-    await open("/");
+    await open("/events/analyze");
     await waitFor(`!!document.querySelector(".intake-form")`);
     await setValue('.intake-form input:not([type="url"]):not([type="date"]):not([type="time"])', headline);
     await setValue('.intake-form input[type="url"]', "https://example.test/policy-statement");

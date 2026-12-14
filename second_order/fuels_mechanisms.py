@@ -10,8 +10,9 @@ from datetime import date
 from pathlib import Path
 
 from . import bis_snapshot
-from .fuels_notes import AUTHORS, REFUSED_PHRASES, REVIEW_FIELDS, refused_phrase
-from .fuels_sources import FuelsRefused, _bad, _check, _day, _fields, _https
+from .fuels_notes import AUTHORS, REVIEW_FIELDS
+from .fuels_sources import _bad, _check, _day, _fields, _https
+from .phrase_rule import REFUSED_PHRASES, refused_phrase
 
 MECHANISMS_VERSION = "fuels-mechanisms-0.1"
 DRIVER_IDS = ("opec_supply", "global_demand", "inventories", "refining", "geopolitics", "shipping",
@@ -30,7 +31,7 @@ DRIVER_FIELDS = {"id", "title", "mechanism", "acts_on", "direction", "changes_wh
 TRANSMISSION_FIELDS = {"id", "sector", "trigger", "chain", "effect", "effect_text", "second_order", "flips_when",
                        "lag", "lag_sourced", "sources"}
 SOURCE_FIELDS = {"title", "publisher", "date", "url", "checked_on", "locator"}
-# REFUSED_PHRASES and refused_phrase come from fuels_notes, so the notes and these files share one phrase rule.
+# REFUSED_PHRASES and refused_phrase come from phrase_rule, so the notes and these files share one phrase rule.
 # A four-digit token from 1900 to 2099 passes the digit rule even as a quantity, not a year; review catches that.
 _ALLOWED_NUMBERS = re.compile(r"\b(?:19|20)\d{2}\b|(?<![\w-])3-2-1(?![\w-])")
 # Mechanism prose only (the situation note describes the current prices by design, so it keeps the shared rule): a

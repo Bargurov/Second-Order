@@ -1,0 +1,131 @@
+/* The Data Hub pages: the overview (/data) and a series page (/data/series/<id>). Paper and ink from styles.css. */
+.dh-page { padding: 34px 0 40px; }
+.dh-page.busy { opacity: 0.6; }
+.dh-page h1 { font: 400 34px/1.15 var(--serif); margin: 0 0 6px; }
+.dh-page h2 { font: 500 21px/1.25 var(--serif); margin: 26px 0 8px; }
+.dh-page h3 { font: 500 15px/1.3 var(--serif); margin: 14px 0 4px; }
+.dh-h1-id { font: 400 16px/1 var(--mono); color: var(--ink-3); }
+.dh-crumbs { font: 500 11px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.dh-lede { font: 400 17px/1.5 var(--serif); color: var(--ink-2); margin: 0 0 14px; max-width: 760px; }
+.dh-facts { font-size: 13px; color: var(--ink-3); margin: 0 0 14px; }
+.dh-facts b { color: var(--ink); font-weight: 500; }
+.dh-small { font-size: 12.5px; color: var(--ink-3); }
+.dh-note { font-size: 13.5px; color: var(--ink-2); margin: 6px 0; }
+.dh-state-line { margin: 0 0 10px; font-size: 14px; }
+.dh-page code { font: 12.5px var(--mono); }
+.num { text-align: right; font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+
+.dh-stamp { display: inline-block; padding: 1px 7px; border: 1px solid currentColor; border-radius: 2px;
+  font: 500 10.5px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.dh-stamp.context, .dh-stamp.research, .dh-stamp.showcase { color: var(--accent); background: var(--accent-soft); }
+.dh-stamp.neither { color: var(--ink-2); background: var(--paper-sunk); }
+.dh-stamp.restricted { color: var(--contradicted); background: var(--contradicted-soft); }
+
+.dh-fault { margin: 6px 0 4px; padding: 7px 12px; border-left: 3px solid var(--stamp); background: var(--paper-raised);
+  font-size: 13px; color: var(--ink-2); }
+.dh-plain { margin: 4px 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.dh-plain li { margin: 2px 0; overflow-wrap: anywhere; }
+.dh-why { color: var(--ink-3); }
+
+/* Overview */
+.dh-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.dh-filters button { font: inherit; font-size: 13px; color: var(--ink-2); padding: 7px 11px; border-radius: 3px;
+  background: var(--paper-raised); border: 1px solid var(--rule-strong); cursor: pointer; }
+.dh-filters button[aria-pressed=true] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.dh-filters b { margin-left: 6px; font: 500 12px var(--mono); }
+.dh-check { display: block; margin-top: 3px; color: var(--ink-2); font-size: 12px; overflow-wrap: anywhere; }
+.dh-family { margin: 22px 0 0; border-top: 1px solid var(--ink); }
+.dh-famhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 10px 0 6px; }
+.dh-famhead h2 { margin: 0; font: 500 18px/1.3 var(--serif); }
+.dh-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.dh-table th { text-align: left; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule-strong); }
+.dh-table th.num { text-align: right; }
+.dh-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.dh-overview { table-layout: fixed; }
+.dh-overview th:nth-child(1) { width: 25%; } .dh-overview th:nth-child(2) { width: 22%; }
+.dh-overview th:nth-child(3) { width: 9%; } .dh-overview th:nth-child(4) { width: 17%; }
+.dh-overview th:nth-child(5) { width: 7%; }
+.dh-meta { display: none; }
+.dh-id { font: 12.5px var(--mono); overflow-wrap: anywhere; }
+.dh-badge { display: inline-block; padding: 0 6px; border-radius: 2px; font-size: 12.5px; white-space: nowrap; }
+.dh-badge.due { background: var(--inconclusive-soft); color: var(--inconclusive); }
+.dh-badge.never { background: var(--paper-sunk); color: var(--ink-2); }
+.dh-badge.s-refused { background: var(--contradicted-soft); color: var(--contradicted); }
+.dh-badge.ok { background: var(--supported-soft); color: var(--supported); }
+.dh-sentence { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+
+/* Series page */
+.dh-two { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px 36px; }
+.dh-main, .dh-aside { min-width: 0; }
+.dh-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 12.5px; color: var(--ink-2); margin: 0 0 8px; }
+.dh-controls label { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.dh-controls select { min-width: 0; flex: 1 1 auto; padding: 5px 9px; border: 1px solid var(--rule-strong); background: var(--paper-raised);
+  border-radius: 2px; font: 12px var(--mono); max-width: 100%; }
+.dh-chart { margin: 0; }
+.dh-chart svg { width: 100%; height: auto; display: block; }
+.dh-chart-bg { fill: var(--paper-raised); }
+.dh-grid { stroke: var(--rule); stroke-width: 1; }
+.dh-axis { font: 11px var(--mono); fill: var(--ink-3); }
+.dh-line-main { stroke: var(--accent); stroke-width: 1.6; fill: var(--accent); }
+.dh-line-compared { stroke: var(--stamp); stroke-width: 1.4; stroke-dasharray: 5 4; fill: var(--stamp); }
+path.dh-line { fill: none; }
+.dh-chart figcaption { font: italic 12px/1.4 var(--serif); color: var(--ink-3); margin-top: 4px; }
+.dh-times { margin: 4px 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--ink-2); }
+.dh-times li { margin: 1px 0; }
+.dh-more { margin: 10px 0; }
+.dh-more summary, .dh-plumbing summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.dh-wrap { overflow-x: auto; }
+
+.dh-timeline { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+.dh-tl-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 4px 12px; align-items: start;
+  padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.dh-tl-id { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--ink-3); }
+.dh-tag { font: 500 10px/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.dh-tag-alt { color: var(--stamp); }
+.dh-bar { position: relative; height: 14px; background: var(--paper-sunk); }
+.dh-bar i { position: absolute; top: 2px; bottom: 2px; background: var(--accent); }
+.dh-bar i.alt { background: var(--inconclusive); }
+.dh-bar em { position: absolute; top: -3px; width: 2px; height: 20px; background: var(--stamp); }
+.dh-tl-cap { grid-column: 2; color: var(--ink-3); }
+
+.dh-counts { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 0 0 8px; padding: 0; font-size: 12.5px; }
+.dh-counts li { color: var(--ink-2); }
+.dh-group { margin: 6px 0; border-top: 1px solid var(--rule); padding-top: 6px; }
+.dh-group summary { cursor: pointer; font-size: 13.5px; }
+
+.dh-side h2 { margin-top: 0; }
+.dh-refresh { margin: 0 0 14px; }
+.dh-cmd { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0; padding: 9px 12px; background: var(--ink);
+  color: var(--paper); border-radius: 2px; overflow-x: auto; }
+.dh-cmd code { font: 13px/1.4 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; flex: 1 1 200px; min-width: 0; }
+.dh-cmd button { margin-left: auto; font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 9px; background: var(--paper); color: var(--ink); border: 0; border-radius: 2px; cursor: pointer; }
+.dh-fill { margin: 4px 0; font-size: 12.5px; color: var(--stamp); }
+.dh-cmd mark { background: var(--inconclusive-soft); color: var(--ink); padding: 0 2px; }
+.dh-status { margin: 0; font-size: 12px; color: var(--ink-3); min-height: 0; }
+.dh-eff { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 3px 14px; margin: 6px 0 0; font-size: 13px; }
+.dh-eff dt { font: 500 10.5px/1.7 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.dh-eff dd { margin: 0; color: var(--ink-2); }
+
+@media (max-width: 900px) { .dh-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phone: overview rows become two-line cards: the name and the state, then the id, the through date and the retrieval. */
+@media (max-width: 640px) {
+  .dh-page h1 { font-size: 28px; }
+  .dh-overview thead { display: none; }
+  .dh-overview, .dh-overview tbody { display: block; }
+  .dh-overview tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--rule); }
+  .dh-overview td { display: block; padding: 0; border: 0; text-align: left; }
+  .dh-overview td.wide { display: none; }
+  .dh-overview .dh-name { grid-column: 1; grid-row: 1; font-size: 14px; }
+  .dh-overview .dh-state { grid-column: 2; grid-row: 1; text-align: right; }
+  .dh-overview .dh-sentence { display: none; }
+  .dh-overview .dh-meta { display: block; grid-column: 1 / -1; grid-row: 2; font: 10px var(--mono); color: var(--ink-3);
+    letter-spacing: -0.04em; overflow-wrap: anywhere; }
+  .dh-tl-row { grid-template-columns: minmax(0, 1fr); }
+  .dh-tl-cap { grid-column: 1; }
+  .dh-eff { grid-template-columns: minmax(0, 1fr); }
+}

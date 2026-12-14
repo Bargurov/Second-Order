@@ -1,0 +1,3 @@
+package p20261107T190407043889Z-1af9c7fe56cf received 2026-11-07T19:04:08.200993+00:00 sha256 1af9c7fe56cf
+RIFLGFCY02_N.B {'calendar_holiday': 19, 'session_value': 462} sessions=462 unexplained_ND=0 share=0.0000% PASSED
+RIFLGFCY10_N.B {'calendar_holiday': 19, 'session_value': 462} sessions=462 unexplained_ND=0 share=0.0000% PASSED

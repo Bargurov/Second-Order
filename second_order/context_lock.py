@@ -18,10 +18,9 @@ def bundle_write_lock(bundle: Path):
     target = bundle.resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.with_name(f".{target.name}.lock").open("a+b") as handle:
-        handle.seek(0, os.SEEK_END)
-        if handle.tell() == 0:
-            handle.write(b"\0")
-            handle.flush()
+        # Windows can lock byte zero past EOF. Keep first use write-free: two
+        # contenders can both see an empty file, then one writer's initial
+        # flush can hit the other's mandatory lock before we can report busy.
         handle.seek(0)
         if os.name == "nt":
             import msvcrt

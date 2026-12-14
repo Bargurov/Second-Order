@@ -1,0 +1,84 @@
+{
+  "schema": "analogue-features-1.0",
+  "definition_id": "synthetic-us-distillate-weekly",
+  "version": "1.0",
+  "synthetic": true,
+  "calendar": {
+    "kind": "weekly",
+    "week_ending": "Friday",
+    "seasonal": true
+  },
+  "series": [
+    {
+      "id": "stocks",
+      "adapter": "synthetic",
+      "source_id": "WDISTUS1-like (synthetic)",
+      "label": "distillate-like stocks",
+      "unit": "kb",
+      "span": 0,
+      "frequency": "weekly",
+      "aggregate": null,
+      "availability": {
+        "kind": "lag_days",
+        "days": 5,
+        "basis": "EIA's WPSR: the Wednesday after the Friday week (scheduled; holidays shift it)"
+      },
+      "use_scope": "open",
+      "revisions": "EIA may revise a weekly figure; only the latest vintage is held for past weeks"
+    }
+  ],
+  "derived": [],
+  "norm": {
+    "kind": "same_season_trailing_mean",
+    "years": 5
+  },
+  "features": [
+    {
+      "id": "A",
+      "words": "level gap to the five-year average",
+      "op": "norm_gap_pct",
+      "of": {
+        "series": "stocks"
+      },
+      "k": null,
+      "unit": "pp"
+    },
+    {
+      "id": "C4",
+      "words": "4-week change in the gap",
+      "op": "change",
+      "of": {
+        "feature": "A"
+      },
+      "k": 4,
+      "unit": "pp"
+    },
+    {
+      "id": "C13",
+      "words": "13-week momentum in the gap",
+      "op": "change",
+      "of": {
+        "feature": "A"
+      },
+      "k": 13,
+      "unit": "pp"
+    }
+  ],
+  "display": [
+    {
+      "id": "C13_split",
+      "op": "gap_change_split",
+      "of": "A",
+      "k": 13
+    }
+  ],
+  "outcomes": {
+    "features": [
+      "A"
+    ],
+    "series": [
+      "stocks"
+    ]
+  },
+  "breaks": []
+}

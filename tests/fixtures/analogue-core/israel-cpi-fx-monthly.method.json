@@ -1,0 +1,103 @@
+{
+  "schema": "analogue-method-1.0",
+  "method_id": "synthetic-israel-cpi-fx-monthly",
+  "method_version": "1.0",
+  "status": "draft",
+  "frozen_on": null,
+  "tier": "descriptive",
+  "engine": "analogue-core-1",
+  "domain": "israel",
+  "title": "SYNTHETIC Israeli inflation and the shekel: 12-month inflation, its 3-month change, the 12-month change in the shekel-dollar rate",
+  "synthetic": true,
+  "state_definition": {
+    "id": "synthetic-israel-cpi-fx-monthly",
+    "version": "1.0",
+    "sha256": "e9474c1a0f9f9585b3968664e64fdff52b0428a74d1e490971c4dfef9f7b7046"
+  },
+  "breaks_file": null,
+  "features": [
+    {
+      "id": "I",
+      "words": "12-month inflation",
+      "unit": "pp",
+      "band_step": "0.05"
+    },
+    {
+      "id": "I3",
+      "words": "3-month change in 12-month inflation",
+      "unit": "pp",
+      "band_step": "0.05"
+    },
+    {
+      "id": "F",
+      "words": "12-month change in shekels per dollar (+ = weaker shekel)",
+      "unit": "pp",
+      "band_step": "0.25"
+    }
+  ],
+  "primary": "I",
+  "match": {
+    "season_window": null,
+    "eligibility": "available",
+    "run_gap": 2,
+    "separation": 24,
+    "pool_minimum": 10,
+    "set_minimum": 5,
+    "set_pool_minimum": 10,
+    "coverage_scope": "target",
+    "sensitivity": [
+      "0.75",
+      "1.25"
+    ],
+    "pool_from": "0033-01-01",
+    "regimes": [
+      "0033-01-01"
+    ],
+    "cross_check": {
+      "distance_cap": "0.75",
+      "distance_k": 8,
+      "path_feature": "I",
+      "path_periods": 6,
+      "path_cap": "1.00"
+    }
+  },
+  "followed": {
+    "horizons": [
+      3,
+      6,
+      12
+    ],
+    "features": [
+      "I",
+      "F"
+    ],
+    "series": [],
+    "path_before": 6,
+    "path_after": 12,
+    "outcome_window": {
+      "first": -11,
+      "last": 12
+    },
+    "summarised_horizons": [
+      3,
+      6,
+      12
+    ],
+    "season_benchmark": false
+  },
+  "bands": null,
+  "calibration": null,
+  "not_compared": [
+    "the policy rate",
+    "wages",
+    "housing",
+    "the fiscal stance",
+    "the trade-weighted shekel",
+    "foreign inflation",
+    "security events"
+  ],
+  "words": {
+    "norm": "none",
+    "unit": "pp"
+  }
+}

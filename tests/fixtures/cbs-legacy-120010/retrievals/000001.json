@@ -1,0 +1,37 @@
+{
+  "retrieval_version": "cbs-retrieval-0.1",
+  "number": 1,
+  "series": 120010,
+  "request_url": "https://api.cbs.gov.il/index/data/price?id=120010&format=json&download=false&lang=en&coef=false&last=3",
+  "started_at": "2031-05-16T06:02:09+00:00",
+  "finished_at": "2031-05-16T06:02:11+00:00",
+  "outcome": "ok",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "detail": null,
+  "body_sha256": "5f3a5671d820dd79d4a5e52c7f5ac6539215483b807e30485792abafb18130bf",
+  "body_bytes": 1068,
+  "records": [
+    {
+      "period": "2031-02",
+      "base_desc": "Average 2030",
+      "value": "116.9",
+      "percent": "0.2",
+      "percent_year": "2.4"
+    },
+    {
+      "period": "2031-03",
+      "base_desc": "Average 2030",
+      "value": "117.1",
+      "percent": "0.2",
+      "percent_year": "2.5"
+    },
+    {
+      "period": "2031-04",
+      "base_desc": "Average 2030",
+      "value": "117.4",
+      "percent": "0.3",
+      "percent_year": "2.6"
+    }
+  ]
+}

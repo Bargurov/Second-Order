@@ -4,7 +4,6 @@ their provenance and publication time, an explicit confirmation of that exact te
 request binds, and every refusal leaving nothing behind but the record of what was requested. Pages and feeds are
 served by simulated networks; the provider is the fake from account_fakes.
 """
-from datetime import timedelta
 import hashlib
 import json
 from pathlib import Path

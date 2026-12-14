@@ -66,7 +66,6 @@ THINKING = {"type": "adaptive"}  # The model's default, stated in the saved requ
 # effort, and for relations, on top of that. It caps thinking and the reply together.
 BASE_MAX_TOKENS, MAX_TOKENS_PER_ENTRY = 4_000, 320
 MAX_SELECTION = 25
-MAX_TOKENS = BASE_MAX_TOKENS + MAX_TOKENS_PER_ENTRY * MAX_SELECTION  # 12,000: the largest request.
 SUMMARY_TARGET_WORDS, REASON_TARGET_WORDS, MAX_EVENT_TYPE_WORDS = 25, 30, 8
 # How a reply's text sizes are checked on receipt. A policy is named in every attempt's manifest and every local re-check,
 # so a result always says which rules accepted or rejected it. Only the prose limits differ between them; every

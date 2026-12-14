@@ -1,9 +1,11 @@
 """Explicit evaluation, primary-only research summaries and rolling placebos."""
+from collections.abc import Collection
 from dataclasses import asdict
 from datetime import datetime, timedelta
 import hashlib
 import json
 import re
+from . import h15_research
 from .anchors import Anchors, DataPending, DataUnavailable, anchors
 from .data import DAILY_DATE_CONVENTION, Series
 from .registry import is_demo, resolve
@@ -99,6 +101,9 @@ def evaluate_leg(hypothesis: Hypothesis, leg: Leg, series: Series | None,
         return result | score_record(Score("unavailable", reason="Observable data not supplied"))
     if series.observable_id != leg.observable_id:
         raise ValueError("Leg and series IDs differ")
+    ruled = h15_research.exempt(hypothesis, leg.observable_id, series, all_series)
+    if ruled:
+        result["research_rule"] = h15_research.RULE
     try:
         anchor, target = scored_window(hypothesis, leg, series)
         event_at = series.observations[anchor.event_index].at
@@ -110,7 +115,7 @@ def evaluate_leg(hypothesis: Hypothesis, leg: Leg, series: Series | None,
             result["measurement_convention"] = DAILY_CONVENTION_NOTE
         if leg.headline_reports_move and anchor.event_index == anchor.score_index:
             return result | score_record(Score("excluded", reason="Headline already reports this measured move"))
-        if series.timestamp_basis != "observed" and hypothesis.usage == "research":
+        if series.timestamp_basis != "observed" and hypothesis.usage == "research" and not ruled:
             return result | score_record(Score("unavailable",
                                                reason="Research requires verified observation timestamps"))
         if target >= len(series.observations):
@@ -192,18 +197,29 @@ def rules_configurations(evaluations: list[dict]) -> list[dict]:
             for entry in sorted(found.values(), key=lambda entry: (entry["rules_version"], entry["rules_hash"]))]
 
 
-def scoreboard(evaluations: list[dict], evidence_class: str, rules_hash: str) -> dict:
+def scoreboard(evaluations: list[dict], evidence_class: str, rules_hash: str,
+               apart: Collection[str] | None = None) -> dict:
     """Primary-leg research summary for one evidence class under exactly one rules configuration. A hypothesis with
-    any leg on a fictional demonstration series never counts, whatever its recorded usage."""
+    any leg on a fictional demonstration series never counts, whatever its recorded usage.
+
+    ``apart`` is the set of hypothesis IDs that daily-h15-research-0.1 summarises: every hypothesis in
+    h15_research.summary for the same store and rules, waiting states included (h15_research.scoreboards passes it).
+    Every record of those hypotheses is left out first and no rule marker is read, so the two summaries never share a
+    hypothesis and no marker hides unrelated research; the result says how many were summarised apart. Standalone,
+    without that set (no package inventory, as in the demo), a record with a rule marker on any leg is left out
+    instead. That reading has two limits: a hypothesis under the rule whose records were all made before the rule
+    carries no marker and is counted here, and unrelated research whose record carries any marker is left out."""
     if evidence_class not in {"prospective", "replay"}:
         raise ValueError("Choose one evidence class")
     if not isinstance(rules_hash, str) or not RULES_HASH.fullmatch(rules_hash):
         raise ValueError("Select one rules configuration by its 64-character hash")
-    selected = [row for row in evaluations if row["rules_hash"] == rules_hash]
+    selected = [row for row in evaluations if row["rules_hash"] == rules_hash
+                and (apart is None or row["hypothesis_id"] not in apart)]
     versions = {row["rules"]["version"] for row in selected}
     rows = [row for row in selected if row["usage"] == "research"
             and row["evidence_class"] == evidence_class and not row.get("supersedes")
-            and not any(is_demo(leg["observable_id"]) for leg in row["legs"])]
+            and not any(is_demo(leg["observable_id"]) for leg in row["legs"])
+            and (apart is not None or not any(leg.get("research_rule") for leg in row["legs"]))]
     latest = {}
     for row in rows:
         identity = row["hypothesis_id"]
@@ -216,7 +232,7 @@ def scoreboard(evaluations: list[dict], evidence_class: str, rules_hash: str) ->
               for state in ("supported", "contradicted", "inconclusive", "unavailable", "pending", "excluded")}
     controls = [leg["placebo"]["rates"] for leg in eligible
                 if leg.get("placebo", {}).get("eligible", 0)]
-    return {
+    result = {
         "evidence_class": evidence_class, "rules_hash": rules_hash,
         "rules_version": versions.pop() if versions else None,
         "hypotheses": len(rows), "eligible_primary_legs": len(eligible),
@@ -227,3 +243,6 @@ def scoreboard(evaluations: list[dict], evidence_class: str, rules_hash: str) ->
         "placebo_rates": {state: sum(control[state] for control in controls) / len(controls) if controls else None
                          for state in ("supported", "contradicted", "inconclusive")},
     }
+    if apart is not None:
+        result["summarised_apart"] = {"rule": h15_research.RULE, "hypotheses": len(apart)}
+    return result

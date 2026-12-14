@@ -1,0 +1,15 @@
+{
+  "id": "il-cbs-120010",
+  "version": "0.1",
+  "series": "120010",
+  "H": "Printed percent_year(t)",
+  "M": "H(t) - H(t-3)",
+  "history": "Reconstruct from latest verified local versions through target. Require continuous history within era.",
+  "era": "1999-01",
+  "sensitivity": "2003-01",
+  "break": "Housing measurement changed in January 1999",
+  "bands": "Half primary population deviation through target. Half-even to 0.1 pp, minimum 0.1 pp. Reuse in sensitivity.",
+  "outcomes": "Forward price changes from t. Linked index at 3 and 6, printed annual change at 12.",
+  "context": "Split change in annual rate into entering, leaving and rounding. Never summarise the split.",
+  "references": "Every eligible month and headline-only episodes for +12. Every other year of the episode's calendar month with complete horizon for +3 and +6."
+}

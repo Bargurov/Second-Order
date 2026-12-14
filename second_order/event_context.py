@@ -77,7 +77,6 @@ LIMITS = (
 INBOX_ID = re.compile(r"([a-z-]{1,40}):([0-9a-f]{20})")
 CAPTURE_ID = re.compile(r"\d{8}T\d{12}Z-[0-9a-f]{12}")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
-KINDS = ("inbox", "capture")
 EVENT_FIELDS = {"kind", "item_id", "source", "family", "publisher", "title", "link", "category", "source_kind",
                 "attribution", "feed_timestamp", "retrieved_at", "history", "content_sha256"}
 SHA256 = re.compile(r"[0-9a-f]{64}")

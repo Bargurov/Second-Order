@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from . import (brief_claims, econ_context, news_explanations, news_rank, news_relevance, news_reports, news_stories,
+from . import (brief_claims, econ_context, feed_contact, news_explanations, news_rank, news_relevance, news_reports, news_stories,
                news_texts, newsroom_store as ns, story_briefs, story_economics)
 from .accounts import AccountsRefused
 from .news_registry import PUBLISHERS, Publisher
@@ -46,6 +46,7 @@ class Desk:
     texts: Path | None = None  # Retained publication texts (news_texts); None: this desk keeps none.
     index: Path | None = None  # Articles attached from the GDELT index (news_index); None: this desk keeps none.
     text_fetcher: object = None  # The publication-text fetcher (None: the network, built at each explicit retrieval).
+    contact_reader: object = feed_contact.operator_contact  # () -> (contact, origin): the operator's feed contact.
 
 
 def story_index(desk: Desk) -> dict[str, str]:
@@ -67,6 +68,7 @@ def world(desk: Desk, now: datetime) -> dict:
     reports = pool["reports"]
     texts = {entry: news_texts.text_state(desk.texts, report) for entry, report in reports.items()}
     names = news_reports.publisher_names(desk.publishers)
+    shown_only = story_briefs.display_only_titles(reports.values())  # Every display-only headline the desk holds.
     stories = {}
     for story_id, story in folded["stories"].items():
         if story_id in folded["merged_into"]:
@@ -80,8 +82,13 @@ def world(desk: Desk, now: datetime) -> dict:
         first = own[0]
         last = max(own, key=lambda row: (row["at"], row["entry_id"]))
         order = [topic["interest"] for row in rows for topic in row["topics"]]
+        title = story["title"] or founder["title"]
+        # The reader sees ``title``; what is prepared for a model names the story by ``analysis_title``, never by a
+        # display-only report's headline, the story's own or any other the desk holds (a detached founder's, say;
+        # story_briefs.analysis_title).
+        analysis, analysis_basis = story_briefs.analysis_title(story_id, title, rows, shown_only)
         stories[story_id] = {
-            "story_id": story_id, "title": story["title"] or founder["title"],
+            "story_id": story_id, "title": title, "analysis_title": analysis, "analysis_title_basis": analysis_basis,
             "title_basis": "editors" if story["title"] else "first_report", "reports": rows,
             "first_at": first["at"], "first_basis": first["at_basis"], "latest_at": last["at"],
             "latest_basis": last["at_basis"], "coverage": news_stories.coverage(rows, names),

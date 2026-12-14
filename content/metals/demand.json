@@ -1,0 +1,147 @@
+{
+  "content_version": "metals-demand-content-1",
+  "mineral": "copper",
+  "thesis": "copper",
+  "ai_label": "AI draft, awaiting your review",
+  "uses": {
+    "Electric vehicles": {
+      "drawing": "ev-cutaway",
+      "sentence": "An electric car runs on electric motors, and copper, which conducts electricity well, carries their current through the cables and the motor windings.",
+      "backing_line": "Backed by Tesla’s description of its own cars (10-K for 2025, p. 3) and Southern Copper on copper’s conductivity (10-K for 2025, p. 5). The three steps behind the sentence, with the quotes, are in the opened plate.",
+      "backs": [
+        "tsla-powertrain",
+        "tsla-motors",
+        "tsla-battery",
+        "scco-conductivity"
+      ],
+      "key": [
+        "Left circle · a motor, cut open: its windings in gold. General illustration, not from any source’s drawing.",
+        "Right circle, and the lines to each axle · a cable, cut through: its core in gold. General illustration.",
+        "Under the floor · the battery pack. Not marked as copper: no retained source says what copper it holds.",
+        "Arrows · current flows from the battery to a motor at each axle."
+      ],
+      "steps": [
+        {
+          "label": "It runs on current",
+          "sentence": "Tesla describes its cars as using an electric powertrain; it offers dual motor vehicles with two electric motors, and three in certain versions, and it tests battery cells, packs and systems.",
+          "backs": [
+            "tsla-powertrain",
+            "tsla-motors",
+            "tsla-battery"
+          ]
+        },
+        {
+          "label": "Copper carries the current",
+          "sentence": "Copper conducts electricity well, so it is a main material for electrical products, motors among them.",
+          "backs": [
+            "scco-conductivity",
+            "fcx-additional-copper"
+          ]
+        },
+        {
+          "label": "Tesla lists copper among its raw materials",
+          "sentence": "Tesla lists copper among the raw materials its products use. It does not say which parts hold it or how much.",
+          "backs": [
+            "tsla-raw-materials"
+          ]
+        }
+      ]
+    },
+    "Other uses": {
+      "drawing": "crate",
+      "lead": "{share}% of all copper demand in 2025 sits in one row the IEA calls Other uses.",
+      "explanation": "The source prints it as one combined row, set apart from the seven energy technologies it lists one by one and their subtotal, and does not say what it holds. So no reason is given and nothing is drawn inside the crate.",
+      "subtotal_clause": "Sheet 1 prints “Total energy technologies”, {subtotal} kt, then “Other uses”, {other} kt; the two make the printed total, {total} kt.",
+      "after": "Other sources cut copper use by end market, by other totals: under Other cuts, below."
+    },
+    "Electricity networks": {
+      "drawing": "cu-networks",
+      "sentence": "Transformers and buried cables carry current on copper, which conducts well and resists corrosion.",
+      "backing_line": "Backed by Southern Copper, 10-K for 2025, p. 5: conductivity, resistance to corrosion, “components for power transmission and generation”.",
+      "backs": [
+        "scco-conductivity"
+      ]
+    },
+    "Solar PV": {
+      "drawing": "cu-solar",
+      "sentence": "A panel makes current, and the cables and the inverter that carry it away use copper.",
+      "backing_line": "Backed by Freeport-McMoRan, 10-K for 2025, p. 4: the company’s stated belief that wind and solar use four to five times the copper of fossil-fuel power.",
+      "backs": [
+        "fcx-renewables"
+      ]
+    },
+    "Wind": {
+      "drawing": "cu-wind",
+      "sentence": "A turbine’s generator makes current, and cables carry it down the tower and away; both use copper.",
+      "backing_line": "Backed by Freeport-McMoRan, 10-K for 2025, p. 4: the same stated belief about wind and solar.",
+      "backs": [
+        "fcx-renewables"
+      ]
+    }
+  },
+  "passages": [
+    {
+      "id": "tsla-powertrain",
+      "source": "sec-tsla-2025",
+      "paragraph": 173,
+      "page": 3,
+      "label": "A carmaker describing its own products",
+      "note": null,
+      "quote": "Our core vehicle technology competencies include powertrain engineering and manufacturing and our ability to design vehicles that utilize the unique advantages of an electric powertrain."
+    },
+    {
+      "id": "tsla-motors",
+      "source": "sec-tsla-2025",
+      "paragraph": 173,
+      "page": 3,
+      "label": "A carmaker describing its own products",
+      "note": null,
+      "quote": "We offer dual motor powertrain vehicles, which use two electric motors to maximize traction and performance in an all-wheel drive configuration, as well as vehicle powertrain technology featuring three electric motors for further increased performance in certain versions of Model S and Model X, Cybertruck and the Tesla Semi."
+    },
+    {
+      "id": "tsla-battery",
+      "source": "sec-tsla-2025",
+      "paragraph": 174,
+      "page": 3,
+      "label": "A carmaker describing its own products",
+      "note": "Tesla speaks for its own vehicles only. It does not mention copper here.",
+      "quote": "We maintain extensive testing and R&D capabilities for battery cells, packs and systems"
+    },
+    {
+      "id": "tsla-raw-materials",
+      "source": "sec-tsla-2025",
+      "paragraph": 236,
+      "page": 7,
+      "label": null,
+      "note": "Tesla’s products include energy storage as well as cars, so the sentence is not about cars alone. It is the only mention of copper in the report.",
+      "quote": "Our products use various raw materials including aluminum, steel, lithium, nickel and copper."
+    },
+    {
+      "id": "scco-conductivity",
+      "source": "sec-scco-2025",
+      "paragraph": 160,
+      "page": 5,
+      "label": null,
+      "note": null,
+      "quote": "Copper has unique chemical and physical properties, including high ductility; malleability; thermal and electrical conductivity; and resistance to corrosion, and as such, is considered a prime material for use in electrical and electronic products, including components for power transmission and generation, which accounts for about three quarters of copper global use, and for telecommunications, building construction, transportation and industrial machinery."
+    },
+    {
+      "id": "fcx-additional-copper",
+      "source": "sec-fcx-2025",
+      "paragraph": 211,
+      "page": 4,
+      "label": "A copper producer’s stated belief",
+      "note": "Both figures in the passage are the company’s, one about motors in general and one comparing cars; neither number on the plate uses them. The passage names charging stations, but the IEA’s sheet does not say whether its row counts them, so none is drawn.",
+      "quote": "Examples of areas we believe will require additional copper in the future include: (i) high efficiency motors, which consume up to 75% more copper than a standard motor; (ii) electric vehicles, which consume up to four times the amount of copper in terms of weight compared to vehicles of similar size with an internal combustion engine, and require copper-intensive charging station infrastructure to refuel"
+    },
+    {
+      "id": "fcx-renewables",
+      "source": "sec-fcx-2025",
+      "paragraph": 211,
+      "page": 4,
+      "label": "A copper producer’s stated belief",
+      "note": null,
+      "quote": "(iii) renewable energy such as wind and solar, which consume four to five times the amount of copper compared to traditional fossil fuel generated power"
+    }
+  ]
+}

@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import {
   ASSESSMENT_VERSION, DOSSIER_VERSION, RETRIEVAL_PLAN_VERSION, approveAssessment, assessmentHref, isAssessmentPreview,
-  isLifecycleDossier, isRecorded, isRetrievalPlan, latestByRecordTime, lifecycleDossierHref, linkForDraft, versioned,
-  type AssessmentPreview, type AssessmentRow, type DraftLinks,
+  isLifecycleDossier, isRecorded, isRetrievalPlan, lifecycleDossierHref, linkForDraft, versioned,
+  type AssessmentPreview, type DraftLinks,
 } from "../src/assessment.ts";
 import { matchRoute } from "../src/routes.ts";
 
@@ -75,15 +75,6 @@ test("a draft's freeze is joined by its recorded draft ID only, never by headlin
     review_at_freeze: { review_id: "r", sequence: 1, status: "human_reviewed", saved_at: "x", attributed_to: "y" } }] };
   assert.equal(linkForDraft(links, "d".repeat(64))?.hypothesis_id, H);
   assert.equal(linkForDraft(links, "e".repeat(64)), null);  // Another draft with the same headline is not linked.
-});
-
-test("the latest assessment is chosen by record time, never by its result", () => {
-  const row = (recorded_at: string, verdict: string, id: string) => ({ recorded_at, verdict, evaluation_id: id }) as AssessmentRow;
-  const rows = [row("2026-10-01T13:00:00+00:00", "supported", "1".repeat(64)),
-                row("2026-10-02T13:00:00+00:00", "contradicted", "2".repeat(64))];
-  assert.equal(latestByRecordTime(rows)?.verdict, "contradicted");
-  assert.equal(latestByRecordTime([...rows].reverse())?.verdict, "contradicted");
-  assert.equal(latestByRecordTime([]), null);
 });
 
 test("assessment and Dossier addresses route to their pages, and malformed ones are Not Found", () => {

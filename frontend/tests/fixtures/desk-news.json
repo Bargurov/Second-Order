@@ -1,0 +1,1900 @@
+{
+  "view_version": "desk-view-0.9",
+  "provider_called": false,
+  "today": "2026-11-11",
+  "contact": {
+    "state": "not_set",
+    "origin": null,
+    "problem": null
+  },
+  "news": {
+    "state": "ready",
+    "problem": null,
+    "window_days": 14,
+    "first_view": 8,
+    "per_publisher": 2,
+    "recent_days": 7,
+    "publishers_read": true,
+    "rules": {
+      "version": "desk-news-0.1",
+      "sha256": "7110e691438423e0ba64f2a617c88aa7fecca1cb02daa579a687ca2345ee6369",
+      "problem": null
+    },
+    "listed_only_when_chosen": [
+      "prnewswire-business",
+      "techcrunch"
+    ],
+    "items": [
+      {
+        "id": "synthetic-ledger:1ccb6ef452239cbc05a0",
+        "entry_id": "synthetic-ledger:1ccb6ef452239cbc05a0",
+        "version_sha256": "a2809103e6fe530e9b357fb9fa1da27e1795ca18e7a006b8a5f6618a1f2eeb1f",
+        "source": "synthetic-ledger",
+        "publisher": "Synthetic Ledger",
+        "short_name": "Synthetic Ledger",
+        "role": "news",
+        "kind": "News report",
+        "title": "Synthetic Republic narrows steel tariff after talks",
+        "link": "https://ledger.example.org/news/revision",
+        "summary": "The Synthetic Republic said it would exempt three grades of steel from the tariff after talks.",
+        "summary_shortened": false,
+        "at": "2026-11-06T13:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "source",
+            "terms": [
+              {
+                "term": "tariff",
+                "field": "title"
+              },
+              {
+                "term": "tariff",
+                "field": "excerpt"
+              }
+            ]
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Fri, 06 Nov 2026 13:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Synthetic Ledger",
+          "credit_visible": false,
+          "terms_url": "https://ledger.example.org/terms",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      },
+      {
+        "id": "techcrunch:13cb8612c985803e08a8",
+        "entry_id": "techcrunch:13cb8612c985803e08a8",
+        "version_sha256": "4a2e6ea9e5fc437b55f999ffe14c30bc0a1b9d1fe46867a2e2f450910d045007",
+        "source": "techcrunch",
+        "publisher": "TechCrunch",
+        "short_name": "TechCrunch",
+        "role": "news",
+        "kind": "News report",
+        "title": "SYNTHETIC: a gadget maker raises a round",
+        "link": "https://techcrunch.com/news/gadget",
+        "summary": "SYNTHETIC: A start-up raised money. Its backers were not named.",
+        "summary_shortened": false,
+        "at": "2026-11-06T12:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "technology",
+            "basis": "source",
+            "terms": []
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": true,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Fri, 06 Nov 2026 12:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "TechCrunch",
+          "credit_visible": false,
+          "terms_url": "https://techcrunch.com/rss-terms-of-use/",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      },
+      {
+        "id": "synthetic-ledger:78c6b22b59c49949d42d",
+        "entry_id": "synthetic-ledger:78c6b22b59c49949d42d",
+        "version_sha256": "34f6bba9ac94532a305edc1198ba2d577be8827389e6f7496beaf1217404f35a",
+        "source": "synthetic-ledger",
+        "publisher": "Synthetic Ledger",
+        "short_name": "Synthetic Ledger",
+        "role": "news",
+        "kind": "News report",
+        "title": "Synthetic Republic steel museum opens new wing",
+        "link": "https://ledger.example.org/news/museum",
+        "summary": "A SYNTHETIC museum about steel opened a wing.",
+        "summary_shortened": false,
+        "at": "2026-11-06T10:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "source",
+            "terms": []
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Fri, 06 Nov 2026 10:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Synthetic Ledger",
+          "credit_visible": false,
+          "terms_url": "https://ledger.example.org/terms",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      },
+      {
+        "id": "synthetic-gazette:419531e49e186aba568d",
+        "entry_id": "synthetic-gazette:419531e49e186aba568d",
+        "version_sha256": "e78ba7d7982b543eb120d8667a96aa33b30a6506bf0b245218c721e9aa3154ee",
+        "source": "synthetic-gazette",
+        "publisher": "Synthetic Gazette",
+        "short_name": "Synthetic Gazette",
+        "role": "news",
+        "kind": "News report",
+        "title": "Synthetic Federation hits back at steel tariff with farm duties",
+        "link": "https://gazette.example.org/news/response",
+        "summary": "Officials of the Synthetic Federation announced duties on farm goods, their spokesperson said.",
+        "summary_shortened": false,
+        "at": "2026-11-05T14:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "source",
+            "terms": [
+              {
+                "term": "tariff",
+                "field": "title"
+              }
+            ]
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Thu, 05 Nov 2026 14:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Synthetic Gazette",
+          "credit_visible": false,
+          "terms_url": "https://gazette.example.org/terms",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      },
+      {
+        "id": "synthetic-courier:73cbf6da5a0bc178add7",
+        "entry_id": "synthetic-courier:73cbf6da5a0bc178add7",
+        "version_sha256": "d1a4fe8bbc6b85a96eb63e2c033fabe8829bb959b2943438f223fac012441df1",
+        "source": "synthetic-courier",
+        "publisher": "Synthetic Courier",
+        "short_name": "Synthetic Courier",
+        "role": "news",
+        "kind": "News report",
+        "title": "Synthetic Federation responds with duties on farm goods",
+        "link": "https://courier.example.org/news/response",
+        "summary": "The Synthetic Federation said it would impose duties on farm goods in response to the steel tariff.",
+        "summary_shortened": false,
+        "at": "2026-11-05T13:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "terms",
+            "terms": [
+              {
+                "term": "tariff",
+                "field": "excerpt"
+              }
+            ]
+          },
+          {
+            "interest": "markets",
+            "basis": "source",
+            "terms": []
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Thu, 05 Nov 2026 13:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Synthetic Courier",
+          "credit_visible": false,
+          "terms_url": "https://courier.example.org/terms",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      },
+      {
+        "id": "synthetic-maker:ba5f65574d0cd93c221a",
+        "entry_id": "synthetic-maker:ba5f65574d0cd93c221a",
+        "version_sha256": "2db6f8521f0aabaaa8bdc889bade4c9222452b1eebfc479d649ca897be13bf5a",
+        "source": "synthetic-maker",
+        "publisher": "Synthetic Maker Corp. via Synthetic Release Wire",
+        "short_name": "Synthetic Maker Corp. via Synthetic Release Wire",
+        "role": "company",
+        "kind": "Company statement",
+        "title": "Synthetic Maker Corp. comments on steel tariff",
+        "link": "https://releases.example.org/news/statement",
+        "summary": "Synthetic Maker Corp. said the tariff would raise its input costs.",
+        "summary_shortened": false,
+        "at": "2026-11-04T15:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "terms",
+            "terms": [
+              {
+                "term": "tariff",
+                "field": "title"
+              },
+              {
+                "term": "tariff",
+                "field": "excerpt"
+              }
+            ]
+          },
+          {
+            "interest": "companies",
+            "basis": "source",
+            "terms": []
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Wed, 04 Nov 2026 15:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Synthetic Maker Corp. via Synthetic Release Wire",
+          "credit_visible": false,
+          "terms_url": "https://releases.example.org/terms",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      },
+      {
+        "id": "synthetic-ledger:d2413052a235f3c1d2f5",
+        "entry_id": "synthetic-ledger:d2413052a235f3c1d2f5",
+        "version_sha256": "7f174e06cc2b86fa53087bfc26726e2a0ef75b9d87350067c1a6eecb49704dc8",
+        "source": "synthetic-ledger",
+        "publisher": "Synthetic Ledger",
+        "short_name": "Synthetic Ledger",
+        "role": "news",
+        "kind": "News report",
+        "title": "Synthetic Republic announces 15% tariff on imported steel",
+        "link": "https://ledger.example.org/news/tariff",
+        "summary": "SYNTHETIC CAPITAL (Reuters) - The Synthetic Republic said on Monday it would impose a 15% tariff on imported steel from next month, citing a review of its steel industry.",
+        "summary_shortened": false,
+        "at": "2026-11-04T13:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "source",
+            "terms": [
+              {
+                "term": "tariff",
+                "field": "title"
+              },
+              {
+                "term": "tariff",
+                "field": "excerpt"
+              }
+            ]
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [
+          {
+            "publisher": "Synthetic Courier",
+            "short_name": "Synthetic Courier",
+            "at": "2026-11-04T14:00:00+00:00",
+            "link": "https://courier.example.org/news/tariff-copy",
+            "basis": "same_headline"
+          }
+        ],
+        "details": {
+          "raw": "Wed, 04 Nov 2026 13:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Synthetic Ledger",
+          "credit_visible": false,
+          "terms_url": "https://ledger.example.org/terms",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      },
+      {
+        "id": "synthetic-gazette:0419b627e7659398f99e",
+        "entry_id": "synthetic-gazette:0419b627e7659398f99e",
+        "version_sha256": "f2adb8ecb19856bc92e229525464545c74dc4dc57efdf36c9ea7daf9366815db",
+        "source": "synthetic-gazette",
+        "publisher": "Synthetic Gazette",
+        "short_name": "Synthetic Gazette",
+        "role": "news",
+        "kind": "News report",
+        "title": "Synthetic port reports record container volumes",
+        "link": "https://gazette.example.org/news/no-time",
+        "summary": "The SYNTHETIC port said container volumes reached a record.",
+        "summary_shortened": false,
+        "at": "2026-11-06T15:00:00+00:00",
+        "at_basis": "first_seen",
+        "undated": true,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "source",
+            "terms": []
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": null,
+          "element": "RSS pubDate",
+          "note": "The feed gives no timestamp for this entry.",
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Synthetic Gazette",
+          "credit_visible": false,
+          "terms_url": "https://gazette.example.org/terms",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      }
+    ],
+    "older": [
+      {
+        "id": "synthetic-ledger:7097731799cbdcc58f2c",
+        "entry_id": "synthetic-ledger:7097731799cbdcc58f2c",
+        "version_sha256": "7a4976c3ac7d18a0b81b29bb6fa95b569bfa72785b2a11d2ebf3582fd4b897ed",
+        "source": "synthetic-ledger",
+        "publisher": "Synthetic Ledger",
+        "short_name": "Synthetic Ledger",
+        "role": "news",
+        "kind": "News report",
+        "title": "Synthetic Ledger looks back at an old steel dispute",
+        "link": "https://ledger.example.org/news/archive",
+        "summary": "SYNTHETIC: A look back at an old dispute. It ended years ago.",
+        "summary_shortened": false,
+        "at": "2026-10-12T15:00:00+00:00",
+        "at_basis": "published",
+        "undated": false,
+        "first_seen_at": "2026-11-06T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "trade",
+            "basis": "source",
+            "terms": []
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "publisher",
+        "analyze": false,
+        "triage": false,
+        "region": null,
+        "internal_path": null,
+        "follow": false,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Mon, 12 Oct 2026 15:00:00 GMT",
+          "element": "RSS pubDate",
+          "note": null,
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Synthetic Ledger",
+          "credit_visible": false,
+          "terms_url": "https://ledger.example.org/terms",
+          "version": null,
+          "versions": null,
+          "import_label": null
+        }
+      },
+      {
+        "id": "eia-todayinenergy:1bca4b2eab4d57f61838",
+        "entry_id": "eia-todayinenergy:1bca4b2eab4d57f61838",
+        "version_sha256": "d8a430eb92e9904e67ef5b6f9cb2432640390114f78d69bf94e6fcf5efc61766",
+        "source": "eia-todayinenergy",
+        "publisher": "U.S. Energy Information Administration",
+        "short_name": "EIA",
+        "role": "official",
+        "kind": "Analysis article",
+        "title": "Synthetic natural gas storage article",
+        "link": "https://www.eia.gov/todayinenergy/detail.php?id=90002",
+        "summary": "Synthetic: storage injections slowed as the heating season began",
+        "summary_shortened": false,
+        "at": "2026-10-07T23:59:59+00:00",
+        "at_basis": "dated",
+        "undated": false,
+        "first_seen_at": "2026-11-11T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "energy",
+            "basis": "source",
+            "terms": [
+              {
+                "term": "natural gas",
+                "field": "title"
+              }
+            ]
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "inbox",
+        "analyze": true,
+        "triage": true,
+        "region": null,
+        "internal_path": "/events/inbox/eia-todayinenergy%3A1bca4b2eab4d57f61838",
+        "follow": true,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Wed, 07 Oct 2026  09:00:00 EST",
+          "element": "RSS pubDate",
+          "note": "The feed's timestamp names EST (UTC-05:00), but US Eastern time was UTC-04:00 then, so the zone contradicts the date and its time is ambiguous.",
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Source: U.S. Energy Information Administration",
+          "credit_visible": true,
+          "terms_url": "https://www.eia.gov/about/copyrights_reuse.php",
+          "version": 1,
+          "versions": 1,
+          "import_label": null
+        }
+      },
+      {
+        "id": "eia-todayinenergy:2a2d67884b035117ce49",
+        "entry_id": "eia-todayinenergy:2a2d67884b035117ce49",
+        "version_sha256": "92237f2551f0c1509c052352b36722c6db772c9cdd70072161a808452e144f2a",
+        "source": "eia-todayinenergy",
+        "publisher": "U.S. Energy Information Administration",
+        "short_name": "EIA",
+        "role": "official",
+        "kind": "Analysis article",
+        "title": "Synthetic refinery margins article",
+        "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+        "summary": "Synthetic: refinery margins widened across the coastal region during the week",
+        "summary_shortened": false,
+        "at": "2026-10-07T23:59:59+00:00",
+        "at_basis": "dated",
+        "undated": false,
+        "first_seen_at": "2026-11-11T15:00:00+00:00",
+        "updated_at": null,
+        "topics": [
+          {
+            "interest": "energy",
+            "basis": "source",
+            "terms": []
+          }
+        ],
+        "display": "headline_excerpt",
+        "audience": "service",
+        "default_hidden": false,
+        "record": "inbox",
+        "analyze": true,
+        "triage": true,
+        "region": null,
+        "internal_path": "/events/inbox/eia-todayinenergy%3A2a2d67884b035117ce49",
+        "follow": true,
+        "followed": false,
+        "chain": false,
+        "also": [],
+        "details": {
+          "raw": "Wed, 07 Oct 2026  09:00:00 EST",
+          "element": "RSS pubDate",
+          "note": "The feed's timestamp names EST (UTC-05:00), but US Eastern time was UTC-04:00 then, so the zone contradicts the date and its time is ambiguous.",
+          "stated_later": false,
+          "stated_day": null,
+          "credit": "Source: U.S. Energy Information Administration",
+          "credit_visible": true,
+          "terms_url": "https://www.eia.gov/about/copyrights_reuse.php",
+          "version": 1,
+          "versions": 1,
+          "import_label": null
+        }
+      }
+    ],
+    "facets": {
+      "types": {
+        "official": 0,
+        "news": 7,
+        "company": 1
+      },
+      "topics": [
+        {
+          "interest": "energy",
+          "label": "Energy",
+          "count": 0,
+          "older": 2
+        },
+        {
+          "interest": "trade",
+          "label": "Trade",
+          "count": 7,
+          "older": 1
+        },
+        {
+          "interest": "markets",
+          "label": "Markets",
+          "count": 1,
+          "older": 0
+        },
+        {
+          "interest": "technology",
+          "label": "Technology",
+          "count": 1,
+          "older": 0
+        },
+        {
+          "interest": "companies",
+          "label": "Companies",
+          "count": 1,
+          "older": 0
+        }
+      ],
+      "publishers": [
+        {
+          "publisher": "U.S. Energy Information Administration",
+          "short_name": "EIA",
+          "count": 0,
+          "older": 2
+        },
+        {
+          "publisher": "Synthetic Courier",
+          "short_name": "Synthetic Courier",
+          "count": 2,
+          "older": 0
+        },
+        {
+          "publisher": "Synthetic Gazette",
+          "short_name": "Synthetic Gazette",
+          "count": 2,
+          "older": 0
+        },
+        {
+          "publisher": "Synthetic Ledger",
+          "short_name": "Synthetic Ledger",
+          "count": 3,
+          "older": 1
+        },
+        {
+          "publisher": "Synthetic Maker Corp. via Synthetic Release Wire",
+          "short_name": "Synthetic Maker Corp. via Synthetic Release Wire",
+          "count": 1,
+          "older": 0
+        },
+        {
+          "publisher": "TechCrunch",
+          "short_name": "TechCrunch",
+          "count": 1,
+          "older": 0
+        }
+      ]
+    },
+    "faults": [
+      {
+        "kind": "stale",
+        "family": "publisher-feeds",
+        "sources": [
+          "techcrunch",
+          "synthetic-ledger",
+          "synthetic-courier",
+          "synthetic-gazette",
+          "synthetic-maker"
+        ],
+        "text": "The 5 publisher feeds (4 news, 1 company) were last refreshed on 6 Nov, 5 days ago."
+      }
+    ],
+    "sources": [
+      {
+        "key": "fed-monetary",
+        "label": "Federal Reserve: monetary policy press releases",
+        "state": "ok",
+        "requested_at": "2026-11-11T15:00:00+00:00",
+        "new": 0,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "bls-empsit",
+        "label": "BLS: The Employment Situation",
+        "state": "ok",
+        "requested_at": "2026-11-11T15:00:00+00:00",
+        "new": 0,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "bls-cpi",
+        "label": "BLS: Consumer Price Index",
+        "state": "ok",
+        "requested_at": "2026-11-11T15:00:00+00:00",
+        "new": 0,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "eia-todayinenergy",
+        "label": "EIA: Today in Energy",
+        "state": "ok",
+        "requested_at": "2026-11-11T15:00:00+00:00",
+        "new": 2,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "wto-news",
+        "label": "WTO: Latest news",
+        "state": "ok",
+        "requested_at": "2026-11-11T15:00:00+00:00",
+        "new": 0,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "techcrunch",
+        "label": "TechCrunch: latest",
+        "state": "ok",
+        "requested_at": "2026-11-06T15:00:00+00:00",
+        "new": 1,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "synthetic-ledger",
+        "label": "Synthetic Ledger (SYNTHETIC)",
+        "state": "ok",
+        "requested_at": "2026-11-06T15:00:00+00:00",
+        "new": 4,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "synthetic-courier",
+        "label": "Synthetic Courier (SYNTHETIC)",
+        "state": "ok",
+        "requested_at": "2026-11-06T15:00:00+00:00",
+        "new": 2,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "synthetic-gazette",
+        "label": "Synthetic Gazette (SYNTHETIC)",
+        "state": "ok",
+        "requested_at": "2026-11-06T15:00:00+00:00",
+        "new": 2,
+        "changed": 0,
+        "reason": null
+      },
+      {
+        "key": "synthetic-maker",
+        "label": "Synthetic Maker Corp. via Synthetic Release Wire (SYNTHETIC)",
+        "state": "ok",
+        "requested_at": "2026-11-06T15:00:00+00:00",
+        "new": 1,
+        "changed": 0,
+        "reason": null
+      }
+    ],
+    "scopes": [
+      {
+        "source": "fed-monetary",
+        "code": "us",
+        "label": "U.S.",
+        "scope": "U.S. monetary policy, the whole feed",
+        "status": "proposed",
+        "approved_on": null,
+        "definitions": [
+          {
+            "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+            "quote": "Monetary policy in the United States comprises the Federal Reserve's actions and communications …"
+          },
+          {
+            "url": "https://www.federalreserve.gov/feeds/feeds.htm",
+            "quote": "Monetary Policy"
+          }
+        ]
+      },
+      {
+        "source": "bls-cpi",
+        "code": "us",
+        "label": "U.S.",
+        "scope": "U.S. national statistics",
+        "status": "proposed",
+        "approved_on": null,
+        "definitions": [
+          {
+            "url": "https://www.bls.gov/cpi/",
+            "quote": "a measure of the average change over time in the prices paid by urban consumers for a market basket of consumer goods and services"
+          },
+          {
+            "url": "https://www.bls.gov/cpi/",
+            "quote": "Indexes are available for the U.S. and various geographic areas."
+          }
+        ]
+      },
+      {
+        "source": "bls-empsit",
+        "code": "us",
+        "label": "U.S.",
+        "scope": "U.S. national statistics",
+        "status": "proposed",
+        "approved_on": null,
+        "definitions": [
+          {
+            "url": "https://www.bls.gov/news.release/empsit.tn.htm",
+            "quote": "conducted by the U.S. Census Bureau for the U.S. Bureau of Labor Statistics"
+          },
+          {
+            "url": "https://www.bls.gov/ces/",
+            "quote": "CES National Estimates produces data for the nation."
+          }
+        ]
+      },
+      {
+        "source": "census-indicators",
+        "code": "us",
+        "label": "U.S.",
+        "scope": "U.S. national statistics",
+        "status": "proposed",
+        "approved_on": null,
+        "definitions": [
+          {
+            "url": "https://www.census.gov/economic-indicators/",
+            "quote": "The U.S. Census Bureau's economic indicator surveys provide monthly and quarterly data …"
+          }
+        ]
+      }
+    ],
+    "regions_problem": null,
+    "events_problem": null
+  },
+  "follow_ups": {
+    "ledger": {
+      "state": "valid",
+      "problem": null,
+      "latest": null
+    },
+    "threads": {
+      "state": "ready",
+      "problem": null,
+      "items": []
+    },
+    "closed": {
+      "state": "ready",
+      "problem": null,
+      "items": []
+    },
+    "chains": {
+      "state": "ready",
+      "problem": null,
+      "items": [
+        {
+          "id": "synthetic-world-chain",
+          "title": "Synthetic sales, a halted pit and slow mine supply",
+          "waiting": "Awaiting your review",
+          "path": "/theses/copper/events"
+        }
+      ]
+    },
+    "hypotheses": {
+      "state": "ready",
+      "problem": null,
+      "items": [
+        {
+          "id": "fomc-2026-12-16",
+          "title": "FOMC pilot: statement of 2026-12-16",
+          "date": "2026-12-16",
+          "waiting": "The next scheduled statement of the approved pilot (SYNTHETIC: a test pilot's statement, not a scheduled one)",
+          "path": "/hypotheses"
+        }
+      ]
+    },
+    "rounds": {
+      "state": "ready",
+      "problem": null,
+      "items": []
+    },
+    "events": {
+      "state": "ready",
+      "problem": null,
+      "ledger": {
+        "state": "valid",
+        "problem": null,
+        "latest": null
+      },
+      "threads": [],
+      "closings": []
+    }
+  },
+  "status": {
+    "rules": {
+      "version": "desk-freshness-0.1",
+      "sha256": "0789e47bcaf9f71c5443e04d631ab106fe3915796b0d10821edc28f5598438e0"
+    },
+    "families": [
+      {
+        "id": "official-feeds",
+        "title": "Official event feeds",
+        "state": "current",
+        "coverage": {
+          "members": 5,
+          "held": 5,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "current",
+          "member": "fed-monetary"
+        },
+        "archive_problems": [],
+        "note": null,
+        "members": [
+          {
+            "id": "fed-monetary",
+            "title": "Federal Reserve: monetary policy press releases",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T15:00:00+00:00",
+            "attempted_at": "2026-11-11T15:00:00+00:00",
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 0,
+            "data_days": null,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "bls-empsit",
+            "title": "BLS: The Employment Situation",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T15:00:00+00:00",
+            "attempted_at": "2026-11-11T15:00:00+00:00",
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 0,
+            "data_days": null,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "bls-cpi",
+            "title": "BLS: Consumer Price Index",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T15:00:00+00:00",
+            "attempted_at": "2026-11-11T15:00:00+00:00",
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 0,
+            "data_days": null,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "eia-todayinenergy",
+            "title": "EIA: Today in Energy",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T15:00:00+00:00",
+            "attempted_at": "2026-11-11T15:00:00+00:00",
+            "data_through": "2026-10-07",
+            "data_basis": "date_only",
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 0,
+            "data_days": 35,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "wto-news",
+            "title": "WTO: Latest news",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T15:00:00+00:00",
+            "attempted_at": "2026-11-11T15:00:00+00:00",
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 0,
+            "data_days": null,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "button",
+          "label": "Refresh events",
+          "target": "refresh_events"
+        }
+      },
+      {
+        "id": "publisher-feeds",
+        "title": "Publisher feeds",
+        "state": "refresh_due",
+        "coverage": {
+          "members": 5,
+          "held": 5,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "refresh_due",
+          "member": "techcrunch"
+        },
+        "archive_problems": [],
+        "note": null,
+        "members": [
+          {
+            "id": "techcrunch",
+            "title": "TechCrunch: latest",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T15:00:00+00:00",
+            "attempted_at": "2026-11-06T15:00:00+00:00",
+            "data_through": "2026-11-06",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 5,
+            "data_days": 5,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-06, 5 days ago."
+          },
+          {
+            "id": "synthetic-ledger",
+            "title": "Synthetic Ledger (SYNTHETIC)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T15:00:00+00:00",
+            "attempted_at": "2026-11-06T15:00:00+00:00",
+            "data_through": "2026-11-06",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 5,
+            "data_days": 5,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-06, 5 days ago."
+          },
+          {
+            "id": "synthetic-courier",
+            "title": "Synthetic Courier (SYNTHETIC)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T15:00:00+00:00",
+            "attempted_at": "2026-11-06T15:00:00+00:00",
+            "data_through": "2026-11-05",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 5,
+            "data_days": 6,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-06, 5 days ago."
+          },
+          {
+            "id": "synthetic-gazette",
+            "title": "Synthetic Gazette (SYNTHETIC)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T15:00:00+00:00",
+            "attempted_at": "2026-11-06T15:00:00+00:00",
+            "data_through": "2026-11-05",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 5,
+            "data_days": 6,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-06, 5 days ago."
+          },
+          {
+            "id": "synthetic-maker",
+            "title": "Synthetic Maker Corp. via Synthetic Release Wire (SYNTHETIC)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T15:00:00+00:00",
+            "attempted_at": "2026-11-06T15:00:00+00:00",
+            "data_through": "2026-11-04",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": {
+              "state": "ok",
+              "problem": null
+            },
+            "requested_days": 5,
+            "data_days": 7,
+            "expected_next": null,
+            "state": "refresh_due",
+            "sentence": "Refresh due: last requested 2026-11-06, 5 days ago."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "link",
+          "label": "News desk update run",
+          "target": "/admin/news"
+        }
+      },
+      {
+        "id": "treasury-yields",
+        "title": "Treasury yields (H.15)",
+        "state": "nothing_retrieved",
+        "coverage": {
+          "members": 0,
+          "held": 0,
+          "not_held": []
+        },
+        "held_state": null,
+        "archive_problems": [],
+        "note": null,
+        "members": [],
+        "problem": null,
+        "action": {
+          "kind": "link",
+          "label": "Hypotheses: journal and freeze",
+          "target": "/hypotheses"
+        }
+      },
+      {
+        "id": "fuel-prices",
+        "title": "Fuel prices (EIA)",
+        "state": "current",
+        "coverage": {
+          "members": 5,
+          "held": 5,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "current",
+          "member": "brent"
+        },
+        "archive_problems": [],
+        "note": null,
+        "members": [
+          {
+            "id": "brent",
+            "title": "Brent spot",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T14:00:00+00:00",
+            "attempted_at": null,
+            "data_through": "2026-11-03",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 5,
+            "data_days": 8,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "wti",
+            "title": "WTI spot (Cushing)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T14:00:00+00:00",
+            "attempted_at": null,
+            "data_through": "2026-11-03",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 5,
+            "data_days": 8,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "gasoline",
+            "title": "NY Harbor conventional regular gasoline spot",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T14:00:00+00:00",
+            "attempted_at": null,
+            "data_through": "2026-11-03",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 5,
+            "data_days": 8,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "diesel",
+            "title": "NY Harbor ULSD spot",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T14:00:00+00:00",
+            "attempted_at": null,
+            "data_through": "2026-11-03",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 5,
+            "data_days": 8,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "henry_hub",
+            "title": "Henry Hub natural gas spot",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-06T14:00:00+00:00",
+            "attempted_at": null,
+            "data_through": "2026-11-03",
+            "data_basis": null,
+            "published": null,
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 5,
+            "data_days": 8,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "command",
+          "label": "Run the fuels refresh",
+          "target": "python -m second_order fuels refresh"
+        }
+      },
+      {
+        "id": "sector-data",
+        "title": "Sector data (USGS, IEA, World Bank)",
+        "state": "newer_expected",
+        "coverage": {
+          "members": 6,
+          "held": 6,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "newer_expected",
+          "member": "synthetic-iea-2021-report"
+        },
+        "archive_problems": [],
+        "note": null,
+        "members": [
+          {
+            "id": "synthetic-usgs-csv-2026",
+            "title": "Synthetic usgs-csv-2026",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-05T08:01:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-07-01",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 6,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-07-01",
+              "basis": "edition dated 2026-07-01 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-iea-dataset-2026",
+            "title": "Synthetic iea-dataset-2026",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-05T08:02:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-07-01",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 6,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-07-01",
+              "basis": "edition dated 2026-07-01 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-usgs-mcs",
+            "title": "Synthetic Mineral Commodity Summaries 2026: copper data release",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:01:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-01-30",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 9,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-01-30",
+              "basis": "edition dated 2026-01-30 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-iea-dataset",
+            "title": "Synthetic Critical Minerals Dataset 2026",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T08:01:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-07-15",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 9,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-07-15",
+              "basis": "edition dated 2026-07-15 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-worldbank-pink",
+            "title": "Synthetic Commodity Price Data (The Pink Sheet)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:03:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-11-02",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 9,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-11-02",
+              "basis": "edition dated 2026-11-02 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-iea-2021-report",
+            "title": "Synthetic report on minerals in clean energy transitions",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:04:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2021-05-05",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 9,
+            "data_days": null,
+            "expected_next": {
+              "date": "2022-05-05",
+              "basis": "edition dated 2021-05-05 + 12 months",
+              "passed": true
+            },
+            "state": "newer_expected",
+            "sentence": "By its usual schedule a newer publication is expected since 2022-05-05 (edition dated 2021-05-05 + 12 months). Not confirmed: nothing here asks the publisher."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "text",
+          "label": "An owner-approved acquisition",
+          "target": null
+        }
+      },
+      {
+        "id": "company-reports",
+        "title": "Company reports",
+        "state": "current",
+        "coverage": {
+          "members": 4,
+          "held": 4,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "current",
+          "member": "fcx-periodic"
+        },
+        "archive_problems": [],
+        "note": "Only annual reports are retained for the other companies",
+        "members": [
+          {
+            "id": "fcx-periodic",
+            "title": "FCX periodic report (10-K or 10-Q)",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T00:40:48.989015+02:00",
+            "attempted_at": null,
+            "data_through": "2026-09-30",
+            "data_basis": null,
+            "published": "2026-11-06",
+            "edition_date": null,
+            "period_end": "2026-09-30",
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 1,
+            "data_days": 42,
+            "expected_next": {
+              "date": "2027-02-14",
+              "basis": "period ended 2026-09-30; the next quarter ends 2026-12-31; + 45 days",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "fcx-releases",
+            "title": "FCX news releases",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-11T00:41:00.844132+02:00",
+            "attempted_at": null,
+            "data_through": "2026-11-04",
+            "data_basis": null,
+            "published": "2026-11-04",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 1,
+            "data_days": 7,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-producer-10k",
+            "title": "Synthetic Producer Corp. annual report",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:05:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-02-13",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 9,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-02-13",
+              "basis": "edition dated 2026-02-13 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "synthetic-maker-10k",
+            "title": "Synthetic Maker Inc. annual report",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": "2026-11-02T09:07:00+00:00",
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": null,
+            "edition_date": "2026-01-29",
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": null,
+            "path": null,
+            "archive": null,
+            "requested_days": 9,
+            "data_days": null,
+            "expected_next": {
+              "date": "2027-01-29",
+              "basis": "edition dated 2026-01-29 + 12 months",
+              "passed": false
+            },
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "text",
+          "label": "An owner-approved acquisition",
+          "target": null
+        }
+      },
+      {
+        "id": "analyses",
+        "title": "Analyses",
+        "state": "newer_held",
+        "coverage": {
+          "members": 4,
+          "held": 4,
+          "not_held": []
+        },
+        "held_state": {
+          "state": "newer_held",
+          "member": "thesis:copper"
+        },
+        "archive_problems": [],
+        "note": null,
+        "members": [
+          {
+            "id": "fuels-note",
+            "title": "Fuels note 1",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": null,
+            "attempted_at": null,
+            "data_through": "2026-11-03",
+            "data_basis": null,
+            "published": "2026-11-06",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": "No newer data is held for what it rests on.",
+            "path": "/fuels",
+            "archive": null,
+            "requested_days": null,
+            "data_days": 8,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "thesis:copper",
+            "title": "Synthetic copper: technology demand and the physical balance",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": null,
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": "2026-11-02",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": "2 FCX documents are dated after version 1 was published on 2026-11-02 (the 10-Q dated 2026-11-06, the news release dated 2026-11-04)",
+            "evidence_changed": null,
+            "note": null,
+            "path": "/theses/copper",
+            "archive": null,
+            "requested_days": null,
+            "data_days": null,
+            "expected_next": null,
+            "state": "newer_held",
+            "sentence": "Newer data is held: 2 FCX documents are dated after version 1 was published on 2026-11-02 (the 10-Q dated 2026-11-06, the news release dated 2026-11-04)."
+          },
+          {
+            "id": "chain:synthetic-world-chain",
+            "title": "Synthetic sales, a halted pit and slow mine supply",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": null,
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": "2026-11-09",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": "No newer data is held for what it rests on.",
+            "path": "/theses/copper/events",
+            "archive": null,
+            "requested_days": null,
+            "data_days": null,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          },
+          {
+            "id": "comparison:synthetic-annual-to-quarter",
+            "title": "Synthetic: the annual report against the quarterly report",
+            "file": "verified",
+            "held": true,
+            "not_held_reason": null,
+            "requested_at": null,
+            "attempted_at": null,
+            "data_through": null,
+            "data_basis": null,
+            "published": "2026-11-10",
+            "edition_date": null,
+            "period_end": null,
+            "newer_held": null,
+            "evidence_changed": null,
+            "note": "No newer data is held for what it rests on.",
+            "path": "/copper/comparisons/synthetic-annual-to-quarter",
+            "archive": null,
+            "requested_days": null,
+            "data_days": null,
+            "expected_next": null,
+            "state": "current",
+            "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest."
+          }
+        ],
+        "problem": null,
+        "action": {
+          "kind": "text",
+          "label": "A new note or version is an authoring step; each analysis links to its page",
+          "target": null
+        }
+      }
+    ]
+  }
+}

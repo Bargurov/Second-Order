@@ -1,0 +1,12 @@
+{"freshness_version": "desk-freshness-0.1", "families": [
+ {"id": "official-feeds", "title": "Official event feeds", "check_after_days": 2, "data_within_days": null, "expected": null, "note": null, "members": {}},
+ {"id": "publisher-feeds", "title": "Publisher feeds", "check_after_days": 2, "data_within_days": null, "expected": null, "note": null, "members": {}},
+ {"id": "treasury-yields", "title": "Treasury yields (H.15)", "check_after_days": 7, "data_within_days": 5, "expected": null, "note": null, "members": {}},
+ {"id": "fuel-prices", "title": "Fuel prices (EIA)", "check_after_days": 7, "data_within_days": 10, "expected": null, "note": null, "members": {}},
+ {"id": "sector-data", "title": "Sector data (USGS, IEA, World Bank)", "check_after_days": null, "data_within_days": null,
+  "expected": {"kind": "months_after_edition", "months": 12}, "note": null,
+  "members": {"worldbank-commodity-markets-outlook": {"expected": {"kind": "months_after_edition", "months": 6}}}},
+ {"id": "company-reports", "title": "Company reports", "check_after_days": null, "data_within_days": null,
+  "expected": {"kind": "months_after_edition", "months": 12}, "note": "Only annual reports are retained for the other companies",
+  "members": {"fcx-periodic": {"expected": {"kind": "days_after_next_quarter_end", "days": 45}}, "fcx-releases": {"expected": null}}},
+ {"id": "analyses", "title": "Analyses", "check_after_days": null, "data_within_days": null, "expected": null, "note": null, "members": {}}]}

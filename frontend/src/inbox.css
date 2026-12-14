@@ -40,6 +40,54 @@
 .inbox-items { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .inbox-item { display: grid; gap: 4px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
 .inbox-item h3 { margin: 0; font-size: 15.5px; line-height: 1.35; overflow-wrap: anywhere; }
+/* The Event inbox's compact row (scoped: the snapshot page's rows share .inbox-item): the triage checkbox, the headline
+   (to the Event overview) over source · date · topic, and Analyze. */
+.event-inbox .inbox-item { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px;
+  padding: 10px 0; }
+.event-inbox .inbox-item.is-selected { background: var(--accent-soft); }
+.event-inbox .inbox-item-main { display: grid; gap: 3px; min-width: 0; }
+.event-inbox .inbox-item h3 a { color: var(--ink); text-decoration: none; }
+.event-inbox .inbox-item h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.event-inbox .inbox-item h3 a:focus-visible, .inbox-more:focus-visible, .inbox-go-triage:focus-visible,
+.inbox-fault-open:focus-visible, .inbox-fold > summary:focus-visible, #triage-title:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 2px; }
+.inbox-item-note { color: var(--ink-2); }
+.event-inbox .inbox-item .inbox-item-processing { margin-left: 8px; }
+.event-inbox .inbox-select { display: flex; align-items: center; }
+.event-inbox .inbox-select input { width: 17px; height: 17px; margin: 0; }
+.event-inbox .inbox-item .inbox-analyze { margin: 0; }
+.event-inbox .inbox-item.is-imported { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* The news-first header: title, last refresh and Refresh in one row; the filters and the counter under it. */
+.inbox-head { display: grid; gap: 8px; margin: 0 0 10px; }
+.inbox-head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.inbox-head-row h2 { margin: 0; }
+.inbox-last-refreshed { font: 500 11.5px/1.4 var(--mono); color: var(--ink-3); }
+.inbox-head-row .inbox-refresh { margin-left: auto; }
+/* Analyze an event, beside the title: a link to its own page, drawn as the header's other button. */
+.inbox-head-row .inbox-analyze-new { text-decoration: none; }
+.inbox-head .inbox-filters { margin: 0; }
+.inbox-count-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.inbox-count { min-height: 1.4em; margin: 0; font-size: 12.5px; color: var(--ink-3); }
+.inbox-count-row .inbox-undated-only, .inbox-count-row .inbox-undated-all { padding: 2px 8px; font-size: 12.5px; }
+.inbox-count-hidden { color: var(--ink-2); }
+/* One line for sources at fault, and the selected count with Go to triage. */
+.inbox-fault { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 10px; padding: 7px 10px;
+  border-left: 3px solid var(--stamp); background: var(--paper-raised); font-size: 13px; color: var(--ink); }
+.inbox-fault .inbox-fault-open { padding: 2px 8px; }
+/* Below the list and kept at the bottom of the screen while the list scrolls (as the snapshot page's selection bar). */
+.inbox-selected { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 12px; margin: 8px 0 0; padding: 8px 10px; border: 1px solid var(--accent); background: var(--paper-raised);
+  font-size: 13px; font-weight: 600; color: var(--accent); }
+.inbox-more { margin: 12px 0 4px; }
+.inbox-refresh-details { margin-top: 4px; font-size: 12.5px; color: var(--ink-2); }
+/* Folds opened by choice: older events, sources and retrievals, how the inbox works. */
+.inbox-folds { margin-top: 18px; border-top: 1px solid var(--rule); }
+.inbox-fold { border-bottom: 1px solid var(--rule); }
+.inbox-fold > summary { padding: 11px 2px; cursor: pointer; font: 600 14px/1.35 var(--sans); color: var(--ink); }
+.inbox-fold > summary:hover { color: var(--accent); }
+.inbox-fold-body { display: grid; gap: 10px; padding: 2px 0 14px; }
+.inbox-fold-body .card-note { margin: 0; }
 .inbox-item-meta, .inbox-item-time, .inbox-item-fresh { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 .inbox-item-time code { font-size: 12px; overflow-wrap: anywhere; }
 .inbox-item-kind { font: 500 10.5px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
@@ -62,21 +110,21 @@
 .inbox-context-outside { max-width: 60ch; font-size: 12px; color: var(--ink-3); }
 .inbox-retention { margin: 12px 0 0; color: var(--ink-3); font-size: 12.5px; }
 
-/* The entry a form was filled from, inside Analyze an event. */
-.intake-origin { grid-column: 1 / -1; display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--accent);
-  background: var(--accent-soft); font-size: 13px; }
-.intake-origin p { margin: 0; overflow-wrap: anywhere; }
-.intake-origin-head { font-weight: 600; }
-.intake-origin-kind { color: var(--ink-2); }
-.intake-origin-label { font: 500 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.intake-origin-excerpt { padding: 7px 9px; border-left: 3px solid var(--rule-strong); background: var(--paper-raised); }
-.intake-origin .intake-confirm { background: var(--paper-raised); }
-.intake-replace { display: grid; gap: 8px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--stamp);
-  background: var(--contradicted-soft); font-size: 13.5px; }
-.intake-replace p { margin: 0; }
-.intake-replace div { display: flex; flex-wrap: wrap; gap: 10px; }
-
 @media (max-width: 760px) {
   .inbox-sources { grid-template-columns: minmax(0, 1fr); }
   .inbox-filter { flex: 1 1 100%; min-width: 0; }
+}
+
+@media (max-width: 640px) {
+  .inbox-head-row .inbox-refresh { margin-left: 0; }
+  .event-inbox .inbox-item { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .event-inbox .inbox-item .inbox-analyze { grid-column: 2; justify-self: start; }
+  .event-inbox .inbox-item.is-imported { grid-template-columns: minmax(0, 1fr); }
+  .event-inbox .inbox-item.is-imported .inbox-analyze { grid-column: 1; }
+  /* A 44 px tap area around the unchanged checkbox; the negative margins keep the box where it was. */
+  .event-inbox .inbox-item .inbox-select { justify-content: center; width: 44px; height: 44px; margin: -10px 0 0 -13px; }
+}
+
+@media (pointer: coarse) and (min-width: 641px) {
+  .event-inbox .inbox-item .inbox-select { justify-content: center; width: 44px; height: 44px; margin-left: -13px; }
 }

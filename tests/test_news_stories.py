@@ -1,13 +1,12 @@
 """Stories, coverage, ranking, topics and briefs over SYNTHETIC publisher feeds (news_desk_fakes): the registry, the
 publisher-feed refresh, conservative grouping and the operator's curation, independence of coverage, the deterministic
 ranking, and shared briefs with their material, guard and versions. Nothing reaches a network."""
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
-import httpx
 
 from news_desk_fakes import (COURIER, LEDGER, RESPONSE, RESPONSE_OWN, REVISION, START, TARIFF, UNRELATED, Feeds,
                              assess, desk_in, item, publishers, rss, trade_feeds)
@@ -85,7 +84,7 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual({key for key, publisher in news_registry.PUBLISHERS.items() if publisher.role == "news" and
                           publisher.material == "permitted"}, {"voa-news", "globalvoices"})
         self.assertEqual({publisher.key for publisher in news_registry.connected()}, {
-            "techcrunch", "prnewswire-business", "whitehouse-news", "ustr-press", "ec-press", "ecb-press", "doj-antitrust", "boc-press", "sec-press", "ons-publications", "rba-releases", "census-indicators", "voa-news", "globalvoices", "ips-economy"})
+            "techcrunch", "prnewswire-business", "whitehouse-news", "ustr-press", "ec-press", "ecb-press", "doj-antitrust", "boc-press", "sec-press", "ons-publications", "rba-releases", "census-indicators", "voa-news", "globalvoices", "ips-economy", "usgs-news"})
 
     def test_company_statements_are_labelled_and_show_headlines_only(self):
         prn = news_registry.PUBLISHERS["prnewswire-business"]

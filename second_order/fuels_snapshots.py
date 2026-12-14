@@ -50,28 +50,31 @@ def write(folder: Path, payload: dict) -> tuple[str, bool]:
     return snapshot_id, True
 
 
-def _changed(name: str, why: str) -> dict:
-    return {"state": "changed", "problem": f"Fuels snapshot {name[:12]} {why}; every price is withheld.", "snapshots": []}
+def _changed(name: str, why: str, noun: str = "Fuels snapshot", withheld: str = "every price") -> dict:
+    return {"state": "changed", "problem": f"{noun} {name[:12]} {why}; {withheld} is withheld.", "snapshots": []}
 
 
-def load_all(folder: Path | None) -> dict:
+def load_all(folder: Path | None, *, versions: tuple = READABLE_VERSIONS, missing: str = MISSING,
+             noun: str = "Fuels snapshot", withheld: str = "every price") -> dict:
+    """Every snapshot in the folder, verified. The keyword arguments give the weekly reader its own versions and words."""
+    changed = lambda name, why: _changed(name, why, noun, withheld)  # noqa: E731
     files = sorted(p for p in Path(folder).iterdir() if p.name.endswith(".json")) if folder is not None and Path(folder).is_dir() else []
     if not files:
-        return {"state": "missing", "problem": MISSING, "snapshots": []}
+        return {"state": "missing", "problem": missing, "snapshots": []}
     loaded = []
     for path in files:
         if not _NAME.fullmatch(path.name):
-            return _changed(path.name, "has a name that is not its content hash")
+            return changed(path.name, "has a name that is not its content hash")
         data = path.read_bytes()
         snapshot_id = path.name[:-len(".json")]
         if hashlib.sha256(data).hexdigest() != snapshot_id:
-            return _changed(snapshot_id, "no longer matches its hash")
+            return changed(snapshot_id, "no longer matches its hash")
         try:
             payload = bis_snapshot._strict_json(data.decode("utf-8"), "snapshot")
         except (bis_snapshot.SnapshotRefused, UnicodeDecodeError):
-            return _changed(snapshot_id, "is not strict JSON")
-        if not isinstance(payload, dict) or payload.get("snapshot_version") not in READABLE_VERSIONS:
-            return _changed(snapshot_id, "is not a snapshot of the expected version")
+            return changed(snapshot_id, "is not strict JSON")
+        if not isinstance(payload, dict) or payload.get("snapshot_version") not in versions:
+            return changed(snapshot_id, "is not a snapshot of the expected version")
         loaded.append({**payload, "snapshot_id": snapshot_id})
     loaded.sort(key=lambda s: (str(s.get("retrieved_at")), s["snapshot_id"]))
     return {"state": "verified", "problem": None, "snapshots": loaded}

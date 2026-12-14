@@ -1,17 +1,22 @@
 import { useEffect, type CSSProperties } from "react";
 import { useLoad } from "../api";
 import { Skeleton } from "../components/Chrome";
+import { CopperCrumbs } from "../components/CopperCrumbs";
+import {
+  CHAIN_SECTIONS, ChainSection, ObservationsSection, ReadingsSection, ReferencesSection,
+} from "../components/ThesisChain";
 import { ExposureSection } from "../components/ThesisExposure";
 import {
   BalanceSection, ClaimsSection, ConditionsSection, DiffersSection, LogSection, NotClaimedSection, PlainSection,
-  PriceSection, SECTIONS, ViewSection, anchorOf, reading,
+  PriceSection, SECTIONS, SourceRetention, ViewSection, anchorOf, reading,
 } from "../components/ThesisSections";
-import { formatUtc, shortHash } from "../format";
 import { Link } from "../router";
 import { dayText, elementsOf, fetchThesis, thesisHref, transcriptionText, type ThesisView } from "../thesis";
+import { chainOf } from "../thesisChain";
 import "../library.css";
 import "../policyResearch.css";
 import "../thesis.css";
+import "../thesisChain.css";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const CONFIDENCE = { low: "Low", medium: "Medium", high: "High" };
@@ -52,26 +57,35 @@ export function ThesisPage({ id, version }: { id: string; version: number | null
 
 function Thesis({ view }: { view: ThesisView }) {
   const r = reading(view);
+  const parts = chainOf(view);  // A thesis-0.2 version's own parts: its table, readings, observations and links.
+  // The contents: the 12 numbered sections, and a thesis-0.2 version's four added ones, unnumbered, where they sit.
+  const added = (key: string) => (parts === null ? [] : key === "balance" ? CHAIN_SECTIONS.slice(0, 3)
+    : key === "not-claimed" ? CHAIN_SECTIONS.slice(3) : []).map(([anchor, title]) => [anchor, title, true] as const);
+  const contents = SECTIONS.flatMap(([key, title]) => [[anchorOf(key), title, false] as const, ...added(key)]);
   return (
     <article className="library-case thesis" data-thesis={view.id} data-version={view.version}
              data-draft={view.draft || undefined}>
-      <nav className="library-crumbs" aria-label="Case library">
-        <Link to="/library#theses">← Case library</Link>
-        {view.id === "copper" && <Link to="/copper" className="desk-link" data-desk-link="">Copper desk</Link>}
-        <span>Thesis · version {view.version}{view.draft ? " · draft" : ""}</span>
-      </nav>
+      {view.id === "copper" ? <CopperCrumbs page={`Thesis · version ${view.version}${view.draft ? " · draft" : ""}`} />
+        : <nav className="library-crumbs" aria-label="Case library">
+          <Link to="/library#theses">← Case library</Link>
+          <span>Thesis · version {view.version}{view.draft ? " · draft" : ""}</span>
+        </nav>}
       <Header view={view} />
       <div className="library-layout">
         <nav className="method-toc library-toc thesis-toc reveal" style={order(1)} aria-label="On this page">
           <p className="kicker">On this page</p>
           <ol>
-            {SECTIONS.map(([key, title]) => <li key={key}><a href={`#${anchorOf(key)}`}>{title}</a></li>)}
+            {contents.map(([anchor, title, extra]) => (
+              <li key={anchor} className={extra ? "thesis-toc-added" : undefined}><a href={`#${anchor}`}>{title}</a></li>))}
             <li className="thesis-toc-footer"><a href="#sources">Sources</a></li>
           </ol>
         </nav>
         <div className="library-body thesis-body reveal" style={order(2)}>
           <ViewSection r={r} />
           <BalanceSection r={r} />
+          {parts && <ChainSection parts={parts} r={r} />}
+          {parts && <ReadingsSection parts={parts} r={r} />}
+          {parts && <ObservationsSection parts={parts} r={r} />}
           <DiffersSection r={r} />
           <ClaimsSection r={r} kind="reason" />
           <ClaimsSection r={r} kind="risk" />
@@ -81,6 +95,7 @@ function Thesis({ view }: { view: ThesisView }) {
           <PriceSection r={r} />
           <PlainSection r={r} />
           <NotClaimedSection r={r} />
+          {parts && <ReferencesSection parts={parts} r={r} />}
           <Sources view={view} />
         </div>
       </div>
@@ -131,7 +146,9 @@ function Header({ view }: { view: ThesisView }) {
           other metals you pick.{" "}<span data-tools="company"><Link to="/companies/fcx">Freeport-McMoRan (FCX)</Link>:
           one copper producer, from the copper price to its cash flow.</span>{" "}
           <span data-tools="events"><Link to="/theses/copper/events">Copper event chains</Link>: past events set
-          against this thesis's reasons and risks, with the sources' own words and your review.</span></p>)}
+          against this thesis's reasons and risks, with the sources' own words and your review.</span>
+          {view.version >= 2 && (<>{" "}<span data-tools="decision"><Link to="/theses/copper/decision">Decision sheet: the
+            two readings side by side, with magnitudes</Link></span></>)}</p>)}
       <p className="thesis-check" data-check={withheld.length > 0 ? "withheld" : "available"}>
         <strong>On this read:</strong> {elements.available} of {elementsOf(view).length} parts available;{" "}
         {view.counts.sources.verified} of {view.sources.length} sources match their acquisition records
@@ -160,14 +177,11 @@ function Sources({ view }: { view: ThesisView }) {
                 <div><dt>State</dt><dd className="thesis-source-state">
                   <strong>{view.labels.source_states[source.state]}.</strong> {source.detail}</dd></div>
                 <div><dt>Terms</dt><dd>{source.terms.licence}. {source.terms.note}</dd></div>
-                <div><dt>Retrieved</dt><dd>{formatUtc(source.retrieved_at)}, {source.origin === "get"
-                  ? "by one GET of the address below" : "downloaded by the owner and retained"}</dd></div>
                 {transcription && (
                   <div><dt>Transcription</dt>
                     <dd>Figures and passages {transcription}; bound to the PDF by its SHA-256 only</dd></div>
                 )}
-                <div><dt>File</dt><dd><a className="library-external" href={source.url} target="_blank"
-                  rel="noreferrer">{source.url}</a><span className="thesis-hash">SHA-256 {shortHash(source.sha256, 16)}</span></dd></div>
+                <SourceRetention source={source} />
               </dl>
             </li>
           );

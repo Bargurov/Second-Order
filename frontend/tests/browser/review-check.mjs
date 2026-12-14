@@ -169,14 +169,19 @@ try {
     await waitFor("document.readyState === 'complete'");
   };
 
-  // 1. Leaving the Tracker with unsaved edits asks first: links, Back, and re-selecting the same draft.
+  // 1. Leaving the Analyze an event page with unsaved edits asks first: links, the way back to the Events home, Back,
+  // and re-selecting the same draft. The page is reached as a reader goes: Events, then the Events row's Analyze an event.
   await open("/method");
-  await waitFor(`!!document.querySelector('a.site-link[href="/"]')`);
-  await click('a.site-link[href="/"]');
+  await waitFor(`!!document.querySelector('.site-nav a.site-link[href="/"]')`);
+  await click('.site-nav a.site-link[href="/"]');
+  await waitFor(`!!document.querySelector('article[data-page="home"]')
+    && !!document.querySelector('.site-subnav a[href="/events/analyze"]')`);
+  await click('.site-subnav a[href="/events/analyze"]');
   await waitFor(`[...document.querySelectorAll(".draft-choice-meta")].some((e) => e.textContent.startsWith("draft ·"))`);
   await evaluate(`[...document.querySelectorAll(".draft-choice")]
     .find((b) => b.querySelector(".draft-choice-meta").textContent.startsWith("draft ·")).click()`);
-  check("guard: the draft opens from the Tracker", await formReady() && (await path()) === `/?draft=${draftId}`);
+  check("guard: the draft opens on the Analyze an event page", await formReady() &&
+    (await path()) === `/events/analyze?draft=${draftId}`, await path());
   await typeAtEnd(notes, "Unsaved thought.");
   check("guard: typing marks unsaved changes", (await status()) === "Unsaved changes");
   await click('.draft-choice[aria-pressed="true"]');
@@ -184,36 +189,40 @@ try {
   check("guard: re-selecting the same draft asks nothing and keeps the edits",
     dialogs.length === 0 && (await notesValue()) === "Unsaved thought." && (await status()) === "Unsaved changes");
   answer = false;
-  await click('a.site-link[href="/method"]');
+  await click('a.site-link[href="/hypotheses"]');
   await sleep(200);
-  check("guard: the Method link asks, even after re-selecting the same draft", dialogs.length === 1,
+  check("guard: the Hypotheses link asks, even after re-selecting the same draft", dialogs.length === 1,
     `${dialogs.length} dialogs`);
-  check("guard: declining keeps the Tracker and the edits",
-    (await path()) === `/?draft=${draftId}` && (await notesValue()) === "Unsaved thought.");
-  await click("a.case-link");
+  check("guard: declining keeps the page and the edits",
+    (await path()) === `/events/analyze?draft=${draftId}` && (await notesValue()) === "Unsaved thought.");
+  await click('.site-subnav a[href="/analyses"]');
   await sleep(200);
-  check("guard: a Dossier link asks too; declining stays",
-    dialogs.length === 2 && (await path()) === `/?draft=${draftId}` && (await notesValue()) === "Unsaved thought.");
+  check("guard: a second-row link asks too; declining stays",
+    dialogs.length === 2 && (await path()) === `/events/analyze?draft=${draftId}` && (await notesValue()) === "Unsaved thought.");
+  await click("a.analyze-back");
+  await sleep(200);
+  check("guard: the way back to the Events home asks too; declining stays",
+    dialogs.length === 3 && (await path()) === `/events/analyze?draft=${draftId}` && (await notesValue()) === "Unsaved thought.");
   await evaluate("history.back()");
-  await until(() => dialogs.length === 3);
+  await until(() => dialogs.length === 4);
   await sleep(300);
   check("guard: Back asks; declining restores the address and keeps the edits",
-    dialogs.length === 3 && (await path()) === `/?draft=${draftId}` && (await notesValue()) === "Unsaved thought.",
+    dialogs.length === 4 && (await path()) === `/events/analyze?draft=${draftId}` && (await notesValue()) === "Unsaved thought.",
     `${dialogs.length} dialogs, at ${await path()}`);
   answer = true;
   await evaluate("history.back()");
-  check("guard: Back after accepting reaches the Method page", await waitFor(`location.pathname === "/method"
-    && !!document.querySelector("h1")`) && dialogs.length === 4, `${dialogs.length} dialogs`);
-  await open(`/?draft=${draftId}`);
+  check("guard: Back after accepting reaches the Events home", await waitFor(`location.pathname === "/"
+    && !!document.querySelector('article[data-page="home"]')`) && dialogs.length === 5, `${dialogs.length} dialogs`);
+  await open(`/events/analyze?draft=${draftId}`);
   await formReady();
-  await click('a.site-link[href="/method"]');
-  check("guard: with nothing unsaved, links ask nothing", await waitFor(`location.pathname === "/method"`) &&
-    dialogs.length === 4);
+  await click('a.site-link[href="/hypotheses"]');
+  check("guard: with nothing unsaved, links ask nothing", await waitFor(`location.pathname === "/hypotheses"`) &&
+    dialogs.length === 5);
   check("guard: nothing was saved by any of this", versions().length === 0);
   answer = false;
 
   // 2. Edits made while a save is pending are kept for the next version.
-  await open(`/?draft=${draftId}`);
+  await open(`/events/analyze?draft=${draftId}`);
   await formReady();
   await intercept("Request");
   postMode = "hold";
@@ -308,7 +317,7 @@ try {
   // 6. The view changes between loading it and loading its saved versions: detected, and saving is refused.
   await intercept("Request");
   holdGets = true;
-  await open(`/?draft=${draftId}`);
+  await open(`/events/analyze?draft=${draftId}`);
   await until(() => held.length === 1);
   await waitFor(`!!document.querySelector(".draft-summary")`);
   view.draft.summary = "A third summary, prepared while the page was loading.";

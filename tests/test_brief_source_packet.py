@@ -9,7 +9,7 @@ from unittest import mock
 import unittest
 
 from account_fakes import every_file
-from second_order import brief_drafting, brief_stages
+from second_order import brief_drafting
 from second_order.accounts import AccountsRefused
 from test_brief_stages import Draft
 

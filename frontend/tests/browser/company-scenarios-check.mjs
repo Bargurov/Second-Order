@@ -138,8 +138,9 @@ try {
       'input[data-input="volume"]')}; return p.value === "6.50" && v.value === "875"
       && p.labels[0].innerText.includes("US$ per pound") && v.labels[0].innerText.includes("million pounds")
       && v.labels[0].innerText.toLowerCase().includes("sales"); })()`));
-  check("the page's stamp marks the AI-drafted texts as not reviewed by the owner",
-    await evaluate(`document.querySelector('[data-panel="scenarios"] .co-stamp')?.innerText.includes("not reviewed")`));
+  check("scenarios show no repeated authorship or draft notice",
+    await evaluate(`!document.querySelector(".co-stamp") && !/not reviewed|AI reading/i.test(document.querySelector(
+      '[data-panel="scenarios"]').textContent)`));
   check("before anything is computed there is no result", (await resultState("price_volume")) === "empty");
 
   // ---------------------------------------------------------------- price × volume
@@ -258,7 +259,7 @@ try {
   check("the cost explanation: no fixed and variable split, and unit cost is not held constant",
     await evaluate(`(() => { const t = ${panel("price_volume")}.querySelector('details[data-part="pv-costs"]').innerText
       .toLowerCase(); return t.includes("no split of costs into fixed and variable") && t.includes("cost per pound constant")
-        && t.includes("ai reading, not reviewed"); })()`));
+        && t.includes("interpretation"); })()`));
   check("the formulas give the exact arithmetic and the order of the split",
     await evaluate(`(() => { const t = ${panel("price_volume")}.querySelector('details[data-part="pv-formulas"]').innerText;
       return t.includes("$6.50 × 875 million pounds = $5,687.5 million") && t.includes("(your volume − company volume) × company price")

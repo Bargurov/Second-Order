@@ -5,7 +5,7 @@ import {
 } from "../companyScenarios";
 import { figureText, isFigure, type Block, type CompanyView } from "../companyResearch";
 import { inputKey, Latest, latest } from "../copperRequests";
-import { Figure, Fold, KindBadge, Line, Lines, SOURCE_SHORT, Stamp, useCompany, Withheld, Words } from "./CompanyBits";
+import { Figure, Fold, KindBadge, Line, Lines, SOURCE_SHORT, useCompany, Withheld, Words } from "./CompanyBits";
 import { TabList } from "./MetalsBits";
 
 const RELEASE = "release-2026q3";
@@ -28,7 +28,6 @@ export function Scenarios({ mode, onMode }: { mode: Mode; onMode: (mode: Mode) =
   return (
     <>
       <h2 className="co-h2">Scenarios</h2>
-      <Stamp />
       <p className="co-plain"><Words block={texts.intro} /></p>
       <Marks />
       <TabList label="Calculation" className="mt-chooser co-chooser co-calc-tabs" active={mode} onSelect={onMode}

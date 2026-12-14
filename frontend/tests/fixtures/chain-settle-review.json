@@ -1,0 +1,29 @@
+{
+  "view_version": "chain-settle-0.1",
+  "history": {
+    "state": "valid",
+    "problem": null,
+    "latest": "198fdd99e2562d803f4530ae35ed69ef2706099f8312f79389a4d98144b78943"
+  },
+  "record": {
+    "account": {
+      "user_id": "u-1",
+      "username": "owner-test"
+    },
+    "chain": {
+      "id": "refinery-runs",
+      "sha256": "7d0c0355ca7dcf36fc01edfbdafb1b4b1b18153785d952dd0080602f8df11231",
+      "version": 1
+    },
+    "chain_id": "refinery-runs",
+    "notes": "TEST VALUE, not the owner's view: a review that says approved",
+    "parent_review_id": null,
+    "pin_sha256": "78dd65ae30ae796a63ad680d784bc9a7a8362346d2b626fcc558a2051806c2d0",
+    "record_version": "event-chain-review-0.2",
+    "request_id": "00000000000000000000000000000001",
+    "review_id": "198fdd99e2562d803f4530ae35ed69ef2706099f8312f79389a4d98144b78943",
+    "saved_at": "2026-11-08T09:00:00+00:00",
+    "sequence": 1,
+    "status": "approved"
+  }
+}

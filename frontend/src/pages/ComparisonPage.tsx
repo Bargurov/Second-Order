@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLoad } from "../api";
 import { Skeleton } from "../components/Chrome";
+import { CopperCrumbs } from "../components/CopperCrumbs";
 import { NoteBlock, NoteWriter } from "../components/ResearchNotes";
 import {
   datedLine, DESK_PATH, fetchCopperResearch, newestFirst, notesAbout, priceLine, STATE_LABEL, type ComparisonRow,
@@ -103,7 +104,7 @@ export function ComparisonPage({ id }: { id: string }) {
   const [shown, setShown] = useState<CopperResearchView | null>(null);
   const comparison = shown?.comparisons.find((item) => item.id === id);
   useEffect(() => {
-    document.title = `${comparison?.title ?? "Comparison"} · Copper desk · Second Order`;
+    document.title = `${comparison?.title ?? "Comparison"} · Copper · Second Order`;
   }, [comparison?.title]);
   useEffect(() => { if (loaded.state === "ready") setShown(loaded.data); }, [loaded]);
   if (shown === null) {
@@ -120,7 +121,7 @@ export function ComparisonPage({ id }: { id: string }) {
       <section className="state-panel" data-page="copper-comparison" data-missing="">
         <p className="kicker">Copper research · what changed</p>
         <p>No comparison has this id.</p>
-        <p><Link to={DESK_PATH}>Copper desk</Link></p>
+        <p><Link to={DESK_PATH}>Copper</Link></p>
       </section>
     );
   }
@@ -129,10 +130,7 @@ export function ComparisonPage({ id }: { id: string }) {
   return (
     <article className="library-case cr-page" data-page="copper-comparison" data-comparison={comparison.id}
              data-comparison-state={comparison.state}>
-      <nav className="library-crumbs cr-crumbs" aria-label="Copper research">
-        <Link to={DESK_PATH}>Copper desk</Link>
-        <span>{comparison.title}</span>
-      </nav>
+      <CopperCrumbs page={comparison.title} />
       <header className="library-case-header" aria-labelledby="cr-title">
         <p className="kicker">Copper research · what changed</p>
         <h1 id="cr-title">{comparison.title}</h1>

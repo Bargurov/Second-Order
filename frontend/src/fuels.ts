@@ -1,19 +1,21 @@
-// The fuels page's reply (/api/fuels, fuels-view-0.5, second_order/fuels_view.py; prices from EIA), read fail-closed. A value appears
+// The fuels page's reply (/api/fuels, fuels-view-0.7, second_order/fuels_view.py; prices from EIA), read fail-closed. A value appears
 // only on a verified series; a snapshot that is not verified withholds every value; the barrel's basket, crack and
 // changes are recomputed here exactly (BigInt fractions, copperNumbers.ts) from the three input series' own histories
 // and must equal what the server shows, each shown text being the half-even rounding of its exact value; every crack
 // history row is recomputed too. Each refusal names its place and rule, never a value. Nothing here requests anything
 // outside this server. 0.5: each verified series' "behind" (more than ten days older than the newest latest observation
 // on the page) is recomputed from the latest dates, and a barrel computed beside an input that is behind is refused.
+// 0.6: the expectation trial's rounds (`rounds`, read by round.ts), for the line under the distillate tile.
 import type { Loaded } from "./api";
 import { add, equal, halfEven, int, mul, ofPlain, sub, type Rat } from "./copperNumbers.ts";
 import { isRec, Refusal, refuse } from "./copperTools.ts";
 import { checkViewParts } from "./fuelsSituationReader.ts";
 import type { DriverItem, EventsView, MechanismFile, SectorItem, SituationView } from "./fuelsSituationReader.ts";
+import { roundsGroupRefusal, type RoundsGroup } from "./round.ts";
 
 export type * from "./fuelsSituationReader.ts";
 
-export const FUELS_VIEW_VERSION = "fuels-view-0.5";
+export const FUELS_VIEW_VERSION = "fuels-view-0.7";
 export const SNAPSHOT_STATES = ["verified", "missing", "changed"] as const;
 export const SERIES_STATES = ["verified", "missing", "refused", "terms_changed"] as const;
 export const KINDS = ["published", "missing"] as const;
@@ -71,6 +73,8 @@ export interface FuelsView {
   example: Record<string, string>; labels: Record<string, Record<string, string>>;
   situation: SituationView; drivers: MechanismFile<DriverItem>; transmission: MechanismFile<SectorItem>;
   events: EventsView;
+  /** The expectation trial's rounds: one short line each, or the sentence of a trial file or ledger that cannot be read. */
+  rounds: RoundsGroup;
 }
 
 function must(condition: unknown, where: string, rule: string): asserts condition {
@@ -300,6 +304,8 @@ export function fuelsRefusal(body: unknown): string | null {
     checkViewParts(view, histories);
     must(Array.isArray(view.notes) && view.notes.every((row) => isRec(row) && oneOf(NOTE_STATES, row.state)), "notes",
          "holds a row with an unknown state");
+    const rounds = roundsGroupRefusal(view.rounds, "rounds");
+    if (rounds !== null) throw new Refusal(rounds);
     return null;
   } catch (error) {
     if (error instanceof Refusal) return error.message;

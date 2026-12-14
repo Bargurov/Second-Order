@@ -1,0 +1,299 @@
+{
+  "definition_version": "balance-definition-0.1",
+  "id": "us-distillate-weekly",
+  "title": "U.S. distillate fuel oil: the weekly physical balance",
+  "commodity": "distillate fuel oil",
+  "geography": "United States (the 50 states and the District of Columbia)",
+  "publisher": "U.S. Energy Information Administration",
+  "prepared_on": "2026-12-13",
+  "period": {
+    "length_days": 7,
+    "end_weekday": "Friday",
+    "boundary": "the report week runs from 7:01 a.m. Friday to 7:00 a.m. the following Friday, eastern time",
+    "source": {
+      "document": "wpsr-appendix-b",
+      "locator": "Collection"
+    }
+  },
+  "units": {
+    "stock": "kb",
+    "flow": "kb_per_day",
+    "relation": "a flow in thousand barrels per day times the week's seven days is thousand barrels. The multiplication by seven is this project's inference from the units and the period, not EIA's words. EIA-800 gives the reporting units and basis: quantities in thousand barrels of 42 U.S. gallons, corrected to 60 degrees Fahrenheit, less basic sediment and water.",
+    "source": {
+      "document": "eia-800-instructions",
+      "locator": "Specific Instructions: Quantities"
+    }
+  },
+  "identity": {
+    "statement": "Product supplied = refinery and blender net production + imports − stock change − exports; so stock change = 7 × (production + imports − exports − product supplied)",
+    "source": {
+      "document": "wpsr-methodology",
+      "locator": "Product Supplied Calculations"
+    }
+  },
+  "stock": {
+    "role": "stocks",
+    "series": "WDISTUS1",
+    "label": "Distillate Fuel Oil (Stocks)",
+    "class": "measured",
+    "method": "Sample survey: EIA-800 (refineries), EIA-801 and EIA-805 (bulk terminals), EIA-802 (pipelines), with ratio estimation on lagged monthly data. Primary stocks only. A survey estimate, in thousand barrels at the end of the week.",
+    "published_places": 0,
+    "coverage": "Primary stocks: those held at refineries, bulk terminals and pipelines.",
+    "exclusions": [
+      {
+        "text": "Secondary and tertiary stocks (bulk plants, retail outlets and dealers, and end users' tanks) are not surveyed.",
+        "source": {
+          "document": "wpsr-appendix-b",
+          "locator": "Concepts of Product Supply and Demand"
+        }
+      },
+      {
+        "text": "Distillate stocks exclude the Northeast Heating Oil Reserve, the Northeast Regional Refined Petroleum Product Reserve and the State of New York's Strategic Fuels Reserve Program.",
+        "source": {
+          "document": "wpsr-appendix-a",
+          "locator": "Table A1, footnote 1"
+        }
+      }
+    ],
+    "source": {
+      "document": "dnav-weekly-tables",
+      "locator": "Definitions, Sources, Notes"
+    }
+  },
+  "terms": [
+    {
+      "role": "production",
+      "series": "WDIRPUS2",
+      "label": "Distillate Fuel Oil (Refiner and Blender Net Production)",
+      "sign": 1,
+      "class": "measured",
+      "method": "Sample survey EIA-800 and EIA-805, ratio estimate. \"Published production equals production minus input.\" A survey estimate, in thousand barrels per day.",
+      "published_places": 0,
+      "source": {
+        "document": "dnav-weekly-tables",
+        "locator": "Definitions, Sources, Notes"
+      }
+    },
+    {
+      "role": "imports",
+      "series": "WDIIMUS2",
+      "label": "Distillate Fuel Oil (Imports)",
+      "sign": 1,
+      "class": "smoothed",
+      "method": "Sample survey EIA-804; exponentially smoothed ratio estimate, because weekly imports are \"highly variable\". A smoothed estimate, in thousand barrels per day.",
+      "published_places": 0,
+      "source": {
+        "document": "dnav-weekly-tables",
+        "locator": "Definitions, Sources, Notes"
+      }
+    },
+    {
+      "role": "exports",
+      "series": "WDIEXUS2",
+      "label": "Distillate Fuel Oil (Exports)",
+      "sign": -1,
+      "class": "estimated",
+      "method": "U.S. Customs and Border Protection (ACE) filings, edited and regression-corrected to Census. Exports to Canada are estimated (no CBP filing). Weeks without current CBP data use historical averages. Exports are estimated, in this record's words. Administrative data plus models, in thousand barrels per day.",
+      "published_places": 0,
+      "source": {
+        "document": "wpsr-methodology",
+        "locator": "Exports"
+      }
+    },
+    {
+      "role": "supplied",
+      "series": "WDIUPUS2",
+      "label": "Distillate Fuel Oil (Product Supplied)",
+      "sign": -1,
+      "class": "residual",
+      "method": "Computed by EIA: production + imports − stock change − exports. The residual of the identity, never collected, in thousand barrels per day.",
+      "published_places": 0,
+      "source": {
+        "document": "wpsr-methodology",
+        "locator": "Product Supplied Calculations"
+      }
+    }
+  ],
+  "residual_role": "supplied",
+  "context": [
+    {
+      "role": "utilization",
+      "series": "WPULEUS3",
+      "label": "Refinery utilization",
+      "unit": "percent",
+      "published_places": 1,
+      "note": "Gross inputs divided by the latest reported monthly operable capacity, so it lags shutdowns (\"an overestimate of operable capacity and an underestimate of percent utilization until the shutdown is shown in the monthly data\"). Context only, outside the identity.",
+      "source": {
+        "document": "wpsr-appendix-b",
+        "locator": "Imputation and Estimation"
+      }
+    },
+    {
+      "role": "capacity",
+      "series": "WOCLEUS2",
+      "label": "Operable crude oil distillation capacity",
+      "unit": "kb_per_calendar_day",
+      "published_places": 0,
+      "note": "Latest monthly data, in thousand barrels per calendar day. Context only, outside the identity.",
+      "source": {
+        "document": "dnav-weekly-tables",
+        "locator": "Definitions, Sources, Notes"
+      }
+    }
+  ],
+  "missing": [
+    {
+      "id": "secondary-tertiary-stocks",
+      "text": "Secondary and tertiary stocks (bulk plants under 50,000 barrels, retail outlets and dealers, and end users' tanks) are never in the weekly identity and are not surveyed; when they move, the movement falls into product supplied.",
+      "source": {
+        "document": "wpsr-appendix-b",
+        "locator": "Concepts of Product Supply and Demand"
+      }
+    },
+    {
+      "id": "government-reserves",
+      "text": "Government and state reserves are excluded from stocks by definition. A sale or loan into commercial storage raises stocks with no production or imports, so it lowers product supplied.",
+      "source": {
+        "document": "wpsr-appendix-a",
+        "locator": "Table A1, footnote 1"
+      }
+    },
+    {
+      "id": "inter-padd-movements",
+      "text": "Movements between PADDs are not collected weekly: \"Weekly surveys do not capture petroleum movements.\" There is no regional weekly balance; East Coast stocks cannot be reconciled weekly.",
+      "source": {
+        "document": "wpsr-appendix-b",
+        "locator": "Weekly Petroleum Supply Reporting System"
+      }
+    },
+    {
+      "id": "grade-exports-supplied",
+      "text": "Exports and product supplied have no sulfur-grade rows, so no grade balance can be formed weekly.",
+      "source": {
+        "document": "dnav-weekly-tables",
+        "locator": "Definitions, Sources, Notes"
+      }
+    },
+    {
+      "id": "biofuels-blending",
+      "text": "Biofuel blended into distillate at a terminal (B5, B20) is reported on EIA-805 as distillate production equal to the inputs, so blended biodiesel and renewable diesel enter weekly net production.",
+      "source": {
+        "document": "eia-805-instructions",
+        "locator": "Biofuels Blending"
+      }
+    },
+    {
+      "id": "biofuels-imports",
+      "text": "EIA-804 files imports of biodiesel and renewable diesel under product code 666, not the distillate codes 465-468.",
+      "source": {
+        "document": "eia-804-instructions",
+        "locator": "Table 2. Commodity Names and Product Codes"
+      }
+    },
+    {
+      "id": "biofuels-coprocessing",
+      "text": "The monthly EIA-810 reports biofuels co-processed with petroleum as receipts and inputs of renewable diesel. The weekly refinery form EIA-800 names no biofuel, so how the weekly refinery estimate treats co-processing is not stated.",
+      "source": {
+        "document": "eia-810-instructions",
+        "locator": "Production During Month"
+      }
+    },
+    {
+      "id": "sampling-error",
+      "text": "Sampling error: none is published for these weekly figures. EIA says weekly data \"are not expected to match the accuracy\" of monthly data.",
+      "source": {
+        "document": "wpsr-methodology",
+        "locator": "Data Assessment"
+      }
+    }
+  ],
+  "not_comparable": [
+    {
+      "id": "export-processing-error-2021",
+      "roles": [
+        "exports",
+        "supplied"
+      ],
+      "source_words": "November 2021 through February 2022",
+      "reading": "This project's conservative interpretation of the publisher's wording: the union of two readings, the reports published in those months (weeks ending 29 October 2021 to 18 February 2022) and the report weeks with at least one day in those months (weeks ending 5 November 2021 to 4 March 2022).",
+      "first_period": "2021-10-29",
+      "last_period": "2022-03-04",
+      "source": {
+        "document": "wpsr-appendix-b",
+        "locator": "Note 6"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "wpsr-methodology",
+      "title": "Statistical Methodology for the Weekly Petroleum Status Report, December 2026",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/pdf/wpsr-methodology.pdf",
+      "read_on": "2026-12-12"
+    },
+    {
+      "id": "wpsr-appendix-b",
+      "title": "Weekly Petroleum Status Report, Appendix B, Explanatory Notes",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/pdf/appendixb.pdf",
+      "read_on": "2026-12-12"
+    },
+    {
+      "id": "wpsr-appendix-a",
+      "title": "Weekly Petroleum Status Report, Appendix A, Table A1",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/pdf/appendixa.pdf",
+      "read_on": "2026-12-12"
+    },
+    {
+      "id": "wpsr-schedule",
+      "title": "Weekly Petroleum Status Report release schedule",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "read_on": "2026-12-12"
+    },
+    {
+      "id": "dnav-weekly-tables",
+      "title": "Weekly supply estimates and weekly data-browser tables, with definitions",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/pet_sum_sndw_dcus_nus_w.htm",
+      "read_on": "2026-12-12"
+    },
+    {
+      "id": "psm-notes",
+      "title": "Petroleum Supply Monthly and Petroleum Supply Annual Explanatory Notes, August 2026",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/monthly/pdf/psmnotes.pdf",
+      "read_on": "2026-12-12"
+    },
+    {
+      "id": "eia-800-instructions",
+      "title": "Form EIA-800, Weekly Refinery Report: instructions",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/survey/form/eia_800/instructions.pdf",
+      "read_on": "2026-12-13"
+    },
+    {
+      "id": "eia-804-instructions",
+      "title": "Form EIA-804, Weekly Imports Report: instructions",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/survey/form/eia_804/instructions.pdf",
+      "read_on": "2026-12-13"
+    },
+    {
+      "id": "eia-805-instructions",
+      "title": "Form EIA-805, Weekly Bulk Terminal Report: instructions",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/survey/form/eia_805/instructions.pdf",
+      "read_on": "2026-12-13"
+    },
+    {
+      "id": "eia-810-instructions",
+      "title": "Form EIA-810, Monthly Refinery Report: instructions",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/survey/form/eia_810/instructions.pdf",
+      "read_on": "2026-12-13"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "analogue-features-1.0",
+  "definition_id": "synthetic-israel-cpi-fx-monthly",
+  "version": "1.0",
+  "synthetic": true,
+  "calendar": {
+    "kind": "monthly",
+    "week_ending": null,
+    "seasonal": true
+  },
+  "series": [
+    {
+      "id": "cpi_yoy",
+      "adapter": "synthetic",
+      "source_id": "CBS 120010 percent_year-like (synthetic)",
+      "label": "12-month CPI change (publisher's)",
+      "unit": "%",
+      "span": 12,
+      "frequency": "monthly",
+      "aggregate": null,
+      "availability": {
+        "kind": "day_of_month_after",
+        "months": 1,
+        "day": 15,
+        "basis": "CBS releases the index on the 15th of the next month (scheduled; a plan, not an observed publication)"
+      },
+      "use_scope": "open",
+      "revisions": "CPI values are not revised; seasonally adjusted figures are, and are not used"
+    },
+    {
+      "id": "usd_ils",
+      "adapter": "synthetic",
+      "source_id": "BoI RER_USD_ILS-like (synthetic)",
+      "label": "shekels per dollar, representative rate",
+      "unit": "ILS/USD",
+      "span": 1,
+      "frequency": "daily",
+      "aggregate": {
+        "how": "mean",
+        "minimum": 15
+      },
+      "availability": {
+        "kind": "lag_days",
+        "days": 1,
+        "basis": "the month's mean is known the day after its last business day"
+      },
+      "use_scope": "personal_research_use",
+      "revisions": "none documented"
+    }
+  ],
+  "derived": [],
+  "norm": {
+    "kind": "none"
+  },
+  "features": [
+    {
+      "id": "I",
+      "words": "12-month inflation",
+      "op": "value",
+      "of": {
+        "series": "cpi_yoy"
+      },
+      "k": null,
+      "unit": "pp"
+    },
+    {
+      "id": "I3",
+      "words": "3-month change in 12-month inflation",
+      "op": "change",
+      "of": {
+        "feature": "I"
+      },
+      "k": 3,
+      "unit": "pp"
+    },
+    {
+      "id": "F",
+      "words": "12-month change in shekels per dollar (+ = weaker shekel)",
+      "op": "pct_change",
+      "of": {
+        "series": "usd_ils"
+      },
+      "k": 12,
+      "unit": "pp"
+    }
+  ],
+  "display": [],
+  "outcomes": {
+    "features": [
+      "I",
+      "F"
+    ],
+    "series": []
+  },
+  "breaks": [
+    {
+      "period": "0033-01-01",
+      "series": [],
+      "kind": "regime",
+      "source": "synthetic: an inflation-targeting regime begins",
+      "note": "a robustness split only; states on both sides are computed"
+    }
+  ]
+}

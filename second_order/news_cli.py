@@ -191,10 +191,11 @@ def run(args: argparse.Namespace, desk: news_views.Desk | None = None,
     if args.news_action == "refresh":
         official = []
         if getattr(args, "official", False):
-            done = event_inbox.refresh(desk.inbox, inbox_fetcher or event_inbox.FeedFetcher.from_environment())
+            done = event_inbox.refresh(desk.inbox, inbox_fetcher or event_inbox.FeedFetcher.from_environment(desk.contact_reader))
             official = [{key: row[key] for key in ("source", "outcome", "detail")} for row in done["refreshed"]]
         publishers = news_admin_api.refreshable(desk)
-        result = news_feeds.refresh(desk.feeds, desk.fetcher or news_feeds.fetcher_for(publishers), publishers)
+        result = news_feeds.refresh(desk.feeds, desk.fetcher or news_feeds.fetcher_for(publishers, reader=desk.contact_reader),
+                                 publishers)
         return {"official": official, "refreshed": result["refreshed"],
                 "sources": [{key: row[key] for key in ("key", "state")} for row in result["sources"]]}
     if args.news_action == "group":
@@ -462,15 +463,9 @@ def _batch(args: argparse.Namespace, desk: news_views.Desk, now: datetime) -> di
                 if problem:
                     raise SystemExit(json.dumps({"error": f"{problem}; nothing was sent."}))
                 desk = replace(desk, drafting=sender)
-
-            def story_now(story_id: str) -> dict:
-                found = news_views.world(desk, clock())
-                if story_id not in found["stories"]:
-                    raise AccountsRefused(404, "not_found", f"{story_id} is not a current story.")
-                return found["stories"][story_id]
             return news_batches.approve(desk, args.batch_id, {
                 "batch_id": args.batch_id, "approve_paid_requests": args.approve_paid_requests,
-                "estimated_max_usd_total": args.estimated_max_usd_total}, story_now, CLI_ACTOR, clock)
+                "estimated_max_usd_total": args.estimated_max_usd_total}, _story_now(desk, clock), CLI_ACTOR, clock)
         if args.batch_action == "import":
             drafts = json.loads(args.drafts.read_text(encoding="utf-8"))
             return news_batches.import_drafts(desk, args.batch_id, drafts, args.assistant_tool, args.assistant_model,

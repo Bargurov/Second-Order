@@ -1,0 +1,97 @@
+{
+  "readings_version": "balance-readings-0.1",
+  "definition_id": "us-distillate-weekly",
+  "number": 1,
+  "prepared_on": "2026-12-14",
+  "author": "Codex (AI-drafted)",
+  "review": "unreviewed",
+  "readings": [
+    {
+      "id": "domestic-offtake",
+      "title": "Domestic offtake",
+      "applies_when": "draw",
+      "logic": "When freight, farm or heating activity is strong, barrels can leave primary storage faster than usual.",
+      "signature": "High product supplied relative to its seasonal range.",
+      "checks": [
+        {"kind": "position", "role": "supplied", "offset": 0, "positions": [ "within", "below" ]},
+        {"kind": "share", "role": "supplied", "threshold": "1/3"},
+        {"kind": "four_week_position", "role": "supplied", "positions": [ "within", "below" ]},
+        {"kind": "sum_later", "role": "supplied", "weakens_if": "nonpositive"},
+        {"kind": "monthly", "role": "supplied", "series": "Monthly product supplied in the PSM", "weakens_if": "below_weekly_derived"}
+      ],
+      "outside": "Freight volumes and heating activity.",
+      "cannot_tell": "Product supplied is a residual. Transfers to distributors can look like end use."
+    },
+    {
+      "id": "export-pull",
+      "title": "Export pull",
+      "applies_when": "draw",
+      "logic": "If foreign buyers offer more after freight, sellers may ship more barrels abroad.",
+      "signature": "Exports above their seasonal range.",
+      "checks": [
+        {"kind": "position", "role": "exports", "offset": 0, "positions": [ "within", "below" ]},
+        {"kind": "share", "role": "exports", "threshold": "1/3"},
+        {"kind": "four_week_position", "role": "exports", "positions": [ "within", "below" ]},
+        {"kind": "sum_later", "role": "exports", "weakens_if": "nonpositive"},
+        {"kind": "monthly", "role": "exports", "series": "Census exports in the PSM", "weakens_if": "below_weekly_derived"}
+      ],
+      "outside": "Monthly trade by destination.",
+      "cannot_tell": "An estimated export volume can differ from actual shipments."
+    },
+    {
+      "id": "refinery-shortfall",
+      "title": "Refinery shortfall",
+      "applies_when": "draw",
+      "logic": "When refineries process less crude or obtain less distillate per barrel, output can fall short of withdrawals.",
+      "signature": "Low production, possibly alongside low utilization.",
+      "checks": [
+        {"kind": "position", "role": "production", "offset": 0, "positions": [ "within", "above" ]},
+        {"kind": "share", "role": "production", "threshold": "1/3"},
+        {"kind": "position", "role": "utilization", "offset": 0, "positions": [ "within", "above" ]},
+        {"kind": "four_week_position", "role": "production", "positions": [ "within", "above" ]}
+      ],
+      "outside": "Refinery outage and yield reports.",
+      "cannot_tell": "Utilization relies on lagged capacity. Blending can also change reported output."
+    },
+    {
+      "id": "import-shortfall",
+      "title": "Import shortfall",
+      "applies_when": "draw",
+      "logic": "If cargoes go to other markets, fewer barrels may reach coastal storage.",
+      "signature": "Imports below their seasonal range.",
+      "checks": [
+        {"kind": "position", "role": "imports", "offset": 0, "positions": [ "within", "above" ]},
+        {"kind": "share", "role": "imports", "threshold": "1/3"},
+        {"kind": "four_week_position", "role": "imports", "positions": [ "within", "above" ]}
+      ],
+      "outside": "Vessel tracking.",
+      "cannot_tell": "Smoothed imports can obscure cargo timing."
+    },
+    {
+      "id": "timing",
+      "title": "Timing or estimation swing",
+      "applies_when": "either",
+      "logic": "When cargo receipts and stocks enter different reports, part of the stock deviation can reverse.",
+      "signature": "A change of sign in the product supplied deviation or a short-lived stock deviation.",
+      "checks": [
+        {"kind": "sign_next", "role": "supplied"},
+        {"kind": "kept_later", "role": "stocks", "threshold": "2/3"}
+      ],
+      "outside": "Cargo receipts and revisions to estimates.",
+      "cannot_tell": "Weekly reports cannot distinguish timing from a change in distributors’ stocks."
+    },
+    {
+      "id": "secondary-stocking",
+      "title": "Secondary and tertiary stocking",
+      "applies_when": "either",
+      "logic": "When distributors or users fill their tanks, barrels can leave primary storage before use. Drawing on those tanks can have the opposite effect.",
+      "signature": "A product supplied deviation that reverses as local inventories adjust.",
+      "checks": [
+        {"kind": "vs_average", "role": "supplied", "weakens_if": "against_or_equal"},
+        {"kind": "sum_later", "role": "supplied", "weakens_if": "same_direction"}
+      ],
+      "outside": "Distributor and end user tank levels.",
+      "cannot_tell": "Weekly reports cannot distinguish timing from a change in distributors’ stocks."
+    }
+  ]
+}

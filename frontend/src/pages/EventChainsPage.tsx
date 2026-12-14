@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useLoad } from "../api";
 import { Skeleton } from "../components/Chrome";
+import { CopperCrumbs } from "../components/CopperCrumbs";
 import { EventChainCard } from "../components/EventChainCard";
 import { fetchEventChains, type EventChainsView } from "../eventChains";
-import { Link } from "../router";
 import "../library.css";
 import "../policyResearch.css";
 import "../thesis.css";
@@ -34,11 +34,7 @@ export function EventChainsPage() {
   }
   return (
     <article className="library-case ec-page" data-page="copper-events">
-      <nav className="library-crumbs" aria-label="Case library">
-        <Link to="/theses/copper">Copper thesis</Link>
-        <Link to="/copper" className="desk-link" data-desk-link="">Copper desk</Link>
-        <span>Event chains</span>
-      </nav>
+      <CopperCrumbs page="Event chains" />
       <header className="library-case-header" aria-labelledby="ec-title">
         <p className="kicker">Copper thesis · event chains</p>
         <h1 id="ec-title">Copper event chains</h1>

@@ -99,7 +99,8 @@ def main() -> int:
         app = create_app(root / "no-dossiers", None, root / "prepared-drafts", root / "reviews", root / "intake",
                          root / "attempts", paid=PaidSender(api_key=lambda: FAKE_KEY, client_factory=provider.factory),
                          links=root / "links", research_analyses=root / "research-analyses", accounts=store,
-                         accounts_clock=clock, inbox=root / "event-inbox",
+                         accounts_clock=clock, inbox=root / "event-inbox", manual_events_dir=root / "manual-events",
+                         event_follow_ups_dir=root / "event-follow-ups",
                          publication_fetcher=publication_import.PublicationFetcher(httpx.MockTransport(publisher)))
         visitor, admin, user = (TestClient(app, base_url=BASE) for _ in range(3))
 

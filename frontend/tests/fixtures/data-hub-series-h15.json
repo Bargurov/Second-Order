@@ -1,0 +1,1056 @@
+{
+ "about": {
+  "file": "content/market-context/manifest.json",
+  "key": "RIFLGFCY02_N.B",
+  "label": "2-year Treasury yield"
+ },
+ "citations": [
+  {
+   "kind": "freeze_binding",
+   "note": "baseline bound at freeze",
+   "record": "synthetic-hypothesis-1",
+   "version": null,
+   "vintage_id": "5542ee39c454290627a73cd3bf62f363e693a112ab3142546db3b0a3839b8d80"
+  },
+  {
+   "kind": "evaluation",
+   "note": "stored verdict: supported",
+   "record": "synthetic-evaluation-1",
+   "version": "synthetic-rules-1",
+   "vintage_id": "5542ee39c454290627a73cd3bf62f363e693a112ab3142546db3b0a3839b8d80"
+  },
+  {
+   "kind": "evaluation",
+   "note": "stored verdict: contradicted",
+   "record": "synthetic-evaluation-2",
+   "version": "synthetic-rules-1",
+   "vintage_id": "5542ee39c454290627a73cd3bf62f363e693a112ab3142546db3b0a3839b8d80"
+  }
+ ],
+ "compared_observations": [
+  {
+   "period": "2026-09-01",
+   "value": "3.10"
+  },
+  {
+   "period": "2026-09-02",
+   "value": "3.11"
+  },
+  {
+   "period": "2026-09-03",
+   "value": "3.12"
+  },
+  {
+   "period": "2026-09-04",
+   "value": "3.13"
+  },
+  {
+   "period": "2026-09-07",
+   "value": null
+  },
+  {
+   "period": "2026-09-08",
+   "value": "3.17"
+  },
+  {
+   "period": "2026-09-09",
+   "value": "3.18"
+  },
+  {
+   "period": "2026-09-10",
+   "value": "3.19"
+  },
+  {
+   "period": "2026-09-11",
+   "value": "3.20"
+  },
+  {
+   "period": "2026-09-14",
+   "value": "3.23"
+  },
+  {
+   "period": "2026-09-15",
+   "value": null
+  },
+  {
+   "period": "2026-09-16",
+   "value": "3.25"
+  },
+  {
+   "period": "2026-09-17",
+   "value": "3.26"
+  },
+  {
+   "period": "2026-09-18",
+   "value": "3.27"
+  },
+  {
+   "period": "2026-09-21",
+   "value": "3.30"
+  },
+  {
+   "period": "2026-09-22",
+   "value": "3.31"
+  },
+  {
+   "period": "2026-09-23",
+   "value": "3.32"
+  },
+  {
+   "period": "2026-09-24",
+   "value": "3.33"
+  },
+  {
+   "period": "2026-09-25",
+   "value": "3.34"
+  },
+  {
+   "period": "2026-09-28",
+   "value": "3.37"
+  },
+  {
+   "period": "2026-09-29",
+   "value": "3.38"
+  },
+  {
+   "period": "2026-09-30",
+   "value": "3.39"
+  },
+  {
+   "period": "2026-10-01",
+   "value": "3.40"
+  },
+  {
+   "period": "2026-10-02",
+   "value": "3.41"
+  },
+  {
+   "period": "2026-10-05",
+   "value": "3.44"
+  },
+  {
+   "period": "2026-10-06",
+   "value": "3.45"
+  },
+  {
+   "period": "2026-10-07",
+   "value": "3.46"
+  },
+  {
+   "period": "2026-10-08",
+   "value": "3.47"
+  }
+ ],
+ "first_held": {
+  "2026-09-01": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-02": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-03": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-04": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-07": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-08": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-09": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-10": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-11": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-14": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-15": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-16": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-17": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-18": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-21": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-22": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-23": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-24": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-25": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-28": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-29": "2026-10-09T22:00:01.000000+00:00",
+  "2026-09-30": "2026-10-09T22:00:01.000000+00:00",
+  "2026-10-01": "2026-10-09T22:00:01.000000+00:00",
+  "2026-10-02": "2026-10-09T22:00:01.000000+00:00",
+  "2026-10-05": "2026-10-09T22:00:01.000000+00:00",
+  "2026-10-06": "2026-10-09T22:00:01.000000+00:00",
+  "2026-10-07": "2026-10-09T22:00:01.000000+00:00",
+  "2026-10-08": "2026-10-09T22:00:01.000000+00:00",
+  "2026-10-09": "2026-10-16T22:00:01.000000+00:00",
+  "2026-10-12": "2026-10-16T22:00:01.000000+00:00",
+  "2026-10-13": "2026-10-16T22:00:01.000000+00:00",
+  "2026-10-14": "2026-10-16T22:00:01.000000+00:00",
+  "2026-10-15": "2026-10-16T22:00:01.000000+00:00"
+ },
+ "header": {
+  "count": 33,
+  "family_id": "h15",
+  "family_title": "Federal Reserve Board H.15 release packages",
+  "first": "2026-09-01",
+  "frequency": "daily",
+  "hub_id": "h15:RIFLGFCY02_N.B",
+  "label": "2-year Treasury yield",
+  "last": "2026-10-15",
+  "newest_retrieved_at": "2026-10-16T22:00:01.000000+00:00",
+  "nulls": 2,
+  "observable_id": "yield:ust2y_cmt_h15",
+  "problem": null,
+  "refusal": null,
+  "requests": null,
+  "sentence": "Refresh due: last requested 2026-10-16, 59 days ago.",
+  "source_id": "RIFLGFCY02_N.B",
+  "state": "refresh_due",
+  "unit": "percent",
+  "vintages": 2
+ },
+ "hub_id": "h15:RIFLGFCY02_N.B",
+ "observations": [
+  {
+   "period": "2026-09-01",
+   "value": "3.10"
+  },
+  {
+   "period": "2026-09-02",
+   "value": "3.11"
+  },
+  {
+   "period": "2026-09-03",
+   "value": "3.12"
+  },
+  {
+   "period": "2026-09-04",
+   "value": "3.13"
+  },
+  {
+   "period": "2026-09-07",
+   "value": null
+  },
+  {
+   "period": "2026-09-08",
+   "value": "3.17"
+  },
+  {
+   "period": "2026-09-09",
+   "value": "3.18"
+  },
+  {
+   "period": "2026-09-10",
+   "value": "3.19"
+  },
+  {
+   "period": "2026-09-11",
+   "value": "3.20"
+  },
+  {
+   "period": "2026-09-14",
+   "value": "3.23"
+  },
+  {
+   "period": "2026-09-15",
+   "value": "3.24"
+  },
+  {
+   "period": "2026-09-16",
+   "value": "1.23"
+  },
+  {
+   "period": "2026-09-17",
+   "value": "3.26"
+  },
+  {
+   "period": "2026-09-18",
+   "value": "3.27"
+  },
+  {
+   "period": "2026-09-21",
+   "value": "3.30"
+  },
+  {
+   "period": "2026-09-22",
+   "value": "3.31"
+  },
+  {
+   "period": "2026-09-23",
+   "value": "3.32"
+  },
+  {
+   "period": "2026-09-24",
+   "value": "3.33"
+  },
+  {
+   "period": "2026-09-25",
+   "value": "3.34"
+  },
+  {
+   "period": "2026-09-28",
+   "value": "3.37"
+  },
+  {
+   "period": "2026-09-29",
+   "value": "3.38"
+  },
+  {
+   "period": "2026-09-30",
+   "value": "3.39"
+  },
+  {
+   "period": "2026-10-01",
+   "value": "3.40"
+  },
+  {
+   "period": "2026-10-02",
+   "value": "3.41"
+  },
+  {
+   "period": "2026-10-05",
+   "value": "3.44"
+  },
+  {
+   "period": "2026-10-06",
+   "value": "3.45"
+  },
+  {
+   "period": "2026-10-07",
+   "value": "3.46"
+  },
+  {
+   "period": "2026-10-08",
+   "value": "3.47"
+  },
+  {
+   "period": "2026-10-09",
+   "value": "3.48"
+  },
+  {
+   "period": "2026-10-12",
+   "value": null
+  },
+  {
+   "period": "2026-10-13",
+   "value": "3.02"
+  },
+  {
+   "period": "2026-10-14",
+   "value": "3.03"
+  },
+  {
+   "period": "2026-10-15",
+   "value": "3.04"
+  }
+ ],
+ "observations_basis": "selected_vintage",
+ "periods": {
+  "counts": {
+   "held": 29,
+   "missing_in_comparable": 0,
+   "never_requested": 0,
+   "not_listed": 0,
+   "null_to_value": 1,
+   "outside_window": 42,
+   "provider_null": 2,
+   "refused": 0,
+   "revised": 1,
+   "unverifiable": 0,
+   "value_to_null": 0
+  },
+  "items": [
+   {
+    "condition": "provider_null",
+    "detail": {
+     "closure": "SIFMA: Labor Day",
+     "history": [
+      [
+       "p20261009T220000000000Z-28c27ac918fe",
+       "2026-10-09T22:00:01.000000+00:00",
+       null
+      ],
+      [
+       "p20261016T220000000000Z-a8cdc153a6dc",
+       "2026-10-16T22:00:01.000000+00:00",
+       null
+      ]
+     ]
+    },
+    "period": "2026-09-07"
+   },
+   {
+    "condition": "null_to_value",
+    "detail": {
+     "history": [
+      [
+       "p20261009T220000000000Z-28c27ac918fe",
+       "2026-10-09T22:00:01.000000+00:00",
+       null
+      ],
+      [
+       "p20261016T220000000000Z-a8cdc153a6dc",
+       "2026-10-16T22:00:01.000000+00:00",
+       "3.24"
+      ]
+     ],
+     "numbers_differ": false,
+     "transitions": [
+      {
+       "from": "p20261009T220000000000Z-28c27ac918fe",
+       "kind": "null_to_value",
+       "to": "p20261016T220000000000Z-a8cdc153a6dc"
+      }
+     ]
+    },
+    "period": "2026-09-15"
+   },
+   {
+    "condition": "revised",
+    "detail": {
+     "history": [
+      [
+       "p20261009T220000000000Z-28c27ac918fe",
+       "2026-10-09T22:00:01.000000+00:00",
+       "3.25"
+      ],
+      [
+       "p20261016T220000000000Z-a8cdc153a6dc",
+       "2026-10-16T22:00:01.000000+00:00",
+       "1.23"
+      ]
+     ]
+    },
+    "period": "2026-09-16"
+   },
+   {
+    "condition": "provider_null",
+    "detail": {
+     "closure": "SIFMA: Columbus Day",
+     "history": [
+      [
+       "p20261016T220000000000Z-a8cdc153a6dc",
+       "2026-10-16T22:00:01.000000+00:00",
+       null
+      ]
+     ]
+    },
+    "period": "2026-10-12"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-16"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-19"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-20"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-21"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-22"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-23"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-26"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-27"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-28"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-29"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-10-30"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-02"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-03"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-04"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-05"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-06"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-09"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-10"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-11"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-12"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-13"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-16"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-17"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-18"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-19"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-20"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-23"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-24"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-25"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-26"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-27"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-11-30"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-01"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-02"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-03"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-04"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-07"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-08"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-09"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-10"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-11"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2026-09-01",
+      "2026-10-15"
+     ]
+    },
+    "period": "2026-12-14"
+   }
+  ]
+ },
+ "plumbing": [
+  "content/market-context/manifest.json",
+  "content/market-context/manifest-2.json",
+  "content/market-context/sources",
+  "second_order/insight_evidence.py",
+  "second_order/insight_rules.py",
+  "second_order/market_context.py",
+  "second_order/package_snapshots.py",
+  "second_order/registry.py",
+  "second_order/snapshots.py"
+ ],
+ "refresh": [
+  {
+   "command": "python -m second_order serve --enable-market-retrieval",
+   "cost": "free; off by default",
+   "key": "Keyless",
+   "requests": "Then approve one plan on /market-context (POST /api/market-context/retrievals): 1 GET of the Board's FRB_h15_xml.zip per previewed, approved plan.",
+   "then_changes": "The market context pages and readiness.",
+   "writes": "data/market-context/packages/<id>/ (zip, acquisition)"
+  },
+  {
+   "command": "python -m second_order market-packages validate",
+   "cost": "free",
+   "key": "No key",
+   "requests": "Nothing (local).",
+   "then_changes": "Packages become importable.",
+   "writes": "One validation record per package and parser version."
+  },
+  {
+   "command": "python -m second_order market import-package --db data/real/second-order.db --package <id> --start <date>",
+   "cost": "free",
+   "key": "No key",
+   "requests": "Nothing (local).",
+   "then_changes": "The Desk's \"Treasury yields\" family and the showcase baselines.",
+   "writes": "One board-h15 store snapshot (reused when repeated)."
+  }
+ ],
+ "restriction": null,
+ "revisions": {
+  "changed": [
+   [
+    "2026-09-16",
+    "3.25",
+    "1.23"
+   ]
+  ],
+  "common": 28,
+  "newer": "p20261016T220000000000Z-a8cdc153a6dc",
+  "null_to_value": [
+   [
+    "2026-09-15",
+    "3.24"
+   ]
+  ],
+  "older": "p20261009T220000000000Z-28c27ac918fe",
+  "only_newer": [
+   "2026-10-09",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15"
+  ],
+  "only_older": [],
+  "value_to_null": []
+ },
+ "selected": {
+  "count": 33,
+  "kind": "package",
+  "label": "package received 2026-10-16T22:00:01.000000+00:00",
+  "problem": null,
+  "provider_prepared": "2026-10-15T15:41:10",
+  "provider_prepared_note": "the package's preparation stamp, as printed",
+  "published": null,
+  "published_basis": null,
+  "record_changed": false,
+  "retrieved_at": "2026-10-16T22:00:01.000000+00:00",
+  "server_last_modified": "Thu, 15 Oct 2026 20:12:41 GMT",
+  "server_last_modified_note": "server metadata, not a verified publication time",
+  "source": null,
+  "state": "stored",
+  "terms_changed": false,
+  "vintage_id": "p20261016T220000000000Z-a8cdc153a6dc",
+  "window": [
+   "2026-09-01",
+   "2026-10-15"
+  ]
+ },
+ "timeline": [
+  {
+   "kind": "package",
+   "label": "package received 2026-10-09T22:00:01.000000+00:00",
+   "problem": null,
+   "provider_prepared": "2026-10-08T15:40:02",
+   "provider_prepared_note": "the package's preparation stamp, as printed",
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-09T22:00:01.000000+00:00",
+   "server_last_modified": "Thu, 08 Oct 2026 20:15:08 GMT",
+   "server_last_modified_note": "server metadata, not a verified publication time",
+   "source": null,
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "p20261009T220000000000Z-28c27ac918fe",
+   "window": [
+    "2026-09-01",
+    "2026-10-08"
+   ]
+  },
+  {
+   "kind": "package",
+   "label": "package received 2026-10-16T22:00:01.000000+00:00",
+   "problem": null,
+   "provider_prepared": "2026-10-15T15:41:10",
+   "provider_prepared_note": "the package's preparation stamp, as printed",
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-16T22:00:01.000000+00:00",
+   "server_last_modified": "Thu, 15 Oct 2026 20:12:41 GMT",
+   "server_last_modified_note": "server metadata, not a verified publication time",
+   "source": null,
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "p20261016T220000000000Z-a8cdc153a6dc",
+   "window": [
+    "2026-09-01",
+    "2026-10-15"
+   ]
+  }
+ ],
+ "use_classes": [
+  {
+   "basis": "spec 1700",
+   "class": "context"
+  },
+  {
+   "basis": "a board-h15 store snapshot, AGENTS.md rule 2",
+   "class": "showcase"
+  }
+ ],
+ "uses": [
+  "/market-context",
+  "second_order/research_readiness.py",
+  "content/market-context/cpi-2025-04-10.json",
+  "content/market-context/cpi-2025-05-13.json",
+  "content/market-context/cpi-2025-06-11.json",
+  "content/market-context/cpi-2025-07-15.json",
+  "content/market-context/empsit-2025-04-04.json",
+  "content/market-context/empsit-2025-05-02.json",
+  "content/market-context/empsit-2025-06-06.json",
+  "content/market-context/empsit-2025-07-03.json",
+  "content/market-context/fomc-2025-01-29.json",
+  "content/market-context/fomc-2025-03-19.json",
+  "content/market-context/fomc-2025-05-07.json",
+  "content/market-context/fomc-2025-06-18.json",
+  "second_order/h15_research.py",
+  "research/daily-h15/"
+ ],
+ "view_version": "data-hub-view-0.1",
+ "vintages": [
+  {
+   "count": 28,
+   "kind": "package",
+   "label": "package received 2026-10-09T22:00:01.000000+00:00",
+   "problem": null,
+   "provider_prepared": "2026-10-08T15:40:02",
+   "provider_prepared_note": "the package's preparation stamp, as printed",
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-09T22:00:01.000000+00:00",
+   "server_last_modified": "Thu, 08 Oct 2026 20:15:08 GMT",
+   "server_last_modified_note": "server metadata, not a verified publication time",
+   "source": null,
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "p20261009T220000000000Z-28c27ac918fe",
+   "window": [
+    "2026-09-01",
+    "2026-10-08"
+   ]
+  },
+  {
+   "count": 33,
+   "kind": "package",
+   "label": "package received 2026-10-16T22:00:01.000000+00:00",
+   "problem": null,
+   "provider_prepared": "2026-10-15T15:41:10",
+   "provider_prepared_note": "the package's preparation stamp, as printed",
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-10-16T22:00:01.000000+00:00",
+   "server_last_modified": "Thu, 15 Oct 2026 20:12:41 GMT",
+   "server_last_modified_note": "server metadata, not a verified publication time",
+   "source": null,
+   "state": "stored",
+   "terms_changed": false,
+   "vintage_id": "p20261016T220000000000Z-a8cdc153a6dc",
+   "window": [
+    "2026-09-01",
+    "2026-10-15"
+   ]
+  }
+ ]
+}

@@ -202,8 +202,8 @@ try {
   };
 
   // 1. The cost decision: the mock is the default; choosing the paid request shows the estimate and its basis.
-  await open("/");
-  check("paid: the Tracker exposes Analyze an event", await waitFor(`!!document.querySelector(".event-intake .intake-form")`));
+  await open("/events/analyze");
+  check("paid: the Analyze an event page exposes the form", await waitFor(`!!document.querySelector(".event-intake .intake-form")`));
   await fillEvent("Paid draft event");
   check("paid: the local mock is still the default response source",
     await evaluate(`document.querySelector('.intake-source-choice input[value="mock"]').checked`) &&
@@ -248,7 +248,7 @@ try {
   await setValue(notes, "Reviewed the paid draft.");
   await click(".review-save-bar button");
   check("paid: a human review is saved", await waitFor(`!!document.querySelector(".review-message.is-saved")`));
-  await open(`/?draft=${firstPaid}`);
+  await open(`/events/analyze?draft=${firstPaid}`);
   check("paid: after a refresh the draft and its review remain",
     await waitFor(`document.querySelector(".review-dirty")?.textContent === "All changes saved · version 1"`) &&
     (await notesValue()) === "Reviewed the paid draft.");
@@ -262,7 +262,7 @@ try {
   await click(".review-save-bar button");
   await waitFor(`!!document.querySelector(".review-message.is-saved")`);
   const refusal = (await evaluate("location.search")).slice(7);
-  await open(`/?draft=${refusal}`);
+  await open(`/events/analyze?draft=${refusal}`);
   check("paid refusal: its review survives a refresh",
     await waitFor(`document.querySelector(".review-dirty")?.textContent === "All changes saved · version 1"`));
   await paidEvent("Simulated invalid response event");

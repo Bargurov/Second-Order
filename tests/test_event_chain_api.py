@@ -18,6 +18,7 @@ import account_fakes  # noqa: E402
 import event_chain_fakes as fakes  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from second_order import event_chain_evidence as evidence, event_chain_records as records  # noqa: E402
+from round_world import write_proposed_trial  # noqa: E402
 from second_order.api import create_app  # noqa: E402
 from test_event_chain_view import (fcx_file, flip_byte, read_json, shorter_version_two, tree,  # noqa: E402
                                    write_json)
@@ -58,7 +59,11 @@ class Api(unittest.TestCase):
         return TestClient(create_app(r / "prepared", None, r / "drafts", r / "reviews", r / "intake", r / "attempts",
                                      inbox=r / "inbox", triage=r / "triage", links=r / "links", market=r / "market",
                                      related_records=r / "related", enrichment_sources=r / "es",
-                                     snapshot_sources=r / "snap", snapshot_index=r / "index", **self.options()),
+                                     snapshot_sources=r / "snap", snapshot_index=r / "index",
+                                     # The round ledger and a proposed trial file in the test's folder unless options name them: never data/.
+                                     **({"round_notes_dir": r / "release-rounds", "event_follow_ups_dir": r / "event-follow-ups",
+                                         "round_trial": write_proposed_trial(r / "proposed-trial.json")}
+                                        | self.options())),
                           base_url=BASE)
 
     @staticmethod

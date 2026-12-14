@@ -1,16 +1,67 @@
 # Second Order
 
-An economics project by Bar Gurov on how policy and commodity markets shape companies and stock prices.
+An economic research project by Bar Gurov. Follow a market event through supply chains and company reports, check the evidence for each link, and compare the result with earlier episodes.
+
+[Run locally](docs/DEVELOPMENT.md) · [Research guide](docs/research-guide.md) · [Data sources](DATA_PROVENANCE.md) · [Specification](SPEC.md)
+
+## Would a shipping delay leave a mill short of metal?
+
+A shipping bulletin can tell you a cargo is late. To assess the effect on a mill, you also need to know how much metal it had on hand. Select the link to see the missing evidence.
+
+![A fictional port delay connects to mill inventories, freight rates and metal prices. The selected inventory link explains why the bulletin is insufficient.](docs/images/demo-connections.png)
+
+**All five screenshots use synthetic data.** The examples below illustrate how the tools work. The historical studies at the end report separate research results.
+
+## Four questions to explore
+
+| Question | What to check |
+| --- | --- |
+| [Which links still need evidence?](spec/sections/4675-mechanism-graph.md) | Follow an event into a company or market, then inspect the sources and open questions behind each connection. |
+| [What moved US distillate stocks?](spec/sections/4325-u-s-distillate-physical-balance.md) | Separate production, imports, exports and product supplied. Compare each contribution with its seasonal average. |
+| [How did operations and earnings change together?](spec/sections/4455-company-exposure-private.md) | Compare the same quarter a year apart for Valero or Freeport-McMoRan (FCX). Trace each figure to its filing. |
+| [When has inflation in Israel looked similar?](spec/sections/4385-israel-inflation-analogues.md) | Match months by the annual CPI rate and its three-month change. Compare cumulative price changes over the following 3, 6 and 12 months. |
+
+The links open the methods. Interactive views run locally with an administrator account. The repository includes code and synthetic tests. Downloaded records, the private Hormuz graph and personal reviews stay outside this checkout. Some views require local source files.
+
+### From refinery flows to inventories
+
+In this example, stocks rose by 2,894 thousand barrels. The seasonal average was 1,903.5 thousand barrels. The bars explain the extra 990.5 thousand barrels. EIA calculates product supplied as a residual, so the stock change alone cannot establish how much fuel consumers used.
+
+![Weekly inventory waterfall comparing production, imports, exports and product supplied with four matched years.](docs/images/demo-balances.png)
+
+<details>
+<summary><strong>Company reports · Can profit rise while throughput falls?</strong></summary>
+
+Example Refining Co. processed 55,000 fewer barrels per day, yet its operating income rose by $50 million. Open a row to check the source columns and consider other explanations.
+
+![Fictional quarterly results showing a higher refining margin, lower throughput and higher segment income. The throughput row is open.](docs/images/demo-filings.png)
+
+</details>
+
+<details>
+<summary><strong>Inflation · What happened after similar months?</strong></summary>
+
+Eight episodes met both conditions in the simulated CPI series. Select a month to inspect its path. The 12-month changes range from 2.1% to 4.5%, even though the starting conditions were similar.
+
+![Eight synthetic inflation episodes with cumulative price changes after three, six and twelve months.](docs/images/demo-inflation.png)
+
+</details>
+
+<details>
+<summary><strong>Copper · Where does the metal go after the mine?</strong></summary>
+
+Follow copper from the mine through refining to wire. The overview links to supply scenarios, costs, company reports and event chains. Comparisons, questions and notes sit below the overview.
+
+![Copper overview with a mine, a refinery and a wire spool above five research summaries.](docs/images/demo-copper.png)
+
+</details>
 
 ## Historical event studies (v1)
 
 - **Vale dam collapse (2019).** That day, rivals Rio Tinto and BHP beat the US market by 3.95 and 2.56 percentage points.
 - **65 Fed decisions, 2018 to 2025.** One-day moves in US regional bank stocks tended to be larger around decisions than on ordinary trading days.
 
-<p>
-  <img src="docs/images/v1-vale-peers.png" width="380" alt="One-day stock returns minus SPY on January 25, 2019. Rio Tinto gained 3.95 percentage points relative to SPY and BHP gained 2.56.">
-  <img src="docs/images/v1-fed-bank-moves.png" width="380" alt="One dot per Fed decision. The median absolute one-day move in the regional bank ETF KRE ranked at the 67th percentile of 1,816 ordinary windows.">
-</p>
+[Vale peer returns](docs/images/v1-vale-peers.png) · [Fed decision windows](docs/images/v1-fed-bank-moves.png)
 
 [Read the full historical research record (v1 archive)](https://github.com/Bargurov/Second-Order/tree/v1-archive)
 
@@ -29,53 +80,4 @@ The decision-day rank correlation was 0.21. In an exploratory check that dropped
 
 [Study summary and checks](docs/fomc-surprise-kre.md) · [Full results](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_RESULTS.md) · [Chart](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_CHART.svg) · [Protocol](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_PROTOCOL.md)
 
-## Current research platform
-
-### What happened to Treasury yields around a Fed statement?
-
-Daily two-year and ten-year yields put the June 2025 statement in the context of the surrounding weeks.
-
-![Two-year and ten-year US Treasury yields around the June 2025 FOMC statement](docs/images/event-market-context.png)
-
-### How does copper reach a company's cash flow?
-
-Freeport-McMoRan estimated that a 10-cent change in the price of a pound of copper would change its 2026 operating cash flow by about $330 million under its annual-report assumptions.
-
-![Copper exposure map showing how the price reaches Freeport-McMoRan's accounts, with the estimate from its 10-K](docs/images/copper-exposure-map.png)
-
-<details>
-<summary>More screenshots from the platform</summary>
-
-**Copper supply.** Compare projected demand with the mine supply counted in the IEA scenario.
-
-![Copper supply and demand under the IEA baseline and a change to demand assumptions](docs/images/copper-coverage-inputs.png)
-
-**Producer costs.** Check the period, unit and scope before comparing costs across miners.
-
-![Freeport-McMoRan and Southern Copper unit-cost definitions side by side](docs/images/producer-cost-comparability.png)
-
-**Copper desk (demo).** Open the thesis, company reports and outstanding research questions in one place.
-
-![Copper research desk with fictional company data](docs/images/copper-desk.png)
-
-**Report comparison (demo).** Read two company disclosures side by side and check what each figure measures.
-
-![Two fictional company reports with their definitions compared](docs/images/publication-comparison.png)
-
-**Event chain (demo).** Trace a supply disruption back to a company filing.
-
-![Fictional event chain with quoted evidence and economic mechanisms](docs/images/event-chain.png)
-
-**Analyst's reading (demo).** Record separate views on the near-term and longer-term effects.
-
-![Short-term and long-term interpretations of the fictional event chain](docs/images/event-chain-reading.png)
-
-**Hypothesis review (demo).** Compare a recorded expectation with the subsequent move in Treasury yields.
-
-![A fictional Treasury yield hypothesis and its evaluation](docs/images/hypothesis-dossier-demo.png)
-
-</details>
-
-Built with AI coding assistants. AI-drafted text in the app is labelled as such.
-
-[Research methods and sources](docs/research-guide.md) · [Run locally](docs/DEVELOPMENT.md) · [Specification](SPEC.md)
+Built with AI coding assistants. The application labels AI-drafted analysis and distinguishes it from source evidence.

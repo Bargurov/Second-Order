@@ -1,0 +1,15 @@
+{
+  "retrieval_version": "boi-fx-retrieval-0.1",
+  "number": 2,
+  "series": "RER_USD_ILS",
+  "request_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?format=csv&labels=both&locale=en&lastNObservations=5",
+  "started_at": "2026-11-02T14:00:05+00:00",
+  "finished_at": "2026-11-02T14:00:07+00:00",
+  "outcome": "failed",
+  "http_status": 200,
+  "content_type": "text/csv;charset=UTF-8",
+  "detail": "The answer is not CSV with the documented columns: row 7: not as many fields as the header.",
+  "body_sha256": "c171613573d53875b09f22046bbc2d3934a9fdc46012fc4f1623178ef09c45e5",
+  "body_bytes": 548,
+  "records": []
+}

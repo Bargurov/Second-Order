@@ -1,0 +1,24 @@
+{
+ "n": 4,
+ "approval_id": "aluminum-sec-index-02",
+ "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/index.json",
+ "kind": "json",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "0af8f08cdca49ddda106b5c63ce606ab4c81c0144aead53b7ec63416adcf8c51",
+ "bytes": 8244,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/sec-edgar-index/0001193125-26-437885-index.json",
+ "dispatched_at": "2026-11-16T23:37:40.012086+02:00",
+ "body_completed_at": "2026-11-16T23:37:41.465421+02:00",
+ "media_type": "application/json",
+ "named_headers": {
+  "content-type": "application/json",
+  "content-encoding": "gzip",
+  "content-length": "925"
+ },
+ "contact_declared": true,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 2097152
+}

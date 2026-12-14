@@ -1,0 +1,23 @@
+{
+ "n": 10,
+ "approval_id": "aluminum-open-01",
+ "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC136525/JRC136525_01.pdf",
+ "kind": "pdf",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "bb608908ff059f6c53199891a4ff347139ee134acba41fc31f59034e286ed81e",
+ "bytes": 1664202,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/jrc-136525/JRC136525_01.pdf",
+ "dispatched_at": "2026-11-16T23:40:35.491508+02:00",
+ "body_completed_at": "2026-11-16T23:40:37.019583+02:00",
+ "media_type": "application/pdf",
+ "named_headers": {
+  "content-type": "application/pdf",
+  "content-length": "1664202"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

@@ -130,6 +130,26 @@
 /* ---------- The barrel card ---------- */
 
 .fu-barrel-card { margin: 0; }
+/* The freshness line and, from a week after the retrieval, the saved-prices notice: at the top of the barrel card, near
+   the numbers (spec 0.5.62). Old prices are not an error, so the notice is a quiet bordered box, not .fu-problem's
+   red. */
+.fu-freshness { margin: 0 0 8px; font: 400 11.5px/1.5 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.fu-freshness time { color: var(--ink-2); }
+.fu-stale { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--rule-strong); background: var(--paper-raised);
+  font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.fu-stale > p { margin: 0; }
+.fu-stale strong { font-weight: 600; color: var(--ink); }
+.fu-stale-command { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
+.fu-stale-command pre { flex: 1 1 15rem; min-width: 0; margin: 0; padding: 5px 8px; border: 1px solid var(--rule);
+  background: var(--paper); font-size: 12px; line-height: 1.45; color: var(--ink); white-space: pre-wrap;
+  overflow-wrap: anywhere; }
+.fu-copy { flex: none; padding: 5px 10px; border: 1px solid var(--rule-strong); border-radius: 0; cursor: pointer;
+  font: 500 10.5px/1.45 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+  background: var(--paper-raised); }
+.fu-copy:hover { border-color: var(--ink); }
+.fu-copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fu-copy-status { margin: 0; font: 400 11.5px/1.5 var(--mono); color: var(--ink-2); }
+.fu-copy-status:not(:empty) { margin-top: 6px; }
 .fu-barrel-frame {
   padding: 14px 14px 10px;
   border: 1px solid var(--rule-strong);
@@ -449,6 +469,36 @@
   color: var(--ink-3);
 }
 .fu-events-text { margin: 0; font-size: 14px; color: var(--ink-2); }
+.fu-events-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.fu-events-list li { margin: 4px 0; }
+.fu-events-meta { display: block; font-size: 12.5px; color: var(--ink-2); }
+/* The bar back to the event stays on top (spec 7): sticky above the sticky section nav, which then sits right under it, and
+   each part's scroll margin clears both, so a link to #prices or #weekly lands with the way back in view and nothing
+   hidden beneath. EventBar measures the two heights (the bar wraps on a phone). */
+.fu-event-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  margin: 0 0 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.fu-page.has-event-bar .fu-sections { top: var(--fu-bar-height, 0px); }
+.fu-page.has-event-bar section[id] {
+  scroll-margin-top: calc(var(--fu-bar-height, 0px) + var(--fu-sections-height, 44px) + 8px);
+}
+@media (max-width: 640px) {  /* A phone: the bar's link is a 44 pixel target, as the event page's own links are. */
+  .fu-event-bar { padding: 0; }
+  .fu-event-bar a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+.fu-cited-mark {
+  display: block; margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: var(--ink-2);
+}
+.fu-cited-mark[data-cited="cited"] { color: var(--ink); }
 
 /* ---------- Economic transmission: one card open at a time ---------- */
 

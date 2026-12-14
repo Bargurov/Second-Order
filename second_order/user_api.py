@@ -16,7 +16,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 
 from . import accounts as acc, auth, user_research
-from .accounts import Accounts, AccountsRefused
+from .accounts import Accounts
 from .analysis_flow import FlowRefused, strict_object
 
 MAX_LOGIN_BODY = 2_048
@@ -83,11 +83,7 @@ def add_routes(app: FastAPI, context: user_research.UserResearch | None, check_w
         response.delete_cookie(auth.SESSION_COOKIE, path="/")
         return response
 
-    def call(action):
-        try:
-            return action()
-        except AccountsRefused as exc:
-            raise auth.ContractError(exc.status, exc.code, str(exc), **exc.extra) from None
+    call = auth.call
 
     @app.get("/api/user/account")
     def get_account(request: Request) -> dict:

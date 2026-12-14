@@ -325,13 +325,6 @@ export function verdictWord(verdict: string): string {
   return verdict.replace(/_/g, " ");
 }
 
-/** The latest assessment by record time, said as such; never chosen by its result. */
-export function latestByRecordTime(rows: AssessmentRow[]): AssessmentRow | null {
-  return rows.reduce<AssessmentRow | null>((latest, row) =>
-    latest === null || row.recorded_at > latest.recorded_at ||
-    (row.recorded_at === latest.recorded_at && row.evaluation_id > latest.evaluation_id) ? row : latest, null);
-}
-
 /** The freeze that used this draft, joined only by the draft ID its verified freeze record names. */
 export function linkForDraft(links: DraftLinks, draftId: string): DraftLink | null {
   return links.links.find((link) => link.draft_id === draftId) ?? null;

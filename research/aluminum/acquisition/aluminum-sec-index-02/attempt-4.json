@@ -1,0 +1,9 @@
+{
+ "approval_id": "aluminum-sec-index-02",
+ "n": 4,
+ "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/index.json",
+ "kind": "json",
+ "state": "about_to_send",
+ "recorded_at": "2026-11-16T23:37:40.010083+02:00",
+ "user_agent": "SecondOrder/0.1 (local research tool; contact from SECOND_ORDER_FEED_CONTACT, user level)"
+}

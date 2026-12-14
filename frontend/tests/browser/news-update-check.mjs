@@ -19,7 +19,7 @@
 //
 //   cd frontend; npm run build; node tests/browser/news-update-check.mjs
 //   (SECOND_ORDER_SCREENSHOTS=<folder> saves viewport captures)
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
@@ -43,6 +43,12 @@ const RATES = "Synthetic central bank holds its policy rate at 4.25%";
 const EXTENSION = "Synthetic Republic extends steel tariff to aluminium imports";
 const SHIPYARD = "Synthetic shipyard orders fell 12% in September";
 const MUSEUM = "Synthetic Republic steel museum opens new wing";
+// Each brief stage's output limit as the server is configured (second_order/brief_stages.py MAX_TOKENS), read from the
+// code it runs rather than copied here, in the page's own number format.
+const MAX_TOKENS = JSON.parse(execFileSync(python, ["-c",
+  "import json; from second_order.brief_stages import MAX_TOKENS; print(json.dumps(MAX_TOKENS))"],
+{ cwd: repo, encoding: "utf8" }));
+const atMost = (stage) => `at most ${Number(MAX_TOKENS[stage]).toLocaleString("en-US")}`;
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const freePort = () => new Promise((done) => {
   const server = createServer().listen(0, "127.0.0.1", () => {
@@ -293,8 +299,9 @@ try {
   const stagesShown = await waitFor(`${panel}.querySelector("[data-drafting-state]")?.dataset.draftingState === "awaiting_stage_1"`, 15000);
   const panelPlan = await evaluate(`${panel}.querySelector("[data-drafting-stages]")?.textContent ?? ""`);
   check("the story panel shows both stages: stage 1's exact estimate, stage 2's planned one, and sends nothing",
-    stagesShown && /Stage 1, evidence and figures: planning estimate \$[0-9.]+, at most 6,000/.test(panelPlan) &&
-    /Stage 2, interpretation and brief: planned estimate \$[0-9.]+, at most 9,500/.test(panelPlan) &&
+    stagesShown && Number.isInteger(MAX_TOKENS[1]) && Number.isInteger(MAX_TOKENS[2]) &&
+    new RegExp(`Stage 1, evidence and figures: planning estimate [$][0-9.]+, ${atMost(1)} `).test(panelPlan) &&
+    new RegExp(`Stage 2, interpretation and brief: planned estimate [$][0-9.]+, ${atMost(2)} `).test(panelPlan) &&
     modelRequests() === draftsBefore, panelPlan);
   await evaluate(`${panel}.querySelector("[data-drafting] .admin-effort input").click()`);
   await sleep(100);

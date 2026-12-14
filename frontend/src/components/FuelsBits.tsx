@@ -1,5 +1,6 @@
 import { formatDay } from "../format";
 import type { MechanismFile, SourceItem } from "../fuels";
+import { citedMark, type TileMark } from "../fuelsEvent";
 import { authorship } from "../fuelsNote";
 import { SOURCE_COPY } from "../fuelsSituation";
 
@@ -12,6 +13,15 @@ const LETTER = { explanation: "E", sourced: "S" } as const;
 export function StatementKind({ kind, label, title = label }: { kind: keyof typeof LETTER; label: string;
   title?: string }) {
   return <span className="ct-kind" data-kind={kind} title={title} aria-label={label}>{LETTER[kind]}</span>;
+}
+
+/** Beside a tile's series name, what the event version the page was opened from says of it: "cited by the event" when the
+ * tile shows the very observation it cites, or the date it cites instead; nothing when the page was not opened from an
+ * event or the version does not cite the series. */
+export function CitedMark({ mark }: { mark: TileMark | null }) {
+  if (mark === null) return null;
+  return <span className="fu-cited-mark" data-cited={mark.state} data-cited-version={mark.version}
+               data-cited-observed={mark.observed}>{citedMark(mark)}</span>;
 }
 
 /** The E badge every driver row and sector card carries. */

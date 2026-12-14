@@ -30,8 +30,11 @@ def refreshable(desk: news_views.Desk) -> list:
 
 
 def add_routes(app: FastAPI, accounts: acc.Accounts | None, desk: news_views.Desk, check_write: Callable,
-               read_body: Callable, clock: Callable = acc.now, inbox_fetcher=None) -> None:
-    refreshing = threading.Lock()  # One publisher refresh at a time; a second is refused, never queued.
+               read_body: Callable, clock: Callable = acc.now, inbox_fetcher=None,
+               refreshing: "threading.Lock | None" = None) -> None:
+    """``refreshing`` is the publisher-refresh lock (create_app passes the one the Desk's refresh also holds)."""
+    if refreshing is None:  # One publisher refresh at a time; a second is refused, never queued.
+        refreshing = threading.Lock()
     texting = threading.Lock()  # One publication-text retrieval at a time; a second is refused, never queued.
 
     def admin(request: Request) -> acc.Identity:
@@ -40,11 +43,7 @@ def add_routes(app: FastAPI, accounts: acc.Accounts | None, desk: news_views.Des
             raise auth.ContractError(403, "forbidden")
         return identity
 
-    def call(action):
-        try:
-            return action()
-        except AccountsRefused as exc:
-            raise auth.ContractError(exc.status, exc.code, str(exc), **exc.extra) from None
+    call = auth.call
 
     async def write(request: Request, fields: tuple[str, ...], label: str) -> tuple[acc.Identity, dict]:
         check_write(request, auth.ADMIN_HEADER, "Administrator actions")
@@ -79,7 +78,7 @@ def add_routes(app: FastAPI, accounts: acc.Accounts | None, desk: news_views.Des
                 reservation = await run_in_threadpool(call, lambda: usage.reserve_refresh(accounts, identity.user_id,
                                                                                           clock()))
             publishers = refreshable(desk)
-            fetcher = desk.fetcher or news_feeds.fetcher_for(publishers)
+            fetcher = desk.fetcher or news_feeds.fetcher_for(publishers, reader=desk.contact_reader)
             result = await run_in_threadpool(news_feeds.refresh, desk.feeds, fetcher, publishers)
             if reservation is not None and not publishers:
                 await run_in_threadpool(usage.release, accounts, reservation, "no publisher feed is connected", clock())

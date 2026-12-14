@@ -158,8 +158,8 @@ try {
     await send("Page.navigate", { url: base + path });
     return waitFor(`document.readyState === 'complete' && ${ready}`, 15000);
   };
-  const entryJs = (title) => `[...document.querySelectorAll(".inbox-item")].find((li) =>
-    li.querySelector("h3").textContent === ${JSON.stringify(title)})`;
+  const entryJs = (title) => `[...document.querySelectorAll("li[data-home-item]")].find((li) =>
+    li.querySelector("[data-headline]")?.textContent.trim() === ${JSON.stringify(title)})`;
   const loaded = `!!document.querySelector("#context-date-title") && !document.querySelector('.event-context-state[role="status"]')`;
   const confirm = async () => {
     await click('.event-context-form input[name="convention"]');
@@ -170,22 +170,38 @@ try {
   const change = (key) => text(`tr[data-change="${key}"] td:last-child`);
 
   // 1. Entry points: Market context on Federal Reserve and BLS entries; energy and trade entries say why not.
-  await go("/", "!!document.querySelector('.inbox-refresh')");
-  await click(".inbox-refresh");
-  await waitFor(`document.querySelectorAll(".inbox-item").length === 6`, 15000);
-  const links = await evaluate(`Object.fromEntries([...document.querySelectorAll(".inbox-item")].map((li) =>
-    [li.querySelector("h3").textContent, li.querySelector("a.inbox-context")?.getAttribute("href") ?? null]))`);
+  // The entries are rows of the Events home (/): their dates lie before its 14-day window, so under Older events.
+  await go("/", `!!document.querySelector('article[data-page="home"] #desk-sources')`);
+  await click("button[data-refresh]");
+  await waitFor(`!!document.querySelector("[data-home-count]") && !document.querySelector("button[data-refresh]").disabled`, 15000);
+  for (let i = 0; i < 10 && await evaluate(`!!document.querySelector("button[data-show-more]")`); i++) {
+    await click("button[data-show-more]");
+    await sleep(80);
+  }
+  await click("#home-older > summary");
+  await waitFor(`document.querySelectorAll("li[data-home-item]").length === 6`, 15000);
+  // Market context is offered on each entry's Event overview, reached from the row's headline.
+  const overviews = {};
+  for (const title of [JUNE, SEPTEMBER, JULY, JOBS, ENERGY, TRADE]) {
+    overviews[title] = await evaluate(`(${entryJs(title)})?.querySelector("a[data-headline]")?.getAttribute("href") ?? null`);
+  }
+  const links = {};
+  const outsideText = {};
+  for (const [title, href] of Object.entries(overviews)) {
+    await go(href, `!!document.querySelector("#overview-market .overview-gap")`);
+    links[title] = await evaluate(`document.querySelector("#overview-market a.button")?.getAttribute("href") ?? null`);
+    outsideText[title] = await evaluate(`document.querySelector("#overview-market")?.dataset.state === "unsupported"
+      ? document.querySelector("#overview-market .overview-gap").textContent : null`);
+  }
   check("Federal Reserve and BLS entries offer Market context; energy and trade entries do not",
     [JUNE, SEPTEMBER, JULY, JOBS].every((title) => links[title]?.startsWith("/market-context/inbox/")) &&
     links[ENERGY] === null && links[TRADE] === null, JSON.stringify(links));
   check("energy and trade entries explain that they are outside this first slice",
-    await evaluate(`[${JSON.stringify(ENERGY)}, ${JSON.stringify(TRADE)}].every((title) => (${entryJs("X").replace('"X"', "title")})
-      ?.querySelector(".inbox-context-outside")?.textContent.includes("not offered for energy or trade entries in this first slice"))`));
+    [ENERGY, TRADE].every((title) => (outsideText[title] ?? "").includes("slice")), JSON.stringify(outsideText));
   check("refreshing the inbox requested nothing from the Board", boardCalls().length === 0);
 
   // 2. An entry from 18 June 2025: a suggestion, no context until confirmed, then real committed values, no request.
-  await click(`a.inbox-context[href="${links[JUNE]}"]`);
-  await waitFor(loaded, 15000);
+  await go(links[JUNE], loaded);
   check("the page suggests the New York date of the feed timestamp and calls the timestamp metadata",
     (await text(".event-context-suggestion")).includes("18 Jun 2025 (14:00 New York time, UTC-04:00)") &&
     (await text(".event-context-suggestion")).includes("metadata, not a verified publication instant") &&
@@ -294,7 +310,7 @@ try {
     (await evaluate(`document.querySelector(".event-context-plan").dataset.requests`)) === "0");
 
   // 6. The list reopens everything, without files or commands.
-  await click('.site-nav a[href="/market-context"]');
+  await click('.site-subnav a[href="/market-context"]');
   await waitFor(`document.querySelectorAll(".event-context-entry").length === 4`, 15000);
   const listed = await evaluate(`[...document.querySelectorAll(".event-context-entry")].map((li) => li.dataset.complete).sort().join()`);
   check("the list shows the four saved events, three complete and the recent one partial", listed === "false,true,true,true", listed);
@@ -338,9 +354,9 @@ try {
   // 9. Only explicit writes, nothing outside the local server, and the committed bundle unchanged.
   const writes = requests.filter((r) => r.method !== "GET").map((r) => new URL(r.url).pathname
     .replace(/\/api\/market-context\/inbox\/[^/]+\/confirm/, "/api/market-context/inbox/*/confirm"));
-  const allowed = new Set(["/api/inbox/refresh", "/api/market-context/inbox/*/confirm", "/api/market-context/retrievals"]);
-  check("every write was explicit: one refresh, four confirmations and two approvals",
-    writes.every((path) => allowed.has(path)) && writes.filter((p) => p.endsWith("/confirm")).length === 4 &&
+  const allowed = new Set(["/api/desk/refresh", "/api/market-context/inbox/*/confirm", "/api/market-context/retrievals"]);
+  check("every write was explicit: one refresh (the home's one Refresh), four confirmations and two approvals",
+    writes.every((path) => allowed.has(path)) && writes.filter((p) => p === "/api/desk/refresh").length === 1 && writes.filter((p) => p.endsWith("/confirm")).length === 4 &&
     writes.filter((p) => p.endsWith("/retrievals")).length === 2, JSON.stringify(writes));
   const outside = requests.filter(({ url }) => !url.startsWith("http://127.0.0.1:") && !url.startsWith("data:") && url !== "about:blank");
   check("the page requested nothing outside the local server", outside.length === 0, outside.map((r) => r.url).join(", "));

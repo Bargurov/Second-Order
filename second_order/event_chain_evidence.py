@@ -39,6 +39,7 @@ ITEM_REASONS = {
     ("passage", "changed"): "The passage {ref} differs from its pinned wording or location",
     ("passage", "gone"): "No record holds the passage {ref} any more",
 }
+THESIS_INDEX_REASON = "The thesis version this chain was pinned on differs from its index"
 TARGET_REASONS = {  # By the target element's state (missing: the latest published version has no such element).
     "unavailable": ("unavailable", "The target element is unavailable: a source of it is not on this machine"),
     "missing": ("unavailable", "The target element is not in the thesis's latest published version"),
@@ -305,7 +306,7 @@ def compare(evidence: dict, current: dict) -> dict:
             found["thesis_newer"].append(f"The thesis has a newer published version ({latest['version']}) than the "
                                          f"one this chain was pinned on ({pinned['version']})")
         elif (pinned["version"], pinned["sha256"]) != (latest["version"], latest["sha256"]):
-            found["evidence_changed"].append("The thesis version this chain was pinned on differs from its index")
+            found["evidence_changed"].append(THESIS_INDEX_REASON)
     state = next((name for name in STATES if found[name]), "available")
     return {"state": state, "reasons": [reason for name in STATES for reason in found[name]], "items": items,
             "documents": documents}

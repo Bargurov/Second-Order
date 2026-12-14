@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 
 from model_fixtures import FAKE_KEY, THINKING, encoded
 from second_order import accounts as acc, entitlements, research_analysis as ra, usage
+from round_world import write_proposed_trial
 from second_order.api import create_app
 from second_order.paid_drafts import PaidSender
 
@@ -168,6 +169,7 @@ class World:
         self.store_path = self.root / "accounts" / "accounts.db"
         acc.create_store(self.store_path)
         self.accounts = acc.Accounts.open(self.store_path)
+        self.trial = write_proposed_trial(self.root / "proposed-trial.json")  # Written once: apps are built concurrently.
         for username, role in (("admin", "admin"), ("reader-a", "user"), ("reader-b", "user")):
             created = acc.create_user(self.accounts, username, f"{username} (synthetic)", role, PASSWORDS[username],
                                       "test-setup", self.clock())
@@ -198,12 +200,19 @@ class World:
 
     def app(self, static: Path | None = None, client_static: Path | None = None, **options):
         """The application over this world's folders; the Event Inbox is always event-inbox/ inside it (never the
-        operator's), and `options` are passed on (a publication fetcher, feeds, a tick clock)."""
+        operator's), and so are the manual events (manual-events/, empty unless a test writes one there; never the
+        committed content/events), the round ledger release-rounds/ and a proposed no-rounds trial file inside it
+        unless given (never the real data/ or the committed trial), and `options` are passed on (a publication fetcher,
+        feeds, a tick clock)."""
         return create_app(self.root / "no-dossiers", static, self.root / "prepared-drafts", self.root / "reviews",
                           self.root / "intake", self.root / "attempts", paid=self.sender(), links=self.root / "links",
                           research_analyses=self.root / "research-analyses", accounts=self.store_path,
                           client_static=client_static, accounts_clock=self.clock,
-                          inbox=options.pop("inbox", self.root / "event-inbox"), **options)
+                          inbox=options.pop("inbox", self.root / "event-inbox"),
+                          manual_events_dir=options.pop("manual_events_dir", self.root / "manual-events"),
+                          event_follow_ups_dir=options.pop("event_follow_ups_dir", self.root / "event-follow-ups"),
+                          round_notes_dir=options.pop("round_notes_dir", self.root / "release-rounds"),
+                          round_trial=options.pop("round_trial", self.trial), **options)
 
     def client(self, username: str | None = None, bind: bool = True, **app_options) -> TestClient:
         """A signed-in client sends its account's binding on every request, as a page opened for it does; ``bind``

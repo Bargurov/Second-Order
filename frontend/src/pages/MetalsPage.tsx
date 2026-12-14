@@ -4,6 +4,7 @@ import { Skeleton } from "../components/Chrome";
 import { MetalsByMetal } from "../components/MetalDetail";
 import { str, strings, TabList } from "../components/MetalsBits";
 import { MetalsCompare, type OverviewMode, type Picked } from "../components/MetalsCompare";
+import { MetalsDeepResearch } from "../components/MetalsDeepResearch";
 import { MetalsMethod, PARTS, readSentence } from "../components/MetalsMethod";
 import { MetalPicker } from "../components/MetalPicker";
 import { fetchMetals, METAL_IDS, type Chapter, type MetalsView } from "../metals";
@@ -12,6 +13,7 @@ import { Link } from "../router";
 import "../library.css";
 import "../thesis.css";
 import "../metals.css";
+import "../demand.css";
 
 const TAB_LABELS: { id: MetalsTab; label: string }[] = [
   { id: "overview", label: "Overview" }, { id: "by-metal", label: "By metal" }, { id: "method", label: "Method & sources" }];
@@ -23,21 +25,25 @@ const TAB_LABELS: { id: MetalsTab; label: string }[] = [
  * a snapshot and research parts: the supply chain by printed stage, concentration indicators with their coverage, IEA
  * energy-technology uses, structural exposure and sourced events, and assistant-written transmission chains whose every
  * link is labelled. Three tabs: the overview table (leaders or concentration), one metal at a time, and the method and
- * sources. The picks live in the address (?m=a,b), the tab and opened metal in its hash. The local API checks both
- * retained files against their acquisition records on every read; the reply is shown only after the fail-closed reader
- * (metals.ts, metalsStage2.ts) has recomputed every share, ranking, concentration and years figure and resolved every
- * research link again. The page computes nothing itself.
+ * sources. Under the header, one entry opens the copper research, the one metal with deep research; its pages wait
+ * behind a fold closed on arrival. The picks live in the address (?m=a,b), the tab and opened metal in its hash. The
+ * local API checks both retained files against their acquisition records on every read; the reply is shown only after
+ * the fail-closed reader (metals.ts, metalsStage2.ts) has recomputed every share, ranking, concentration and years
+ * figure and resolved every research link again. The page computes nothing itself.
  */
 export function MetalsPage() {
   const [loaded, retry] = useLoad(fetchMetals, "metals");
   useEffect(() => { document.title = "Metals · Second Order"; }, []);
   if (loaded.state === "loading") return <Skeleton />;
-  if (loaded.state !== "ready") {
+  if (loaded.state !== "ready") {  // The entry to copper is fixed words: it stays when the comparison cannot be read.
     return (
-      <section className="state-panel" role="alert">
-        <p>The metals comparison could not be read: {loaded.message}</p>
-        <button type="button" className="button" onClick={retry}>Try again</button>
-      </section>
+      <>
+        <section className="state-panel" role="alert">
+          <p>The metals comparison could not be read: {loaded.message}</p>
+          <button type="button" className="button" onClick={retry}>Try again</button>
+        </section>
+        <MetalsDeepResearch />
+      </>
     );
   }
   return <Metals view={loaded.data} />;
@@ -88,9 +94,8 @@ function Metals({ view }: { view: MetalsView }) {
     hidden: tab !== id, tabIndex: tab === id ? 0 : undefined, className: "mt-panel", "data-panel": id });
   return (
     <article className="library-case mt-page" data-metals="">
-      <nav className="library-crumbs" aria-label="Case library">
-        <Link to="/library">← Case library</Link>
-        <Link to="/copper" className="desk-link" data-desk-link="">Copper desk</Link>
+      <nav className="library-crumbs" aria-label="Sectors">
+        <Link to="/sectors">← Sectors</Link>
         <span>Metals</span>
       </nav>
       <header className="library-case-header mt-header" aria-labelledby="mt-title">
@@ -106,6 +111,7 @@ function Metals({ view }: { view: MetalsView }) {
               <span key={part.key}>{at > 0 && "; "}{readSentence(view, part.key, part.label)}</span>))}
         </p>
       </header>
+      <MetalsDeepResearch />
 
       <div className="mt-toolbar">
         <MetalPicker frames={frames} picks={picks} defaults={defaults} onChange={choosePicks} />

@@ -1,0 +1,759 @@
+{
+  "view_version": "chain-view-0.1",
+  "provider_called": false,
+  "viewer": {
+    "user_id": "u-1",
+    "username": "owner-test"
+  },
+  "chain": {
+    "id": "refinery-runs",
+    "title": "Simulated: refinery runs and the crack",
+    "domain": "fuels",
+    "version": 1,
+    "sha256": "782d4db49393c21a6bc82f87f1f92aa9eb39631159c7ba384553f06bc6e3599e",
+    "published_on": "2026-11-10",
+    "provenance": {
+      "prepared_by": "assistant",
+      "ai_assisted": true,
+      "research_use": "excluded"
+    },
+    "state": "newer_held",
+    "reasons": [
+      "New prices through 2026-11-03 since this version was pinned."
+    ],
+    "horizon": {
+      "days": 90,
+      "from": "2026-10-25",
+      "from_basis": "the day this machine first saw the entry; not a verified publication date",
+      "through": "2027-01-23"
+    }
+  },
+  "links": [
+    {
+      "id": "event",
+      "kind": "event",
+      "step": 1,
+      "label": "The agency's note on refinery runs",
+      "rests_on": {
+        "text": "The Inbox entry, pinned at version 1 of 1 and first seen here on 2026-10-25: feed metadata, bound by its content SHA-256. The entry held now is that version.",
+        "state": "same"
+      },
+      "assumes": [
+        "That the excerpt represents the entry; an account of a cause in it is the source's, not the chain's.",
+        "The feed's timestamp is not a verified publication time."
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "ref": "inbox:eia-todayinenergy:2a2d67884b035117ce49",
+      "title": "Simulated: refineries run at high rates",
+      "excerpt": "Simulated excerpt: refinery runs stayed high while product stocks rose over the week.",
+      "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+      "feed_timestamp_raw": "Wed, 07 Oct 2026  09:00:00 EST",
+      "version": 1,
+      "versions": 1,
+      "state": "same",
+      "pinned": null
+    },
+    {
+      "id": "basket",
+      "kind": "computed",
+      "step": 2,
+      "label": "Crude, products and the crack",
+      "rests_on": {
+        "text": "One verified fuels snapshot, filled by code with the engines fuels-crack-0.1 and fuels-situation-0.1; the snapshot this version was pinned on is with the bases. Filled from the latest verified snapshot.",
+        "state": "filled"
+      },
+      "assumes": [
+        "An accounting split, not a cause.",
+        "One chosen benchmark, gross of every cost.",
+        "The window is the snapshot's, not the event's."
+      ],
+      "missing": [
+        "Not held: the gasoline and diesel cracks apart."
+      ],
+      "then": {
+        "snapshot_id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+        "retrieved_on": "2026-11-06",
+        "through": "2026-11-03",
+        "text": "Brent is at $80.00, +$0.96 since 2 Nov 2026; the basket is at $112.00 and the crack is $32.00.",
+        "problem": null
+      },
+      "now": {
+        "snapshot_id": "9e4a7e7145e07b9378b6b8dd4eb111eb70447541d47bc6d72ce4a12dc886624d",
+        "retrieved_on": "2026-11-07",
+        "through": "2026-11-03",
+        "text": "Brent is at $115.00, +$35.96 since 2 Nov 2026; the basket is at $112.00 and the crack is −$3.00.",
+        "problem": null
+      },
+      "change": {
+        "case": "revised",
+        "new_through": null,
+        "new_days": 0,
+        "revised": [
+          [
+            "brent",
+            "2026-11-03"
+          ]
+        ],
+        "not_compared": [],
+        "earlier": {
+          "snapshot_id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+          "retrieved_on": "2026-11-06",
+          "through": "2026-11-03"
+        },
+        "later": {
+          "snapshot_id": "9e4a7e7145e07b9378b6b8dd4eb111eb70447541d47bc6d72ce4a12dc886624d",
+          "retrieved_on": "2026-11-07",
+          "through": "2026-11-03"
+        }
+      }
+    },
+    {
+      "id": "split",
+      "kind": "computed",
+      "step": 3,
+      "label": "The split of the basket's change",
+      "rests_on": {
+        "text": "One verified fuels snapshot, filled by code with the engines fuels-crack-0.1 and fuels-situation-0.1; the snapshot this version was pinned on is with the bases. Filled from the latest verified snapshot.",
+        "state": "filled"
+      },
+      "assumes": [
+        "An accounting split, not a cause.",
+        "One chosen benchmark, gross of every cost.",
+        "The window is the snapshot's, not the event's."
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "then": {
+        "snapshot_id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+        "retrieved_on": "2026-11-06",
+        "through": "2026-11-03",
+        "text": "Over the month Brent's part and the crack's part moved in opposite directions.",
+        "problem": null
+      },
+      "now": {
+        "snapshot_id": "9e4a7e7145e07b9378b6b8dd4eb111eb70447541d47bc6d72ce4a12dc886624d",
+        "retrieved_on": "2026-11-07",
+        "through": "2026-11-03",
+        "text": "Over the month Brent's part and the crack's part moved in opposite directions.",
+        "problem": null
+      },
+      "change": {
+        "case": "revised",
+        "new_through": null,
+        "new_days": 0,
+        "revised": [
+          [
+            "brent",
+            "2026-11-03"
+          ]
+        ],
+        "not_compared": [],
+        "earlier": {
+          "snapshot_id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+          "retrieved_on": "2026-11-06",
+          "through": "2026-11-03"
+        },
+        "later": {
+          "snapshot_id": "9e4a7e7145e07b9378b6b8dd4eb111eb70447541d47bc6d72ce4a12dc886624d",
+          "retrieved_on": "2026-11-07",
+          "through": "2026-11-03"
+        }
+      }
+    },
+    {
+      "id": "run-rates",
+      "kind": "mechanism",
+      "step": 4,
+      "label": null,
+      "rests_on": {
+        "text": "One line of a fuels driver's direction, as pinned. Its cited sources are not retained documents. Same as when pinned. Shown as the content holds it now, outside the approved basis: \"Simulated: the refining driver\", Claude (AI-drafted), unreviewed.",
+        "state": "same"
+      },
+      "assumes": [
+        "Changes when: Simulated: the refining condition reverses.",
+        "Assumes product stocks stay ample."
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "role": "main",
+      "ref": "drivers:refining",
+      "words": "Simulated: when refining is tight, the effect tends to widen.",
+      "current": {
+        "title": "Simulated: the refining driver",
+        "author": "Claude (AI-drafted)",
+        "review": {
+          "state": "unreviewed",
+          "reviewed_on": null
+        },
+        "sources": []
+      },
+      "bears_on": [
+        "cargo-owners",
+        "fixed-carriers"
+      ]
+    },
+    {
+      "id": "capacity",
+      "kind": "mechanism",
+      "step": 5,
+      "label": null,
+      "rests_on": {
+        "text": "One of a fuels channel's second-order lines, as pinned. Its cited sources are not retained documents. Same as when pinned. Shown as the content holds it now, outside the approved basis: \"Simulated: refiners energy\", Claude (AI-drafted), unreviewed.",
+        "state": "same"
+      },
+      "assumes": [
+        "Assumes capacity is free to respond."
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "role": "offsetting",
+      "ref": "transmission:refiners_energy",
+      "words": "Simulated: sustained refiners energy margins can change behavior.",
+      "current": {
+        "title": "Simulated: refiners energy",
+        "author": "Claude (AI-drafted)",
+        "review": {
+          "state": "unreviewed",
+          "reviewed_on": null
+        },
+        "sources": []
+      },
+      "bears_on": [
+        "cargo-owners"
+      ]
+    },
+    {
+      "id": "season",
+      "kind": "mechanism",
+      "step": 6,
+      "label": null,
+      "rests_on": {
+        "text": "One line of a fuels driver's direction, as pinned. Its cited sources are not retained documents. Same as when pinned. Shown as the content holds it now, outside the approved basis: \"Simulated: the seasonality driver\", Claude (AI-drafted), unreviewed.",
+        "state": "same"
+      },
+      "assumes": [
+        "Changes when: Simulated: the seasonality condition reverses."
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "role": "alternative",
+      "ref": "drivers:seasonality",
+      "words": "Simulated: when seasonality is tight, the effect tends to widen.",
+      "current": {
+        "title": "Simulated: the seasonality driver",
+        "author": "Claude (AI-drafted)",
+        "review": {
+          "state": "unreviewed",
+          "reviewed_on": null
+        },
+        "sources": []
+      },
+      "bears_on": [
+        "basket",
+        "split"
+      ]
+    },
+    {
+      "id": "cargo-owners",
+      "kind": "exposure",
+      "step": 7,
+      "label": "Cargo owners paying fuel surcharges",
+      "rests_on": {
+        "text": "The claim from a fuels channel's effect text, its lag and the lines chosen from what flips it, as pinned. Same as when pinned. Shown as the content holds it now, outside the approved basis: \"Simulated: shipping logistics\", Claude (AI-drafted), unreviewed.",
+        "state": "same"
+      },
+      "assumes": [
+        "Flips when: Simulated: freight demand is weak, so carriers absorb fuel costs.",
+        "Lag, for the channel as a whole, not sourced: Simulated: weeks to quarters."
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "of": "sector",
+      "name": "Cargo owners paying fuel surcharges",
+      "claim": "Simulated carriers that index surcharges to published fuel prices can pass much of a fuel cost on to shippers",
+      "sentence": "Simulated carriers that index surcharges to published fuel prices can pass much of a fuel cost on to shippers; simulated carriers on fixed rates absorb more of it.",
+      "conditions": [
+        "Simulated: freight demand is weak, so carriers absorb fuel costs."
+      ],
+      "lag": {
+        "text": "Simulated: weeks to quarters.",
+        "sourced": false
+      },
+      "current": {
+        "title": "Simulated: shipping logistics",
+        "author": "Claude (AI-drafted)",
+        "review": {
+          "state": "unreviewed",
+          "reviewed_on": null
+        },
+        "sources": []
+      }
+    },
+    {
+      "id": "fixed-carriers",
+      "kind": "exposure",
+      "step": 8,
+      "label": "Carriers on fixed rates",
+      "rests_on": {
+        "text": "The claim from a fuels channel's effect text, its lag and the lines chosen from what flips it, as pinned. Same as when pinned. Shown as the content holds it now, outside the approved basis: \"Simulated: shipping logistics\", Claude (AI-drafted), unreviewed.",
+        "state": "same"
+      },
+      "assumes": [
+        "Flips when: Simulated: contracts fix rates without a fuel clause.",
+        "Lag, for the channel as a whole, not sourced: Simulated: weeks to quarters."
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "of": "sector",
+      "name": "Carriers on fixed rates",
+      "claim": "simulated carriers on fixed rates absorb more of it",
+      "sentence": "Simulated carriers that index surcharges to published fuel prices can pass much of a fuel cost on to shippers; simulated carriers on fixed rates absorb more of it.",
+      "conditions": [
+        "Simulated: contracts fix rates without a fuel clause."
+      ],
+      "lag": {
+        "text": "Simulated: weeks to quarters.",
+        "sourced": false
+      },
+      "current": {
+        "title": "Simulated: shipping logistics",
+        "author": "Claude (AI-drafted)",
+        "review": {
+          "state": "unreviewed",
+          "reviewed_on": null
+        },
+        "sources": []
+      }
+    },
+    {
+      "id": "producers",
+      "kind": "not_held",
+      "step": 9,
+      "label": null,
+      "rests_on": {
+        "text": "None: this line is the gap itself.",
+        "state": "gap"
+      },
+      "assumes": [
+        "Nothing named"
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "text": "Not held: oil producers, whom the channel also covers, are not judged in this chain.",
+      "for": null
+    },
+    {
+      "id": "cracks-apart",
+      "kind": "not_held",
+      "step": 10,
+      "label": null,
+      "rests_on": {
+        "text": "None: this line is the gap itself.",
+        "state": "gap"
+      },
+      "assumes": [
+        "Nothing named"
+      ],
+      "missing": [
+        "Nothing named"
+      ],
+      "text": "Not held: the gasoline and diesel cracks apart.",
+      "for": "basket"
+    }
+  ],
+  "exposures": [
+    {
+      "id": "cargo-owners",
+      "name": "Cargo owners paying fuel surcharges",
+      "claim": "Simulated carriers that index surcharges to published fuel prices can pass much of a fuel cost on to shippers",
+      "sentence": "Simulated carriers that index surcharges to published fuel prices can pass much of a fuel cost on to shippers; simulated carriers on fixed rates absorb more of it.",
+      "main": [
+        "run-rates"
+      ],
+      "offsets": [
+        "capacity"
+      ],
+      "conditions": [
+        "Simulated: freight demand is weak, so carriers absorb fuel costs."
+      ],
+      "missing": [
+        "Nothing named"
+      ]
+    },
+    {
+      "id": "fixed-carriers",
+      "name": "Carriers on fixed rates",
+      "claim": "simulated carriers on fixed rates absorb more of it",
+      "sentence": "Simulated carriers that index surcharges to published fuel prices can pass much of a fuel cost on to shippers; simulated carriers on fixed rates absorb more of it.",
+      "main": [
+        "run-rates"
+      ],
+      "offsets": [],
+      "conditions": [
+        "Simulated: contracts fix rates without a fuel clause."
+      ],
+      "missing": [
+        "Nothing named"
+      ]
+    }
+  ],
+  "approval": {
+    "state": "approved",
+    "review_id": "ebd370ac727a0c5a71829a50a8059aaeba20d6e12142a6941a4ef861a9398e6c",
+    "saved_at": "2026-11-08T09:00:00+00:00",
+    "notes": "TEST VALUE, not the owner's view: a review that says approved",
+    "account": {
+      "user_id": "u-1",
+      "username": "owner-test"
+    }
+  },
+  "reading": {
+    "reading_id": "6284d94e6c1deb13a63941236f9660f10d9690e8bca6eb38875185e364680d27",
+    "parent_reading_id": null,
+    "sequence": 1,
+    "approval_id": "ebd370ac727a0c5a71829a50a8059aaeba20d6e12142a6941a4ef861a9398e6c",
+    "basis_id": "49628c8e6519c938603d6b50f3f03d14a4440d2d42a202f89a63be362169f526",
+    "saved_at": "2026-11-08T09:00:00+00:00",
+    "account": {
+      "user_id": "u-1",
+      "username": "owner-test"
+    },
+    "chain": {
+      "id": "refinery-runs",
+      "sha256": "782d4db49393c21a6bc82f87f1f92aa9eb39631159c7ba384553f06bc6e3599e",
+      "version": 1
+    },
+    "horizon": {
+      "days": 90,
+      "from": "2026-10-25",
+      "from_basis": "the day this machine first saw the entry; not a verified publication date",
+      "through": "2027-01-23"
+    },
+    "judgments": {
+      "cargo-owners": {
+        "long_term": "not_sure",
+        "short_term": "holds"
+      },
+      "fixed-carriers": {
+        "long_term": "not_sure",
+        "short_term": "holds"
+      }
+    },
+    "line": "TEST VALUE, not the owner's view: the freight parties look closest to me",
+    "masked": false,
+    "mask_reason": null,
+    "seen": {
+      "snapshot": {
+        "id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+        "retrieved_on": "2026-11-06",
+        "through": "2026-11-03"
+      },
+      "entry": {
+        "version": 1,
+        "versions": 1
+      },
+      "documents": [],
+      "thesis": null,
+      "watch": [
+        {
+          "source": "eia-todayinenergy",
+          "label": "EIA: Today in Energy",
+          "count": 2
+        }
+      ],
+      "saved_at": "2026-11-08T09:00:00+00:00"
+    },
+    "state": "current",
+    "current": true
+  },
+  "since": {
+    "against": "reading",
+    "items": [
+      {
+        "kind": "prices",
+        "change": {
+          "case": "revised",
+          "new_through": null,
+          "new_days": 0,
+          "revised": [
+            [
+              "brent",
+              "2026-11-03"
+            ]
+          ],
+          "not_compared": [],
+          "earlier": {
+            "snapshot_id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+            "retrieved_on": "2026-11-06",
+            "through": "2026-11-03"
+          },
+          "later": {
+            "snapshot_id": "9e4a7e7145e07b9378b6b8dd4eb111eb70447541d47bc6d72ce4a12dc886624d",
+            "retrieved_on": "2026-11-07",
+            "through": "2026-11-03"
+          }
+        },
+        "lines": [
+          "EIA revised 1 price already held, on 2026-11-03."
+        ],
+        "counted": true
+      }
+    ],
+    "counted": 1
+  },
+  "bases": {
+    "approved": {
+      "snapshot": {
+        "id": "d5b8458c8b0e48d83a559f7083b041bc80ff3d4fdf0ceca35ca1178dc7e188e6",
+        "retrieved_on": "2026-11-05",
+        "through": "2026-11-02"
+      },
+      "entry": {
+        "version": 1,
+        "versions": 1
+      },
+      "documents": [],
+      "thesis": null,
+      "watch": [
+        {
+          "source": "eia-todayinenergy",
+          "label": "EIA: Today in Energy",
+          "count": 2
+        }
+      ],
+      "saved_at": "2026-11-08T09:00:00+00:00",
+      "label": "approved",
+      "computed": [
+        {
+          "id": "basket",
+          "text": "Brent is at $79.04, +$1.69 since 30 Oct 2026; the basket is at $112.04 and the crack is $33.00.",
+          "problem": null
+        },
+        {
+          "id": "split",
+          "text": "Over the month Brent's part and the crack's part moved in opposite directions.",
+          "problem": null
+        }
+      ]
+    },
+    "reading": {
+      "snapshot": {
+        "id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+        "retrieved_on": "2026-11-06",
+        "through": "2026-11-03"
+      },
+      "entry": {
+        "version": 1,
+        "versions": 1
+      },
+      "documents": [],
+      "thesis": null,
+      "watch": [
+        {
+          "source": "eia-todayinenergy",
+          "label": "EIA: Today in Energy",
+          "count": 2
+        }
+      ],
+      "saved_at": "2026-11-08T09:00:00+00:00"
+    },
+    "now": {
+      "snapshot": {
+        "id": "9e4a7e7145e07b9378b6b8dd4eb111eb70447541d47bc6d72ce4a12dc886624d",
+        "retrieved_on": "2026-11-07",
+        "through": "2026-11-03"
+      },
+      "entry": {
+        "version": 1,
+        "versions": 1
+      },
+      "documents": [],
+      "thesis": null,
+      "watch": [
+        {
+          "source": "eia-todayinenergy",
+          "label": "EIA: Today in Energy",
+          "count": 2
+        }
+      ],
+      "saved_at": null
+    }
+  },
+  "history": {
+    "state": "valid",
+    "problem": null,
+    "versions": [
+      {
+        "version": 1,
+        "sha256": "782d4db49393c21a6bc82f87f1f92aa9eb39631159c7ba384553f06bc6e3599e",
+        "published_on": "2026-11-10",
+        "title": "Simulated: refinery runs and the crack",
+        "change": null,
+        "state": "latest",
+        "basis": {
+          "snapshot": {
+            "id": "d5b8458c8b0e48d83a559f7083b041bc80ff3d4fdf0ceca35ca1178dc7e188e6",
+            "retrieved_on": "2026-11-05",
+            "through": "2026-11-02"
+          },
+          "entry": {
+            "version": 1,
+            "versions": 1
+          },
+          "documents": [],
+          "thesis": null,
+          "watch": [
+            {
+              "source": "eia-todayinenergy",
+              "label": "EIA: Today in Energy",
+              "count": 2
+            }
+          ],
+          "saved_at": null
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "review_id": "ebd370ac727a0c5a71829a50a8059aaeba20d6e12142a6941a4ef861a9398e6c",
+        "parent_review_id": null,
+        "sequence": 1,
+        "status": "approved",
+        "notes": "TEST VALUE, not the owner's view: a review that says approved",
+        "saved_at": "2026-11-08T09:00:00+00:00",
+        "pin_sha256": "b0760f6bb3224de02ad8e1416af6e0f116f1a8936ec80dd15090601122c20c02",
+        "account": {
+          "user_id": "u-1",
+          "username": "owner-test"
+        },
+        "chain": {
+          "id": "refinery-runs",
+          "sha256": "782d4db49393c21a6bc82f87f1f92aa9eb39631159c7ba384553f06bc6e3599e",
+          "version": 1
+        },
+        "state": "approved"
+      }
+    ],
+    "readings": [
+      {
+        "reading_id": "6284d94e6c1deb13a63941236f9660f10d9690e8bca6eb38875185e364680d27",
+        "parent_reading_id": null,
+        "sequence": 1,
+        "approval_id": "ebd370ac727a0c5a71829a50a8059aaeba20d6e12142a6941a4ef861a9398e6c",
+        "basis_id": "49628c8e6519c938603d6b50f3f03d14a4440d2d42a202f89a63be362169f526",
+        "saved_at": "2026-11-08T09:00:00+00:00",
+        "account": {
+          "user_id": "u-1",
+          "username": "owner-test"
+        },
+        "chain": {
+          "id": "refinery-runs",
+          "sha256": "782d4db49393c21a6bc82f87f1f92aa9eb39631159c7ba384553f06bc6e3599e",
+          "version": 1
+        },
+        "horizon": {
+          "days": 90,
+          "from": "2026-10-25",
+          "from_basis": "the day this machine first saw the entry; not a verified publication date",
+          "through": "2027-01-23"
+        },
+        "judgments": {
+          "cargo-owners": {
+            "long_term": "not_sure",
+            "short_term": "holds"
+          },
+          "fixed-carriers": {
+            "long_term": "not_sure",
+            "short_term": "holds"
+          }
+        },
+        "line": "TEST VALUE, not the owner's view: the freight parties look closest to me",
+        "masked": false,
+        "mask_reason": null,
+        "seen": {
+          "snapshot": {
+            "id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+            "retrieved_on": "2026-11-06",
+            "through": "2026-11-03"
+          },
+          "entry": {
+            "version": 1,
+            "versions": 1
+          },
+          "documents": [],
+          "thesis": null,
+          "watch": [
+            {
+              "source": "eia-todayinenergy",
+              "label": "EIA: Today in Energy",
+              "count": 2
+            }
+          ],
+          "saved_at": "2026-11-08T09:00:00+00:00"
+        },
+        "state": "current"
+      }
+    ]
+  },
+  "basis": {
+    "chain": {
+      "id": "refinery-runs",
+      "version": 1,
+      "sha256": "782d4db49393c21a6bc82f87f1f92aa9eb39631159c7ba384553f06bc6e3599e"
+    },
+    "approval_id": "ebd370ac727a0c5a71829a50a8059aaeba20d6e12142a6941a4ef861a9398e6c",
+    "entry": {
+      "item_id": "eia-todayinenergy:2a2d67884b035117ce49",
+      "content_sha256": "59652a9c70c44de9aeacc41dffc16d49aa8d4dec2d7fbf06eb42acd2d157621b",
+      "version": 1,
+      "versions": 1
+    },
+    "snapshot": "9e4a7e7145e07b9378b6b8dd4eb111eb70447541d47bc6d72ce4a12dc886624d",
+    "documents": [],
+    "thesis": null,
+    "cited": {
+      "run-rates": "same",
+      "capacity": "same",
+      "season": "same",
+      "cargo-owners": "same",
+      "fixed-carriers": "same"
+    },
+    "steps": {
+      "event": 1,
+      "basket": 2,
+      "split": 3,
+      "run-rates": 4,
+      "capacity": 5,
+      "season": 6,
+      "cargo-owners": 7,
+      "fixed-carriers": 8,
+      "producers": 9,
+      "cracks-apart": 10
+    },
+    "watch": [
+      {
+        "source": "eia-todayinenergy",
+        "ids": [
+          "eia-todayinenergy:1bca4b2eab4d57f61838",
+          "eia-todayinenergy:2a2d67884b035117ce49"
+        ]
+      }
+    ]
+  },
+  "basis_id": "c4d6a5a04dca538256356dabc0fb485cf8d375fadb15d8cfe609ea08d49e6a56",
+  "binding": {
+    "chain_sha256": "782d4db49393c21a6bc82f87f1f92aa9eb39631159c7ba384553f06bc6e3599e",
+    "approval_id": "ebd370ac727a0c5a71829a50a8059aaeba20d6e12142a6941a4ef861a9398e6c",
+    "parent_review_id": "ebd370ac727a0c5a71829a50a8059aaeba20d6e12142a6941a4ef861a9398e6c",
+    "parent_reading_id": "6284d94e6c1deb13a63941236f9660f10d9690e8bca6eb38875185e364680d27"
+  }
+}

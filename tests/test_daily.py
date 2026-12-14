@@ -1,5 +1,5 @@
 """Daily date convention and calendar reconciliation. No network; the SIFMA schedule is local."""
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 import json
 import math
 from pathlib import Path

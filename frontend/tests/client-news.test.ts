@@ -7,11 +7,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { readLimits, readNews, type Limits, type NewsEntry, type NewsSource, type NewsView } from "../src/contracts/news.ts";
+import {
+  readLimits, readNews, type Interests, type Limits, type NewsEntry, type NewsSource, type NewsView,
+} from "../src/contracts/news.ts";
 import type { ApiError } from "../src/contracts/user.ts";
 import { changedAccount } from "../src/client/identity.ts";
 import {
-  NO_FILTER, clearPaste, coverageText, filtered, offerPaste, pasteOffer, peekPaste, publishedText, queryWords, quotaText,
+  NO_FILTER, clearPaste, contextText, coverageText, filtered, offerPaste, pasteOffer, peekPaste, publishedText, queryWords, quotaText,
   resetText, retrievedText, sameSelection, searchKey, searchProblem, sourceStateText, storageText, type SearchBody,
 } from "../src/client/newsView.ts";
 import { noticeFor, sessionEndedBy } from "../src/client/refusals.ts";
@@ -185,6 +187,16 @@ test("a 401 account_changed stops the tab rather than ending this account's sess
   assert.equal(await changedAccount(new Response(JSON.stringify(errors.not_signed_in), { status: 401 })), false);
   assert.equal(await changedAccount(new Response(JSON.stringify(errors.account_changed), { status: 409 })), false);
   assert.equal(await changedAccount(new Response("not json", { status: 401 })), false);
+});
+
+test("the interests screen says briefly when a context term counts: beside a term, or as its pair together", () => {
+  const vocabulary = load<{ interests: Interests }>("news-contract-interests").interests.vocabulary;
+  const metals = vocabulary.find((row) => row.interest === "metals")!;
+  assert.equal(say(contextText(metals)), "Also “concentrate”, “concentrates”, “treatment charge”, “treatment charges” "
+    + "beside one of these; or “treatment charge” or “treatment charges” with “concentrate” or “concentrates”.");
+  assert.equal(contextText({ ...metals, context_pair: [] }), "Also “concentrate”, “concentrates”, “treatment charge”, "
+    + "“treatment charges” beside one of these.");
+  for (const row of vocabulary.filter((row) => row.interest !== "metals")) assert.equal(contextText(row), null);
 });
 
 test("interest selections compare in order; nothing the Client says carries the administrator's vocabulary", () => {

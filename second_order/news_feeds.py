@@ -7,16 +7,16 @@ they leave the feed; every request leaves a write-once retrieval record. The cac
 Event Inbox's data/event-inbox/, so the operator's official inbox, its views and its processing are unchanged.
 
 A publisher whose terms allow headlines only (``excerpts`` off) never has its excerpts kept, and no complete response
-of a third-party publisher is kept (``keep_raw`` off). Reading (``feed_view``) only reads the cache: no network, no
+of a third-party publisher is kept (``keep_raw`` off). A publisher whose entries' rights are read one by one
+(``own_credits``, feed_credits item rights) keeps the excerpt of its own entries only. Reading (``feed_view``) only reads the cache: no network, no
 writes. Which publishers are requested is fixed at startup (the registry's connected publishers; tests and the demo
 launcher pass SYNTHETIC ones), never chosen by a request.
 """
 from datetime import datetime
-import os
 from pathlib import Path
 from typing import Callable
 
-from . import event_inbox, inbox_acquisitions, inbox_archive
+from . import event_inbox, feed_contact, inbox_acquisitions, inbox_archive
 from .news_registry import Publisher
 
 FEEDS_VERSION = "news-feeds-0.1"
@@ -30,12 +30,13 @@ def refreshable(publishers: dict[str, Publisher]) -> list[Publisher]:
             (publisher.status == "connected" or publisher.synthetic)]
 
 
-def fetcher_for(publishers: list[Publisher], transport=None, contact: str | None = None) -> event_inbox.FeedFetcher:
+def fetcher_for(publishers: list[Publisher], transport=None, contact: str | None = None,
+                reader=feed_contact.operator_contact) -> event_inbox.FeedFetcher:
     """A fetcher that may request exactly these publishers' feeds and nothing else. On the real network (no
     ``transport``) the operator's contact, when SECOND_ORDER_FEED_CONTACT sets one, goes in its User-Agent, as the SEC's
     and the ONS's fair-access rules ask; a feed that requires one is not requested without it."""
     if transport is None and contact is None:
-        contact = os.environ.get(event_inbox.CONTACT_ENV, "").strip() or None
+        contact = reader()[0]
     return event_inbox.FeedFetcher(contact, transport, frozenset(publisher.feed.feed_url for publisher in publishers))
 
 
@@ -67,7 +68,7 @@ def feed_view(folder: Path, publishers: list[Publisher]) -> dict:
                  else attempt["outcome"])
         archive_state, archive, archive_problem = inbox_archive.read_archive(
             folder, source.key, source.feed_url, lambda link, source=source: _official(link, source),
-            creator=source.credit_creator)
+            creator=source.credit_creator, own_credits=source.own_credits)
         current = (success or {}).get("items", [])
         kept = inbox_archive.retained_items(archive, {item["id"] for item in current})
         sources.append({"key": source.key, "label": source.label, "publisher": source.publisher,

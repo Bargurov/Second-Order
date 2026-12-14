@@ -1,0 +1,2430 @@
+{
+  "view_version": "israel-view-0.1",
+  "provider_called": false,
+  "synthetic": true,
+  "sources": {
+    "cbs:120010": {
+      "key": "cbs:120010",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "120010",
+      "name": "Consumer Price Index - General",
+      "name_he": "מדד המחירים לצרכן - כללי",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=120010&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), מדד המחירים לצרכן - כללי, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    "cbs:140690": {
+      "key": "cbs:140690",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "140690",
+      "name": "Fuel, chagingand and oils for vehicles",
+      "name_he": "דלק, הטענה ושמנים לכלי רכב",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=140690&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), דלק, הטענה ושמנים לכלי רכב, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    "cbs:110045": {
+      "key": "cbs:110045",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "110045",
+      "name": "The index, excluding energy",
+      "name_he": "המדד ללא אנרגיה",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=110045&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), המדד ללא אנרגיה, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    "boi:RER_USD_ILS": {
+      "key": "boi:RER_USD_ILS",
+      "publisher": "SYNTHETIC publisher (a stand-in for the Bank of Israel, invented for tests)",
+      "identifier": "RER_USD_ILS",
+      "name": "SYNTHETIC dollar rate (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC shekels per dollar",
+      "frequency": "daily",
+      "request_form": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?format=csv&labels=both&locale=en&lastNObservations=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_research_use",
+      "credit": "Source: Bank of Israel, representative exchange rate RER_USD_ILS, retrieved through its series database. The Bank of Israel does not endorse this page.",
+      "permission": {
+        "state": "unresolved",
+        "text": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization."
+      },
+      "fixing": {
+        "quote": "SYNTHETIC quotation about the dollar rate, invented for tests: no publisher wrote these words.",
+        "url": "https://example.invalid/synthetic/boi-notes",
+        "read_on": "2031-01-02"
+      },
+      "target_range": null
+    },
+    "boi:RER_EUR_ILS": {
+      "key": "boi:RER_EUR_ILS",
+      "publisher": "SYNTHETIC publisher (a stand-in for the Bank of Israel, invented for tests)",
+      "identifier": "RER_EUR_ILS",
+      "name": "SYNTHETIC euro rate (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC shekels per euro",
+      "frequency": "daily",
+      "request_form": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_EUR_ILS?format=csv&labels=both&locale=en&lastNObservations=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_research_use",
+      "credit": "Source: Bank of Israel, representative exchange rate RER_EUR_ILS, retrieved through its series database. The Bank of Israel does not endorse this page.",
+      "permission": {
+        "state": "unresolved",
+        "text": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization."
+      },
+      "fixing": {
+        "quote": "SYNTHETIC quotation about the euro rate, invented for tests: no publisher wrote these words.",
+        "url": "https://example.invalid/synthetic/boi-notes",
+        "read_on": "2031-01-02"
+      },
+      "target_range": null
+    },
+    "eia:RBRTE": {
+      "key": "eia:RBRTE",
+      "publisher": "SYNTHETIC publisher (a stand-in for EIA, invented for tests)",
+      "identifier": "RBRTE",
+      "name": "SYNTHETIC Brent spot (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC dollars per barrel",
+      "frequency": "daily",
+      "request_form": "GET https://api.eia.gov/v2/petroleum/pri/spt/data/ with the series facet RBRTE, frequency=daily and data[0]=value",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_and_private_demo",
+      "credit": "Spot prices from the U.S. Energy Information Administration (EIA), retrieved through its open data API. EIA does not endorse this page.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    }
+  },
+  "next_cbs_release": {
+    "index_month": "2026-11",
+    "printed_label": "November 2026",
+    "date": "2026-12-15",
+    "time_israel": "18:30",
+    "at_utc": "2026-12-15T16:30:00+00:00",
+    "source": {
+      "release": "362/2026",
+      "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2026/362/10_26_362e.pdf",
+      "read_on": "2026-12-13",
+      "heading": "The price indices will be published at the following times during the next 12 months:"
+    },
+    "kind": "CBS's printed schedule: a plan, not a publication time"
+  },
+  "cpi": {
+    "120010": {
+      "state": "ok",
+      "problem": null,
+      "last_success": {
+        "retrieval": 2,
+        "started_at": "2031-11-20T06:00:05+00:00",
+        "finished_at": "2031-11-20T06:00:07+00:00",
+        "outcome": "ok",
+        "detail": null,
+        "counts": {
+          "new": 1,
+          "unchanged": 22,
+          "changed": 1
+        }
+      },
+      "months": [
+        {
+          "period": "2029-11",
+          "base_desc": "Average 2028",
+          "value": "104.0",
+          "percent": "0.2",
+          "percent_year": "2.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2029-12",
+          "base_desc": "Average 2028",
+          "value": "104.2",
+          "percent": "0.3",
+          "percent_year": "2.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-01",
+          "base_desc": "Average 2028",
+          "value": "104.4",
+          "percent": "-0.1",
+          "percent_year": "3.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-02",
+          "base_desc": "Average 2028",
+          "value": "104.6",
+          "percent": "0.4",
+          "percent_year": "3.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-03",
+          "base_desc": "Average 2028",
+          "value": "104.8",
+          "percent": "0.0",
+          "percent_year": "2.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-04",
+          "base_desc": "Average 2028",
+          "value": "105.0",
+          "percent": "0.1",
+          "percent_year": "2.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-05",
+          "base_desc": "Average 2028",
+          "value": "105.2",
+          "percent": "0.2",
+          "percent_year": "3.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-06",
+          "base_desc": "Average 2028",
+          "value": "105.4",
+          "percent": "0.3",
+          "percent_year": "3.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-07",
+          "base_desc": "Average 2028",
+          "value": "105.6",
+          "percent": "-0.1",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-08",
+          "base_desc": "Average 2028",
+          "value": "105.8",
+          "percent": "0.4",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-09",
+          "base_desc": "Average 2028",
+          "value": "106.0",
+          "percent": "0.0",
+          "percent_year": "3.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-10",
+          "base_desc": "Average 2028",
+          "value": "106.2",
+          "percent": "0.1",
+          "percent_year": "2.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-11",
+          "base_desc": "Average 2028",
+          "value": "106.4",
+          "percent": "0.2",
+          "percent_year": "2.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-12",
+          "base_desc": "Average 2028",
+          "value": "106.6",
+          "percent": "0.3",
+          "percent_year": "3.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-01",
+          "base_desc": "Average 2030",
+          "value": "100.2",
+          "percent": "-0.1",
+          "percent_year": "3.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-02",
+          "base_desc": "Average 2030",
+          "value": "100.4",
+          "percent": "0.4",
+          "percent_year": "2.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-03",
+          "base_desc": "Average 2030",
+          "value": "100.6",
+          "percent": "0.0",
+          "percent_year": "2.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-04",
+          "base_desc": "Average 2030",
+          "value": "100.8",
+          "percent": "0.1",
+          "percent_year": "3.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-05",
+          "base_desc": "Average 2030",
+          "value": "101.0",
+          "percent": "0.2",
+          "percent_year": "3.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-06",
+          "base_desc": "Average 2030",
+          "value": "101.2",
+          "percent": "0.3",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-07",
+          "base_desc": "Average 2030",
+          "value": "101.4",
+          "percent": "-0.1",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-08",
+          "base_desc": "Average 2030",
+          "value": "101.6",
+          "percent": "0.4",
+          "percent_year": "3.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-09",
+          "base_desc": "Average 2030",
+          "value": "101.8",
+          "percent": "0.0",
+          "percent_year": "2.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-10",
+          "base_desc": "Average 2030",
+          "value": "102.1",
+          "percent": "0.1",
+          "percent_year": "2.8",
+          "version": 2,
+          "versions": 2,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-20T06:00:07+00:00",
+          "release_document": {
+            "number": "123/2031",
+            "dated": "2031-11-15",
+            "url": "https://www.cbs.gov.il/en/mediarelease/Madad/Pages/2031/synthetic-october-2031.aspx",
+            "sha256": "8140d9a9d3396bb75e9e50cf0937aa1c14e38e8e66756a31867c808ea5878ebb"
+          }
+        }
+      ],
+      "credit": {
+        "product": "מדד המחירים לצרכן - כללי (קוד 120010)",
+        "period": "2031-10",
+        "extracted_on": "20/11/2031",
+        "info_url": "https://www.cbs.gov.il/en/mediarelease/Madad/Pages/2031/synthetic-october-2031.aspx",
+        "licence_url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx"
+      }
+    },
+    "140690": {
+      "state": "ok",
+      "problem": null,
+      "last_success": {
+        "retrieval": 2,
+        "started_at": "2031-11-20T06:00:05+00:00",
+        "finished_at": "2031-11-20T06:00:07+00:00",
+        "outcome": "ok",
+        "detail": null,
+        "counts": {
+          "new": 1,
+          "unchanged": 23,
+          "changed": 0
+        }
+      },
+      "months": [
+        {
+          "period": "2029-11",
+          "base_desc": "Average 2028",
+          "value": "96.0",
+          "percent": "0.2",
+          "percent_year": "0.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2029-12",
+          "base_desc": "Average 2028",
+          "value": "96.5",
+          "percent": "0.3",
+          "percent_year": "0.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-01",
+          "base_desc": "Average 2028",
+          "value": "97.0",
+          "percent": "-0.1",
+          "percent_year": "1.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-02",
+          "base_desc": "Average 2028",
+          "value": "97.5",
+          "percent": "0.4",
+          "percent_year": "1.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-03",
+          "base_desc": "Average 2028",
+          "value": "98.0",
+          "percent": "0.0",
+          "percent_year": "0.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-04",
+          "base_desc": "Average 2028",
+          "value": "98.5",
+          "percent": "0.1",
+          "percent_year": "0.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-05",
+          "base_desc": "Average 2028",
+          "value": "99.0",
+          "percent": "0.2",
+          "percent_year": "1.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-06",
+          "base_desc": "Average 2028",
+          "value": "99.5",
+          "percent": "0.3",
+          "percent_year": "1.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-07",
+          "base_desc": "Average 2028",
+          "value": "100.0",
+          "percent": "-0.1",
+          "percent_year": "0.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-08",
+          "base_desc": "Average 2028",
+          "value": "100.5",
+          "percent": "0.4",
+          "percent_year": "1.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-09",
+          "base_desc": "Average 2028",
+          "value": "101.0",
+          "percent": "0.0",
+          "percent_year": "1.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-10",
+          "base_desc": "Average 2028",
+          "value": "101.5",
+          "percent": "0.1",
+          "percent_year": "0.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-11",
+          "base_desc": "Average 2028",
+          "value": "102.0",
+          "percent": "0.2",
+          "percent_year": "0.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-12",
+          "base_desc": "Average 2028",
+          "value": "102.5",
+          "percent": "0.3",
+          "percent_year": "1.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-01",
+          "base_desc": "Average 2030",
+          "value": "99.1",
+          "percent": "-0.1",
+          "percent_year": "1.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-02",
+          "base_desc": "Average 2030",
+          "value": "99.6",
+          "percent": "0.4",
+          "percent_year": "0.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-03",
+          "base_desc": "Average 2030",
+          "value": "100.1",
+          "percent": "0.0",
+          "percent_year": "0.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-04",
+          "base_desc": "Average 2030",
+          "value": "100.6",
+          "percent": "0.1",
+          "percent_year": "1.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-05",
+          "base_desc": "Average 2030",
+          "value": "101.1",
+          "percent": "0.2",
+          "percent_year": "1.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-06",
+          "base_desc": "Average 2030",
+          "value": "101.6",
+          "percent": "0.3",
+          "percent_year": "0.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-07",
+          "base_desc": "Average 2030",
+          "value": "102.1",
+          "percent": "-0.1",
+          "percent_year": "1.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-08",
+          "base_desc": "Average 2030",
+          "value": "102.6",
+          "percent": "0.4",
+          "percent_year": "1.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-09",
+          "base_desc": "Average 2030",
+          "value": "103.1",
+          "percent": "0.0",
+          "percent_year": "0.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-10",
+          "base_desc": "Average 2030",
+          "value": "103.6",
+          "percent": "0.1",
+          "percent_year": "0.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        }
+      ],
+      "credit": {
+        "product": "דלק, הטענה ושמנים לכלי רכב (קוד 140690)",
+        "period": "2031-10",
+        "extracted_on": "16/11/2031",
+        "info_url": "https://api.cbs.gov.il/index/data/price?id=140690&format=json&download=false&lang=en&coef=false&last=24",
+        "licence_url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx"
+      }
+    },
+    "110045": {
+      "state": "ok",
+      "problem": null,
+      "last_success": {
+        "retrieval": 2,
+        "started_at": "2031-11-20T06:00:05+00:00",
+        "finished_at": "2031-11-20T06:00:07+00:00",
+        "outcome": "ok",
+        "detail": null,
+        "counts": {
+          "new": 1,
+          "unchanged": 23,
+          "changed": 0
+        }
+      },
+      "months": [
+        {
+          "period": "2029-11",
+          "base_desc": "Average 2028",
+          "value": "105.0",
+          "percent": "0.2",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2029-12",
+          "base_desc": "Average 2028",
+          "value": "105.2",
+          "percent": "0.3",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-01",
+          "base_desc": "Average 2028",
+          "value": "105.4",
+          "percent": "-0.1",
+          "percent_year": "3.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-02",
+          "base_desc": "Average 2028",
+          "value": "105.6",
+          "percent": "0.4",
+          "percent_year": "3.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-03",
+          "base_desc": "Average 2028",
+          "value": "105.8",
+          "percent": "0.0",
+          "percent_year": "2.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-04",
+          "base_desc": "Average 2028",
+          "value": "106.0",
+          "percent": "0.1",
+          "percent_year": "3.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-05",
+          "base_desc": "Average 2028",
+          "value": "106.2",
+          "percent": "0.2",
+          "percent_year": "3.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-06",
+          "base_desc": "Average 2028",
+          "value": "106.4",
+          "percent": "0.3",
+          "percent_year": "3.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-07",
+          "base_desc": "Average 2028",
+          "value": "106.6",
+          "percent": "-0.1",
+          "percent_year": "2.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-08",
+          "base_desc": "Average 2028",
+          "value": "106.8",
+          "percent": "0.4",
+          "percent_year": "3.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-09",
+          "base_desc": "Average 2028",
+          "value": "107.0",
+          "percent": "0.0",
+          "percent_year": "3.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-10",
+          "base_desc": "Average 2028",
+          "value": "107.2",
+          "percent": "0.1",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-11",
+          "base_desc": "Average 2028",
+          "value": "107.4",
+          "percent": "0.2",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-12",
+          "base_desc": "Average 2028",
+          "value": "107.6",
+          "percent": "0.3",
+          "percent_year": "3.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-01",
+          "base_desc": "Average 2030",
+          "value": "100.4",
+          "percent": "-0.1",
+          "percent_year": "3.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-02",
+          "base_desc": "Average 2030",
+          "value": "100.6",
+          "percent": "0.4",
+          "percent_year": "2.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-03",
+          "base_desc": "Average 2030",
+          "value": "100.8",
+          "percent": "0.0",
+          "percent_year": "3.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-04",
+          "base_desc": "Average 2030",
+          "value": "101.0",
+          "percent": "0.1",
+          "percent_year": "3.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-05",
+          "base_desc": "Average 2030",
+          "value": "101.2",
+          "percent": "0.2",
+          "percent_year": "3.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-06",
+          "base_desc": "Average 2030",
+          "value": "101.4",
+          "percent": "0.3",
+          "percent_year": "2.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-07",
+          "base_desc": "Average 2030",
+          "value": "101.6",
+          "percent": "-0.1",
+          "percent_year": "3.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-08",
+          "base_desc": "Average 2030",
+          "value": "101.8",
+          "percent": "0.4",
+          "percent_year": "3.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-09",
+          "base_desc": "Average 2030",
+          "value": "102.0",
+          "percent": "0.0",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-10",
+          "base_desc": "Average 2030",
+          "value": "102.2",
+          "percent": "0.1",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        }
+      ],
+      "credit": {
+        "product": "המדד ללא אנרגיה (קוד 110045)",
+        "period": "2031-10",
+        "extracted_on": "16/11/2031",
+        "info_url": "https://api.cbs.gov.il/index/data/price?id=110045&format=json&download=false&lang=en&coef=false&last=24",
+        "licence_url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx"
+      }
+    }
+  },
+  "fx": {
+    "RER_USD_ILS": {
+      "state": "not_connected",
+      "problem": null,
+      "scope": "personal_research_use",
+      "permission": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization.",
+      "last_success": null,
+      "days": []
+    },
+    "RER_EUR_ILS": {
+      "state": "not_connected",
+      "problem": null,
+      "scope": "personal_research_use",
+      "permission": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization.",
+      "last_success": null,
+      "days": []
+    }
+  },
+  "brent": {
+    "state": "ok",
+    "problem": null,
+    "snapshot": {
+      "id": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+      "retrieved_at": "2026-11-06T14:00:00+00:00",
+      "retrieved_on": "2026-11-06"
+    },
+    "days": [
+      {
+        "day": "2025-10-02",
+        "value": "78.27"
+      },
+      {
+        "day": "2025-10-03",
+        "value": "78.61"
+      },
+      {
+        "day": "2025-10-06",
+        "value": "79.67"
+      },
+      {
+        "day": "2025-10-07",
+        "value": "80.03"
+      },
+      {
+        "day": "2025-10-08",
+        "value": "80.40"
+      },
+      {
+        "day": "2025-10-09",
+        "value": "80.76"
+      },
+      {
+        "day": "2025-10-10",
+        "value": "81.11"
+      },
+      {
+        "day": "2025-10-13",
+        "value": "82.10"
+      },
+      {
+        "day": "2025-10-14",
+        "value": "82.40"
+      },
+      {
+        "day": "2025-10-15",
+        "value": "82.68"
+      },
+      {
+        "day": "2025-10-16",
+        "value": "82.94"
+      },
+      {
+        "day": "2025-10-17",
+        "value": "83.18"
+      },
+      {
+        "day": "2025-10-20",
+        "value": "83.71"
+      },
+      {
+        "day": "2025-10-21",
+        "value": "83.83"
+      },
+      {
+        "day": "2025-10-22",
+        "value": "83.92"
+      },
+      {
+        "day": "2025-10-23",
+        "value": "83.98"
+      },
+      {
+        "day": "2025-10-24",
+        "value": "84.00"
+      },
+      {
+        "day": "2025-10-27",
+        "value": "83.87"
+      },
+      {
+        "day": "2025-10-28",
+        "value": "83.76"
+      },
+      {
+        "day": "2025-10-29",
+        "value": "83.62"
+      },
+      {
+        "day": "2025-10-30",
+        "value": "83.45"
+      },
+      {
+        "day": "2025-10-31",
+        "value": "83.26"
+      },
+      {
+        "day": "2025-11-03",
+        "value": "82.51"
+      },
+      {
+        "day": "2025-11-04",
+        "value": "82.22"
+      },
+      {
+        "day": "2025-11-05",
+        "value": "81.91"
+      },
+      {
+        "day": "2025-11-06",
+        "value": "81.58"
+      },
+      {
+        "day": "2025-11-07",
+        "value": "81.24"
+      },
+      {
+        "day": "2025-11-10",
+        "value": "80.17"
+      },
+      {
+        "day": "2025-11-11",
+        "value": "79.81"
+      },
+      {
+        "day": "2025-11-12",
+        "value": "79.44"
+      },
+      {
+        "day": "2025-11-13",
+        "value": "79.09"
+      },
+      {
+        "day": "2025-11-14",
+        "value": "78.74"
+      },
+      {
+        "day": "2025-11-17",
+        "value": "77.76"
+      },
+      {
+        "day": "2025-11-18",
+        "value": "77.47"
+      },
+      {
+        "day": "2025-11-19",
+        "value": "77.20"
+      },
+      {
+        "day": "2025-11-20",
+        "value": "76.95"
+      },
+      {
+        "day": "2025-11-21",
+        "value": "76.73"
+      },
+      {
+        "day": "2025-11-24",
+        "value": "76.23"
+      },
+      {
+        "day": "2025-11-25",
+        "value": "76.12"
+      },
+      {
+        "day": "2025-11-26",
+        "value": "76.05"
+      },
+      {
+        "day": "2025-11-27",
+        "value": "76.01"
+      },
+      {
+        "day": "2025-11-28",
+        "value": "76.00"
+      },
+      {
+        "day": "2025-12-01",
+        "value": "76.17"
+      },
+      {
+        "day": "2025-12-02",
+        "value": "76.30"
+      },
+      {
+        "day": "2025-12-03",
+        "value": "76.45"
+      },
+      {
+        "day": "2025-12-04",
+        "value": "76.63"
+      },
+      {
+        "day": "2025-12-05",
+        "value": "76.84"
+      },
+      {
+        "day": "2025-12-08",
+        "value": "77.62"
+      },
+      {
+        "day": "2025-12-09",
+        "value": "77.92"
+      },
+      {
+        "day": "2025-12-10",
+        "value": "78.24"
+      },
+      {
+        "day": "2025-12-11",
+        "value": "78.57"
+      },
+      {
+        "day": "2025-12-12",
+        "value": "78.91"
+      },
+      {
+        "day": "2025-12-15",
+        "value": "79.99"
+      },
+      {
+        "day": "2025-12-16",
+        "value": "80.35"
+      },
+      {
+        "day": "2025-12-17",
+        "value": "80.71"
+      },
+      {
+        "day": "2025-12-18",
+        "value": "81.07"
+      },
+      {
+        "day": "2025-12-19",
+        "value": "81.41"
+      },
+      {
+        "day": "2025-12-22",
+        "value": "82.37"
+      },
+      {
+        "day": "2025-12-23",
+        "value": "82.65"
+      },
+      {
+        "day": "2025-12-24",
+        "value": "82.91"
+      },
+      {
+        "day": "2025-12-25",
+        "value": "83.15"
+      },
+      {
+        "day": "2025-12-26",
+        "value": "83.36"
+      },
+      {
+        "day": "2025-12-29",
+        "value": "83.82"
+      },
+      {
+        "day": "2025-12-30",
+        "value": "83.91"
+      },
+      {
+        "day": "2025-12-31",
+        "value": "83.97"
+      },
+      {
+        "day": "2026-01-01",
+        "value": "84.00"
+      },
+      {
+        "day": "2026-01-02",
+        "value": "83.99"
+      },
+      {
+        "day": "2026-01-05",
+        "value": "83.78"
+      },
+      {
+        "day": "2026-01-06",
+        "value": "83.64"
+      },
+      {
+        "day": "2026-01-07",
+        "value": "83.48"
+      },
+      {
+        "day": "2026-01-08",
+        "value": "83.28"
+      },
+      {
+        "day": "2026-01-09",
+        "value": "83.06"
+      },
+      {
+        "day": "2026-01-12",
+        "value": "82.25"
+      },
+      {
+        "day": "2026-01-13",
+        "value": "81.94"
+      },
+      {
+        "day": "2026-01-14",
+        "value": "81.62"
+      },
+      {
+        "day": "2026-01-15",
+        "value": "81.28"
+      },
+      {
+        "day": "2026-01-16",
+        "value": "80.93"
+      },
+      {
+        "day": "2026-01-19",
+        "value": "79.85"
+      },
+      {
+        "day": "2026-01-20",
+        "value": "79.49"
+      },
+      {
+        "day": "2026-01-21",
+        "value": "79.13"
+      },
+      {
+        "day": "2026-01-22",
+        "value": "78.78"
+      },
+      {
+        "day": "2026-01-23",
+        "value": "78.44"
+      },
+      {
+        "day": "2026-01-26",
+        "value": "77.50"
+      },
+      {
+        "day": "2026-01-27",
+        "value": "77.23"
+      },
+      {
+        "day": "2026-01-28",
+        "value": "76.98"
+      },
+      {
+        "day": "2026-01-29",
+        "value": "76.75"
+      },
+      {
+        "day": "2026-01-30",
+        "value": "76.55"
+      },
+      {
+        "day": "2026-02-02",
+        "value": "76.13"
+      },
+      {
+        "day": "2026-02-03",
+        "value": "76.06"
+      },
+      {
+        "day": "2026-02-04",
+        "value": "76.01"
+      },
+      {
+        "day": "2026-02-05",
+        "value": "76.00"
+      },
+      {
+        "day": "2026-02-06",
+        "value": "76.02"
+      },
+      {
+        "day": "2026-02-09",
+        "value": "76.28"
+      },
+      {
+        "day": "2026-02-10",
+        "value": "76.43"
+      },
+      {
+        "day": "2026-02-11",
+        "value": "76.61"
+      },
+      {
+        "day": "2026-02-12",
+        "value": "76.81"
+      },
+      {
+        "day": "2026-02-13",
+        "value": "77.05"
+      },
+      {
+        "day": "2026-02-16",
+        "value": "77.88"
+      },
+      {
+        "day": "2026-02-17",
+        "value": "78.20"
+      },
+      {
+        "day": "2026-02-18",
+        "value": "78.53"
+      },
+      {
+        "day": "2026-02-19",
+        "value": "78.87"
+      },
+      {
+        "day": "2026-02-20",
+        "value": "79.23"
+      },
+      {
+        "day": "2026-02-23",
+        "value": "80.31"
+      },
+      {
+        "day": "2026-02-24",
+        "value": "80.67"
+      },
+      {
+        "day": "2026-02-25",
+        "value": "81.03"
+      },
+      {
+        "day": "2026-02-26",
+        "value": "81.37"
+      },
+      {
+        "day": "2026-02-27",
+        "value": "81.71"
+      },
+      {
+        "day": "2026-03-02",
+        "value": "82.62"
+      },
+      {
+        "day": "2026-03-03",
+        "value": "82.88"
+      },
+      {
+        "day": "2026-03-04",
+        "value": "83.12"
+      },
+      {
+        "day": "2026-03-05",
+        "value": "83.34"
+      },
+      {
+        "day": "2026-03-06",
+        "value": "83.52"
+      },
+      {
+        "day": "2026-03-09",
+        "value": "83.90"
+      },
+      {
+        "day": "2026-03-10",
+        "value": "83.97"
+      },
+      {
+        "day": "2026-03-11",
+        "value": "84.00"
+      },
+      {
+        "day": "2026-03-12",
+        "value": "83.99"
+      },
+      {
+        "day": "2026-03-13",
+        "value": "83.96"
+      },
+      {
+        "day": "2026-03-16",
+        "value": "83.66"
+      },
+      {
+        "day": "2026-03-17",
+        "value": "83.50"
+      },
+      {
+        "day": "2026-03-18",
+        "value": "83.31"
+      },
+      {
+        "day": "2026-03-19",
+        "value": "83.09"
+      },
+      {
+        "day": "2026-03-20",
+        "value": "82.84"
+      },
+      {
+        "day": "2026-03-23",
+        "value": "81.98"
+      },
+      {
+        "day": "2026-03-24",
+        "value": "81.66"
+      },
+      {
+        "day": "2026-03-25",
+        "value": "81.32"
+      },
+      {
+        "day": "2026-03-26",
+        "value": "80.97"
+      },
+      {
+        "day": "2026-03-27",
+        "value": "80.62"
+      },
+      {
+        "day": "2026-03-30",
+        "value": "79.53"
+      },
+      {
+        "day": "2026-03-31",
+        "value": "79.17"
+      },
+      {
+        "day": "2026-04-01",
+        "value": "78.82"
+      },
+      {
+        "day": "2026-04-02",
+        "value": "78.48"
+      },
+      {
+        "day": "2026-04-03",
+        "value": "78.15"
+      },
+      {
+        "day": "2026-04-06",
+        "value": "77.26"
+      },
+      {
+        "day": "2026-04-07",
+        "value": "77.01"
+      },
+      {
+        "day": "2026-04-08",
+        "value": "76.78"
+      },
+      {
+        "day": "2026-04-09",
+        "value": "76.58"
+      },
+      {
+        "day": "2026-04-10",
+        "value": "76.40"
+      },
+      {
+        "day": "2026-04-13",
+        "value": "76.06"
+      },
+      {
+        "day": "2026-04-14",
+        "value": "76.02"
+      },
+      {
+        "day": "2026-04-15",
+        "value": "76.00"
+      },
+      {
+        "day": "2026-04-16",
+        "value": "76.02"
+      },
+      {
+        "day": "2026-04-17",
+        "value": "76.07"
+      },
+      {
+        "day": "2026-04-20",
+        "value": "76.41"
+      },
+      {
+        "day": "2026-04-21",
+        "value": "76.58"
+      },
+      {
+        "day": "2026-04-22",
+        "value": "76.79"
+      },
+      {
+        "day": "2026-04-23",
+        "value": "77.02"
+      },
+      {
+        "day": "2026-04-24",
+        "value": "77.27"
+      },
+      {
+        "day": "2026-04-27",
+        "value": "78.16"
+      },
+      {
+        "day": "2026-04-28",
+        "value": "78.49"
+      },
+      {
+        "day": "2026-04-29",
+        "value": "78.83"
+      },
+      {
+        "day": "2026-04-30",
+        "value": "79.19"
+      },
+      {
+        "day": "2026-05-01",
+        "value": "79.54"
+      },
+      {
+        "day": "2026-05-04",
+        "value": "80.63"
+      },
+      {
+        "day": "2026-05-05",
+        "value": "80.99"
+      },
+      {
+        "day": "2026-05-06",
+        "value": "81.34"
+      },
+      {
+        "day": "2026-05-07",
+        "value": "81.67"
+      },
+      {
+        "day": "2026-05-08",
+        "value": "82.00"
+      },
+      {
+        "day": "2026-05-11",
+        "value": "82.86"
+      },
+      {
+        "day": "2026-05-12",
+        "value": "83.10"
+      },
+      {
+        "day": "2026-05-13",
+        "value": "83.31"
+      },
+      {
+        "day": "2026-05-14",
+        "value": "83.50"
+      },
+      {
+        "day": "2026-05-15",
+        "value": "83.66"
+      },
+      {
+        "day": "2026-05-18",
+        "value": "83.96"
+      },
+      {
+        "day": "2026-05-19",
+        "value": "84.00"
+      },
+      {
+        "day": "2026-05-20",
+        "value": "84.00"
+      },
+      {
+        "day": "2026-05-21",
+        "value": "83.96"
+      },
+      {
+        "day": "2026-05-22",
+        "value": "83.90"
+      },
+      {
+        "day": "2026-05-25",
+        "value": "83.52"
+      },
+      {
+        "day": "2026-05-26",
+        "value": "83.33"
+      },
+      {
+        "day": "2026-05-27",
+        "value": "83.11"
+      },
+      {
+        "day": "2026-05-28",
+        "value": "82.87"
+      },
+      {
+        "day": "2026-05-29",
+        "value": "82.61"
+      },
+      {
+        "day": "2026-06-01",
+        "value": "81.69"
+      },
+      {
+        "day": "2026-06-02",
+        "value": "81.36"
+      },
+      {
+        "day": "2026-06-03",
+        "value": "81.01"
+      },
+      {
+        "day": "2026-06-04",
+        "value": "80.66"
+      },
+      {
+        "day": "2026-06-05",
+        "value": "80.30"
+      },
+      {
+        "day": "2026-06-08",
+        "value": "79.21"
+      },
+      {
+        "day": "2026-06-09",
+        "value": "78.86"
+      },
+      {
+        "day": "2026-06-10",
+        "value": "78.51"
+      },
+      {
+        "day": "2026-06-11",
+        "value": "78.18"
+      },
+      {
+        "day": "2026-06-12",
+        "value": "77.87"
+      },
+      {
+        "day": "2026-06-15",
+        "value": "77.03"
+      },
+      {
+        "day": "2026-06-16",
+        "value": "76.80"
+      },
+      {
+        "day": "2026-06-17",
+        "value": "76.60"
+      },
+      {
+        "day": "2026-06-18",
+        "value": "76.42"
+      },
+      {
+        "day": "2026-06-19",
+        "value": "76.27"
+      },
+      {
+        "day": "2026-06-22",
+        "value": "76.02"
+      },
+      {
+        "day": "2026-06-23",
+        "value": "76.00"
+      },
+      {
+        "day": "2026-06-24",
+        "value": "76.01"
+      },
+      {
+        "day": "2026-06-25",
+        "value": "76.06"
+      },
+      {
+        "day": "2026-06-26",
+        "value": "76.14"
+      },
+      {
+        "day": "2026-06-29",
+        "value": "76.56"
+      },
+      {
+        "day": "2026-06-30",
+        "value": "76.76"
+      },
+      {
+        "day": "2026-07-01",
+        "value": "76.99"
+      },
+      {
+        "day": "2026-07-02",
+        "value": "77.24"
+      },
+      {
+        "day": "2026-07-03",
+        "value": "77.52"
+      },
+      {
+        "day": "2026-07-06",
+        "value": "78.45"
+      },
+      {
+        "day": "2026-07-07",
+        "value": "78.79"
+      },
+      {
+        "day": "2026-07-08",
+        "value": "79.14"
+      },
+      {
+        "day": "2026-07-09",
+        "value": "79.50"
+      },
+      {
+        "day": "2026-07-10",
+        "value": "79.87"
+      },
+      {
+        "day": "2026-07-13",
+        "value": "80.95"
+      },
+      {
+        "day": "2026-07-14",
+        "value": "81.30"
+      },
+      {
+        "day": "2026-07-15",
+        "value": "81.63"
+      },
+      {
+        "day": "2026-07-16",
+        "value": "81.96"
+      },
+      {
+        "day": "2026-07-17",
+        "value": "82.27"
+      },
+      {
+        "day": "2026-07-20",
+        "value": "83.07"
+      },
+      {
+        "day": "2026-07-21",
+        "value": "83.29"
+      },
+      {
+        "day": "2026-07-22",
+        "value": "83.48"
+      },
+      {
+        "day": "2026-07-23",
+        "value": "83.65"
+      },
+      {
+        "day": "2026-07-24",
+        "value": "83.78"
+      },
+      {
+        "day": "2026-07-27",
+        "value": "83.99"
+      },
+      {
+        "day": "2026-07-28",
+        "value": "84.00"
+      },
+      {
+        "day": "2026-07-29",
+        "value": "83.97"
+      },
+      {
+        "day": "2026-07-30",
+        "value": "83.91"
+      },
+      {
+        "day": "2026-07-31",
+        "value": "83.82"
+      },
+      {
+        "day": "2026-08-03",
+        "value": "83.35"
+      },
+      {
+        "day": "2026-08-04",
+        "value": "83.14"
+      },
+      {
+        "day": "2026-08-05",
+        "value": "82.90"
+      },
+      {
+        "day": "2026-08-06",
+        "value": "82.64"
+      },
+      {
+        "day": "2026-08-07",
+        "value": "82.36"
+      },
+      {
+        "day": "2026-08-10",
+        "value": "81.40"
+      },
+      {
+        "day": "2026-08-11",
+        "value": "81.05"
+      },
+      {
+        "day": "2026-08-12",
+        "value": "80.70"
+      },
+      {
+        "day": "2026-08-13",
+        "value": "80.34"
+      },
+      {
+        "day": "2026-08-14",
+        "value": "79.97"
+      },
+      {
+        "day": "2026-08-17",
+        "value": "78.90"
+      },
+      {
+        "day": "2026-08-18",
+        "value": "78.55"
+      },
+      {
+        "day": "2026-08-19",
+        "value": "78.22"
+      },
+      {
+        "day": "2026-08-20",
+        "value": "77.90"
+      },
+      {
+        "day": "2026-08-21",
+        "value": "77.60"
+      },
+      {
+        "day": "2026-08-24",
+        "value": "76.83"
+      },
+      {
+        "day": "2026-08-25",
+        "value": "76.62"
+      },
+      {
+        "day": "2026-08-26",
+        "value": "76.44"
+      },
+      {
+        "day": "2026-08-27",
+        "value": "76.29"
+      },
+      {
+        "day": "2026-08-28",
+        "value": "76.17"
+      },
+      {
+        "day": "2026-08-31",
+        "value": "76.00"
+      },
+      {
+        "day": "2026-09-01",
+        "value": "76.01"
+      },
+      {
+        "day": "2026-09-02",
+        "value": "76.05"
+      },
+      {
+        "day": "2026-09-03",
+        "value": "76.13"
+      },
+      {
+        "day": "2026-09-04",
+        "value": "76.24"
+      },
+      {
+        "day": "2026-09-07",
+        "value": "76.74"
+      },
+      {
+        "day": "2026-09-08",
+        "value": "76.96"
+      },
+      {
+        "day": "2026-09-09",
+        "value": "77.21"
+      },
+      {
+        "day": "2026-09-10",
+        "value": "77.48"
+      },
+      {
+        "day": "2026-09-11",
+        "value": "77.78"
+      },
+      {
+        "day": "2026-09-14",
+        "value": "78.75"
+      },
+      {
+        "day": "2026-09-15",
+        "value": "79.10"
+      },
+      {
+        "day": "2026-09-16",
+        "value": "79.46"
+      },
+      {
+        "day": "2026-09-17",
+        "value": "79.82"
+      },
+      {
+        "day": "2026-09-18",
+        "value": "80.19"
+      },
+      {
+        "day": "2026-09-21",
+        "value": "81.26"
+      },
+      {
+        "day": "2026-09-22",
+        "value": "81.60"
+      },
+      {
+        "day": "2026-09-23",
+        "value": "81.92"
+      },
+      {
+        "day": "2026-09-24",
+        "value": "82.23"
+      },
+      {
+        "day": "2026-09-25",
+        "value": "82.52"
+      },
+      {
+        "day": "2026-09-28",
+        "value": "83.27"
+      },
+      {
+        "day": "2026-09-29",
+        "value": "83.46"
+      },
+      {
+        "day": "2026-09-30",
+        "value": "83.63"
+      },
+      {
+        "day": "2026-10-01",
+        "value": "83.77"
+      },
+      {
+        "day": "2026-10-02",
+        "value": "83.87"
+      },
+      {
+        "day": "2026-10-05",
+        "value": "84.00"
+      },
+      {
+        "day": "2026-10-06",
+        "value": "83.97"
+      },
+      {
+        "day": "2026-10-07",
+        "value": "83.92"
+      },
+      {
+        "day": "2026-10-08",
+        "value": "83.83"
+      },
+      {
+        "day": "2026-10-09",
+        "value": "83.71"
+      },
+      {
+        "day": "2026-10-12",
+        "value": "83.17"
+      },
+      {
+        "day": "2026-10-13",
+        "value": "82.93"
+      },
+      {
+        "day": "2026-10-14",
+        "value": "82.67"
+      },
+      {
+        "day": "2026-10-15",
+        "value": "82.39"
+      },
+      {
+        "day": "2026-10-16",
+        "value": "82.09"
+      },
+      {
+        "day": "2026-10-19",
+        "value": "81.09"
+      },
+      {
+        "day": "2026-10-20",
+        "value": "80.74"
+      },
+      {
+        "day": "2026-10-21",
+        "value": "80.38"
+      },
+      {
+        "day": "2026-10-22",
+        "value": "80.02"
+      },
+      {
+        "day": "2026-10-23",
+        "value": "79.65"
+      },
+      {
+        "day": "2026-10-26",
+        "value": "78.59"
+      },
+      {
+        "day": "2026-10-27",
+        "value": "78.26"
+      },
+      {
+        "day": "2026-10-28",
+        "value": "77.94"
+      },
+      {
+        "day": "2026-10-29",
+        "value": "77.64"
+      },
+      {
+        "day": "2026-10-30",
+        "value": "77.35"
+      },
+      {
+        "day": "2026-11-02",
+        "value": "79.04"
+      },
+      {
+        "day": "2026-11-03",
+        "value": "80.00"
+      }
+    ],
+    "published_on": null,
+    "scope": "personal_and_private_demo"
+  },
+  "case": {
+    "state": "not_computed",
+    "reason": "No representative rates on this server.",
+    "definition": "Brent in shekels: the month's average dollar price × the month's average rate, over the days both are held.",
+    "cut_off": null,
+    "months": [],
+    "indexed": null,
+    "latest": null,
+    "ratio": null,
+    "scope": "personal_research_use"
+  },
+  "content": {
+    "case_version": "israel-case-0.1",
+    "author": "Claude (AI-drafted)",
+    "review": {
+      "state": "unreviewed",
+      "reviewed_on": null
+    },
+    "arithmetic": {
+      "text": "SYNTHETIC arithmetic words: Brent in shekels changed by {shekels}: {dollar} from the dollar price, {rate} from shekels per dollar, {both} from both together."
+    },
+    "rule": {
+      "text": "SYNTHETIC rule, invented for tests: a made-up regulator sets a made-up price from a made-up quotation and one day's rate.",
+      "order": "SYNTHETIC order name (invented)",
+      "url": "https://example.invalid/synthetic/regulator-notice",
+      "read_on": "2031-01-02",
+      "later": "SYNTHETIC: its figures come at a later stage."
+    },
+    "estimates": [
+      {
+        "quote": "SYNTHETIC quotation one, invented for tests: no publisher wrote these words.",
+        "publisher": "SYNTHETIC publisher one (invented)",
+        "document": "SYNTHETIC document one (invented)",
+        "locator": "SYNTHETIC page",
+        "sample": "SYNTHETIC sample (invented)",
+        "method": "SYNTHETIC method (invented)",
+        "horizon": "SYNTHETIC horizon (invented)",
+        "url": "https://example.invalid/synthetic/estimate-one",
+        "read_on": "2031-01-02"
+      },
+      {
+        "quote": "SYNTHETIC quotation two, invented for tests: no publisher wrote these words.",
+        "publisher": "SYNTHETIC publisher two (invented)",
+        "document": "SYNTHETIC document two (invented)",
+        "locator": "SYNTHETIC page",
+        "sample": "SYNTHETIC sample (invented)",
+        "method": "SYNTHETIC method (invented)",
+        "horizon": "SYNTHETIC horizon (invented)",
+        "url": "https://example.invalid/synthetic/estimate-two",
+        "read_on": "2031-01-02"
+      },
+      {
+        "quote": "SYNTHETIC quotation three, invented for tests: no publisher wrote these words.",
+        "publisher": "SYNTHETIC publisher three (invented)",
+        "document": "SYNTHETIC document three (invented)",
+        "locator": "SYNTHETIC page",
+        "sample": "SYNTHETIC sample (invented)",
+        "method": "SYNTHETIC method (invented)",
+        "horizon": "SYNTHETIC horizon (invented)",
+        "url": "https://example.invalid/synthetic/estimate-three",
+        "read_on": "2031-01-02"
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "timing",
+        "title": "SYNTHETIC hypothesis: timing (invented)",
+        "statement": "SYNTHETIC statement, invented for tests: a made-up relation between two made-up series.",
+        "consistent": "SYNTHETIC: what would agree with the made-up relation.",
+        "contradicting": "SYNTHETIC: what would disagree with the made-up relation.",
+        "needs": "SYNTHETIC: the made-up data the relation needs."
+      },
+      {
+        "id": "offsetting",
+        "title": "SYNTHETIC hypothesis: offsetting terms (invented)",
+        "statement": "SYNTHETIC statement, invented for tests: a made-up relation between two made-up series.",
+        "consistent": "SYNTHETIC: what would agree with the made-up relation.",
+        "contradicting": "SYNTHETIC: what would disagree with the made-up relation.",
+        "needs": "SYNTHETIC: the made-up data the relation needs."
+      },
+      {
+        "id": "beyond_fuel",
+        "title": "SYNTHETIC hypothesis: beyond fuel (invented)",
+        "statement": "SYNTHETIC statement, invented for tests: a made-up relation between two made-up series.",
+        "consistent": "SYNTHETIC: what would agree with the made-up relation.",
+        "contradicting": "SYNTHETIC: what would disagree with the made-up relation.",
+        "needs": "SYNTHETIC: the made-up data the relation needs."
+      },
+      {
+        "id": "state",
+        "title": "SYNTHETIC hypothesis: state dependence (invented)",
+        "statement": "SYNTHETIC statement, invented for tests: a made-up relation between two made-up series.",
+        "consistent": "SYNTHETIC: what would agree with the made-up relation.",
+        "contradicting": "SYNTHETIC: what would disagree with the made-up relation.",
+        "needs": "SYNTHETIC: the made-up data the relation needs."
+      }
+    ]
+  },
+  "faults": []
+}

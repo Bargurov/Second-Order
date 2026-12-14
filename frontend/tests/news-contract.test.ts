@@ -92,6 +92,14 @@ test("interests, searches, imports, limits and checks that contradict themselves
   versionless.interests.version = null;
   assert.ok(problem(readInterests(versionless)));
   assert.equal(problem(readInterestsState(load("interests").interests)), null);
+  const metalsOf = (body: { interests: { vocabulary: { interest: string; context_pair: string[][] }[] } }) =>
+    body.interests.vocabulary.find((row) => row.interest === "metals")!;
+  const strayPair = copy(load("interests"));
+  metalsOf(strayPair).context_pair = [["treatment charge"], ["zinc"]];  // "zinc" is no context term.
+  assert.match(problem(readInterests(strayPair)) ?? "", /vocabulary/);
+  const halfPair = copy(load("interests"));
+  metalsOf(halfPair).context_pair = [["treatment charge", "treatment charges"]];  // A pair needs two groups.
+  assert.match(problem(readInterests(halfPair)) ?? "", /vocabulary/);
   const shown = copy(load("search"));
   shown.search.shown += 1;
   assert.match(problem(readSearch(shown)) ?? "", /number of entries/);

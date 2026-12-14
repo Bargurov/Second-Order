@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160">
+<defs>
+<pattern id="g" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#dcc07a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#84661b" stroke-width="1.4"/></pattern>
+<pattern id="d" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.7" fill="#8a8476"/><circle cx="5" cy="5" r="0.7" fill="#8a8476"/></pattern>
+</defs>
+<rect x="12" y="104" width="296" height="48" fill="url(#d)"/>
+<line x1="12" y1="104" x2="308" y2="104" stroke="#1c1b18" stroke-width="1.3"/>
+<line x1="20" y1="20" x2="74" y2="20" stroke="#1c1b18" stroke-width="1"/>
+<line x1="20" y1="26" x2="110" y2="26" stroke="#1c1b18" stroke-width="1"/>
+<line x1="74" y1="20" x2="74" y2="34" stroke="#1c1b18" stroke-width="1"/>
+<line x1="110" y1="26" x2="110" y2="34" stroke="#1c1b18" stroke-width="1"/>
+<rect x="70" y="34" width="8" height="14" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"/>
+<rect x="106" y="34" width="8" height="14" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"/>
+<line x1="68" y1="38" x2="80" y2="38" stroke="#1c1b18" stroke-width="1"/><line x1="68" y1="43" x2="80" y2="43" stroke="#1c1b18" stroke-width="1"/>
+<line x1="104" y1="38" x2="116" y2="38" stroke="#1c1b18" stroke-width="1"/><line x1="104" y1="43" x2="116" y2="43" stroke="#1c1b18" stroke-width="1"/>
+<rect x="56" y="48" width="74" height="56" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.3"/>
+<rect x="130" y="54" width="5" height="44" fill="#ebe5d6" stroke="#1c1b18" stroke-width="0.9"/>
+<rect x="136" y="54" width="5" height="44" fill="#ebe5d6" stroke="#1c1b18" stroke-width="0.9"/>
+<rect x="142" y="54" width="5" height="44" fill="#ebe5d6" stroke="#1c1b18" stroke-width="0.9"/>
+<rect x="64" y="56" width="58" height="40" fill="#ebe5d6" stroke="#1c1b18" stroke-width="0.9" stroke-dasharray="3 2"/>
+<rect x="68" y="59" width="50" height="4" fill="#45423b"/>
+<rect x="68" y="89" width="50" height="4" fill="#45423b"/>
+<rect x="72" y="63" width="14" height="26" fill="url(#g)" stroke="#1c1b18" stroke-width="1" data-part="transformer-windings"/>
+<rect x="100" y="63" width="14" height="26" fill="url(#g)" stroke="#1c1b18" stroke-width="1" data-part="transformer-windings"/>
+<rect x="88" y="63" width="10" height="26" fill="#45423b"/>
+<path d="M93,104 L93,126 L246,126" fill="none" stroke="#1c1b18" stroke-width="9" stroke-linejoin="round"/>
+<path d="M93,104 L93,126 L246,126" fill="none" stroke="#fbf9f3" stroke-width="6.4" stroke-linejoin="round"/>
+<path d="M93,104 L93,126 L246,126" fill="none" stroke="#dcc07a" stroke-width="3" stroke-linejoin="round" data-part="cable-core"/>
+<circle cx="272" cy="126" r="17" fill="#45423b" stroke="#1c1b18" stroke-width="1.2"/>
+<circle cx="272" cy="126" r="12.5" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1"/>
+<circle cx="272" cy="126" r="7.5" fill="url(#g)" stroke="#1c1b18" stroke-width="1" data-part="cable-core"/>
+<line x1="246" y1="126" x2="255" y2="126" stroke="#1c1b18" stroke-width="0.8" stroke-dasharray="2 2"/>
+</svg>

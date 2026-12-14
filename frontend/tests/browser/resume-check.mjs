@@ -208,7 +208,7 @@ try {
   const notes = ".human-review .review-field textarea";
 
   // 1. Capture an event, reload the page and reopen that same capture from the list, with reads only.
-  await open("/");
+  await open("/events/analyze");
   check("the saved-events list loads, empty, with the form",
     await waitFor(`document.querySelector(".intake-saved-state")?.textContent === "No saved events yet."`) &&
     await evaluate(`!!document.querySelector(".event-intake .intake-form")`));
@@ -216,7 +216,7 @@ try {
   const firstHash = await shownHash();
   const firstBytes = savedRequest(first);
   check("a capture shows its saved request hash", firstHash === sha256(firstBytes) && /^[a-f0-9]{64}$/.test(firstHash));
-  await open("/");
+  await open("/events/analyze");
   check("after a reload the capture is gone from view but listed under Saved events",
     !(await evaluate(`!!document.querySelector(".intake-preview")`)) && await listed(first) &&
     (await text(row(first))).includes("Resume probe event") && (await text(row(first))).includes(firstHash.slice(0, 12)));
@@ -266,7 +266,7 @@ try {
   check("a refresh clears the paid approval and returns to the local mock",
     !(await isChecked(".paid-confirm input")) && !(await isEnabled(sendPaid)));
   await click(".paid-confirm input");
-  await open("/");
+  await open("/events/analyze");
   await reopen(first);
   await choosePaid();
   check("reopening after a reload clears the paid approval too",
@@ -285,7 +285,7 @@ try {
   await setValue(notes, "Reviewed the reopened capture's draft.");
   await click(".review-save-bar button");
   await waitFor(`!!document.querySelector(".review-message.is-saved")`);
-  await open(`/?draft=${draft}`);
+  await open(`/events/analyze?draft=${draft}`);
   check("the human review survives a refresh",
     await waitFor(`document.querySelector(".review-dirty")?.textContent === "All changes saved · version 1"`));
 
@@ -317,7 +317,7 @@ try {
     !(await evaluate(`!!document.querySelector(".intake-stale")`)) && await isEnabled(".intake-confirm input"));
 
   // 7. An attempt state that cannot be read is never taken as "no attempt".
-  await open("/");
+  await open("/events/analyze");
   await intercept(`*/api/intake/${second}/attempt`, "fail");
   await listed(second);
   await click(`${row(second)} .intake-reopen`);
@@ -335,7 +335,7 @@ try {
   await click(".intake-refresh-button");
   check("refreshing a capture whose saved files no longer verify marks it stale and blocks approval",
     await waitFor(`!!document.querySelector(".intake-stale")`) && !(await isEnabled(".intake-confirm input")));
-  await open("/");
+  await open("/events/analyze");
   check("a capture that does not verify is listed as such, without an Open action",
     await listed(third) && await evaluate(`document.querySelector(${JSON.stringify(row(third))}).classList.contains("is-refused")`) &&
     !(await evaluate(`!!document.querySelector(${JSON.stringify(`${row(third)} .intake-reopen`)})`)));
@@ -347,7 +347,7 @@ try {
 
   // 9. An older reply never replaces a newer selection.
   const fourth = await fillEvent("Fourth resume event");
-  await open("/");
+  await open("/events/analyze");
   await listed(second);
   await intercept(`*/api/intake/${second}`, "hold");
   await click(`${row(second)} .intake-reopen`);

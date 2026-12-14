@@ -5,7 +5,6 @@ concurrency. No network is reached and no retained local file is read.
 """
 import json
 import os
-from pathlib import Path
 import stat
 import threading
 import unittest
@@ -14,9 +13,9 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 import g17_fakes
-from g17_fakes import NONDURABLE, SCENARIO
-from second_order import g17_breadth as breadth, g17_evidence as evidence, g17_insights
-from test_g17 import BASE, CHECK, HEADERS, Harness, tree
+from g17_fakes import SCENARIO
+from second_order import g17_breadth as breadth, g17_insights
+from test_g17 import BASE, CHECK, HEADERS, Harness
 
 PATHS = [f"{breadth.GROUP_PARENT[group]} / {label}" for group, rows in breadth.UNIVERSE.items() for label, _ in rows]
 AGGREGATE = breadth.AGGREGATE

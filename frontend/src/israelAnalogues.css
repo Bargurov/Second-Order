@@ -1,0 +1,93 @@
+.ia { padding: 26px 0 32px; color: var(--ink); font: 15px/1.55 var(--sans); font-variant-numeric: tabular-nums; }
+.ia header { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; align-items: end; }
+.ia header a, .ia summary { font-weight: 600; color: var(--accent); }
+.ia header a { font-size: 13px; }
+.ia h1, .ia h2, .ia h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; text-wrap: balance; }
+.ia h1 { font-size: clamp(34px, 4vw, 49px); margin: 16px 0 0; letter-spacing: -.025em; }
+.ia h2 { font-size: clamp(26px, 3vw, 32px); margin: 34px 0 6px; }
+.ia h3 { margin: 0 0 15px; font-size: 24px; }
+.ia h4 { margin: 12px 0 6px; }
+.ia p { max-width: 880px; margin: 6px 0 11px; color: var(--ink-2); }
+.ia .ia-lede { font-size: 17px; margin-top: 10px; }
+.ia .ia-tag, .ia header label, .ia-strip span, .ia figcaption {
+  color: var(--ink-2); font: 500 11px/1.55 var(--mono); text-transform: uppercase; letter-spacing: .045em;
+}
+.ia .ia-tag { margin: 18px 0 9px; color: var(--accent); }
+.ia button, .ia select { cursor: pointer; font: 500 14px var(--sans); padding: 8px 12px; min-height: 40px;
+  color: var(--accent); background: var(--paper-raised); border: 1px solid var(--rule-strong); border-radius: 3px; }
+.ia select { display: block; margin-top: 4px; color: var(--ink); }
+.ia-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--rule-strong); }
+.ia-strip > div { padding: 16px 12px 15px 18px; color: var(--ink-2); font-size: 13px; border-left: 1px solid var(--rule); }
+.ia-strip > div:first-child { border: 0; padding-left: 0; }
+.ia-strip > div:last-child { background: var(--accent-soft); }
+.ia-strip strong { display: block; margin: 6px 0; color: var(--accent); font: 500 34px/1.15 var(--serif); }
+.ia details { margin-top: 10px; font-size: 14px; }
+.ia summary { padding: 5px 0; cursor: pointer; width: fit-content; }
+.ia summary:hover, .ia th button:hover { text-decoration: underline; }
+.ia .ia-note { font-size: 13px; }
+.ia .ia-callout { padding-left: 14px; border-left: 3px solid var(--accent); margin: 16px 0; }
+.ia table { border-collapse: collapse; width: 100%; font-size: 14px; text-align: right; }
+.ia caption { text-align: left; padding: 4px 0 10px; color: var(--ink-2); font-size: 13px; }
+.ia td, .ia th { border-bottom: 1px solid var(--rule); padding: 8px 12px; }
+.ia th { font-weight: 500; }
+.ia th:first-child { text-align: left; }
+.ia thead th { color: var(--ink-2); background: var(--paper-sunk); font: 500 12px var(--mono); }
+.ia td { font-family: var(--mono); }
+.ia-table td:nth-child(4) { border-left: 1px solid var(--rule); }
+.ia-table td:last-child { font-weight: 500; color: var(--accent); }
+.ia-table th[scope] { padding-block: 0; }
+.ia-table button { padding: 7px 2px; border: 0; background: transparent; font-weight: 600; }
+.ia-active { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
+.ia-inspect { margin-top: 20px; padding: clamp(14px, 2.5vw, 26px); background: var(--paper-raised); border: 1px solid var(--rule); }
+.ia-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 42px; }
+.ia figure { min-width: 0; margin: 0; }
+.ia figure p { font-size: 13px; }
+.ia figure svg { display: block; width: 100%; }
+.ia svg text { fill: var(--ink-2); font: 11px var(--mono); }
+.ia-legend, .ia-ends { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 16px; color: var(--ink-2); font-size: 13px; }
+.ia-legend { margin: 6px 0 9px; }
+.ia-legend span::before { content: ""; display: inline-block; width: 17px; border-top: 3px solid var(--accent);
+  margin-right: 6px; vertical-align: middle; }
+.ia-legend span:last-child::before { border-top: 3px dashed var(--stamp); }
+.ia-season span::before, .ia-axis span, .ia-axis b { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 0; }
+.ia-season span:last-child::before, .ia-axis span { border: 0; background: var(--ink-3); opacity: .65; }
+.ia-dots { margin: 16px 7px 22px; font-size: 14px; }
+.ia-dots b { color: var(--accent); margin-left: 5px; }
+.ia-axis { position: relative; height: 1px; background: var(--rule-strong); margin: 18px 0 10px; }
+.ia-axis > * { position: absolute; top: 0; transform: translate(-50%, -50%); }
+.ia-axis i { width: 1px; height: 20px; background: var(--rule-strong); }
+.ia-axis b { margin: 0; width: 14px; height: 14px; border: 2px solid var(--paper-raised); }
+.ia-ends { justify-content: space-between; font: 12px var(--mono); }
+.ia-years { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 6px 12px; font: 13px var(--mono); }
+.ia-years span { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 4px; }
+.ia code { overflow-wrap: anywhere; }
+
+@media (max-width: 940px) {
+  .ia-strip { grid-template-columns: 1fr 1fr; }
+  .ia-strip > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ia-strip > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 760px) {
+  .ia-figures { grid-template-columns: 1fr; }
+  .ia td, .ia th { padding: 7px 5px; font-size: 12px; }
+}
+@media (max-width: 580px) {
+  .ia { padding-top: 18px; }
+  .ia-strip > div { padding: 12px 7px 12px 10px; font-size: 12px; }
+  .ia-strip span { display: block; min-height: 32px; font-size: 10px; }
+  .ia-strip strong { font-size: 28px; }
+  .ia-table table, .ia-table tbody { display: block; }
+  .ia-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ia-table tbody tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 4px;
+    padding: 2px 8px 8px; border-bottom: 1px solid var(--rule-strong); }
+  .ia-table tbody td, .ia-table tbody th { border: 0; text-align: right; padding: 0; align-self: center; }
+  .ia-table tbody th:first-child { text-align: left; }
+  .ia-table tbody td::before { display: block; font: 11px/1.3 var(--sans); color: var(--ink-2); }
+  .ia-table td:nth-child(2)::before { content: "Annual CPI"; }
+  .ia-table td:nth-child(3)::before { content: "3m shift"; }
+  .ia-table td:nth-child(4)::before { content: "+3m"; }
+  .ia-table td:nth-child(5)::before { content: "+6m"; }
+  .ia-table td:nth-child(6)::before { content: "+12m"; }
+  .ia-table tbody td:nth-child(n+4) { border-top: 1px solid var(--rule); padding-top: 6px; }
+  .ia .ia-context th, .ia .ia-context td { padding: 6px 2px; font-size: 10px; }
+}

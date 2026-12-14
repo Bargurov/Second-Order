@@ -41,8 +41,6 @@ with its planning estimate (not a billing ceiling) and its attempt's state.
 """
 from datetime import date, datetime, time, timedelta, timezone
 import hashlib
-import json
-import os
 from pathlib import Path
 import re
 
@@ -81,12 +79,7 @@ def _root(desk: news_views.Desk) -> Path:
     return desk.newsroom.path.parent / "updates"
 
 
-def _read(path: Path) -> dict | None:
-    try:
-        value = json.loads(path.read_bytes().decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    return value if isinstance(value, dict) else None
+_read = market_store.read_object
 
 
 def _at(value: str) -> datetime:
@@ -118,7 +111,7 @@ def _source_row(source: event_inbox.Source, kind: str, folder: Path, now: dateti
 def sources(desk: news_views.Desk, now: datetime, official: bool = True,
             inbox_contact: bool | None = None) -> list[dict]:
     """Each source an update's refresh would consider, in order: the official feeds, then the publisher feeds."""
-    environment = bool(os.environ.get(event_inbox.CONTACT_ENV, "").strip())
+    environment = desk.contact_reader()[0] is not None
     feeds_contact = bool(desk.fetcher.contact) if desk.fetcher is not None else environment
     rows = [_source_row(source, "official", desk.inbox, now, environment if inbox_contact is None else inbox_contact)
             for source in event_inbox.SOURCES.values() if official and source.key in desk.publishers]
@@ -258,8 +251,9 @@ def refresh(desk: news_views.Desk, run_id: str, actor: str, clock,
     if done is not None:
         raise AccountsRefused(409, "already_refreshed", "This run has refreshed its sources; a run refreshes once. "
                                                         "Nothing was requested.")
-    official = inbox_fetcher or (event_inbox.FeedFetcher.from_environment() if run["official"] else None)
-    feeds = desk.fetcher or news_feeds.fetcher_for(news_feeds.refreshable(desk.publishers))
+    official = inbox_fetcher or (event_inbox.FeedFetcher.from_environment(desk.contact_reader) if run["official"] else None)
+    feeds = desk.fetcher or news_feeds.fetcher_for(news_feeds.refreshable(desk.publishers),
+                                                           reader=desk.contact_reader)
     try:
         market_store.write_exclusive(folder / "refresh-started.json", {"run_id": run_id, "by": actor,
                                                                        "started_at": ns.stamp(clock())})

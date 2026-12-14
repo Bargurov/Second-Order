@@ -10,7 +10,6 @@ counts of both, and the stories listed now that the baseline does not hold, apar
 reported after the cutoff. Both read and write local files only; nothing is requested from a publisher.
 """
 from datetime import datetime
-import json
 from pathlib import Path
 import re
 
@@ -26,12 +25,7 @@ def _folder(desk: news_views.Desk) -> Path:
     return desk.newsroom.path.parent / "baselines"
 
 
-def _read(path: Path) -> dict | None:
-    try:
-        value = json.loads(path.read_bytes().decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    return value if isinstance(value, dict) else None
+_read = market_store.read_object
 
 
 def _row(found: dict, story: dict, failed: dict) -> dict:

@@ -1,0 +1,334 @@
+{
+ "version": "metals-history-checklist-0.1",
+ "approval_id": "copper-mis-pilot-01",
+ "purpose": "The owner's pilot download of copper Mineral Industry Surveys: eight issues, one per layout era, and three pages, each with the check its route allows.",
+ "inbox": "data/metals-history/inbox/copper-mis-pilot-01/",
+ "items": [
+  {
+   "n": "L1",
+   "priority": 1,
+   "kind": "listing",
+   "issue_id": null,
+   "file_name": "usgs-apps-archive-copper-mis-listing.html",
+   "format": "html",
+   "original_url": "https://apps.usgs.gov/minerals-information-archives/copper/mis/",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://apps.usgs.gov/minerals-information-archives/copper/mis/",
+     "host": "usgs-apps-archive",
+     "check": null
+    }
+   ],
+   "question": "Which issues the browser-only archive holds, including whether it holds 1996-2004 and the 17 early issues with no capture (September 1999, February-April 2000, August 2000-August 2001). If it shows an error or no list, save it anyway."
+  },
+  {
+   "n": "L2",
+   "priority": 2,
+   "kind": "listing",
+   "issue_id": null,
+   "file_name": "sciencebase-mis-provisional-release.html",
+   "format": "html",
+   "original_url": "https://www.sciencebase.gov/catalog/item/6a4550bd1ba49bba33a320d2",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://www.sciencebase.gov/catalog/item/6a4550bd1ba49bba33a320d2",
+     "host": "sciencebase",
+     "check": null
+    }
+   ],
+   "question": "Whether it holds copper months after September 2025, and its licence."
+  },
+  {
+   "n": "P1",
+   "priority": 3,
+   "kind": "issue",
+   "issue_id": "2000-01",
+   "file_name": "24000100.pdf",
+   "format": "pdf",
+   "original_url": "http://minerals.usgs.gov:80/minerals/pubs/commodity/copper/24000100.pdf",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://web.archive.org/web/20000824091034id_/http://minerals.usgs.gov:80/minerals/pubs/commodity/copper/24000100.pdf",
+     "host": "web-archive",
+     "check": {
+      "kind": "sha1_ia",
+      "value": "ULJ34B4P6Y7JWQQFTNUNAULO4WGP3ICW",
+      "bytes": null,
+      "observed": {
+       "capture": "20000824091034",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    }
+   ],
+   "question": "The 1996-2001 layout; whether a January issue reprints the previous year by month; whether the text layer reads."
+  },
+  {
+   "n": "P2",
+   "priority": 4,
+   "kind": "issue",
+   "issue_id": "2002-01",
+   "file_name": "cumis0102.pdf",
+   "format": "pdf",
+   "original_url": "http://minerals.er.usgs.gov:80/minerals/pubs/commodity/copper/cumis0102.pdf",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://web.archive.org/web/20030416114728id_/http://minerals.er.usgs.gov:80/minerals/pubs/commodity/copper/cumis0102.pdf",
+     "host": "web-archive",
+     "check": {
+      "kind": "sha1_ia",
+      "value": "WWWSCQDJR32P2HL422RPJJX2YUOCL4DP",
+      "bytes": null,
+      "observed": {
+       "capture": "20030416114728",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    }
+   ],
+   "question": "The July 2001-2002 PDF layout. It is the minimum-set issue for 2001."
+  },
+  {
+   "n": "P3",
+   "priority": 5,
+   "kind": "issue",
+   "issue_id": "2004-01",
+   "file_name": "cumis0104.xls",
+   "format": "xls",
+   "original_url": "http://minerals.usgs.gov/minerals/pubs/commodity/copper/cumis0104.xls",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://web.archive.org/web/20041031054458id_/http://minerals.usgs.gov/minerals/pubs/commodity/copper/cumis0104.xls",
+     "host": "web-archive",
+     "check": {
+      "kind": "sha1_ia",
+      "value": "6VPZQK5YOBGI6BVID6UTUS7XI6LZV36E",
+      "bytes": null,
+      "observed": {
+       "capture": "20041031054458",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    }
+   ],
+   "question": "The 2003-2007 XLS layout and its sheet names; the January reprint in that era."
+  },
+  {
+   "n": "P4",
+   "priority": 6,
+   "kind": "issue",
+   "issue_id": "2009-01/2009-06",
+   "file_name": "mis-200901_02_03_04_05_06-coppe.xls",
+   "format": "xls",
+   "original_url": "http://minerals.usgs.gov/minerals/pubs/commodity/copper/mis-200901_02_03_04_05_06-coppe.xls",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://apps.usgs.gov/minerals-information-archives/copper/mis/mis-200901_02_03_04_05_06-coppe.xls",
+     "host": "usgs-apps-archive",
+     "check": {
+      "kind": "sha1_ia_cross",
+      "value": "CLEFBSLGRD45SJ35CB44BPAHWANNDPGX",
+      "bytes": null,
+      "observed": {
+       "capture": "20100603104224",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    },
+    {
+     "route": "fallback",
+     "url": "https://web.archive.org/web/20100603104224id_/http://minerals.usgs.gov/minerals/pubs/commodity/copper/mis-200901_02_03_04_05_06-coppe.xls",
+     "host": "web-archive",
+     "check": {
+      "kind": "sha1_ia",
+      "value": "CLEFBSLGRD45SJ35CB44BPAHWANNDPGX",
+      "bytes": null,
+      "observed": {
+       "capture": "20100603104224",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    }
+   ],
+   "question": "Decisive. Whether a combined issue prints each month (and reprints 2008 by month) or only totals. On today's evidence this alone decides between the full method and isolated parallels (inventory section 6)."
+  },
+  {
+   "n": "P5",
+   "priority": 7,
+   "kind": "issue",
+   "issue_id": "2013-01",
+   "file_name": "mis-201301-coppe.xlsx",
+   "format": "xlsx",
+   "original_url": "http://minerals.usgs.gov/minerals/pubs/commodity/copper/mis-201301-coppe.xlsx",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://apps.usgs.gov/minerals-information-archives/copper/mis/mis-201301-coppe.xlsx",
+     "host": "usgs-apps-archive",
+     "check": {
+      "kind": "sha1_ia_cross",
+      "value": "SHGNSRRRT7PRSVYCX453BQNHGBXHJSO4",
+      "bytes": null,
+      "observed": {
+       "capture": "20130528083702",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    },
+    {
+     "route": "fallback",
+     "url": "https://web.archive.org/web/20130528083702id_/http://minerals.usgs.gov/minerals/pubs/commodity/copper/mis-201301-coppe.xlsx",
+     "host": "web-archive",
+     "check": {
+      "kind": "sha1_ia",
+      "value": "SHGNSRRRT7PRSVYCX453BQNHGBXHJSO4",
+      "bytes": null,
+      "observed": {
+       "capture": "20130528083702",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    }
+   ],
+   "question": "The 2013-2018 XLSX layout."
+  },
+  {
+   "n": "P6",
+   "priority": 8,
+   "kind": "issue",
+   "issue_id": "2017-01",
+   "file_name": "mis-201701-coppe.xlsx",
+   "format": "xlsx",
+   "original_url": "https://minerals.usgs.gov/minerals/pubs/commodity/copper/mis-201701-coppe.xlsx",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://apps.usgs.gov/minerals-information-archives/copper/mis/mis-201701-coppe.xlsx",
+     "host": "usgs-apps-archive",
+     "check": {
+      "kind": "sha1_ia_cross",
+      "value": "LJBLDPHYX4E734IGSS36HI6DQX47HQPJ",
+      "bytes": null,
+      "observed": {
+       "capture": "20170427024341",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    },
+    {
+     "route": "fallback",
+     "url": "https://web.archive.org/web/20170427024341id_/https://minerals.usgs.gov/minerals/pubs/commodity/copper/mis-201701-coppe.xlsx",
+     "host": "web-archive",
+     "check": {
+      "kind": "sha1_ia",
+      "value": "LJBLDPHYX4E734IGSS36HI6DQX47HQPJ",
+      "bytes": null,
+      "observed": {
+       "capture": "20170427024341",
+       "status": 200,
+       "mimetype": null,
+       "read_on": "2026-12-13"
+      }
+     }
+    }
+   ],
+   "question": "The last issue before the open host. Tests the browser-archive route, and whether its copy equals the archived capture."
+  },
+  {
+   "n": "P7",
+   "priority": 9,
+   "kind": "issue",
+   "issue_id": "2025-01",
+   "file_name": "mis-202501-coppe.xlsx",
+   "format": "xlsx",
+   "original_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202501-coppe.xlsx",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202501-coppe.xlsx",
+     "host": "usgs-s3",
+     "check": {
+      "kind": "md5_s3",
+      "value": "4aeb1326d86fc71629c9a94a0316a96b",
+      "bytes": 277958,
+      "observed": {
+       "etag": "4aeb1326d86fc71629c9a94a0316a96b",
+       "encryption": "AES256",
+       "last_modified": "2025-09-12",
+       "read_on": "2026-12-13"
+      }
+     }
+    }
+   ],
+   "question": "The current layout; the January reprint of 2024."
+  },
+  {
+   "n": "P8",
+   "priority": 10,
+   "kind": "issue",
+   "issue_id": "2025-07/2025-09",
+   "file_name": "mis-20250709-coppe.xlsx",
+   "format": "xlsx",
+   "original_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-20250709-coppe.xlsx",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-20250709-coppe.xlsx",
+     "host": "usgs-s3",
+     "check": {
+      "kind": "md5_s3",
+      "value": "1c1e8b81a4686e02a72e8f367948d629",
+      "bytes": 297691,
+      "observed": {
+       "etag": "1c1e8b81a4686e02a72e8f367948d629",
+       "encryption": "AES256",
+       "last_modified": "2026-05-26",
+       "read_on": "2026-12-13"
+      }
+     }
+    }
+   ],
+   "question": "The newest issue and the 2025 layout (A/B sheets, a macro sheet)."
+  },
+  {
+   "n": "L3",
+   "priority": 11,
+   "kind": "listing",
+   "issue_id": null,
+   "file_name": "usgs-copper-statistics-page.html",
+   "format": "html",
+   "original_url": "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information",
+   "routes": [
+    {
+     "route": "primary",
+     "url": "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information",
+     "host": "usgs-page",
+     "check": null
+    }
+   ],
+   "question": "Records the live listing on the day of the download."
+  }
+ ]
+}

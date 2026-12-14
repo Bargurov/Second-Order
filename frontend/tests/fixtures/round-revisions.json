@@ -1,0 +1,384 @@
+{
+  "view_version": "fuels-round-view-0.4",
+  "provider_called": false,
+  "synthetic": true,
+  "round_id": "eia-weekly:WDISTUS1:2026-10-30",
+  "trial": {
+    "state": "ready",
+    "problem": null,
+    "status": "approved",
+    "sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+    "schedule_source": {
+      "title": "SYNTHETIC: EIA schedule",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "read_on": "2026-11-01"
+    }
+  },
+  "schedule_file": "trial",
+  "in_file": true,
+  "round": {
+    "round": 1,
+    "series_id": "WDISTUS1",
+    "week_ending": "2026-10-30",
+    "scheduled": "2026-11-04T10:30:00-05:00",
+    "scheduled_utc": "2026-11-04T15:30:00+00:00",
+    "moves": [],
+    "window_close": "2026-11-04T15:30:00+00:00",
+    "expected_at": "2026-11-04T15:30:00+00:00",
+    "not_held": null,
+    "note": null
+  },
+  "state": "figure_held",
+  "postponed": false,
+  "missed": false,
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": "29db033f5041c2bbd6718f3578f3925e036698492776fb7b22b322a942e69dc8"
+  },
+  "thread": {
+    "state": "open",
+    "latest_note_id": "29db033f5041c2bbd6718f3578f3925e036698492776fb7b22b322a942e69dc8",
+    "records": [
+      {
+        "about": {
+          "id": "eia-weekly:WDISTUS1:2026-10-30",
+          "kind": "release"
+        },
+        "account": {
+          "user_id": "u-1",
+          "username": "owner"
+        },
+        "basis": {
+          "data": {
+            "latest_week_held": null,
+            "newest_retrieved_at": null,
+            "newest_snapshot_id": null,
+            "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+            "snapshots_checked": 0,
+            "store": "missing",
+            "week_held": false
+          },
+          "evidence_sha256": "9bf522b237d00f44ee1812c9aa73f7d3317d71d8b7e544c8327a0aa82a225c5b",
+          "expected_at": "2026-11-04T15:30:00+00:00",
+          "moves": 0,
+          "round": 1,
+          "shown": {
+            "change": null,
+            "change_problem": null,
+            "previous": null,
+            "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+            "range": null,
+            "retrieved_at": null,
+            "snapshot_id": null,
+            "state": "none",
+            "value": null,
+            "week": null
+          },
+          "snapshot_ids": [],
+          "timing": "before",
+          "trial_sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+          "week_ending": "2026-10-30",
+          "window_close": "2026-11-04T15:30:00+00:00"
+        },
+        "check_by": "2026-11-04",
+        "expectation": "TEST VALUE, not the owner's view: a small draw this week.",
+        "follows": null,
+        "note_id": "29db033f5041c2bbd6718f3578f3925e036698492776fb7b22b322a942e69dc8",
+        "parent_note_id": null,
+        "question": null,
+        "record_kind": "release_note",
+        "record_version": "release-note-0.2",
+        "saved_at": "2026-11-03T21:00:00+00:00",
+        "sequence": 1,
+        "text": "TEST VALUE, not the owner's view: a note on this round.",
+        "held_before_saved": false
+      }
+    ]
+  },
+  "expectation_of_record": {
+    "note_id": "29db033f5041c2bbd6718f3578f3925e036698492776fb7b22b322a942e69dc8",
+    "expectation": "TEST VALUE, not the owner's view: a small draw this week.",
+    "saved_at": "2026-11-03T21:00:00+00:00",
+    "lead_seconds": 66600,
+    "basis": {
+      "data": {
+        "latest_week_held": null,
+        "newest_retrieved_at": null,
+        "newest_snapshot_id": null,
+        "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+        "snapshots_checked": 0,
+        "store": "missing",
+        "week_held": false
+      },
+      "evidence_sha256": "9bf522b237d00f44ee1812c9aa73f7d3317d71d8b7e544c8327a0aa82a225c5b",
+      "expected_at": "2026-11-04T15:30:00+00:00",
+      "moves": 0,
+      "round": 1,
+      "shown": {
+        "change": null,
+        "change_problem": null,
+        "previous": null,
+        "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+        "range": null,
+        "retrieved_at": null,
+        "snapshot_id": null,
+        "state": "none",
+        "value": null,
+        "week": null
+      },
+      "snapshot_ids": [],
+      "timing": "before",
+      "trial_sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+      "week_ending": "2026-10-30",
+      "window_close": "2026-11-04T15:30:00+00:00"
+    },
+    "held_before_saved": false,
+    "held_when_saved": {
+      "set": {
+        "state": "matches",
+        "problem": null
+      },
+      "shown": {
+        "change": null,
+        "change_problem": null,
+        "previous": null,
+        "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+        "range": null,
+        "retrieved_at": null,
+        "snapshot_id": null,
+        "state": "none",
+        "value": null,
+        "week": null
+      },
+      "shown_from": "record",
+      "snapshots": [],
+      "loaded_after": {
+        "state": "computed",
+        "problem": null,
+        "weeks": [
+          {
+            "week": "2021-10-29",
+            "first_loaded": "2026-11-05T06:00:00+00:00",
+            "rule_time": null
+          },
+          {
+            "week": "2022-10-28",
+            "first_loaded": "2026-11-05T06:00:00+00:00",
+            "rule_time": null
+          },
+          {
+            "week": "2023-10-27",
+            "first_loaded": "2026-11-05T06:00:00+00:00",
+            "rule_time": null
+          },
+          {
+            "week": "2024-11-01",
+            "first_loaded": "2026-11-05T06:00:00+00:00",
+            "rule_time": null
+          },
+          {
+            "week": "2025-10-31",
+            "first_loaded": "2026-11-05T06:00:00+00:00",
+            "rule_time": null
+          },
+          {
+            "week": "2026-10-23",
+            "first_loaded": "2026-11-05T06:00:00+00:00",
+            "rule_time": null
+          }
+        ],
+        "change_from_later": true
+      }
+    },
+    "early_release": null
+  },
+  "later_expectations": [],
+  "figure": {
+    "state": "value",
+    "problem": null,
+    "first_held": {
+      "snapshot_id": "fdcb1877b22d7640ecb68347ef3314575955b5d366728d0f420b77fc1ce0c823",
+      "retrieved_at": "2026-11-05T06:00:00+00:00",
+      "state": "verified",
+      "problem": null,
+      "value_state": "value",
+      "value": "99259",
+      "source": null
+    },
+    "first_value": {
+      "snapshot_id": "fdcb1877b22d7640ecb68347ef3314575955b5d366728d0f420b77fc1ce0c823",
+      "retrieved_at": "2026-11-05T06:00:00+00:00",
+      "value": "99259",
+      "source": null
+    },
+    "previous": {
+      "week": "2026-10-23",
+      "value": "102824"
+    },
+    "change": {
+      "value": "-3565",
+      "word": "draw"
+    },
+    "change_problem": null,
+    "range": {
+      "state": "computed",
+      "problem": null,
+      "weeks": [
+        {
+          "year": 2025,
+          "target": "2025-10-30",
+          "week": "2025-10-31",
+          "held": true,
+          "value": "110000"
+        },
+        {
+          "year": 2024,
+          "target": "2024-10-30",
+          "week": "2024-11-01",
+          "held": true,
+          "value": "111000"
+        },
+        {
+          "year": 2023,
+          "target": "2023-10-30",
+          "week": "2023-10-27",
+          "held": true,
+          "value": "112000"
+        },
+        {
+          "year": 2022,
+          "target": "2022-10-30",
+          "week": "2022-10-28",
+          "held": true,
+          "value": "113000"
+        },
+        {
+          "year": 2021,
+          "target": "2021-10-30",
+          "week": "2021-10-29",
+          "held": true,
+          "value": "114000"
+        }
+      ],
+      "low": "110000",
+      "high": "114000",
+      "position": "below"
+    },
+    "revisions": [
+      {
+        "snapshot_id": "ee6a41e393e4606ccca32b27f80278eb82e9920e49a24a53931246ec40217c36",
+        "retrieved_at": "2026-11-06T06:00:00+00:00",
+        "from": "99259",
+        "value": "99301",
+        "source": null
+      },
+      {
+        "snapshot_id": "ac64aec9beb65360b095b34a736a88d5db85ed1befbbfe1396820555a3244382",
+        "retrieved_at": "2026-11-08T06:00:00+00:00",
+        "from": "99301",
+        "value": "99259",
+        "source": null
+      }
+    ],
+    "newest_without_week": null,
+    "first_null": null
+  },
+  "held_now": {
+    "store": "verified",
+    "problem": null,
+    "snapshots_checked": 4,
+    "newest_snapshot_id": "ac64aec9beb65360b095b34a736a88d5db85ed1befbbfe1396820555a3244382",
+    "newest_retrieved_at": "2026-11-08T06:00:00+00:00",
+    "latest_week_held": "2026-10-30",
+    "week_held": true
+  },
+  "before_entry": {
+    "shown": {
+      "state": "shown",
+      "problem": null,
+      "snapshot_id": "ac64aec9beb65360b095b34a736a88d5db85ed1befbbfe1396820555a3244382",
+      "retrieved_at": "2026-11-08T06:00:00+00:00",
+      "week": "2026-10-30",
+      "value": "99259",
+      "previous": {
+        "week": "2026-10-23",
+        "value": "102824"
+      },
+      "change": {
+        "value": "-3565",
+        "word": "draw"
+      },
+      "change_problem": null,
+      "range": {
+        "state": "computed",
+        "problem": null,
+        "weeks": [
+          {
+            "year": 2025,
+            "target": "2025-10-30",
+            "week": "2025-10-31",
+            "held": true,
+            "value": "110000"
+          },
+          {
+            "year": 2024,
+            "target": "2024-10-30",
+            "week": "2024-11-01",
+            "held": true,
+            "value": "111000"
+          },
+          {
+            "year": 2023,
+            "target": "2023-10-30",
+            "week": "2023-10-27",
+            "held": true,
+            "value": "112000"
+          },
+          {
+            "year": 2022,
+            "target": "2022-10-30",
+            "week": "2022-10-28",
+            "held": true,
+            "value": "113000"
+          },
+          {
+            "year": 2021,
+            "target": "2021-10-30",
+            "week": "2021-10-29",
+            "held": true,
+            "value": "114000"
+          }
+        ],
+        "low": "110000",
+        "high": "114000",
+        "position": "below"
+      }
+    },
+    "snapshot_ids": [
+      "fdcb1877b22d7640ecb68347ef3314575955b5d366728d0f420b77fc1ce0c823",
+      "ee6a41e393e4606ccca32b27f80278eb82e9920e49a24a53931246ec40217c36",
+      "66eb84f21bbdfdb7d603e5bbd88b38cff72873b26c5851f47ba560e0b70e5a19",
+      "ac64aec9beb65360b095b34a736a88d5db85ed1befbbfe1396820555a3244382"
+    ],
+    "sha256": "4016839100dda2fc432f493e2725fd895704163690d04ad223681877742e443c"
+  },
+  "publication": null,
+  "verdict_terms": {
+    "words": [
+      "held",
+      "did_not_hold",
+      "partly",
+      "cant_judge"
+    ],
+    "against": {
+      "snapshot_id": "fdcb1877b22d7640ecb68347ef3314575955b5d366728d0f420b77fc1ce0c823",
+      "week": "2026-10-30",
+      "value_state": "value",
+      "value": "99259",
+      "newest_revision_snapshot_id": "ac64aec9beb65360b095b34a736a88d5db85ed1befbbfe1396820555a3244382"
+    }
+  },
+  "verdict_of_record": null,
+  "later_verdicts": []
+}

@@ -1,13 +1,15 @@
-// Browser acceptance check for the Event Inbox's energy and trade sources, in one headless Chrome against
-// tests/review_browser_server.py with --simulated-feeds sources (SYNTHETIC feeds behind the five allowlisted URLs,
-// the energy and trade ones shaped like EIA's and WTO's real feeds) and --simulated-triage (an in-process fake that
-// records every triage request it receives). The journey: five source cards with their topics, kinds and credits ->
-// Refresh events: each feed once -> energy articles and trade news labelled apart from statistical releases, with
-// their feed timestamps undisturbed -> topic and source filters over what is held, requesting nothing -> a second
-// refresh in which one energy article leaves its feed (retained history) and the trade feed fails (its entries kept)
-// -> triage of energy and trade entries, current and retained, on the simulated fake -> Analyze this event fills only
-// the headline and official link -> a reload served from the local cache. No model, provider or real feed is
-// contacted, and the page requests nothing outside the local server.
+// Browser acceptance check for the Event Inbox's energy and trade sources on the Events home (/), in one headless Chrome
+// against tests/review_browser_server.py with --simulated-feeds sources (SYNTHETIC feeds behind the five allowlisted
+// URLs, the energy and trade ones shaped like EIA's and WTO's real feeds) and --simulated-triage (an in-process fake
+// that records every triage request it receives), on a server without accounts. The entries are dated September and
+// October 2026, so the home lists them under Older events. The journey: the five sources in the sources fold, never
+// refreshed -> Refresh: each feed once -> energy articles and trade news labelled apart from statistical releases, with
+// their kinds, topics and credits on their rows and their feed timestamps undisturbed on their overviews -> topic and
+// source filters over what is held, requesting nothing -> a second refresh in which one energy article leaves its feed
+// (retained history) and the trade feed fails (its entries kept) -> triage of energy and trade entries, current and
+// retained, on the simulated fake -> Analyze this event fills only the headline and official link -> a reload served
+// from the local cache. No model, provider or real feed is contacted, and the page requests nothing outside the local
+// server.
 //
 //   cd frontend; npm run build; npm run test:browser:sources
 import { spawn } from "node:child_process";
@@ -143,27 +145,66 @@ try {
   await send("Network.enable");
   await send("Log.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+  const homeReady = `!!document.querySelector('article[data-page="home"] #desk-sources')`;
   const open = async (path) => {
     await send("Page.navigate", { url: base + path });
-    await waitFor("document.readyState === 'complete' && !!document.querySelector('.event-inbox .inbox-sources')");
+    await waitFor(`document.readyState === 'complete' && ${homeReady}`);
+  };
+  /** Opens the sources fold and waits for it. */
+  const openSources = async () => {
+    await evaluate(`(() => { const d = document.querySelector("#desk-sources"); if (d && !d.open) d.querySelector("summary")
+      .click(); return true; })()`);
+    return waitFor(`document.querySelector("#desk-sources")?.open === true`);
+  };
+  /** Shows every row: the feed's after Show more, and Older events', opened. */
+  const showAll = async () => {
+    for (let i = 0; i < 10 && await evaluate(`!!document.querySelector("button[data-show-more]")`); i++) {
+      await click("button[data-show-more]");
+      await sleep(80);
+    }
+    await evaluate(`(() => { const d = document.querySelector("#home-older"); if (d && !d.open) d.querySelector("summary")
+      .click(); return true; })()`);
+    await waitFor(`!!document.querySelector("#home-older .home-older-body")`);
   };
   const apiCalls = () => requests.filter((r) => r.url.startsWith(`${base}/api/`)).length;
-  const entries = (list = ".inbox-items:not(.inbox-retained-items)") => evaluate(`[...document.querySelectorAll(
-    ${JSON.stringify(`${list} > .inbox-item`)})].map((li) => li.querySelector("h3").textContent)`);
-  const entryJs = (title) => `[...document.querySelectorAll(".inbox-item")].find((li) =>
-    li.querySelector("h3").textContent === ${JSON.stringify(title)})`;
+  const headlineOf = `(li) => li.querySelector("[data-headline]")?.textContent.replace(/\\s*↗\\s*$/, "").trim()`;
+  /** The headlines of the feed's rows, or of those under Older events (`older`), in order. */
+  const entries = (older = false) => evaluate(`[...document.querySelectorAll("li[data-home-item]")]
+    .filter((li) => (li.closest("#home-older") !== null) === ${older}).map(${headlineOf})`);
+  const entryJs = (title) => `[...document.querySelectorAll("li[data-home-item]")].find((li) =>
+    (${headlineOf})(li) === ${JSON.stringify(title)})`;
   const entry = (title) => evaluate(`(() => { const li = ${entryJs(title)}; if (!li) return null;
-    const a = li.querySelector(".inbox-item-meta a");
-    return { source: li.dataset.source, kind: li.dataset.kind, meta: li.querySelector(".inbox-item-meta").textContent,
-             label: a?.textContent ?? null, href: a?.getAttribute("href") ?? null,
-             time: li.querySelector(".inbox-item-time").textContent, code: li.querySelector(".inbox-item-time code").textContent,
-             fresh: li.querySelector(".inbox-item-fresh").textContent, text: li.textContent }; })()`);
-  const card = (key) => text(`.inbox-source[data-source="${key}"]`);
-  const select = (title) => evaluate(`(() => { const input = (${entryJs(title)})?.querySelector(".inbox-select input");
+    const part = (selector) => li.querySelector(selector)?.textContent.trim() ?? null;
+    return { source: part("[data-row-source]"), topic: part("[data-topic]"), published: part("[data-published]"),
+      credit: part("span[data-credit]"), terms: li.querySelector('[data-detail="credit"] a')?.getAttribute("href") ?? null,
+      retrieved: part('[data-detail="retrieved"]') ?? "", record: li.dataset.record,
+      overview: li.querySelector("a[data-open-event]")?.getAttribute("href") ?? null, text: li.textContent }; })()`);
+  /** The entry's Event overview facts (official link, raw feed timestamp and its problem); returns to the home after. */
+  const overviewFacts = async (title) => {
+    const href = (await entry(title))?.overview;
+    if (!href) return "";
+    await send("Page.navigate", { url: base + href });
+    await waitFor(`!!document.querySelector(".overview-facts")`);
+    const facts = await text(".overview-facts");
+    await open("/");
+    await showAll();
+    return facts;
+  };
+  const sourceLine = async (key) => { await openSources(); return text(`#desk-sources li[data-source="${key}"] .desk-meta`); };
+  const refreshLines = async () => { await openSources(); return text("#desk-sources .desk-refresh-lines"); };
+  const select = (title) => evaluate(`(() => { const input = (${entryJs(title)})?.querySelector("input[data-triage]");
     if (!input || input.disabled) return false; input.click(); return true; })()`);
-  const choose = (title) => evaluate(`(() => { const button = (${entryJs(title)})?.querySelector(".inbox-analyze");
-    if (!button || button.disabled) return false; button.click(); return true; })()`);
-  const options = (name) => evaluate(`[...document.querySelectorAll('select[name="${name}"] option')].map((o) => o.textContent)`);
+  // Analyze on an entry opens the Analyze an event page; from that page the way back leads to the home first.
+  const choose = async (title) => {
+    if (await evaluate(`!!document.querySelector("a.analyze-back")`)) {
+      await evaluate(`document.querySelector("a.analyze-back").click(); true`);
+      await waitFor(`location.pathname === "/" && !!document.querySelector("[data-home-count]")`);
+      await showAll();
+    }
+    return evaluate(`(() => { const button = (${entryJs(title)})?.querySelector("button[data-analyze]");
+      if (!button || button.disabled) return false; button.click(); return true; })()`);
+  };
+  const options = (name) => evaluate(`[...document.querySelectorAll('select[data-filter-${name}] option')].map((o) => o.textContent)`);
   const preview = async () => {
     const before = await evaluate(`document.querySelector(".triage-message")?.textContent ?? ""`);
     await click(".triage-preview");
@@ -179,124 +220,135 @@ try {
     time: document.querySelector('.intake-form input[type="time"]')?.value,
     offset: document.querySelector(".intake-time select")?.value,
     text: document.querySelector(".intake-form textarea")?.value })`);
+  const LAST_SEEN = "when it was last seen in its feed";
+  const ORDER = [MORATORIUM, EXPORTS, MARGINS, FORECAST, WINTER, PAYROLL, STATEMENT, CPI];
 
-  // 1. A first visit: five sources with topics, kinds and credits; nothing requested.
+  // 1. A first visit: the five sources in the sources fold, never refreshed; nothing requested.
   await open("/");
-  check("the inbox lists the five fixed sources in order, never refreshed",
-    JSON.stringify(await evaluate(`[...document.querySelectorAll(".inbox-source")].map((li) => li.dataset.source)`)) ===
+  await openSources();
+  check("the Events home's sources fold lists the five fixed sources in order, never refreshed",
+    JSON.stringify(await evaluate(`[...document.querySelectorAll("#desk-sources li[data-source]")].map((li) => li.dataset.source)`)) ===
       JSON.stringify(KEYS) &&
-    await evaluate(`[...document.querySelectorAll(".inbox-source")].every((li) => li.dataset.state === "never_refreshed")`));
-  const energyCard = await card("eia-todayinenergy");
-  const tradeCard = await card("wto-news");
-  check("the energy source states its topic, its kind and the credit EIA's reuse terms ask for",
-    energyCard.includes("EIA: Today in Energy") && energyCard.includes("Energy · Analysis article, not a statistical release") &&
-    energyCard.includes("credited as “Source: U.S. Energy Information Administration”") &&
-    await evaluate(`document.querySelector('.inbox-source[data-source="eia-todayinenergy"] .inbox-source-credit a')
-      .getAttribute("href") === "https://www.eia.gov/about/copyrights_reuse.php"`), energyCard);
-  check("the trade source states its topic, its kind and the credit the WTO asks for",
-    tradeCard.includes("WTO: Latest news") && tradeCard.includes("International trade · News announcement, not a statistical release") &&
-    tradeCard.includes("World Trade Organization") && tradeCard.includes("credited as “WTO news”") &&
-    await evaluate(`document.querySelector('.inbox-source[data-source="wto-news"] .inbox-source-credit a')
-      .getAttribute("href") === "https://www.wto.org/english/info_e/copyrights_permissions_e.htm"`), tradeCard);
-  check("only the BLS sources are described as formal statistical releases",
-    (await card("bls-cpi")).includes("Inflation · Formal statistical release") &&
-    (await card("fed-monetary")).includes("Monetary policy · Policy announcement, not a statistical release"));
+    await evaluate(`[...document.querySelectorAll("#desk-sources li[data-source]")].every((li) => li.dataset.sourceState === "never_refreshed")`));
   await sleep(300);
   check("loading the page requested no feed", feedRequests().length === 0 && !existsSync(join(served, "event-inbox")));
 
-  // 2. Refresh events: each of the five feeds once.
-  await click(".inbox-refresh");
-  check("Refresh events lists every usable entry of the five feeds",
-    await waitFor(`document.querySelectorAll(".inbox-items .inbox-item").length === 8`, 15000), JSON.stringify(await entries()));
+  // 2. Refresh: each of the five feeds once. The entries are dated September and October 2026, before the home's
+  // 14-day window, so every one is a row under Older events.
+  await click("button[data-refresh]");
+  await waitFor(`!!document.querySelector("[data-home-count]") && !document.querySelector("button[data-refresh]").disabled`, 15000);
+  await showAll();
+  check("Refresh lists every usable entry of the five feeds, under Older events",
+    await waitFor(`document.querySelectorAll("#home-older li[data-home-item]").length === 8`, 15000) &&
+    (await entries()).length === 0, JSON.stringify(await entries(true)));
   const first = feedRequests();
   check("the refresh requested each allowlisted feed exactly once, in order, and nothing else",
     JSON.stringify(first.map((r) => r.url)) === JSON.stringify(FEEDS) && first.every((r) => r.method === "GET"),
     JSON.stringify(first.map((r) => r.url)));
-  check("entries with a usable feed instant come first; the energy and trade entries follow in feed order",
-    JSON.stringify(await entries()) === JSON.stringify([PAYROLL, STATEMENT, CPI, EXPORTS, MARGINS, WINTER, MORATORIUM, FORECAST]),
-    JSON.stringify(await entries()));
-  check("each source card counts what was kept and what was skipped",
-    (await card("eia-todayinenergy")).includes("3 entries kept of 5 listed, 2 skipped") &&
-    (await card("wto-news")).includes("2 entries kept of 3 listed, 1 skipped"));
+  check("the rows are newest first by their dates; the energy and trade stamps are read as their days only",
+    JSON.stringify(await entries(true)) === JSON.stringify(ORDER), JSON.stringify(await entries(true)));
+  const firstLines = await refreshLines();
+  check("the refresh says, per source, what was kept and what was skipped",
+    firstLines.includes("EIA: Today in Energy: 3 new, 0 unchanged, 0 changed; refused: 2 skipped.") &&
+    firstLines.includes("WTO: Latest news: 2 new, 0 unchanged, 0 changed; refused: 1 skipped."), firstLines);
   const energy = await entry(EXPORTS);
-  check("an energy article keeps its ISO-8859-1 headline and shows its topic, kind, publisher, credit and link",
-    energy.source === "eia-todayinenergy" && energy.kind === "Analysis article" && energy.meta.includes("Energy") &&
-    energy.meta.includes("U.S. Energy Information Administration") &&
-    energy.meta.includes("credited as “Source: U.S. Energy Information Administration”") &&
-    energy.label === "Official article" && energy.href === EXPORTS_LINK, JSON.stringify(energy));
-  check("its fixed 09:00:00 EST stamp is shown raw, with no instant, because EST contradicts an October date",
-    energy.code === "Wed, 07 Oct 2026  09:00:00 EST" && !energy.time.includes(" UTC.") &&
-    energy.time.includes("names EST (UTC-05:00), but US Eastern time was UTC-04:00") &&
-    energy.time.includes("Not a verified release time"), energy.time);
+  check("an energy article keeps its ISO-8859-1 headline; its row shows its source, kind, topic and the credit EIA's "
+    + "reuse terms ask for, beside the headline, with its terms linked in Details",
+    energy?.source === "Official release EIA · analysis article" && energy.topic === "Energy, Trade" &&
+    energy.credit === "credited as “Source: U.S. Energy Information Administration”" &&
+    energy.terms === "https://www.eia.gov/about/copyrights_reuse.php", JSON.stringify(energy));
+  check("its contradictory 09:00:00 EST stamp gives only its day, never a time",
+    energy?.published === "Published 7 Oct 2026 (date only)" && !/\d{2}:\d{2}/.test(energy.published), energy?.published);
   const trade = await entry(MORATORIUM);
-  check("a trade item shows its topic, kind, credit and link, and only its date",
-    trade.source === "wto-news" && trade.kind === "News announcement" && trade.meta.includes("International trade") &&
-    trade.meta.includes("credited as “WTO news”") && trade.label === "Official news item" && trade.href === MORATORIUM_LINK &&
-    trade.code === "Thu, 08 Oct 2026 00:00:00 GMT" && trade.time.includes("the date 2026-10-08 with a 00:00:00 placeholder time") &&
-    !trade.time.includes("2026-10-08 00:00 UTC"), JSON.stringify(trade));
+  check("a trade item's row shows its source, kind, topic, the credit the WTO asks for and its terms, and only its day",
+    trade?.source === "Official release WTO · news announcement" && trade.topic === "Trade" &&
+    trade.credit === "credited as “WTO news”" &&
+    trade.terms === "https://www.wto.org/english/info_e/copyrights_permissions_e.htm" &&
+    trade.published === "Published 8 Oct 2026 (date only)", JSON.stringify(trade));
+  const kinds = await evaluate(`[...document.querySelectorAll("li[data-home-item]")].map((li) =>
+    li.querySelector("[data-row-source]").textContent.replace(/^Official release /, ""))`);
+  check("only the BLS rows are labelled statistical releases, apart from articles, news and policy announcements",
+    kinds.filter((kind) => kind.endsWith("· statistical release")).length === 2 &&
+    kinds.filter((kind) => kind.endsWith("· statistical release")).every((kind) => kind.startsWith("BLS ·")) &&
+    (await entry(STATEMENT))?.source === "Official release Federal Reserve · policy announcement", JSON.stringify(kinds));
+  const energyFacts = await overviewFacts(EXPORTS);
+  check("its overview shows the official link and the fixed 09:00:00 EST stamp raw, with no instant, because EST contradicts an October date",
+    energyFacts.includes(EXPORTS_LINK) && energyFacts.includes("Wed, 07 Oct 2026  09:00:00 EST") &&
+    !energyFacts.includes("09:00:00 EST (pubDate) =") && energyFacts.includes("names EST (UTC-05:00), but US Eastern time was UTC-04:00"),
+    energyFacts);
+  const tradeFacts = await overviewFacts(MORATORIUM);
+  check("the trade item's overview shows its link and only its date",
+    tradeFacts.includes(MORATORIUM_LINK) && tradeFacts.includes("Thu, 08 Oct 2026 00:00:00 GMT") &&
+    tradeFacts.includes("the date 2026-10-08 with a 00:00:00 placeholder time") && !tradeFacts.includes("2026-10-08 00:00 UTC"),
+    tradeFacts);
   check("the trade feed's full-article content is never stored or shown",
-    !(await text(".event-inbox")).includes("full article body") &&
+    !(await text('article[data-page="home"]')).includes("full article body") &&
     !readFileSync(join(served, "event-inbox", "wto-news.json"), "utf8").includes("full article body"));
-  const release = await entry(CPI);
-  check("statistical releases are labelled as such, apart from articles and news",
-    release.kind === "Statistical release" && release.label === "Official release" &&
-    (await entry(STATEMENT)).kind === "Policy announcement");
 
-  // 3. Topic and source filters narrow what is held and request nothing.
-  check("the filters offer every topic and every source",
-    JSON.stringify(await options("inbox-topic")) === JSON.stringify(["All topics", "Monetary policy", "Employment", "Inflation",
-      "Energy", "International trade"]) &&
-    JSON.stringify(await options("inbox-source")) === JSON.stringify(["All sources", "Federal Reserve: monetary policy press releases",
-      "BLS: The Employment Situation", "BLS: Consumer Price Index", "EIA: Today in Energy", "WTO: Latest news"]));
+  // 3. Topic and source filters narrow what is held and request nothing; their menus count the rows under Older events.
+  check("the filters offer every topic and every source held, each counting its rows under Older events",
+    JSON.stringify(await options("topic")) === JSON.stringify(["All topics", "Monetary policy (0 · 1 older)",
+      "Employment (0 · 1 older)", "Inflation (0 · 1 older)", "Energy (0 · 3 older)", "Trade (0 · 3 older)"]) &&
+    JSON.stringify(await options("publisher")) === JSON.stringify(["All sources", "BLS (0 · 2 older)", "EIA (0 · 3 older)",
+      "Federal Reserve (0 · 1 older)", "WTO (0 · 2 older)"]),
+    JSON.stringify([await options("topic"), await options("publisher")]));
   const quiet = { api: apiCalls(), feeds: feedRequests().length };
-  await setValue('select[name="inbox-topic"]', "Energy");
-  check("the Energy topic shows only the three energy articles",
-    await waitFor(`document.querySelectorAll(".inbox-items .inbox-item").length === 3`) &&
-    JSON.stringify(await entries()) === JSON.stringify([EXPORTS, MARGINS, WINTER]) &&
-    (await text(".inbox-filter-count")).startsWith("Showing 3 of 8 current entries and 0 of 0 retained."));
-  await setValue('select[name="inbox-topic"]', "");
-  await setValue('select[name="inbox-source"]', "wto-news");
+  await setValue("select[data-filter-topic]", "energy");
+  check("the Energy topic shows only the three energy articles, and the count line names them under Older events",
+    await waitFor(`document.querySelectorAll("li[data-home-item]").length === 3`) &&
+    JSON.stringify(await entries(true)) === JSON.stringify([EXPORTS, MARGINS, WINTER]) &&
+    (await text("[data-count-line]")) === "Showing 0 of 0 · 3 under Older events", await text("[data-count-line]"));
+  await setValue("select[data-filter-topic]", "");
+  await setValue("select[data-filter-publisher]", "World Trade Organization");
   check("the WTO source shows only its two news items",
-    await waitFor(`document.querySelectorAll(".inbox-items .inbox-item").length === 2`) &&
-    JSON.stringify(await entries()) === JSON.stringify([MORATORIUM, FORECAST]));
-  await setValue('select[name="inbox-topic"]', "Energy");
+    await waitFor(`document.querySelectorAll("li[data-home-item]").length === 2`) &&
+    JSON.stringify(await entries(true)) === JSON.stringify([MORATORIUM, FORECAST]));
+  await setValue("select[data-filter-topic]", "energy");
   check("a topic and a source that do not meet show none, and say so",
-    await waitFor(`document.querySelectorAll(".inbox-items .inbox-item").length === 0`) &&
-    (await text(".event-inbox")).includes("No current entries match this topic and source."));
-  await click(".inbox-filter-reset");
-  check("Show all entries clears both filters",
-    await waitFor(`document.querySelectorAll(".inbox-items .inbox-item").length === 8`) &&
-    (await evaluate(`document.querySelector('select[name="inbox-topic"]').value + "|" + document.querySelector('select[name="inbox-source"]').value`)) === "|");
+    await waitFor(`document.querySelectorAll("li[data-home-item]").length === 0`) &&
+    (await text('#home-older [data-empty="older"]')) === "No older row matches these filters." &&
+    (await text('[data-empty="filtered"]')).startsWith("Nothing in the last 14 days matches these filters."));
+  await click("button[data-clear-filters]");
+  check("Clear filters clears both",
+    await waitFor(`document.querySelectorAll("li[data-home-item]").length === 8`) &&
+    (await evaluate(`document.querySelector("select[data-filter-topic]").value + "|" + document.querySelector("select[data-filter-publisher]").value`)) === "|");
   await sleep(200);
   check("filtering requested nothing: no API call and no feed request",
     apiCalls() === quiet.api && feedRequests().length === quiet.feeds, JSON.stringify({ quiet, api: apiCalls() }));
 
   // 4. A second refresh: one energy article leaves its feed, and the trade feed fails.
-  await click(".inbox-refresh");
+  await click("button[data-refresh]");
   check("a partly failed refresh says so",
-    await waitFor(`(document.querySelector(".inbox-message")?.textContent ?? "").includes("did not refresh")`, 15000));
+    await waitFor(`(document.querySelector("[data-refresh-outcome]")?.textContent ?? "").includes("did not refresh")
+      && !document.querySelector("button[data-refresh]").disabled`, 15000));
+  await waitFor(`!!document.querySelector('p[data-fault="failed"]')`);
   check("the second refresh again requested each feed once, with no retry",
     feedRequests().length === 10 && JSON.stringify(feedRequests().slice(5).map((r) => r.url)) === JSON.stringify(FEEDS));
-  const failedCard = await card("wto-news");
-  check("the failed trade source reports the error and keeps its last good entries, marked as earlier",
-    failedCard.includes("HTTP 503") && failedCard.includes("showing its last successful retrieval") &&
-    (await entry(MORATORIUM)).fresh.includes("did not succeed") && (await entry(FORECAST)).fresh.includes("did not succeed"),
-    failedCard);
-  check("the energy source refreshed: its departed article left the current list and was retained",
-    (await card("eia-todayinenergy")).includes("Local archive: 3 entries, 3 versions; 1 no longer in the feed.") &&
-    !(await entries()).includes(WINTER) && (await text(".inbox-history-toggle")) === "Show retained headlines (1)");
-  await setValue('select[name="inbox-topic"]', "Energy");
-  await waitFor(`(document.querySelector(".inbox-history-toggle")?.textContent ?? "").includes("1 of 1")`);
-  await click(".inbox-history-toggle");
+  const secondLines = await refreshLines();
+  check("the failed trade source reports the error and keeps its last good entries, retrieved at its last success",
+    secondLines.includes("WTO: Latest news: did not refresh (HTTP 503); its earlier entries are kept.") &&
+    (await sourceLine("wto-news")).endsWith("The last request failed.") &&
+    (await entry(MORATORIUM))?.retrieved.endsWith("at its feed's latest successful request") &&
+    (await entry(FORECAST))?.retrieved.endsWith("at its feed's latest successful request") &&
+    (await text('p[data-fault="failed"]')).startsWith("WTO: the last request failed; entries shown are from "),
+    JSON.stringify({ secondLines, fault: await text('p[data-fault="failed"]') }));
+  check("the energy source refreshed: its departed article is kept as history, saying where it was last seen",
+    secondLines.includes("EIA: Today in Energy: 0 new, 2 unchanged, 0 changed; refused: 2 skipped; 1 no longer listed.") &&
+    (await entry(WINTER))?.retrieved.endsWith(LAST_SEEN) && (await entry(EXPORTS))?.retrieved.endsWith(
+      "at its feed's latest successful request"), JSON.stringify({ secondLines, winter: await entry(WINTER) }));
+  await setValue("select[data-filter-topic]", "energy");
   check("the retained energy article is shown under the Energy filter, as history",
-    await waitFor(`document.querySelectorAll(".inbox-retained-items .inbox-item").length === 1`) &&
-    JSON.stringify(await entries(".inbox-retained-items")) === JSON.stringify([WINTER]) &&
-    (await entry(WINTER)).fresh.startsWith("Retained history: last seen in its feed"));
-  await setValue('select[name="inbox-topic"]', "");
-  await setValue('select[name="inbox-source"]', "wto-news");
-  check("the trade filter holds no retained history, and says so",
-    await waitFor(`(document.querySelector(".inbox-history")?.textContent ?? "").includes("No retained headlines match")`));
-  await click(".inbox-filter-reset");
+    await waitFor(`document.querySelectorAll("li[data-home-item]").length === 3`) &&
+    JSON.stringify(await entries(true)) === JSON.stringify([EXPORTS, MARGINS, WINTER]) &&
+    (await entry(WINTER))?.retrieved.endsWith(LAST_SEEN));
+  await setValue("select[data-filter-topic]", "");
+  await setValue("select[data-filter-publisher]", "World Trade Organization");
+  check("the trade filter holds no retained history",
+    await waitFor(`document.querySelectorAll("li[data-home-item]").length === 2`) &&
+    !(await evaluate(`[...document.querySelectorAll("li[data-home-item]")].some((li) =>
+      (li.querySelector('[data-detail="retrieved"]')?.textContent ?? "").endsWith(${JSON.stringify(LAST_SEEN)}))`)));
+  await click("button[data-clear-filters]");
+  await waitFor(`document.querySelectorAll("li[data-home-item]").length === 8`);
 
   // 5. Triage of energy and trade entries, current and retained, on the simulated fake.
   for (const title of [EXPORTS, WINTER, MORATORIUM, FORECAST, STATEMENT]) await select(title);
@@ -352,23 +404,28 @@ try {
 
   // 7. A reload and a narrow window: everything comes from the local cache.
   await open("/");
-  await waitFor(`document.querySelectorAll(".inbox-items .inbox-item").length === 7`);
-  check("after a reload the same entries and retained history are read locally, with no feed request",
-    JSON.stringify(await entries()) === JSON.stringify([PAYROLL, STATEMENT, CPI, EXPORTS, MARGINS, MORATORIUM, FORECAST]) &&
-    (await text(".inbox-history-toggle")) === "Show retained headlines (1)" && feedRequests().length === 10);
+  await showAll();
+  await waitFor(`document.querySelectorAll("li[data-home-item]").length === 8`);
+  check("after a reload the same entries, the retained one among them, are read locally, with no feed request",
+    JSON.stringify(await entries(true)) === JSON.stringify(ORDER) && (await entry(WINTER))?.retrieved.endsWith(LAST_SEEN) &&
+    feedRequests().length === 10);
+  await openSources();
   await send("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
   await sleep(300);
-  check("at phone width the filters and source cards fit without horizontal scrolling",
+  await click("button[data-filters-toggle]");
+  await sleep(200);
+  check("at phone width the filters and the sources fold fit without horizontal scrolling",
     await evaluate(`document.documentElement.scrollWidth <= window.innerWidth &&
-      [...document.querySelectorAll(".inbox-filter select")].every((s) => s.getBoundingClientRect().right <= window.innerWidth)`));
+      [...document.querySelectorAll("#home-filters select")].every((s) => s.getClientRects().length > 0 &&
+        s.getBoundingClientRect().right <= window.innerWidth)`));
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
   // 8. Only explicit actions wrote, and nothing outside the local server was requested.
   const writes = requests.filter((r) => r.method !== "GET").map((r) => new URL(r.url).pathname
     .replace(/\/api\/triage\/triage-[0-9a-f]{24}\//, "/api/triage/*/"));
-  const allowed = new Set(["/api/inbox/refresh", "/api/triage", "/api/triage/*/simulated"]);
-  check("every write was an explicit action: two refreshes, triage previews and one approval",
-    writes.every((path) => allowed.has(path)) && writes.filter((p) => p === "/api/inbox/refresh").length === 2 &&
+  const allowed = new Set(["/api/desk/refresh", "/api/triage", "/api/triage/*/simulated"]);
+  check("every write was an explicit action: two refreshes (the home's one Refresh), triage previews and one approval",
+    writes.every((path) => allowed.has(path)) && writes.filter((p) => p === "/api/desk/refresh").length === 2 &&
     writes.filter((p) => p.endsWith("/simulated")).length === 1, JSON.stringify(writes));
   check("no paid triage was possible or attempted", !folder("headline-triage", "requests").some((id) =>
     folder("headline-triage", "requests", id).includes("paid")));

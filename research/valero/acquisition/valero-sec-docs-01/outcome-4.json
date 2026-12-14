@@ -1,0 +1,24 @@
+{
+ "n": 4,
+ "approval_id": "valero-sec-docs-01",
+ "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm",
+ "kind": "html",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "c76f303c7ea76a8a888a25a43c4ad50383bf4721e1feb64e7c6b81a55881b0d1",
+ "bytes": 1009771,
+ "hash_kind": "complete_response",
+ "retained": "data/company-sources/valero/sec-8k-2026-10-22/a9302026exh9901earningsrel.htm",
+ "dispatched_at": "2026-11-16T21:38:37.071404+02:00",
+ "body_completed_at": "2026-11-16T21:38:38.910470+02:00",
+ "media_type": "text/html",
+ "named_headers": {
+  "content-type": "text/html",
+  "content-encoding": "gzip",
+  "last-modified": "Thu, 22 Oct 2026 12:20:39 GMT"
+ },
+ "contact_declared": true,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

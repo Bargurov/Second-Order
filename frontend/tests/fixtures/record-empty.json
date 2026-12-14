@@ -1,0 +1,640 @@
+{
+  "view_version": "call-record-view-0.1",
+  "provider_called": false,
+  "synthetic": true,
+  "read_at": "2026-11-12T12:00:00+00:00",
+  "aim": {
+    "calls": 8,
+    "by": "2027-01-31"
+  },
+  "counts": {
+    "state": "known",
+    "problem": null,
+    "with_verdict": 0,
+    "waiting_for_verdict": 0,
+    "waiting_for_figure": 0,
+    "open": 1,
+    "missed": 2
+  },
+  "rounds": {
+    "state": "ready",
+    "problem": null,
+    "items": [
+      {
+        "stage": "open",
+        "refresh_due": false,
+        "read": {
+          "view_version": "fuels-round-view-0.4",
+          "provider_called": false,
+          "synthetic": true,
+          "round_id": "eia-weekly:WDISTUS1:2026-11-13",
+          "trial": {
+            "state": "ready",
+            "problem": null,
+            "status": "approved",
+            "sha256": "838a5e41acfad42e235c93e2b48763020c021607e5518139c7dbee13fdf305a0",
+            "schedule_source": {
+              "title": "SYNTHETIC: EIA schedule",
+              "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+              "read_on": "2026-11-10"
+            }
+          },
+          "schedule_file": "standing",
+          "in_file": true,
+          "round": {
+            "round": 3,
+            "series_id": "WDISTUS1",
+            "week_ending": "2026-11-13",
+            "scheduled": "2026-11-18T10:30:00-05:00",
+            "scheduled_utc": "2026-11-18T15:30:00+00:00",
+            "moves": [],
+            "window_close": "2026-11-18T15:30:00+00:00",
+            "expected_at": "2026-11-18T15:30:00+00:00",
+            "not_held": null,
+            "note": null
+          },
+          "state": "open",
+          "postponed": false,
+          "missed": false,
+          "ledger": {
+            "state": "valid",
+            "problem": null,
+            "latest": null
+          },
+          "thread": {
+            "state": null,
+            "latest_note_id": null,
+            "records": []
+          },
+          "expectation_of_record": null,
+          "later_expectations": [],
+          "figure": {
+            "state": "not_held",
+            "problem": "No figure is held for the week ending 13 November 2026.",
+            "first_held": null,
+            "first_value": null,
+            "previous": null,
+            "change": null,
+            "change_problem": null,
+            "range": null,
+            "revisions": [],
+            "newest_without_week": {
+              "snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+              "retrieved_at": "2026-10-28T06:00:00+00:00",
+              "source": null
+            },
+            "first_null": null
+          },
+          "held_now": {
+            "store": "verified",
+            "problem": null,
+            "snapshots_checked": 1,
+            "newest_snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+            "newest_retrieved_at": "2026-10-28T06:00:00+00:00",
+            "latest_week_held": "2026-10-23",
+            "week_held": false
+          },
+          "before_entry": {
+            "shown": {
+              "state": "shown",
+              "problem": null,
+              "snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+              "retrieved_at": "2026-10-28T06:00:00+00:00",
+              "week": "2026-10-23",
+              "value": "108668",
+              "previous": {
+                "week": "2026-10-16",
+                "value": "105998"
+              },
+              "change": {
+                "value": "2670",
+                "word": "build"
+              },
+              "change_problem": null,
+              "range": {
+                "state": "computed",
+                "problem": null,
+                "weeks": [
+                  {
+                    "year": 2025,
+                    "target": "2025-10-23",
+                    "week": "2025-10-24",
+                    "held": true,
+                    "value": "106494"
+                  },
+                  {
+                    "year": 2024,
+                    "target": "2024-10-23",
+                    "week": "2024-10-25",
+                    "held": true,
+                    "value": "104635"
+                  },
+                  {
+                    "year": 2023,
+                    "target": "2023-10-23",
+                    "week": "2023-10-20",
+                    "held": true,
+                    "value": "103849"
+                  },
+                  {
+                    "year": 2022,
+                    "target": "2022-10-23",
+                    "week": "2022-10-21",
+                    "held": true,
+                    "value": "104264"
+                  },
+                  {
+                    "year": 2021,
+                    "target": "2021-10-23",
+                    "week": "2021-10-22",
+                    "held": true,
+                    "value": "106657"
+                  }
+                ],
+                "low": "103849",
+                "high": "106657",
+                "position": "above"
+              }
+            },
+            "snapshot_ids": [
+              "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31"
+            ],
+            "sha256": "478657869eace6e25f27c5027e93638537cda5f40a2fdafe3e78201087da5962"
+          },
+          "publication": null,
+          "verdict_terms": {
+            "words": [],
+            "against": null
+          },
+          "verdict_of_record": null,
+          "later_verdicts": []
+        }
+      },
+      {
+        "stage": "missed",
+        "refresh_due": true,
+        "read": {
+          "view_version": "fuels-round-view-0.4",
+          "provider_called": false,
+          "synthetic": true,
+          "round_id": "eia-weekly:WDISTUS1:2026-11-06",
+          "trial": {
+            "state": "ready",
+            "problem": null,
+            "status": "approved",
+            "sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+            "schedule_source": {
+              "title": "SYNTHETIC: EIA schedule",
+              "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+              "read_on": "2026-11-01"
+            }
+          },
+          "schedule_file": "trial",
+          "in_file": true,
+          "round": {
+            "round": 2,
+            "series_id": "WDISTUS1",
+            "week_ending": "2026-11-06",
+            "scheduled": "2026-11-11T10:30:00-05:00",
+            "scheduled_utc": "2026-11-11T15:30:00+00:00",
+            "moves": [],
+            "window_close": "2026-11-11T15:30:00+00:00",
+            "expected_at": "2026-11-11T15:30:00+00:00",
+            "not_held": null,
+            "note": null
+          },
+          "state": "waiting",
+          "postponed": false,
+          "missed": true,
+          "ledger": {
+            "state": "valid",
+            "problem": null,
+            "latest": null
+          },
+          "thread": {
+            "state": null,
+            "latest_note_id": null,
+            "records": []
+          },
+          "expectation_of_record": null,
+          "later_expectations": [],
+          "figure": {
+            "state": "not_held",
+            "problem": "No figure is held for the week ending 6 November 2026.",
+            "first_held": null,
+            "first_value": null,
+            "previous": null,
+            "change": null,
+            "change_problem": null,
+            "range": null,
+            "revisions": [],
+            "newest_without_week": {
+              "snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+              "retrieved_at": "2026-10-28T06:00:00+00:00",
+              "source": null
+            },
+            "first_null": null
+          },
+          "held_now": {
+            "store": "verified",
+            "problem": null,
+            "snapshots_checked": 1,
+            "newest_snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+            "newest_retrieved_at": "2026-10-28T06:00:00+00:00",
+            "latest_week_held": "2026-10-23",
+            "week_held": false
+          },
+          "before_entry": {
+            "shown": {
+              "state": "shown",
+              "problem": null,
+              "snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+              "retrieved_at": "2026-10-28T06:00:00+00:00",
+              "week": "2026-10-23",
+              "value": "108668",
+              "previous": {
+                "week": "2026-10-16",
+                "value": "105998"
+              },
+              "change": {
+                "value": "2670",
+                "word": "build"
+              },
+              "change_problem": null,
+              "range": {
+                "state": "computed",
+                "problem": null,
+                "weeks": [
+                  {
+                    "year": 2025,
+                    "target": "2025-10-23",
+                    "week": "2025-10-24",
+                    "held": true,
+                    "value": "106494"
+                  },
+                  {
+                    "year": 2024,
+                    "target": "2024-10-23",
+                    "week": "2024-10-25",
+                    "held": true,
+                    "value": "104635"
+                  },
+                  {
+                    "year": 2023,
+                    "target": "2023-10-23",
+                    "week": "2023-10-20",
+                    "held": true,
+                    "value": "103849"
+                  },
+                  {
+                    "year": 2022,
+                    "target": "2022-10-23",
+                    "week": "2022-10-21",
+                    "held": true,
+                    "value": "104264"
+                  },
+                  {
+                    "year": 2021,
+                    "target": "2021-10-23",
+                    "week": "2021-10-22",
+                    "held": true,
+                    "value": "106657"
+                  }
+                ],
+                "low": "103849",
+                "high": "106657",
+                "position": "above"
+              }
+            },
+            "snapshot_ids": [
+              "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31"
+            ],
+            "sha256": "478657869eace6e25f27c5027e93638537cda5f40a2fdafe3e78201087da5962"
+          },
+          "publication": null,
+          "verdict_terms": {
+            "words": [],
+            "against": null
+          },
+          "verdict_of_record": null,
+          "later_verdicts": []
+        }
+      },
+      {
+        "stage": "missed",
+        "refresh_due": true,
+        "read": {
+          "view_version": "fuels-round-view-0.4",
+          "provider_called": false,
+          "synthetic": true,
+          "round_id": "eia-weekly:WDISTUS1:2026-10-30",
+          "trial": {
+            "state": "ready",
+            "problem": null,
+            "status": "approved",
+            "sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+            "schedule_source": {
+              "title": "SYNTHETIC: EIA schedule",
+              "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+              "read_on": "2026-11-01"
+            }
+          },
+          "schedule_file": "trial",
+          "in_file": true,
+          "round": {
+            "round": 1,
+            "series_id": "WDISTUS1",
+            "week_ending": "2026-10-30",
+            "scheduled": "2026-11-04T10:30:00-05:00",
+            "scheduled_utc": "2026-11-04T15:30:00+00:00",
+            "moves": [],
+            "window_close": "2026-11-04T15:30:00+00:00",
+            "expected_at": "2026-11-04T15:30:00+00:00",
+            "not_held": null,
+            "note": null
+          },
+          "state": "waiting",
+          "postponed": false,
+          "missed": true,
+          "ledger": {
+            "state": "valid",
+            "problem": null,
+            "latest": null
+          },
+          "thread": {
+            "state": null,
+            "latest_note_id": null,
+            "records": []
+          },
+          "expectation_of_record": null,
+          "later_expectations": [],
+          "figure": {
+            "state": "not_held",
+            "problem": "No figure is held for the week ending 30 October 2026.",
+            "first_held": null,
+            "first_value": null,
+            "previous": null,
+            "change": null,
+            "change_problem": null,
+            "range": null,
+            "revisions": [],
+            "newest_without_week": {
+              "snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+              "retrieved_at": "2026-10-28T06:00:00+00:00",
+              "source": null
+            },
+            "first_null": null
+          },
+          "held_now": {
+            "store": "verified",
+            "problem": null,
+            "snapshots_checked": 1,
+            "newest_snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+            "newest_retrieved_at": "2026-10-28T06:00:00+00:00",
+            "latest_week_held": "2026-10-23",
+            "week_held": false
+          },
+          "before_entry": {
+            "shown": {
+              "state": "shown",
+              "problem": null,
+              "snapshot_id": "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31",
+              "retrieved_at": "2026-10-28T06:00:00+00:00",
+              "week": "2026-10-23",
+              "value": "108668",
+              "previous": {
+                "week": "2026-10-16",
+                "value": "105998"
+              },
+              "change": {
+                "value": "2670",
+                "word": "build"
+              },
+              "change_problem": null,
+              "range": {
+                "state": "computed",
+                "problem": null,
+                "weeks": [
+                  {
+                    "year": 2025,
+                    "target": "2025-10-23",
+                    "week": "2025-10-24",
+                    "held": true,
+                    "value": "106494"
+                  },
+                  {
+                    "year": 2024,
+                    "target": "2024-10-23",
+                    "week": "2024-10-25",
+                    "held": true,
+                    "value": "104635"
+                  },
+                  {
+                    "year": 2023,
+                    "target": "2023-10-23",
+                    "week": "2023-10-20",
+                    "held": true,
+                    "value": "103849"
+                  },
+                  {
+                    "year": 2022,
+                    "target": "2022-10-23",
+                    "week": "2022-10-21",
+                    "held": true,
+                    "value": "104264"
+                  },
+                  {
+                    "year": 2021,
+                    "target": "2021-10-23",
+                    "week": "2021-10-22",
+                    "held": true,
+                    "value": "106657"
+                  }
+                ],
+                "low": "103849",
+                "high": "106657",
+                "position": "above"
+              }
+            },
+            "snapshot_ids": [
+              "ebf70faf83bd22d1f9371448c8104169797d5b46fabbbc96065e3b2c690afc31"
+            ],
+            "sha256": "478657869eace6e25f27c5027e93638537cda5f40a2fdafe3e78201087da5962"
+          },
+          "publication": null,
+          "verdict_terms": {
+            "words": [],
+            "against": null
+          },
+          "verdict_of_record": null,
+          "later_verdicts": []
+        }
+      }
+    ]
+  },
+  "notes": {
+    "state": "ready",
+    "problem": null,
+    "sources": [
+      {
+        "source": "follow_ups",
+        "state": "ready",
+        "problem": null
+      },
+      {
+        "source": "copper",
+        "state": "ready",
+        "problem": null
+      },
+      {
+        "source": "event_follow_ups",
+        "state": "ready",
+        "problem": null
+      }
+    ],
+    "items": []
+  },
+  "showcase": {
+    "state": "ready",
+    "problem": null,
+    "pilot": {
+      "ledger_version": "fomc-pilot-ledger-0.3",
+      "status": "approved",
+      "phase": {
+        "phase": "approved_not_started",
+        "text": "Approved; starts at 2026-12-01T00:00:00+00:00, in the future: nothing is counted before then"
+      },
+      "today_new_york": "2026-11-12",
+      "statements": [
+        {
+          "date": "2026-12-09",
+          "story_id": "fomc-2026-12-09",
+          "note": null,
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-01-27",
+          "story_id": "fomc-2027-01-27",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-03-17",
+          "story_id": "fomc-2027-03-17",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-04-28",
+          "story_id": "fomc-2027-04-28",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-06-09",
+          "story_id": "fomc-2027-06-09",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-07-28",
+          "story_id": "fomc-2027-07-28",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-09-15",
+          "story_id": "fomc-2027-09-15",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        },
+        {
+          "date": "2027-10-27",
+          "story_id": "fomc-2027-10-27",
+          "note": "Tentative until confirmed at the preceding meeting",
+          "state": "scheduled",
+          "reason": null,
+          "case": null,
+          "frozen_at": null,
+          "directions": null,
+          "labels": {
+            "primary": null,
+            "secondary": null
+          },
+          "in_summary": false,
+          "path": null
+        }
+      ]
+    }
+  }
+}

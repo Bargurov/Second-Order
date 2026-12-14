@@ -25,7 +25,7 @@ from pathlib import Path
 import re
 from typing import Callable
 
-from . import case_library, g17_breadth, g17_breadth_text, g17_evidence, g17_rules, g17_text, insights, market_store
+from . import case_library, g17_breadth, g17_breadth_text, g17_evidence, g17_rules, g17_text, insights
 from .store import digest
 
 RECORDS_DIR = insights.INSIGHTS_DIR / "g17"
@@ -59,18 +59,10 @@ def now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _read(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+_read = insights._read
 
 
-def _write_once(path: Path, record: dict) -> bool:
-    if path.exists():
-        return False
-    try:
-        market_store.write_exclusive(path, record)
-    except FileExistsError:  # A concurrent check created the same record; its content is keyed by the same inputs.
-        return False
-    return True
+_write_once = insights._write_once
 
 
 def _release_id(extract_id: str) -> str:
@@ -199,16 +191,7 @@ def check(body: bytes, folders: Folders, clock: Callable[[], datetime] = now) ->
 
 # ---------------------------------------------------------------- reads (verify only)
 
-def _records(folder: Path) -> list[dict]:
-    if not folder.is_dir():
-        return []
-    found = []
-    for path in sorted(folder.glob("*.json")):
-        try:
-            found.append(_read(path))
-        except (OSError, ValueError):
-            continue
-    return found
+_records = insights._records
 
 
 def latest_check(folders: Folders) -> dict | None:

@@ -1,0 +1,120 @@
+/* The general chains: the Chains page, the chain page and the event page's chain block. Site tokens only. The three voices
+   stay apart: the source's words (a ruled quote), the assistant's conditional text and computed figures (plain, figures
+   on a sunk ground), and the owner's records (the stamp rule under the personal mark, from desk.css). A state is always
+   a word; colour only repeats it. Every row wraps, so nothing scrolls sideways at 375 pixels; the three bases, Then and
+   Now and the choices stack below 760 pixels. */
+.ch-page { max-width: 960px; min-width: 0; }
+.ch-header .lede { margin: 0; max-width: 62ch; }
+.ch-area { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule-strong); min-width: 0; }
+.ch-area h2 { margin: 0 0 8px; font: 400 23px/1.2 var(--serif); }
+.ch-group { margin-top: 18px; min-width: 0; }
+.ch-group-name { margin: 16px 0 2px; font: 500 11px/1.5 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3); }
+.ch-rows { margin: 0; padding: 0; list-style: none; }
+.ch-rows > li { min-width: 0; padding: 12px 0; border-top: 1px solid var(--rule); }
+.ch-rows > li:first-child { padding-top: 4px; border-top: 0; }
+.ch-index-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+.ch-index-row .ch-wide { grid-column: 1 / -1; margin: 0; }
+
+.ch-meta { margin: 2px 0; font-size: 13px; color: var(--ink-3); overflow-wrap: anywhere; }
+.ch-line { display: block; margin: 2px 0; font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.ch-title-line { margin: 4px 0; font-size: 14.5px; overflow-wrap: anywhere; }
+.ch-message { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--ink); font-size: 14px; overflow-wrap: anywhere; }
+.ch-message p { margin: 2px 0; }
+.ch-message.is-unconfirmed, .ch-problem { border-left-color: var(--stamp); }
+.ch-problem { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--stamp); font-size: 14px; overflow-wrap: anywhere; }
+.ch-withheld { margin: 4px 0; padding: 3px 8px; border-left: 3px dashed var(--stamp); font-size: 13px; color: var(--ink-2);
+  overflow-wrap: anywhere; }
+.ch-pill { display: inline-block; max-width: 100%; padding: 1px 8px; border: 1px solid var(--inconclusive);
+  background: var(--inconclusive-soft); color: var(--inconclusive); font: 500 11px/1.6 var(--mono); letter-spacing: 0.06em;
+  overflow-wrap: anywhere; }
+.ch-pill[data-pill="available"] { border-color: var(--supported); background: var(--supported-soft); color: var(--supported); }
+.ch-pill[data-pill="evidence_changed"], .ch-pill[data-pill="cannot_verify"] { border-color: var(--contradicted);
+  background: var(--contradicted-soft); color: var(--contradicted); }
+
+.ch-state { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 12px 0 0; padding: 9px 12px;
+  border: 1px solid var(--rule-strong); background: var(--paper-raised); font-size: 13.5px; }
+.ch-state b { font: 500 11px/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.ch-horizon { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft);
+  font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* The links. */
+.ch-links { margin: 14px 0 0; padding: 0; list-style: none; }
+.ch-link { display: block; min-width: 0; padding: 14px 0; border-top: 1px solid var(--rule); }
+.ch-link > div { min-width: 0; }
+.ch-kind { display: inline-block; padding: 1px 7px; border: 1px solid var(--ink); font: 600 10px/1.6 var(--mono);
+  letter-spacing: 0.12em; text-transform: uppercase; }
+.ch-link[data-kind="computed"] .ch-kind { background: var(--paper-sunk); }
+.ch-link[data-kind="mechanism"] .ch-kind { border-style: double; border-width: 3px; padding: 0 6px; }
+.ch-link[data-kind="exposure"] .ch-kind { border-color: var(--accent); color: var(--accent); }
+.ch-link[data-kind="not_held"] .ch-kind { border-style: dashed; border-color: var(--ink-3); color: var(--ink-3); }
+.ch-role { margin-left: 6px; font: 500 11px/1.6 var(--mono); letter-spacing: 0.06em; color: var(--ink-2); }
+.ch-role.is-off { color: var(--stamp); }
+.ch-voice { margin-left: 6px; font: 400 11px/1.6 var(--mono); color: var(--ink-3); }
+.ch-say { margin: 6px 0 2px; font: 400 17px/1.4 var(--serif); overflow-wrap: anywhere; }
+.ch-quote { padding-left: 10px; border-left: 2px solid var(--rule-strong); color: var(--ink-2); }
+.ch-tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 8px 0 0; border: 1px solid var(--rule);
+  background: var(--paper-raised); }
+.ch-tri > div { min-width: 0; padding: 8px 10px; font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.ch-tri > div + div { border-left: 1px solid var(--rule); }
+.ch-tri dd { margin: 0; }
+.ch-h { display: block; margin-bottom: 2px; font: 500 10px/1.5 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-3); }
+.ch-h-now { color: var(--accent); }
+.ch-miss { color: var(--stamp); }
+.ch-then-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; border: 1px solid var(--accent); }
+.ch-then-now > div, .ch-one > div { min-width: 0; padding: 8px 10px; font-size: 13px; overflow-wrap: anywhere; }
+.ch-then-now > div + div, .ch-now { background: var(--accent-soft); }
+.ch-then-now > div + div { border-left: 1px solid var(--accent); }
+.ch-one { margin-top: 8px; border: 1px solid var(--accent); }
+.ch-claim { margin: 6px 0; font: 400 16px/1.45 var(--serif); color: var(--ink-2); overflow-wrap: anywhere; }
+.ch-claim mark { padding: 0 2px; border-bottom: 1px solid var(--inconclusive); background: var(--inconclusive-soft);
+  color: var(--ink); }
+
+/* The owner's records: the same stamp rule as the Desk, under the personal mark. */
+.ch-owner { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--stamp); background: var(--paper-raised);
+  min-width: 0; }
+.ch-mark { margin: 0 0 4px; font: 500 11px/1.45 var(--mono); letter-spacing: 0.04em; color: var(--stamp); }
+.ch-own { margin: 2px 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.ch-label { display: block; margin: 6px 0 2px; font-size: 13.5px; color: var(--ink-2); }
+.ch-input { display: block; width: 100%; max-width: 100%; padding: 7px 9px; border: 1px solid var(--rule-strong);
+  background: var(--paper); color: var(--ink); font: 14px/1.45 var(--sans); }
+.ch-refused { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--stamp); border-left-width: 4px;
+  background: var(--contradicted-soft); font-size: 13.5px; overflow-wrap: anywhere; }
+.ch-refused p { margin: 0; }
+.ch-refused ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* The exposures of the reading. */
+.ch-exposure { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--paper-raised);
+  min-width: 0; }
+.ch-ex { margin: 12px 0 4px; font: 600 15px/1.3 var(--sans); overflow-wrap: anywhere; }
+.ch-exposure .ch-ex { margin-top: 0; }
+.ch-bears { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 8px 0; border: 1px solid var(--rule);
+  font-size: 12.5px; }
+.ch-bears > div { min-width: 0; padding: 7px 10px; overflow-wrap: anywhere; }
+.ch-bears > div + div { border-left: 1px solid var(--rule); }
+.ch-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.ch-choice { min-width: 0; margin: 0 0 4px; padding: 4px 0 0; border: 0; }
+.ch-choice legend { padding: 0; font: 500 10px/1.5 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-3); }
+.ch-pick { display: inline-block; margin: 4px 10px 0 0; font: 500 12.5px/1.6 var(--mono); }
+.ch-meanings { margin: 8px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--ink-2); }
+.ch-meanings li { margin: 2px 0; overflow-wrap: anywhere; }
+.ch-meanings b { font: 500 11.5px/1.5 var(--mono); color: var(--ink); }
+.ch-saved-picks { margin: 4px 0; padding-left: 18px; font-size: 13.5px; }
+
+/* Since, bases and history. */
+.ch-entries { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; overflow-wrap: anywhere; }
+.ch-bases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule-strong); }
+.ch-bases > div { min-width: 0; padding: 10px 12px; font-size: 13px; overflow-wrap: anywhere; }
+.ch-bases > div + div { border-left: 1px solid var(--rule-strong); }
+.ch-basis { margin: 0; padding-left: 16px; }
+.ch-details summary { cursor: pointer; font-size: 12px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .ch-bases, .ch-then-now, .ch-tri, .ch-bears, .ch-choices { grid-template-columns: minmax(0, 1fr); }
+  .ch-bases > div + div, .ch-tri > div + div, .ch-bears > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .ch-bases > div + div { border-top-color: var(--rule-strong); }
+  .ch-then-now > div + div { border-left: 0; border-top: 1px solid var(--accent); }
+  .ch-index-row { grid-template-columns: minmax(0, 1fr); }
+}

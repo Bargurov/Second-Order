@@ -1,0 +1,77 @@
+{
+ "approval_id": "valero-sec-index-01",
+ "approved_on": "2026-11-16",
+ "owner_approval": "The owner approved on 2026-11-16, in chat, the research package for Valero Energy: to acquire from SEC EDGAR, under the project's procedure, sources S1 to S5 (the 2025 Form 10-K, the Q3 2026 Form 10-Q, the Q3 2026 results release, the Houston acquisition release and the full-year 2025 results release), each exhibit used (including EX-99.02 if used) with its own acquisition record and verification, using the existing SEC contact setting without exposing it, with no paid calls.",
+ "scope": "Step 2 of 3: one GET of the EDGAR folder index of each filing confirmed in step 1 (valero-sec-locate-01): the 2025 Form 10-K (0001628280-26-011499), the Q3 2026 Form 10-Q (0001628280-26-067679) and the Forms 8-K of 2026-10-22 (0001628280-26-066795), 2026-10-30 (0001628280-26-068387) and 2026-01-29 (0001628280-26-003974), to name their documents and exhibits.",
+ "access_rules": {
+  "sec": "https://www.sec.gov/os/accessing-edgar-data: automated access must declare a contact in the User-Agent and stay below ten requests per second. The contact is read at request time from the user-level SECOND_ORDER_FEED_CONTACT and is written nowhere."
+ },
+ "request_headers": {
+  "Accept": "application/json",
+  "Accept-Encoding": "gzip, deflate"
+ },
+ "limits": {
+  "connect_timeout_s": 15,
+  "read_timeout_s": 60,
+  "request_network_deadline_s": 120,
+  "pause_s": 2,
+  "error_excerpt_bytes": 400
+ },
+ "resources": [
+  {
+   "n": 1,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/index.json",
+   "target": "data/company-sources/valero/sec-edgar-meta/index-10k-2025-000162828026011499.json",
+   "max_body_bytes": 4194304,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "Form 10-K for 2025"
+  },
+  {
+   "n": 2,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/index.json",
+   "target": "data/company-sources/valero/sec-edgar-meta/index-10q-2026q3-000162828026067679.json",
+   "max_body_bytes": 4194304,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "Form 10-Q for the quarter ended 2026-09-30"
+  },
+  {
+   "n": 3,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/index.json",
+   "target": "data/company-sources/valero/sec-edgar-meta/index-8k-2026-10-22-000162828026066795.json",
+   "max_body_bytes": 4194304,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "Form 8-K of 2026-10-22 (items 2.02, 9.01; third-quarter 2026 earnings release)"
+  },
+  {
+   "n": 4,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026068387/index.json",
+   "target": "data/company-sources/valero/sec-edgar-meta/index-8k-2026-10-30-000162828026068387.json",
+   "max_body_bytes": 4194304,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "Form 8-K filed 2026-10-30, report date 2026-10-29 (items 7.01, 8.01, 9.01)"
+  },
+  {
+   "n": 5,
+   "kind": "json",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026003974/index.json",
+   "target": "data/company-sources/valero/sec-edgar-meta/index-8k-2026-01-29-000162828026003974.json",
+   "max_body_bytes": 4194304,
+   "accepted_media_types": [
+    "application/json"
+   ],
+   "listed_as": "Form 8-K of 2026-01-29 (items 2.02, 9.01; fourth-quarter 2025 earnings release)"
+  }
+ ]
+}

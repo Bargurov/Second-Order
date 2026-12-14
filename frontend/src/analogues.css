@@ -1,0 +1,74 @@
+/* The historical analogues page (design 2026-12-12-historical-analogues-design.md, section 8), in the site's tokens.
+   The wide panels keep a minimum width of 720 px and scroll inside their frame; the page itself never overflows. */
+.an-page { min-width: 0; max-width: 1120px; overflow-wrap: anywhere; }
+.an-kicker { margin: 0 0 10px; font: 500 11px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--stamp); }
+.an-page h1 { margin: 0 0 8px; font: 400 30px/1.15 var(--serif); letter-spacing: -0.01em; }
+.an-page h2 { margin: 34px 0 4px; font: 600 13px/1.3 var(--sans); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink-2); }
+.an-lede { margin: 0 0 6px; max-width: 62em; font: 400 18px/1.45 var(--serif); color: var(--ink-2); }
+.an-note { margin: 2px 0 10px; max-width: 70em; font-size: 13px; color: var(--ink-3); }
+.an-flag { margin: 8px 0; padding: 5px 9px; border-left: 3px solid var(--ochre, #b07d2b); background: var(--paper-raised);
+  font-size: 13px; color: var(--ink-2); }
+.an-flag p { margin: 0 0 4px; }
+.an-problem { margin: 8px 0; padding: 5px 9px; border-left: 3px solid var(--stamp); background: var(--paper-raised);
+  font-size: 13px; color: var(--ink-2); }
+.an-status { margin: 0; }
+.an-done { margin: 8px 0; padding: 5px 9px; border-left: 3px solid var(--accent); background: var(--paper-raised);
+  font-size: 13px; color: var(--ink-2); }
+.an-command { margin: 4px 0 8px; padding: 6px 9px; border: 1px solid var(--rule); background: var(--paper-raised);
+  font: 400 12.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.an-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 18px 0 6px; }
+.an-tile { padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper-raised); }
+.an-label, .an-sub { font-size: 12px; color: var(--ink-3); }
+.an-value { font: 600 22px/1.2 var(--sans); }
+.an-figure { margin: 10px 0 0; padding: 12px 12px 8px; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--paper-raised); }
+.an-figure figcaption { margin: 0 0 6px; font-size: 13px; color: var(--ink-2); }
+.an-wide { overflow-x: auto; }
+.an-page svg { display: block; width: 100%; height: auto; overflow: visible; }
+.an-wide svg { min-width: 720px; }
+.an-page svg text { font-family: var(--sans); font-size: 11px; fill: var(--ink-3); }
+.an-page svg .strong { fill: var(--ink); font-weight: 600; }
+.an-page svg .ink2 { fill: var(--ink-2); }
+.an-page svg .halo { paint-order: stroke; stroke: #fbf9f3; stroke-width: 4px; stroke-linejoin: round; }
+.an-multiples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.an-multiple { min-width: 0; padding: 8px 8px 4px; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--paper-raised); }
+.an-multiple h3 { margin: 0; font: 600 12.5px/1.25 var(--sans); }
+.an-multiple p { margin: 0 0 4px; font-size: 11.5px; color: var(--ink-3); }
+.an-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 0; font-size: 12px; color: var(--ink-2); }
+.an-key span::before { content: ""; display: inline-block; width: 18px; height: 0; margin-right: 6px; vertical-align: middle;
+  border-top: var(--w, 2px) solid var(--c); }
+.an-key .an-swatch::before { height: 10px; border: 0; border-radius: 2px; background: var(--c); }
+.an-key .an-cross::before { content: "×"; width: auto; height: auto; border: 0; vertical-align: baseline;
+  color: var(--ink-2); font-weight: 600; }
+.an-scroll { overflow-x: auto; }
+.an-table { width: 100%; margin: 6px 0 0; border-collapse: collapse; background: var(--paper-raised); font-size: 13px; }
+.an-table th, .an-table td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top;
+  overflow-wrap: normal; }
+.an-table th { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.an-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.an-table .an-now td { background: var(--paper); }
+.an-plain { margin: 4px 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+.an-table .an-plain { min-width: 260px; }
+.an-lanes { margin: 6px 0; font-size: 13px; }
+.an-lanes dt { font-weight: 600; color: var(--ink-2); }
+.an-lanes dd { margin: 0 0 8px; color: var(--ink-2); }
+.an-tag { display: inline-block; padding: 0 5px; border: 1px solid var(--ink-3); font: 500 10.5px/1.6 var(--mono);
+  letter-spacing: 0.04em; color: var(--ink-3); text-transform: uppercase; }
+.an-tag.an-held, .an-tag.an-current { border-color: var(--accent); color: var(--accent); }
+.an-details summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.an-button { margin: 4px 0; padding: 6px 12px; border: 1px solid var(--ink); background: var(--paper-raised);
+  font: 500 13px/1.3 var(--sans); color: var(--ink); cursor: pointer; }
+.an-button:disabled { cursor: progress; opacity: 0.6; }
+.an-records { margin: 8px 0; padding-left: 20px; font-size: 13px; color: var(--ink-2); }
+.an-records li { margin: 0 0 8px; }
+.an-records .an-earlier { color: var(--ink-3); }
+.an-records .an-sub { margin: 2px 0 0; }
+@media (max-width: 760px) {
+  .an-multiples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .an-page h1 { font-size: 24px; }
+  .an-lede { font-size: 16px; }
+}
+@media (max-width: 520px) { .an-multiples { grid-template-columns: minmax(0, 1fr); } }

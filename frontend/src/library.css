@@ -32,8 +32,6 @@
 }
 .library-entry-title:hover { text-decoration-color: var(--ink); }
 .library-entry-summary { margin: 6px 0 0; max-width: 78ch; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
-.library-more { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: 13.5px; }
-.library-latest-note { margin: 0 0 6px; font-size: 13px; color: var(--ink-3); }
 
 /* Browsing the full library: search, topic and sector controls (set apart from the results), result count. */
 .library-controls { display: grid; gap: 14px; margin-bottom: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
@@ -144,8 +142,15 @@
   text-transform: uppercase;
 }
 .library-crumbs a { color: var(--ink-2); }
-/* The copper pages' link back to the copper desk sits beside the first crumb, not between the two ends. */
+/* The FCX page's link to the copper desk sits beside the first crumb, not between the two ends. */
 .library-crumbs a.desk-link { margin-right: auto; }
+/* A trail read left to right (Metals › Copper › the page): the separators are drawn, never spoken. */
+.crumb-trail { justify-content: flex-start; }
+.crumb-trail ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; min-width: 0; margin: 0; padding: 0;
+  list-style: none; }
+.crumb-trail li { min-width: 0; overflow-wrap: anywhere; }
+.crumb-trail li + li::before { content: "›"; content: "›" / ""; margin: 0 9px; color: var(--ink-3); }
+.crumb-trail [aria-current="page"] { color: var(--ink); }
 .library-case-header { max-width: 920px; padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
 .library-source { margin: 16px 0 8px; }
 .library-benchmark {
@@ -332,8 +337,6 @@
 .library-sector-chips a:hover { border-color: var(--ink); color: var(--ink); }
 .library-sector-chips a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .library-case-sectors { margin: 4px 0 10px; }
-.library-more-sectors { margin-top: 6px; }
-.library-more-sectors span { color: var(--ink-3); }
 @media (max-width: 640px) {
   .library-sector-chips a { min-height: 40px; padding: 6px 12px; font-size: 13px; }
   .library-sector-scope { font-size: 14px; }

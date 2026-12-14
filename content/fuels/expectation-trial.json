@@ -1,0 +1,13 @@
+{
+ "trial_version": "fuels-trial-0.1",
+ "status": "approved",
+ "series_id": "WDISTUS1",
+ "schedule_source": {"title": "EIA, Weekly Petroleum Status Report: release schedule",
+                     "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php", "read_on": "2026-11-30"},
+ "rounds": [
+  {"round": 1, "week_ending": "2026-11-27", "scheduled": "2026-12-02T10:30:00-05:00",
+   "moves": [], "not_held": null, "note": null},
+  {"round": 2, "week_ending": "2026-12-04", "scheduled": "2026-12-09T10:30:00-05:00",
+   "moves": [], "not_held": null, "note": null}
+ ]
+}

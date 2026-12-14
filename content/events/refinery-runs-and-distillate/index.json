@@ -1,0 +1,27 @@
+{
+ "index_version": "manual-event-index-0.1",
+ "id": "refinery-runs-and-distillate",
+ "versions": [
+  {
+   "version": 1,
+   "file": "v1.json",
+   "sha256": "16be652b52336e1dc245dd6a1404930fa1b1dc200da62eb17544c34fc6743926",
+   "published_on": "2026-11-16",
+   "reviewed_on": null
+  },
+  {
+   "version": 2,
+   "file": "v2.json",
+   "sha256": "991def2b237001026532cabbbc5724aa6aab0b1787880f0cf7a7241a2d938619",
+   "published_on": "2026-11-18",
+   "reviewed_on": null
+  },
+  {
+   "version": 3,
+   "file": "v3.json",
+   "sha256": "799df6b4cb59fccad4cf6fbba3591daf404a74f3369a8b31e6409099be0ea353",
+   "published_on": "2026-12-06",
+   "reviewed_on": null
+  }
+ ]
+}

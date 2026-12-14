@@ -1,0 +1,103 @@
+{
+  "schema": "analogue-features-1.0",
+  "definition_id": "synthetic-company-quarterly",
+  "version": "1.0",
+  "synthetic": true,
+  "calendar": {
+    "kind": "quarterly",
+    "week_ending": null,
+    "seasonal": true
+  },
+  "series": [
+    {
+      "id": "revenue",
+      "adapter": "synthetic",
+      "source_id": "10-Q-like revenue (synthetic)",
+      "label": "quarterly revenue",
+      "unit": "$m",
+      "span": 1,
+      "frequency": "quarterly",
+      "aggregate": null,
+      "availability": {
+        "kind": "lag_days",
+        "days": 45,
+        "basis": "a quarterly filing about 40 to 45 days after the quarter (an assumption; a real adapter uses the filing date)"
+      },
+      "use_scope": "open",
+      "revisions": "restatements are new filings; only the latest is held"
+    },
+    {
+      "id": "margin",
+      "adapter": "synthetic",
+      "source_id": "10-Q-like operating margin (synthetic)",
+      "label": "reported operating margin",
+      "unit": "%",
+      "span": 1,
+      "frequency": "quarterly",
+      "aggregate": null,
+      "availability": {
+        "kind": "lag_days",
+        "days": 45,
+        "basis": "as revenue"
+      },
+      "use_scope": "open",
+      "revisions": "as revenue"
+    }
+  ],
+  "derived": [],
+  "norm": {
+    "kind": "none"
+  },
+  "features": [
+    {
+      "id": "G",
+      "words": "year-on-year revenue growth",
+      "op": "pct_change",
+      "of": {
+        "series": "revenue"
+      },
+      "k": 4,
+      "unit": "%"
+    },
+    {
+      "id": "M",
+      "words": "operating margin",
+      "op": "value",
+      "of": {
+        "series": "margin"
+      },
+      "k": null,
+      "unit": "pp"
+    },
+    {
+      "id": "M4",
+      "words": "4-quarter change in the margin",
+      "op": "change",
+      "of": {
+        "feature": "M"
+      },
+      "k": 4,
+      "unit": "pp"
+    }
+  ],
+  "display": [],
+  "outcomes": {
+    "features": [
+      "M"
+    ],
+    "series": [
+      "revenue"
+    ]
+  },
+  "breaks": [
+    {
+      "period": "0040-01-01",
+      "series": [
+        "revenue"
+      ],
+      "kind": "definition",
+      "source": "synthetic: a new revenue recognition standard",
+      "note": "revenue before and after is not comparable; never restated by this engine"
+    }
+  ]
+}

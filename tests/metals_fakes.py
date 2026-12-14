@@ -183,9 +183,10 @@ def _grow(text, step):
     return text if step == 0 else repr(round(float(text) * (1 + 0.1 * step), 4))
 
 
-def iea_sheets() -> dict[str, dict[str, str]]:
+def iea_sheets(copper_demand=False) -> dict[str, dict[str, str]]:
     """Two sheets of the IEA workbook in the shape thesis_sources.content returns: {cell: text}, numbers as Number.
-    The cobalt 2025 figures copy the published ones; every other figure is made up."""
+    The cobalt 2025 figures copy the published ones; every other figure is made up. With ``copper_demand`` copper's
+    block of sheet 1 is copper_demand_cells()'s rows (title at A7, rows 8 to 17), the other blocks following it."""
     from second_order import metals_iea
     from second_order.thesis_workbook import Number
     demand = {"A2": "Demand for key energy transition minerals (kt)", **_SCENARIO_HEADS, "B5": "2025"}
@@ -194,7 +195,11 @@ def iea_sheets() -> dict[str, dict[str, str]]:
     row = 7
     for key, (title, *_rest) in metals_iea.MINERALS.items():
         demand["A" + str(row)] = title
-        for label, first in (_COBALT_DEMAND if key == "cobalt" else _OTHER_DEMAND):
+        if key == "copper" and copper_demand:
+            demand.update({ref: text for ref, text in copper_demand_cells().items() if int(ref[1:]) >= 7})
+            row = 17
+        for label, first in (() if key == "copper" and copper_demand else
+                             _COBALT_DEMAND if key == "cobalt" else _OTHER_DEMAND):
             row += 1
             demand["A" + str(row)] = label
             for step, column in enumerate(_DEMAND_COLUMNS):
@@ -227,6 +232,43 @@ def iea_sheets() -> dict[str, dict[str, str]]:
         row += len(countries) + 5
     supply["A" + str(row)], supply["A" + str(row + 1)] = IEA_NOTES_SUPPLY
     return {IEA_DEMAND_SHEET: demand, IEA_SUPPLY_SHEET: supply}
+
+
+_COPPER_DEMAND_ROWS = [
+    ("Solar PV", "1970", "2044 1731 1755 1990 2099", "2222 2164 2219 2286 2300", "2803 2726 2626 2448 2758"),
+    ("Wind", "542", "673 636 523 572 652", "791 734 571 615 731", "1172 1038 919 968 1314"),
+    ("Other low emissions power generation", "57.8", "123 100 99.7 104 105", "128 108 110 113 114",
+     "166 155 135 137 121"),
+    ("Electric vehicles", "794", "1623 2146 2359 2385 2391", "1763 2561 3046 3288 3476", "2017 3258 4143 4473 4750"),
+    ("Grid battery storage", "137", "180 292 369 463 512", "218 350 460 565 642", "281 441 610 732 859"),
+    ("Electricity networks", "4544", "5637 6398 6693 6572 6430", "5713 6449 6631 6484 6316",
+     "6002 6924 7181 6987 6815"),
+    ("Hydrogen technologies", "5.85E-3", "1.19E-2 1.32E-2 1.04E-2 0.01 1.37E-2",
+     "1.19E-2 1.32E-2 1.04E-2 0.01 1.37E-2", "8.3E-2 8.2E-2 8.24E-2 0.115 0.163"),
+    ("Total energy technologies", "8003", "10232 11296 11822 12081 12174", "10765 12364 13073 13362 13559",
+     "12302 14552 15668 15828 16572"),
+    ("Other uses", "19772", "20560 21063 21757 22999 23714", "20605 21158 21911 23218 24014",
+     "19665 19742 20051 20945 21495"),
+    ("Total demand", "27775", "30792 32359 33580 35080 35888", "31370 33522 34984 36579 37572",
+     "31967 34294 35719 36773 38066")]
+
+
+def copper_demand_cells(**overrides: str) -> dict[str, str]:
+    """The copper block of sheet 1 as {cell: text} (labels plain text, figures Number), rows 8 to 17 under the title
+    "Copper" at A7. Keyword names are cell references (A15, J17, B16) whose text replaces the cell's."""
+    from second_order.thesis_workbook import Number
+    cells = {"A2": "Demand for key energy transition minerals (kt)", **_SCENARIO_HEADS, "B5": "2025", "A7": "Copper"}
+    for start in "DJP":
+        for index in range(5):
+            cells[chr(ord(start) + index) + "5"] = str(2030 + index * 5)
+    for row, (label, base, *groups) in enumerate(_COPPER_DEMAND_ROWS, 8):
+        cells["A" + str(row)], cells["B" + str(row)] = label, Number(base)
+        for start, group in zip("DJP", groups):
+            for index, text in enumerate(group.split()):
+                cells[chr(ord(start) + index) + str(row)] = Number(text)
+    for ref, text in overrides.items():
+        cells[ref] = Number(text) if ref[0] != "A" and int(ref[1:]) >= 8 else text
+    return cells
 
 
 USES_MINERAL_TITLE = "Mineral demand for energy technologies - by mineral (kt)"
@@ -286,7 +328,8 @@ _TERMS = {"licence": "Synthetic test terms", "note": "Synthetic: made-up files f
 
 
 def _bytes(folder):
-    return usgs_bytes() if folder == "usgs-csv-2026" else thesis_fakes.workbook({**iea_sheets(), **iea_uses_sheets()})
+    return usgs_bytes() if folder == "usgs-csv-2026" else thesis_fakes.workbook(
+        {**iea_sheets(copper_demand=True), **iea_uses_sheets()})
 
 
 def _stamp(folder):

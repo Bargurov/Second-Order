@@ -1,0 +1,25 @@
+{
+ "n": 1,
+ "approval_id": "aluminum-open-01",
+ "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+ "kind": "pdf",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "2995b3e9e412eed53a9b565743dd8696a7fc0ae10e7f2d95266511a10b1fee30",
+ "bytes": 164271,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/usgs-mcs2026-aluminum/mcs2026-aluminum.pdf",
+ "dispatched_at": "2026-11-16T23:39:52.190866+02:00",
+ "body_completed_at": "2026-11-16T23:39:53.891462+02:00",
+ "media_type": "application/pdf",
+ "named_headers": {
+  "content-type": "application/pdf",
+  "last-modified": "Thu, 05 Feb 2026 23:48:42 GMT",
+  "etag": "\"281af-64a1c50004a80\"",
+  "content-length": "164271"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

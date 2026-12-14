@@ -36,7 +36,6 @@ export const div = (a: Rat, b: Rat) => make(a.n * b.d, a.d * b.n);
 export const neg = (a: Rat): Rat => ({ n: -a.n, d: a.d });
 export const sum = (values: Rat[]) => values.reduce(add, int(0));
 export const equal = (a: Rat, b: Rat) => a.n === b.n && a.d === b.d;
-export const isZero = (a: Rat) => a.n === 0n;
 export const lessThan = (a: Rat, b: Rat) => a.n * b.d < b.n * a.d;
 export function pow(a: Rat, k: number): Rat {
   let out = int(1);

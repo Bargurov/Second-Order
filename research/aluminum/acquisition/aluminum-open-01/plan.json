@@ -1,0 +1,149 @@
+{
+ "approval_id": "aluminum-open-01",
+ "approved_on": "2026-11-16",
+ "owner_approval": "The owner approved on 2026-11-16, in chat, after the review of the aluminium scope (be1a81b): to proceed to acquiring the sources already approved (decision D2, the core set: S1, S2, S3 as the two selected Minerals Yearbook workbooks only, S5 six Century Aluminum filings, S6 Alcoa's FY2025 10-K and Q3 2026 10-Q, S7 the DOE bandwidth study, S8 EIA context documents, S9 the JRC report, S15 the Crown, Ball and Ford 10-Ks for 2025), each file with an acquisition record and verification, reusing an existing source when possible; no page build, no change to the W rule in code, no change to the live server, no access to keys, no merge or push. Optional sources (S4, S11, S12, S16, S17), additional prices and data copied from IAI are not part of this package.",
+ "scope": "One GET of each approved public document from US government hosts (USGS, DOE, EIA) and the EU Publications Office (JRC). No contact is declared; the User-Agent names the tool only.",
+ "access_rules": {
+  "usgs": "US public domain (usgs.gov/information-policies-and-instructions/copyrights-and-credits); third-party material inside, such as S&P Global Platts prices, is not covered.",
+  "doe_eia": "US government works; public domain.",
+  "jrc": "CC BY 4.0 under Commission Decision 2011/833/EU, as printed on the report's copyright page; material not owned by the EU excluded."
+ },
+ "declare_contact": false,
+ "request_headers": {
+  "Accept": "*/*",
+  "Accept-Encoding": "gzip, deflate"
+ },
+ "limits": {
+  "connect_timeout_s": 15,
+  "read_timeout_s": 60,
+  "request_network_deadline_s": 180,
+  "pause_s": 2,
+  "error_excerpt_bytes": 400
+ },
+ "resources": [
+  {
+   "n": 1,
+   "kind": "pdf",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+   "target": "data/sector-sources/aluminum/usgs-mcs2026-aluminum/mcs2026-aluminum.pdf",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "application/pdf"
+   ],
+   "listed_as": "USGS Mineral Commodity Summaries 2026, Aluminum (S1)",
+   "source": "s1-usgs-mcs2026-aluminum"
+  },
+  {
+   "n": 2,
+   "kind": "pdf",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf",
+   "target": "data/sector-sources/aluminum/usgs-mcs2026-bauxite-alumina/mcs2026-bauxite-alumina.pdf",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "application/pdf"
+   ],
+   "listed_as": "USGS Mineral Commodity Summaries 2026, Bauxite and Alumina (S2)",
+   "source": "s2-usgs-mcs2026-bauxite"
+  },
+  {
+   "n": 3,
+   "kind": "xlsx",
+   "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/myb1-2022-alumi-ERT.xlsx",
+   "target": "data/sector-sources/aluminum/usgs-myb2022-aluminum-tables/myb1-2022-alumi-ERT.xlsx",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/octet-stream",
+    "binary/octet-stream"
+   ],
+   "listed_as": "USGS Minerals Yearbook 2022, Aluminum, early-release tables (S3, workbook 1 of 2)",
+   "source": "s3a-usgs-myb2022-aluminum-tables"
+  },
+  {
+   "n": 4,
+   "kind": "xlsx",
+   "url": "https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-bauxite-alumina.xlsx",
+   "target": "data/sector-sources/aluminum/usgs-myb2022-bauxite-alumina-tables/myb1-2022-bauxite-alumina.xlsx",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/octet-stream",
+    "binary/octet-stream"
+   ],
+   "listed_as": "USGS Minerals Yearbook 2022, Bauxite and Alumina, tables (S3, workbook 2 of 2)",
+   "source": "s3b-usgs-myb2022-bauxite-tables"
+  },
+  {
+   "n": 5,
+   "kind": "pdf",
+   "url": "https://www.energy.gov/sites/prod/files/2017/12/f46/Aluminum_bandwidth_study_2017.pdf",
+   "target": "data/sector-sources/aluminum/doe-bandwidth-aluminum-2017/Aluminum_bandwidth_study_2017.pdf",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "application/pdf"
+   ],
+   "listed_as": "US DOE, Bandwidth Study on Energy Use and Potential Energy Saving Opportunities in U.S. Aluminum Manufacturing, September 2017 (S7)",
+   "source": "s7-doe-bandwidth-2017"
+  },
+  {
+   "n": 6,
+   "kind": "html",
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+   "target": "data/sector-sources/aluminum/eia-epm-table-5-6-a/epm_table_5_6_a.html",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "EIA Electric Power Monthly, Table 5.6.A (S8, context)",
+   "source": "s8a-eia-epm-table-5-6-a"
+  },
+  {
+   "n": 7,
+   "kind": "pdf",
+   "url": "https://www.eia.gov/consumption/manufacturing/data/2018/pdf/Table11_1.pdf",
+   "target": "data/sector-sources/aluminum/eia-mecs2018-table-11-1/Table11_1.pdf",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "application/pdf"
+   ],
+   "listed_as": "EIA MECS 2018, Table 11.1 (S8, context)",
+   "source": "s8b-eia-mecs2018-table-11-1"
+  },
+  {
+   "n": 8,
+   "kind": "html",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=16211",
+   "target": "data/sector-sources/aluminum/eia-tie-16211/detail-16211.html",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "EIA Today in Energy, 2014-05-09, recycling (S8)",
+   "source": "s8c-eia-tie-2014-05-09"
+  },
+  {
+   "n": 9,
+   "kind": "html",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=32872",
+   "target": "data/sector-sources/aluminum/eia-tie-32872/detail-32872.html",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "EIA Today in Energy, 2017-09-12, primary aluminum (S8)",
+   "source": "s8d-eia-tie-2017-09-12"
+  },
+  {
+   "n": 10,
+   "kind": "pdf",
+   "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC136525/JRC136525_01.pdf",
+   "target": "data/sector-sources/aluminum/jrc-136525/JRC136525_01.pdf",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "application/pdf"
+   ],
+   "listed_as": "EU JRC, Decarbonisation Options for the Aluminium Industry, EUR 31925 EN, 2024 (S9)",
+   "source": "s9-jrc-2024"
+  }
+ ]
+}

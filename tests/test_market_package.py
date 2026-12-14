@@ -22,7 +22,7 @@ import zipfile
 from market_fakes import (COMMON_XSD, DATASET_OPEN, DISCONTINUED_OPEN, MESSAGE_OPEN, STRUCTURE, keep_package,
                           release_data, release_rows, release_zip, synthetic_pair, target_xml)
 from second_order import market_context, market_package, market_retrieval, market_store
-from second_order.market_package import ArchiveRefused, DataRefused
+from second_order.market_package import ArchiveRefused
 from test_event_market_context import NOW, Folders, fingerprint, writable
 
 TWO, TEN = "RIFLGFCY02_N.B", "RIFLGFCY10_N.B"

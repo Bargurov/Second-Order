@@ -42,11 +42,7 @@ def add_routes(app: FastAPI, accounts: acc.Accounts | None, folders: ra.Folders,
             raise auth.ContractError(403, "forbidden")
         return identity
 
-    def call(action):
-        try:
-            return action()
-        except AccountsRefused as exc:
-            raise auth.ContractError(exc.status, exc.code, str(exc), **exc.extra) from None
+    call = auth.call
 
     async def write(request: Request, label: str) -> tuple[acc.Identity, bytes]:
         check_write(request, auth.ADMIN_HEADER, "Administrator actions")

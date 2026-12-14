@@ -290,7 +290,7 @@ try {
   check("a paid and a mock draft were made and reviewed through the app's own routes",
     paidCapture.prompt_version === "draft-prompt-6" && paid.status === 201 && mock.status === 201 &&
     reviewed.every((row) => row.status === 201), JSON.stringify([paid.status, mock.status, reviewed.map((r) => r.status)]));
-  await open(`/?draft=${paid.body.draft_id}`);
+  await open(`/events/analyze?draft=${paid.body.draft_id}`);
   check("the review panel shows the new draft's H.15 observables",
     await waitFor(`[...document.querySelectorAll(".draft-leg-title code")].map((e) => e.textContent).join(" ").includes("yield:ust2y_cmt_h15")`));
   await open("/hypotheses");
@@ -324,7 +324,7 @@ try {
       prompt_hash: current.body.provenance.prompt_hash, response_sha256: current.body.provenance.response_sha256 } },
     "X-Second-Order-Review");
   check("a later review version is saved after the freeze", second.status === 201, JSON.stringify(second.body));
-  await open(`/?draft=${paid.body.draft_id}`);
+  await open(`/events/analyze?draft=${paid.body.draft_id}`);
   await waitFor(`!!document.querySelector(".review-flag-frozen")`);
   const flag = await text(".review-flag-frozen");
   check("the draft's panel shows its freeze, derived from the freeze record, and names the later review apart",

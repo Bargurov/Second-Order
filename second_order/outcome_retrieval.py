@@ -47,7 +47,7 @@ from .snapshots import verify_snapshot
 from .store import canonical
 
 PLAN_VERSION = "lifecycle-outcome-plan-0.2"  # 0.2: sessions awaiting the Board's release are not requested.
-ATTEMPT_VERSION = "lifecycle-retrieval-attempt-0.1"
+ATTEMPT_VERSION = market_store.LIFECYCLE_ATTEMPT_VERSION
 RESULT_VERSION = "lifecycle-retrieval-result-0.1"
 MAX_HYPOTHESES = 20
 NOTE = ("One approved request downloads the Board's whole release package once; it serves every selected hypothesis, "

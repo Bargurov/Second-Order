@@ -1,0 +1,3001 @@
+{
+  "view_version": "israel-view-0.1",
+  "provider_called": false,
+  "synthetic": true,
+  "sources": {
+    "cbs:120010": {
+      "key": "cbs:120010",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "120010",
+      "name": "Consumer Price Index - General",
+      "name_he": "מדד המחירים לצרכן - כללי",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=120010&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), מדד המחירים לצרכן - כללי, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    "cbs:140690": {
+      "key": "cbs:140690",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "140690",
+      "name": "Fuel, chagingand and oils for vehicles",
+      "name_he": "דלק, הטענה ושמנים לכלי רכב",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=140690&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), דלק, הטענה ושמנים לכלי רכב, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    "cbs:110045": {
+      "key": "cbs:110045",
+      "publisher": "SYNTHETIC publisher (a stand-in for CBS, invented for tests)",
+      "identifier": "110045",
+      "name": "The index, excluding energy",
+      "name_he": "המדד ללא אנרגיה",
+      "unit": "SYNTHETIC index points",
+      "frequency": "monthly",
+      "request_form": "https://api.cbs.gov.il/index/data/price?id=110045&format=json&download=false&lang=en&coef=false&last=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC licence title, invented for tests",
+          "url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC data guide title, invented for tests",
+          "url": "https://example.invalid/synthetic/cbs-data-guide",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "cbs_open_licence_assumption",
+      "credit": "הלשכה המרכזית לסטטיסטיקה (הלמ\"ס), המדד ללא אנרגיה, (תאריך כריית המידע מהאתר), ניתן לצפייה באתר: קישור למידע מועתק ומופץ כמות שהוא – as is – על פי רישיון שימוש של הלמ\"ס בכתובת אתר האינטרנט תנאי השימוש.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    },
+    "boi:RER_USD_ILS": {
+      "key": "boi:RER_USD_ILS",
+      "publisher": "SYNTHETIC publisher (a stand-in for the Bank of Israel, invented for tests)",
+      "identifier": "RER_USD_ILS",
+      "name": "SYNTHETIC dollar rate (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC shekels per dollar",
+      "frequency": "daily",
+      "request_form": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?format=csv&labels=both&locale=en&lastNObservations=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_research_use",
+      "credit": "Source: Bank of Israel, representative exchange rate RER_USD_ILS, retrieved through its series database. The Bank of Israel does not endorse this page.",
+      "permission": {
+        "state": "unresolved",
+        "text": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization."
+      },
+      "fixing": {
+        "quote": "SYNTHETIC quotation about the dollar rate, invented for tests: no publisher wrote these words.",
+        "url": "https://example.invalid/synthetic/boi-notes",
+        "read_on": "2031-01-02"
+      },
+      "target_range": null
+    },
+    "boi:RER_EUR_ILS": {
+      "key": "boi:RER_EUR_ILS",
+      "publisher": "SYNTHETIC publisher (a stand-in for the Bank of Israel, invented for tests)",
+      "identifier": "RER_EUR_ILS",
+      "name": "SYNTHETIC euro rate (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC shekels per euro",
+      "frequency": "daily",
+      "request_form": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_EUR_ILS?format=csv&labels=both&locale=en&lastNObservations=<N>",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/boi-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_research_use",
+      "credit": "Source: Bank of Israel, representative exchange rate RER_EUR_ILS, retrieved through its series database. The Bank of Israel does not endorse this page.",
+      "permission": {
+        "state": "unresolved",
+        "text": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization."
+      },
+      "fixing": {
+        "quote": "SYNTHETIC quotation about the euro rate, invented for tests: no publisher wrote these words.",
+        "url": "https://example.invalid/synthetic/boi-notes",
+        "read_on": "2031-01-02"
+      },
+      "target_range": null
+    },
+    "eia:RBRTE": {
+      "key": "eia:RBRTE",
+      "publisher": "SYNTHETIC publisher (a stand-in for EIA, invented for tests)",
+      "identifier": "RBRTE",
+      "name": "SYNTHETIC Brent spot (an invented name)",
+      "name_he": null,
+      "unit": "SYNTHETIC dollars per barrel",
+      "frequency": "daily",
+      "request_form": "GET https://api.eia.gov/v2/petroleum/pri/spt/data/ with the series facet RBRTE, frequency=daily and data[0]=value",
+      "terms": [
+        {
+          "title": "SYNTHETIC terms title one, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-one",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title two, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-two",
+          "read_on": "2031-01-02"
+        },
+        {
+          "title": "SYNTHETIC terms title three, invented for tests",
+          "url": "https://example.invalid/synthetic/eia-terms-three",
+          "read_on": "2031-01-02"
+        }
+      ],
+      "basis": "SYNTHETIC basis, invented for tests; it reads no real terms. A reading of the published terms, not legal advice.",
+      "scope": "personal_and_private_demo",
+      "credit": "Spot prices from the U.S. Energy Information Administration (EIA), retrieved through its open data API. EIA does not endorse this page.",
+      "permission": null,
+      "fixing": null,
+      "target_range": null
+    }
+  },
+  "next_cbs_release": null,
+  "cpi": {
+    "120010": {
+      "state": "failed",
+      "problem": "HTTP 503 from CBS.",
+      "last_success": {
+        "retrieval": 2,
+        "started_at": "2031-11-20T06:00:05+00:00",
+        "finished_at": "2031-11-20T06:00:07+00:00",
+        "outcome": "ok",
+        "detail": null,
+        "counts": {
+          "new": 1,
+          "unchanged": 22,
+          "changed": 1
+        }
+      },
+      "months": [
+        {
+          "period": "2029-11",
+          "base_desc": "Average 2028",
+          "value": "104.0",
+          "percent": "0.2",
+          "percent_year": "2.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2029-12",
+          "base_desc": "Average 2028",
+          "value": "104.2",
+          "percent": "0.3",
+          "percent_year": "2.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-01",
+          "base_desc": "Average 2028",
+          "value": "104.4",
+          "percent": "-0.1",
+          "percent_year": "3.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-02",
+          "base_desc": "Average 2028",
+          "value": "104.6",
+          "percent": "0.4",
+          "percent_year": "3.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-03",
+          "base_desc": "Average 2028",
+          "value": "104.8",
+          "percent": "0.0",
+          "percent_year": "2.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-04",
+          "base_desc": "Average 2028",
+          "value": "105.0",
+          "percent": "0.1",
+          "percent_year": "2.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-05",
+          "base_desc": "Average 2028",
+          "value": "105.2",
+          "percent": "0.2",
+          "percent_year": "3.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-06",
+          "base_desc": "Average 2028",
+          "value": "105.4",
+          "percent": "0.3",
+          "percent_year": "3.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-07",
+          "base_desc": "Average 2028",
+          "value": "105.6",
+          "percent": "-0.1",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-08",
+          "base_desc": "Average 2028",
+          "value": "105.8",
+          "percent": "0.4",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-09",
+          "base_desc": "Average 2028",
+          "value": "106.0",
+          "percent": "0.0",
+          "percent_year": "3.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-10",
+          "base_desc": "Average 2028",
+          "value": "106.2",
+          "percent": "0.1",
+          "percent_year": "2.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-11",
+          "base_desc": "Average 2028",
+          "value": "106.4",
+          "percent": "0.2",
+          "percent_year": "2.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-12",
+          "base_desc": "Average 2028",
+          "value": "106.6",
+          "percent": "0.3",
+          "percent_year": "3.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-01",
+          "base_desc": "Average 2030",
+          "value": "100.2",
+          "percent": "-0.1",
+          "percent_year": "3.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-02",
+          "base_desc": "Average 2030",
+          "value": "100.4",
+          "percent": "0.4",
+          "percent_year": "2.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-03",
+          "base_desc": "Average 2030",
+          "value": "100.6",
+          "percent": "0.0",
+          "percent_year": "2.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-04",
+          "base_desc": "Average 2030",
+          "value": "100.8",
+          "percent": "0.1",
+          "percent_year": "3.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-05",
+          "base_desc": "Average 2030",
+          "value": "101.0",
+          "percent": "0.2",
+          "percent_year": "3.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-06",
+          "base_desc": "Average 2030",
+          "value": "101.2",
+          "percent": "0.3",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-07",
+          "base_desc": "Average 2030",
+          "value": "101.4",
+          "percent": "-0.1",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-08",
+          "base_desc": "Average 2030",
+          "value": "101.6",
+          "percent": "0.4",
+          "percent_year": "3.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-09",
+          "base_desc": "Average 2030",
+          "value": "101.8",
+          "percent": "0.0",
+          "percent_year": "2.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-10",
+          "base_desc": "Average 2030",
+          "value": "102.1",
+          "percent": "0.1",
+          "percent_year": "2.8",
+          "version": 2,
+          "versions": 2,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-20T06:00:07+00:00",
+          "release_document": null
+        }
+      ],
+      "credit": {
+        "product": "מדד המחירים לצרכן - כללי (קוד 120010)",
+        "period": "2031-10",
+        "extracted_on": "20/11/2031",
+        "info_url": "https://api.cbs.gov.il/index/data/price?id=120010&format=json&download=false&lang=en&coef=false&last=24",
+        "licence_url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx"
+      }
+    },
+    "140690": {
+      "state": "unreadable",
+      "problem": "A CBS retrieval record or its answer's bytes do not verify, so no value is read from the records.",
+      "last_success": null,
+      "months": [],
+      "credit": null
+    },
+    "110045": {
+      "state": "ok",
+      "problem": null,
+      "last_success": {
+        "retrieval": 2,
+        "started_at": "2031-11-20T06:00:05+00:00",
+        "finished_at": "2031-11-20T06:00:07+00:00",
+        "outcome": "ok",
+        "detail": null,
+        "counts": {
+          "new": 1,
+          "unchanged": 23,
+          "changed": 0
+        }
+      },
+      "months": [
+        {
+          "period": "2029-11",
+          "base_desc": "Average 2028",
+          "value": "105.0",
+          "percent": "0.2",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2029-12",
+          "base_desc": "Average 2028",
+          "value": "105.2",
+          "percent": "0.3",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-01",
+          "base_desc": "Average 2028",
+          "value": "105.4",
+          "percent": "-0.1",
+          "percent_year": "3.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-02",
+          "base_desc": "Average 2028",
+          "value": "105.6",
+          "percent": "0.4",
+          "percent_year": "3.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-03",
+          "base_desc": "Average 2028",
+          "value": "105.8",
+          "percent": "0.0",
+          "percent_year": "2.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-04",
+          "base_desc": "Average 2028",
+          "value": "106.0",
+          "percent": "0.1",
+          "percent_year": "3.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-05",
+          "base_desc": "Average 2028",
+          "value": "106.2",
+          "percent": "0.2",
+          "percent_year": "3.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-06",
+          "base_desc": "Average 2028",
+          "value": "106.4",
+          "percent": "0.3",
+          "percent_year": "3.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-07",
+          "base_desc": "Average 2028",
+          "value": "106.6",
+          "percent": "-0.1",
+          "percent_year": "2.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-08",
+          "base_desc": "Average 2028",
+          "value": "106.8",
+          "percent": "0.4",
+          "percent_year": "3.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-09",
+          "base_desc": "Average 2028",
+          "value": "107.0",
+          "percent": "0.0",
+          "percent_year": "3.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-10",
+          "base_desc": "Average 2028",
+          "value": "107.2",
+          "percent": "0.1",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-11",
+          "base_desc": "Average 2028",
+          "value": "107.4",
+          "percent": "0.2",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2030-12",
+          "base_desc": "Average 2028",
+          "value": "107.6",
+          "percent": "0.3",
+          "percent_year": "3.3",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-01",
+          "base_desc": "Average 2030",
+          "value": "100.4",
+          "percent": "-0.1",
+          "percent_year": "3.6",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-02",
+          "base_desc": "Average 2030",
+          "value": "100.6",
+          "percent": "0.4",
+          "percent_year": "2.8",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-03",
+          "base_desc": "Average 2030",
+          "value": "100.8",
+          "percent": "0.0",
+          "percent_year": "3.1",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-04",
+          "base_desc": "Average 2030",
+          "value": "101.0",
+          "percent": "0.1",
+          "percent_year": "3.4",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-05",
+          "base_desc": "Average 2030",
+          "value": "101.2",
+          "percent": "0.2",
+          "percent_year": "3.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-06",
+          "base_desc": "Average 2030",
+          "value": "101.4",
+          "percent": "0.3",
+          "percent_year": "2.9",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-07",
+          "base_desc": "Average 2030",
+          "value": "101.6",
+          "percent": "-0.1",
+          "percent_year": "3.2",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-08",
+          "base_desc": "Average 2030",
+          "value": "101.8",
+          "percent": "0.4",
+          "percent_year": "3.5",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-09",
+          "base_desc": "Average 2030",
+          "value": "102.0",
+          "percent": "0.0",
+          "percent_year": "2.7",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        },
+        {
+          "period": "2031-10",
+          "base_desc": "Average 2030",
+          "value": "102.2",
+          "percent": "0.1",
+          "percent_year": "3.0",
+          "version": 1,
+          "versions": 1,
+          "first_retrieved_at": "2031-11-16T06:00:07+00:00",
+          "retrieved_at": "2031-11-16T06:00:07+00:00",
+          "release_document": null
+        }
+      ],
+      "credit": {
+        "product": "המדד ללא אנרגיה (קוד 110045)",
+        "period": "2031-10",
+        "extracted_on": "16/11/2031",
+        "info_url": "https://api.cbs.gov.il/index/data/price?id=110045&format=json&download=false&lang=en&coef=false&last=24",
+        "licence_url": "https://www.cbs.gov.il/he/Pages/%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.aspx"
+      }
+    }
+  },
+  "fx": {
+    "RER_USD_ILS": {
+      "state": "failed",
+      "problem": "HTTP 503 from the Bank of Israel.",
+      "scope": "personal_research_use",
+      "permission": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization.",
+      "last_success": {
+        "retrieval": 1,
+        "started_at": "2026-11-04T13:40:00+00:00",
+        "finished_at": "2026-11-04T13:40:02+00:00",
+        "outcome": "ok",
+        "detail": null,
+        "counts": {
+          "new": 295,
+          "unchanged": 0,
+          "changed": 0
+        }
+      },
+      "days": [
+        {
+          "day": "2025-09-01",
+          "value": "3.767",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-02",
+          "value": "3.759",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-03",
+          "value": "3.750",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-04",
+          "value": "3.742",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-05",
+          "value": "3.733",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-08",
+          "value": "3.706",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-09",
+          "value": "3.697",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-10",
+          "value": "3.687",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-11",
+          "value": "3.678",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-12",
+          "value": "3.669",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-15",
+          "value": "3.644",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-16",
+          "value": "3.636",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-17",
+          "value": "3.628",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-18",
+          "value": "3.621",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-19",
+          "value": "3.614",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-22",
+          "value": "3.597",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-25",
+          "value": "3.586",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-26",
+          "value": "3.583",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-29",
+          "value": "3.580",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-09-30",
+          "value": "3.580",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-01",
+          "value": "3.581",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-03",
+          "value": "3.585",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-06",
+          "value": "3.597",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-08",
+          "value": "3.607",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-09",
+          "value": "3.613",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-10",
+          "value": "3.620",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-13",
+          "value": "3.643",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-15",
+          "value": "3.659",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-16",
+          "value": "3.668",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-17",
+          "value": "3.677",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-20",
+          "value": "3.705",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-21",
+          "value": "3.714",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-22",
+          "value": "3.723",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-23",
+          "value": "3.732",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-24",
+          "value": "3.741",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-27",
+          "value": "3.766",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-28",
+          "value": "3.773",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-29",
+          "value": "3.780",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-30",
+          "value": "3.787",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-10-31",
+          "value": "3.793",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-03",
+          "value": "3.808",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-04",
+          "value": "3.812",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-05",
+          "value": "3.815",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-06",
+          "value": "3.817",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-07",
+          "value": "3.819",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-10",
+          "value": "3.820",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-11",
+          "value": "3.818",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-12",
+          "value": "3.817",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-13",
+          "value": "3.814",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-14",
+          "value": "3.811",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-17",
+          "value": "3.797",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-18",
+          "value": "3.792",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-19",
+          "value": "3.786",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-20",
+          "value": "3.779",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-21",
+          "value": "3.772",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-24",
+          "value": "3.748",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-25",
+          "value": "3.739",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-26",
+          "value": "3.730",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-27",
+          "value": "3.721",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-11-28",
+          "value": "3.712",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-01",
+          "value": "3.685",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-02",
+          "value": "3.675",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-03",
+          "value": "3.666",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-04",
+          "value": "3.658",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-05",
+          "value": "3.649",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-08",
+          "value": "3.626",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-09",
+          "value": "3.619",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-10",
+          "value": "3.612",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-11",
+          "value": "3.606",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-12",
+          "value": "3.601",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-15",
+          "value": "3.588",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-16",
+          "value": "3.585",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-17",
+          "value": "3.583",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-18",
+          "value": "3.581",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-19",
+          "value": "3.580",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-22",
+          "value": "3.582",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-23",
+          "value": "3.584",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-24",
+          "value": "3.586",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-26",
+          "value": "3.594",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-29",
+          "value": "3.609",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-30",
+          "value": "3.615",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2025-12-31",
+          "value": "3.622",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-02",
+          "value": "3.637",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-05",
+          "value": "3.662",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-06",
+          "value": "3.671",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-07",
+          "value": "3.680",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-08",
+          "value": "3.689",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-09",
+          "value": "3.699",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-12",
+          "value": "3.726",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-13",
+          "value": "3.735",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-14",
+          "value": "3.744",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-15",
+          "value": "3.752",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-16",
+          "value": "3.760",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-19",
+          "value": "3.782",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-20",
+          "value": "3.789",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-21",
+          "value": "3.795",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-22",
+          "value": "3.800",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-23",
+          "value": "3.805",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-26",
+          "value": "3.815",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-27",
+          "value": "3.818",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-28",
+          "value": "3.819",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-29",
+          "value": "3.820",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-01-30",
+          "value": "3.820",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-02",
+          "value": "3.816",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-03",
+          "value": "3.813",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-04",
+          "value": "3.810",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-05",
+          "value": "3.806",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-06",
+          "value": "3.801",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-09",
+          "value": "3.783",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-10",
+          "value": "3.777",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-11",
+          "value": "3.769",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-12",
+          "value": "3.762",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-13",
+          "value": "3.753",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-16",
+          "value": "3.727",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-17",
+          "value": "3.718",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-18",
+          "value": "3.709",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-19",
+          "value": "3.700",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-20",
+          "value": "3.691",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-23",
+          "value": "3.664",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-24",
+          "value": "3.655",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-25",
+          "value": "3.647",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-26",
+          "value": "3.638",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-02-27",
+          "value": "3.631",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-02",
+          "value": "3.610",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-03",
+          "value": "3.604",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-04",
+          "value": "3.599",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-05",
+          "value": "3.594",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-06",
+          "value": "3.590",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-09",
+          "value": "3.582",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-10",
+          "value": "3.581",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-11",
+          "value": "3.580",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-12",
+          "value": "3.580",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-13",
+          "value": "3.581",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-16",
+          "value": "3.587",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-17",
+          "value": "3.591",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-18",
+          "value": "3.595",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-19",
+          "value": "3.600",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-20",
+          "value": "3.605",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-23",
+          "value": "3.625",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-24",
+          "value": "3.632",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-25",
+          "value": "3.640",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-26",
+          "value": "3.648",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-27",
+          "value": "3.656",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-30",
+          "value": "3.683",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-03-31",
+          "value": "3.692",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-01",
+          "value": "3.701",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-06",
+          "value": "3.746",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-07",
+          "value": "3.755",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-08",
+          "value": "3.763",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-09",
+          "value": "3.770",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-10",
+          "value": "3.778",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-13",
+          "value": "3.797",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-14",
+          "value": "3.802",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-15",
+          "value": "3.806",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-16",
+          "value": "3.810",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-17",
+          "value": "3.814",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-20",
+          "value": "3.819",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-21",
+          "value": "3.820",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-23",
+          "value": "3.819",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-24",
+          "value": "3.817",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-27",
+          "value": "3.808",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-28",
+          "value": "3.804",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-29",
+          "value": "3.799",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-04-30",
+          "value": "3.794",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-01",
+          "value": "3.788",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-04",
+          "value": "3.767",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-05",
+          "value": "3.759",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-06",
+          "value": "3.751",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-07",
+          "value": "3.742",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-08",
+          "value": "3.734",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-11",
+          "value": "3.706",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-12",
+          "value": "3.697",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-13",
+          "value": "3.688",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-14",
+          "value": "3.679",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-15",
+          "value": "3.670",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-18",
+          "value": "3.644",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-19",
+          "value": "3.636",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-20",
+          "value": "3.628",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-21",
+          "value": "3.621",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-25",
+          "value": "3.597",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-26",
+          "value": "3.593",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-27",
+          "value": "3.589",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-28",
+          "value": "3.586",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-05-29",
+          "value": "3.583",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-01",
+          "value": "3.580",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-02",
+          "value": "3.580",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-03",
+          "value": "3.581",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-04",
+          "value": "3.583",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-05",
+          "value": "3.585",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-08",
+          "value": "3.597",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-09",
+          "value": "3.601",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-10",
+          "value": "3.607",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-11",
+          "value": "3.613",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-12",
+          "value": "3.620",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-15",
+          "value": "3.642",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-16",
+          "value": "3.651",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-17",
+          "value": "3.659",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-18",
+          "value": "3.668",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-19",
+          "value": "3.677",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-22",
+          "value": "3.704",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-23",
+          "value": "3.714",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-24",
+          "value": "3.723",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-25",
+          "value": "3.732",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-26",
+          "value": "3.741",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-29",
+          "value": "3.765",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-06-30",
+          "value": "3.773",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-01",
+          "value": "3.780",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-02",
+          "value": "3.787",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-03",
+          "value": "3.793",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-06",
+          "value": "3.808",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-07",
+          "value": "3.811",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-08",
+          "value": "3.815",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-09",
+          "value": "3.817",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-10",
+          "value": "3.819",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-13",
+          "value": "3.820",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-14",
+          "value": "3.818",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-15",
+          "value": "3.817",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-16",
+          "value": "3.814",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-17",
+          "value": "3.811",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-20",
+          "value": "3.798",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-21",
+          "value": "3.792",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-22",
+          "value": "3.786",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-23",
+          "value": "3.779",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-24",
+          "value": "3.772",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-27",
+          "value": "3.748",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-28",
+          "value": "3.740",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-29",
+          "value": "3.731",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-30",
+          "value": "3.722",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-07-31",
+          "value": "3.713",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-03",
+          "value": "3.685",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-04",
+          "value": "3.676",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-05",
+          "value": "3.667",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-06",
+          "value": "3.658",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-07",
+          "value": "3.650",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-10",
+          "value": "3.626",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-11",
+          "value": "3.619",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-12",
+          "value": "3.612",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-13",
+          "value": "3.606",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-14",
+          "value": "3.601",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-17",
+          "value": "3.588",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-18",
+          "value": "3.585",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-19",
+          "value": "3.583",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-20",
+          "value": "3.581",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-21",
+          "value": "3.580",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-24",
+          "value": "3.582",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-25",
+          "value": "3.584",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-26",
+          "value": "3.586",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-27",
+          "value": "3.590",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-28",
+          "value": "3.593",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-08-31",
+          "value": "3.609",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-01",
+          "value": "3.615",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-02",
+          "value": "3.622",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-03",
+          "value": "3.629",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-04",
+          "value": "3.637",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-07",
+          "value": "3.662",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-08",
+          "value": "3.671",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-09",
+          "value": "3.680",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-10",
+          "value": "3.689",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-11",
+          "value": "3.698",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-14",
+          "value": "3.726",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-15",
+          "value": "3.735",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-16",
+          "value": "3.743",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-17",
+          "value": "3.752",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-18",
+          "value": "3.760",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-22",
+          "value": "3.789",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-23",
+          "value": "3.795",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-24",
+          "value": "3.800",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-25",
+          "value": "3.805",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-28",
+          "value": "3.815",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-29",
+          "value": "3.818",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-09-30",
+          "value": "3.819",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-01",
+          "value": "3.820",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-02",
+          "value": "3.820",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-05",
+          "value": "3.816",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-06",
+          "value": "3.813",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-07",
+          "value": "3.810",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-08",
+          "value": "3.806",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-09",
+          "value": "3.801",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-12",
+          "value": "3.784",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-13",
+          "value": "3.777",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-14",
+          "value": "3.770",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-15",
+          "value": "3.762",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-16",
+          "value": "3.754",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-19",
+          "value": "3.728",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-20",
+          "value": "3.719",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-21",
+          "value": "3.710",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-22",
+          "value": "3.700",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-23",
+          "value": "3.691",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-26",
+          "value": "3.664",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-27",
+          "value": "3.655",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-28",
+          "value": "3.647",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-29",
+          "value": "3.639",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-10-30",
+          "value": "3.631",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-11-02",
+          "value": "3.610",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        },
+        {
+          "day": "2026-11-03",
+          "value": "3.605",
+          "version": 1,
+          "retrieved_at": "2026-11-04T13:40:02+00:00",
+          "latest": "held"
+        }
+      ]
+    },
+    "RER_EUR_ILS": {
+      "state": "unreadable",
+      "problem": "A Bank of Israel retrieval record or its answer's bytes do not verify, so no rate is read from the records.",
+      "scope": "personal_research_use",
+      "permission": "The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization.",
+      "last_success": null,
+      "days": []
+    }
+  },
+  "brent": {
+    "state": "failed",
+    "problem": "RBRTE units changed: EIA says '$/GAL', the record says '$/BBL'",
+    "snapshot": {
+      "id": "11c6e656aeaeead5bcf2d72863a232f99d34307ffc9fb6944ad19c847d73580d",
+      "retrieved_at": "2026-11-07T14:00:00+00:00",
+      "retrieved_on": "2026-11-07"
+    },
+    "days": [],
+    "published_on": null,
+    "scope": "personal_and_private_demo"
+  },
+  "case": {
+    "state": "not_computed",
+    "reason": "No Brent value from the newest snapshot can be used, so nothing is computed.",
+    "definition": "Brent in shekels: the month's average dollar price × the month's average rate, over the days both are held.",
+    "cut_off": null,
+    "months": [],
+    "indexed": null,
+    "latest": null,
+    "ratio": null,
+    "scope": "personal_research_use"
+  },
+  "content": null,
+  "faults": [
+    {
+      "part": "calendar",
+      "state": "unreadable",
+      "text": "CBS's printed release calendar cannot be read on this machine (IsraelRefused)."
+    },
+    {
+      "part": "cpi:120010",
+      "state": "failed",
+      "text": "CBS 120010: the last request failed; the values shown are from the last successful request."
+    },
+    {
+      "part": "cpi:140690",
+      "state": "unreadable",
+      "text": "CBS 140690: its records cannot be read, so no value is listed."
+    },
+    {
+      "part": "releases",
+      "state": "unreadable",
+      "text": "The CBS release documents cannot be read, so no release date is shown."
+    },
+    {
+      "part": "fx:RER_USD_ILS",
+      "state": "failed",
+      "text": "Bank of Israel RER_USD_ILS: the last request failed; the values shown are from the last successful request."
+    },
+    {
+      "part": "fx:RER_EUR_ILS",
+      "state": "unreadable",
+      "text": "Bank of Israel RER_EUR_ILS: its records cannot be read, so no value is listed."
+    },
+    {
+      "part": "brent",
+      "state": "failed",
+      "text": "EIA Brent (RBRTE): no value from the newest snapshot can be used, so none is listed."
+    },
+    {
+      "part": "content",
+      "state": "unreadable",
+      "text": "The case content cannot be read on this machine (IsraelRefused)."
+    }
+  ]
+}

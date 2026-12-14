@@ -1,0 +1,998 @@
+{
+ "magnitudes_version": "magnitudes-0.1",
+ "id": "copper",
+ "version": 1,
+ "previous_version": null,
+ "prepared_on": "2026-12-09",
+ "provenance": {
+  "ai_assisted": true,
+  "human_review": "not_reviewed",
+  "research_use": "excluded"
+ },
+ "pins": {
+  "thesis": {
+   "id": "copper",
+   "version": 2,
+   "sha256": "a64dd5e26175c9f6a8ae48b30dc34b0f320941f9b771e7de6e2d4628b1e0e1b4"
+  },
+  "fcx_facts": {
+   "sha256": "138702d294ad6efc19793be195da775f397d98164747466abfb5a0abc80df48e"
+  }
+ },
+ "records": [
+  {
+   "id": "usgs26-mine-united-states-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, United States",
+   "unit": "kt",
+   "value": "1050",
+   "as_shown": "1,050",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 1991,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "United States"
+   }
+  },
+  {
+   "id": "usgs26-mine-australia-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Australia",
+   "unit": "kt",
+   "value": "765",
+   "as_shown": "765",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 1992,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Australia"
+   }
+  },
+  {
+   "id": "usgs26-mine-canada-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Canada",
+   "unit": "kt",
+   "value": "515",
+   "as_shown": "515",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 1993,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Canada"
+   }
+  },
+  {
+   "id": "usgs26-mine-chile-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Chile",
+   "unit": "kt",
+   "value": "5510",
+   "as_shown": "5,510",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 1994,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Chile"
+   }
+  },
+  {
+   "id": "usgs26-mine-china-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, China",
+   "unit": "kt",
+   "value": "1840",
+   "as_shown": "1,840",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 1995,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "China"
+   }
+  },
+  {
+   "id": "usgs26-mine-congo-kinshasa-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Congo (Kinshasa)",
+   "unit": "kt",
+   "value": "2990",
+   "as_shown": "2,990",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 1996,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Congo (Kinshasa)"
+   }
+  },
+  {
+   "id": "usgs26-mine-india-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, India",
+   "unit": "kt",
+   "value": "27",
+   "as_shown": "27",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 1998,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "India"
+   }
+  },
+  {
+   "id": "usgs26-mine-indonesia-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Indonesia",
+   "unit": "kt",
+   "value": "1010",
+   "as_shown": "1,010",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 1999,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Indonesia"
+   }
+  },
+  {
+   "id": "usgs26-mine-kazakhstan-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Kazakhstan",
+   "unit": "kt",
+   "value": "724",
+   "as_shown": "724",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2001,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Kazakhstan"
+   }
+  },
+  {
+   "id": "usgs26-mine-mexico-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Mexico",
+   "unit": "kt",
+   "value": "717",
+   "as_shown": "717",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2003,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Mexico"
+   }
+  },
+  {
+   "id": "usgs26-mine-peru-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Peru",
+   "unit": "kt",
+   "value": "2740",
+   "as_shown": "2,740",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2004,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Peru"
+   }
+  },
+  {
+   "id": "usgs26-mine-poland-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Poland",
+   "unit": "kt",
+   "value": "400",
+   "as_shown": "400",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2005,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Poland"
+   }
+  },
+  {
+   "id": "usgs26-mine-russia-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Russia",
+   "unit": "kt",
+   "value": "1020",
+   "as_shown": "1,020",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2006,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Russia"
+   }
+  },
+  {
+   "id": "usgs26-mine-zambia-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Zambia",
+   "unit": "kt",
+   "value": "823",
+   "as_shown": "823",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2007,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Zambia"
+   }
+  },
+  {
+   "id": "usgs26-mine-other-countries-2024",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Other countries",
+   "unit": "kt",
+   "value": "2850",
+   "as_shown": "2,850",
+   "year": "2024",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2008,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Other countries"
+   }
+  },
+  {
+   "id": "usgs26-mine-united-states-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, United States",
+   "unit": "kt",
+   "value": "1000",
+   "as_shown": "1,000",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2010,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "United States"
+   }
+  },
+  {
+   "id": "usgs26-mine-australia-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Australia",
+   "unit": "kt",
+   "value": "730",
+   "as_shown": "730",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2011,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Australia"
+   }
+  },
+  {
+   "id": "usgs26-mine-canada-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Canada",
+   "unit": "kt",
+   "value": "500",
+   "as_shown": "500",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2012,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Canada"
+   }
+  },
+  {
+   "id": "usgs26-mine-china-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, China",
+   "unit": "kt",
+   "value": "1800",
+   "as_shown": "1,800",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2014,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "China"
+   }
+  },
+  {
+   "id": "usgs26-mine-india-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, India",
+   "unit": "kt",
+   "value": "23",
+   "as_shown": "23",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2017,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "India"
+   }
+  },
+  {
+   "id": "usgs26-mine-indonesia-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Indonesia",
+   "unit": "kt",
+   "value": "710",
+   "as_shown": "710",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2018,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Indonesia"
+   }
+  },
+  {
+   "id": "usgs26-mine-kazakhstan-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Kazakhstan",
+   "unit": "kt",
+   "value": "710",
+   "as_shown": "710",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2020,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Kazakhstan"
+   }
+  },
+  {
+   "id": "usgs26-mine-mexico-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Mexico",
+   "unit": "kt",
+   "value": "690",
+   "as_shown": "690",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2022,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Mexico"
+   }
+  },
+  {
+   "id": "usgs26-mine-poland-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Poland",
+   "unit": "kt",
+   "value": "410",
+   "as_shown": "410",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2024,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Poland"
+   }
+  },
+  {
+   "id": "usgs26-mine-russia-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Russia",
+   "unit": "kt",
+   "value": "1300",
+   "as_shown": "1,300",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2025,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Russia"
+   }
+  },
+  {
+   "id": "usgs26-mine-zambia-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Zambia",
+   "unit": "kt",
+   "value": "940",
+   "as_shown": "940",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2026,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Zambia"
+   }
+  },
+  {
+   "id": "usgs26-mine-other-countries-2025",
+   "kind": "read",
+   "source": "usgs-csv-2026",
+   "measure": "Mine production, Other countries",
+   "unit": "kt",
+   "value": "3000",
+   "as_shown": "3,000",
+   "year": "2025",
+   "basis": "Mine production (USGS country table)",
+   "locator": {
+    "row": 2027,
+    "column": "Value",
+    "label_column": "Country",
+    "label": "Other countries"
+   }
+  },
+  {
+   "id": "ptfi-smelting-capacity-t",
+   "kind": "read",
+   "passage": "fcx:q3-p-smelting-capacity",
+   "measure": "PTFI combined smelting capacity",
+   "unit": "t of copper cathode a year",
+   "value": "800000",
+   "as_shown": "800,000"
+  },
+  {
+   "id": "ptfi-normal-rate-kt",
+   "kind": "computed",
+   "measure": "PTFI underground output at normal operating rates",
+   "unit": "kt",
+   "value": "771.1",
+   "decimals": 1,
+   "formula": "a * 453.59237",
+   "inputs": {
+    "a": "fcx:k25-ptfi-normal-rate-copper"
+   },
+   "assumptions": [],
+   "mix": "Billion pounds to kt: 1 lb = 0.45359237 kg exactly, so 1 billion lb = 453.59237 kt.",
+   "note": null
+  },
+  {
+   "id": "world-mine-rows-2024",
+   "kind": "computed",
+   "measure": "World mine production, sum of the 15 country rows, 2024",
+   "unit": "kt",
+   "value": "22981",
+   "decimals": 0,
+   "formula": "a + b + c + d + e + f + g + h + i + j + k + l + m + n + o",
+   "inputs": {
+    "a": "usgs26-mine-united-states-2024",
+    "b": "usgs26-mine-australia-2024",
+    "c": "usgs26-mine-canada-2024",
+    "d": "usgs26-mine-chile-2024",
+    "e": "usgs26-mine-china-2024",
+    "f": "usgs26-mine-congo-kinshasa-2024",
+    "g": "usgs26-mine-india-2024",
+    "h": "usgs26-mine-indonesia-2024",
+    "i": "usgs26-mine-kazakhstan-2024",
+    "j": "usgs26-mine-mexico-2024",
+    "k": "usgs26-mine-peru-2024",
+    "l": "usgs26-mine-poland-2024",
+    "m": "usgs26-mine-russia-2024",
+    "n": "usgs26-mine-zambia-2024",
+    "o": "usgs26-mine-other-countries-2024"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "world-mine-rows-2025",
+   "kind": "computed",
+   "measure": "World mine production, sum of the 15 country rows, 2025",
+   "unit": "kt",
+   "value": "23013",
+   "decimals": 0,
+   "formula": "a + b + c + d + e + f + g + h + i + j + k + l + m + n + o",
+   "inputs": {
+    "a": "usgs26-mine-united-states-2025",
+    "b": "usgs26-mine-australia-2025",
+    "c": "usgs26-mine-canada-2025",
+    "d": "copper:usgs26-chile-mine-2025",
+    "e": "usgs26-mine-china-2025",
+    "f": "copper:usgs26-congo-mine-2025",
+    "g": "usgs26-mine-india-2025",
+    "h": "usgs26-mine-indonesia-2025",
+    "i": "usgs26-mine-kazakhstan-2025",
+    "j": "usgs26-mine-mexico-2025",
+    "k": "copper:usgs26-peru-mine-2025",
+    "l": "usgs26-mine-poland-2025",
+    "m": "usgs26-mine-russia-2025",
+    "n": "usgs26-mine-zambia-2025",
+    "o": "usgs26-mine-other-countries-2025"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "grasberg-share-2024",
+   "kind": "computed",
+   "measure": "PTFI normal-rate output as a share of world mine output, 2024",
+   "unit": "%",
+   "value": "3.35",
+   "decimals": 2,
+   "formula": "a / b * 100",
+   "inputs": {
+    "a": "ptfi-normal-rate-kt",
+    "b": "copper:usgs26-world-mine-2024"
+   },
+   "assumptions": [],
+   "mix": "FCX reports recoverable copper; USGS counts copper content. No held source gives the bridge, so the share is not adjusted.",
+   "note": null
+  },
+  {
+   "id": "grasberg-share-rows-2024",
+   "kind": "computed",
+   "measure": "PTFI normal-rate output against the country rows, 2024",
+   "unit": "%",
+   "value": "3.36",
+   "decimals": 2,
+   "formula": "a / b * 100",
+   "inputs": {
+    "a": "ptfi-normal-rate-kt",
+    "b": "world-mine-rows-2024"
+   },
+   "assumptions": [],
+   "mix": "FCX reports recoverable copper; USGS counts copper content. No held source gives the bridge, so the share is not adjusted.",
+   "note": null
+  },
+  {
+   "id": "grasberg-share-rows-2025",
+   "kind": "computed",
+   "measure": "PTFI normal-rate output against the country rows, 2025 (estimated)",
+   "unit": "%",
+   "value": "3.35",
+   "decimals": 2,
+   "formula": "a / b * 100",
+   "inputs": {
+    "a": "ptfi-normal-rate-kt",
+    "b": "world-mine-rows-2025"
+   },
+   "assumptions": [],
+   "mix": "FCX reports recoverable copper; USGS counts copper content. No held source gives the bridge, so the share is not adjusted.",
+   "note": null
+  },
+  {
+   "id": "grasberg-share-low",
+   "kind": "computed",
+   "measure": "Share under assumed rounding, low end",
+   "unit": "%",
+   "value": "3.18",
+   "decimals": 2,
+   "formula": "(a - 0.05) * 453.59237 / (b + 500) * 100",
+   "inputs": {
+    "a": "fcx:k25-ptfi-normal-rate-copper",
+    "b": "copper:usgs26-world-mine-2024"
+   },
+   "assumptions": [
+    "assumed-rounding"
+   ],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "grasberg-share-high",
+   "kind": "computed",
+   "measure": "Share under assumed rounding, high end",
+   "unit": "%",
+   "value": "3.53",
+   "decimals": 2,
+   "formula": "(a + 0.05) * 453.59237 / (b - 500) * 100",
+   "inputs": {
+    "a": "fcx:k25-ptfi-normal-rate-copper",
+    "b": "copper:usgs26-world-mine-2024"
+   },
+   "assumptions": [
+    "assumed-rounding"
+   ],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "ptfi-h1-2025",
+   "kind": "computed",
+   "measure": "PTFI copper production, January to June 2025",
+   "unit": "million recoverable pounds",
+   "value": "655",
+   "decimals": 0,
+   "formula": "a - b",
+   "inputs": {
+    "a": "fcx:q3-ptfi-cu-production-9m-2025",
+    "b": "fcx:q3-ptfi-cu-production-q3-2025"
+   },
+   "assumptions": [],
+   "mix": "January to September less July to September: January to June 2025, all before the incident.",
+   "note": null
+  },
+  {
+   "id": "ptfi-h1-2025-annual",
+   "kind": "computed",
+   "measure": "PTFI H1 2025 output at an even annual rate",
+   "unit": "million recoverable pounds",
+   "value": "1310",
+   "decimals": 0,
+   "formula": "a * 2",
+   "inputs": {
+    "a": "ptfi-h1-2025"
+   },
+   "assumptions": [
+    "even-rate-h1"
+   ],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "ptfi-h1-2025-below-normal",
+   "kind": "computed",
+   "measure": "H1 2025 annualised output below the normal rate",
+   "unit": "million pounds",
+   "value": "390",
+   "decimals": 0,
+   "formula": "b * 1000 - a",
+   "inputs": {
+    "a": "ptfi-h1-2025-annual",
+    "b": "fcx:k25-ptfi-normal-rate-copper"
+   },
+   "assumptions": [],
+   "mix": "The normal rate is stated in pounds of copper; production in recoverable pounds.",
+   "note": null
+  },
+  {
+   "id": "ptfi-h1-2025-below-normal-pct",
+   "kind": "computed",
+   "measure": "H1 2025 annualised output below the normal rate, in percent",
+   "unit": "%",
+   "value": "23",
+   "decimals": 0,
+   "formula": "(b * 1000 - a) / (b * 1000) * 100",
+   "inputs": {
+    "a": "ptfi-h1-2025-annual",
+    "b": "fcx:k25-ptfi-normal-rate-copper"
+   },
+   "assumptions": [],
+   "mix": "The normal rate is stated in pounds of copper; production in recoverable pounds.",
+   "note": null
+  },
+  {
+   "id": "ptfi-fy2024-above-normal",
+   "kind": "computed",
+   "measure": "FY2024 output above the normal rate",
+   "unit": "million pounds",
+   "value": "100",
+   "decimals": 0,
+   "formula": "a - b * 1000",
+   "inputs": {
+    "a": "fcx:k25-ptfi-copper-production-fy2024",
+    "b": "fcx:k25-ptfi-normal-rate-copper"
+   },
+   "assumptions": [],
+   "mix": "The normal rate is stated in pounds of copper; production in recoverable pounds.",
+   "note": null
+  },
+  {
+   "id": "ptfi-fy2024-above-normal-pct",
+   "kind": "computed",
+   "measure": "FY2024 output above the normal rate, in percent",
+   "unit": "%",
+   "value": "6",
+   "decimals": 0,
+   "formula": "(a - b * 1000) / (b * 1000) * 100",
+   "inputs": {
+    "a": "fcx:k25-ptfi-copper-production-fy2024",
+    "b": "fcx:k25-ptfi-normal-rate-copper"
+   },
+   "assumptions": [],
+   "mix": "The normal rate is stated in pounds of copper; production in recoverable pounds.",
+   "note": null
+  },
+  {
+   "id": "outside-indonesia-2024",
+   "kind": "computed",
+   "measure": "World mine production outside Indonesia, 2024",
+   "unit": "kt",
+   "value": "21971",
+   "decimals": 0,
+   "formula": "a - b",
+   "inputs": {
+    "a": "world-mine-rows-2024",
+    "b": "usgs26-mine-indonesia-2024"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "outside-indonesia-2025",
+   "kind": "computed",
+   "measure": "World mine production outside Indonesia, 2025",
+   "unit": "kt",
+   "value": "22303",
+   "decimals": 0,
+   "formula": "a - b",
+   "inputs": {
+    "a": "world-mine-rows-2025",
+    "b": "usgs26-mine-indonesia-2025"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "outside-indonesia-change",
+   "kind": "computed",
+   "measure": "Change outside Indonesia, 2025 against 2024",
+   "unit": "kt",
+   "value": "332",
+   "decimals": 0,
+   "formula": "a - b",
+   "inputs": {
+    "a": "outside-indonesia-2025",
+    "b": "outside-indonesia-2024"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "outside-indonesia-change-pct",
+   "kind": "computed",
+   "measure": "Change outside Indonesia, in percent",
+   "unit": "%",
+   "value": "1.5",
+   "decimals": 1,
+   "formula": "(a - b) / b * 100",
+   "inputs": {
+    "a": "outside-indonesia-2025",
+    "b": "outside-indonesia-2024"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "world-mine-weakens-a",
+   "kind": "computed",
+   "measure": "World mine output 5% above the 2025 total",
+   "unit": "kt",
+   "value": "24150",
+   "decimals": 0,
+   "formula": "a * 1.05",
+   "inputs": {
+    "a": "copper:usgs26-world-mine-2025"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": "5% is the material change of thesis reason world-mine-output."
+  },
+  {
+   "id": "iea-2035-weakens-a",
+   "kind": "computed",
+   "measure": "IEA base-case 2035 mine supply revised up 5%",
+   "unit": "kt",
+   "value": "21770",
+   "decimals": 0,
+   "formula": "a * 1.05",
+   "inputs": {
+    "a": "copper:iea-mining-2035"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": "5% is the material change of thesis reason world-mine-output."
+  },
+  {
+   "id": "ptfi-smelting-kt",
+   "kind": "computed",
+   "measure": "PTFI combined smelting capacity",
+   "unit": "kt",
+   "value": "800",
+   "decimals": 0,
+   "formula": "a / 1000",
+   "inputs": {
+    "a": "ptfi-smelting-capacity-t"
+   },
+   "assumptions": [],
+   "mix": null,
+   "note": null
+  },
+  {
+   "id": "smelting-to-mine",
+   "kind": "computed",
+   "measure": "PTFI smelting capacity against its normal-rate mine output",
+   "unit": "ratio",
+   "value": "1.04",
+   "decimals": 2,
+   "formula": "a / b",
+   "inputs": {
+    "a": "ptfi-smelting-kt",
+    "b": "ptfi-normal-rate-kt"
+   },
+   "assumptions": [],
+   "mix": "Cathode capacity against recoverable copper output.",
+   "note": null
+  },
+  {
+   "id": "gbc-capacity-mid-2027-pct",
+   "kind": "read",
+   "passage": "fcx:q3-p-gbc-capacity-targets",
+   "measure": "Share of capacity PTFI expects the Grasberg Block Cave to reach in mid-2027",
+   "unit": "% of capacity",
+   "value": "80",
+   "as_shown": "80"
+  },
+  {
+   "id": "assumed-rounding",
+   "kind": "assumption",
+   "statement": "Neither source states its rounding. For illustration only, \"approximately 1.7\" is read as 1.65 to 1.75 billion lb and the rounded 23,000 as 22,500 to 23,500 kt.",
+   "used_by": [
+    "grasberg-share-low",
+    "grasberg-share-high"
+   ]
+  },
+  {
+   "id": "even-rate-h1",
+   "kind": "assumption",
+   "statement": "H1 2025 output is annualised by doubling it, which assumes an even rate through the year. FCX states no such rate.",
+   "used_by": [
+    "ptfi-h1-2025-annual"
+   ]
+  }
+ ],
+ "grasberg": {
+  "sentence": "At normal operating rates, PTFI's underground operations produce about {fcx:k25-ptfi-normal-rate-copper} billion pounds of copper a year (about {ptfi-normal-rate-kt} kt). That is about {grasberg-share-2024}% of world mine output in 2024 ({copper:usgs26-world-mine-2024} kt, USGS, rounded).",
+  "basis": "FCX counts recoverable copper and USGS counts copper content; the share is not adjusted for the difference, which no held source measures.",
+  "scale_note": "This measures scale: how large the operation is beside the world. It is not the copper the incident removed.",
+  "method": [
+   "Illustration under assumed rounding, not a stated range: {grasberg-share-low}% to {grasberg-share-high}%.",
+   "Against the CSV's own country rows the share is {grasberg-share-rows-2024}% (2024) and {grasberg-share-rows-2025}% (2025, estimated)."
+  ],
+  "loss": {
+   "label": "Loss not computed",
+   "why": "The normal rate is an unreliable stand-in for what PTFI would have produced: actual output has run on both sides of it.",
+   "missing": "PTFI's production path without the incident, for a stated period, in recoverable pounds. No held source states it.",
+   "examples": [
+    "FY2024: {fcx:k25-ptfi-copper-production-fy2024} million lb, {ptfi-fy2024-above-normal} million lb (about {ptfi-fy2024-above-normal-pct}%) above the normal rate.",
+    "H1 2025, before the incident: {ptfi-h1-2025} million lb, or {ptfi-h1-2025-annual} million lb a year at an even rate, {ptfi-h1-2025-below-normal} million lb (about {ptfi-h1-2025-below-normal-pct}%) below it."
+   ]
+  },
+  "chain_note": "Event chain grasberg-mud-rush v3 predates the country-table comparison on this sheet. Its line that the net effect is not established still holds.",
+  "not_measured": "Not measured by any held source: concentrate output and smelter capacity, the two quantities the readings are about."
+ },
+ "price": {
+  "headline": "fcx:r3-lme-avg-q3-2026",
+  "others": [
+   "fcx:q3-embedded-cu-market-price-2026-09-30",
+   "fcx:r3-comex-avg-q3-2026"
+  ],
+  "thesis_record": "copper:usgs26-producer-price-2025"
+ },
+ "tc": {
+  "text": "Benchmark USD {copper:iea-cm-benchmark-2026}/t (agreed January 2026) · about USD {copper:iea-cm-tc-2025}/t (2025) · spot negative since 2024 [IEA, 2 March 2026]",
+  "quotes": [
+   "copper:iea-cm-structural-increase"
+  ]
+ },
+ "readings": [
+  {
+   "reading": "mine-supply-constrained",
+   "thresholds": [
+    "World mine output up 5% or more (at least {world-mine-weakens-a} kt against {copper:usgs26-world-mine-2025} kt) while TCs stay at or below zero.",
+    "IEA base-case 2035 mine supply revised up 5% or more (at least {iea-2035-weakens-a} kt against {copper:iea-mining-2035} kt)."
+   ],
+   "magnitude": "Outside Indonesia the country rows rose {outside-indonesia-change} kt (+{outside-indonesia-change-pct}%) in 2025 (estimated), from {outside-indonesia-2024} to {outside-indonesia-2025} kt, while the rounded world total held at {copper:usgs26-world-mine-2025} kt."
+  },
+  {
+   "reading": "smelting-overcapacity",
+   "thresholds": [
+    "Chinese refined output flat or lower (against {copper:usgs26-china-refinery-2025} kt, 2025 estimated) while TCs stay low.",
+    "TCs recover with no cut in smelting capacity.",
+    "By-product revenue falls with no smelter cuts."
+   ],
+   "magnitude": "PTFI's own smelting capacity, about {ptfi-smelting-kt} kt of cathode a year, is about the size of its normal-rate mine output ({ptfi-normal-rate-kt} kt), a ratio of {smelting-to-mine} on different bases: Grasberg is a captive chain, not a clean test of A against B."
+  }
+ ],
+ "watch_until": "2027-12-08",
+ "watch": [
+  {
+   "id": "usgs-mcs-2027",
+   "observation": "USGS Mineral Commodity Summaries 2027: world mine output, world refinery output and China's refinery output for 2026 (estimated).",
+   "expected": "About February 2027.",
+   "expected_basis": "From the pattern of the held editions; each new edition is a new acquisition needing the owner's approval.",
+   "held_now": "World mine {copper:usgs26-world-mine-2025} kt; world refinery {copper:usgs26-world-refinery-2025} kt; China refinery {copper:usgs26-china-refinery-2025} kt (2025, estimated).",
+   "against_a": "World mine output of {world-mine-weakens-a} kt or more while TCs are still at or below zero.",
+   "against_b": "China's refined output at {copper:usgs26-china-refinery-2025} kt or less while TCs stay low."
+  },
+  {
+   "id": "benchmark-2027",
+   "observation": "The 2027 TC/RC benchmark.",
+   "expected": "About January 2027.",
+   "expected_basis": "From the pattern of the held editions; each new edition is a new acquisition needing the owner's approval.",
+   "held_now": "USD {copper:iea-cm-benchmark-2026}/t for 2026.",
+   "against_a": "Only together with the first or third observation.",
+   "against_b": "Only together with the first or third observation."
+  },
+  {
+   "id": "smelter-cuts",
+   "observation": "Smelter cuts or closures announced.",
+   "expected": "Any time.",
+   "expected_basis": "From the pattern of the held editions; each new edition is a new acquisition needing the owner's approval.",
+   "held_now": "None held.",
+   "against_a": "—",
+   "against_b": "Treatment charges rise without smelter cuts."
+  },
+  {
+   "id": "iea-2027",
+   "observation": "IEA Critical Minerals Dataset, 2027 edition: base-case mine supply for 2035.",
+   "expected": "Unverified.",
+   "expected_basis": "Unverified: the held edition names only its year.",
+   "held_now": "2035 mine supply {copper:iea-mining-2035} kt.",
+   "against_a": "Revised to {iea-2035-weakens-a} kt or more.",
+   "against_b": "—"
+  },
+  {
+   "id": "fcx-2027-reports",
+   "observation": "FCX second and third quarter 2027 reports: Grasberg's progress towards {gbc-capacity-mid-2027-pct}% of capacity.",
+   "expected": "About July and October 2027.",
+   "expected_basis": "From the pattern of the held editions; each new edition is a new acquisition needing the owner's approval.",
+   "held_now": "Q3 2026: mill at {fcx:q3-ptfi-mill-capacity-pct-q3-2026}% of capacity; {fcx:q3-ptfi-cu-production-q3-2026} million recoverable pounds.",
+   "against_a": "Not a clean test: Grasberg is a captive chain.",
+   "against_b": "Not a clean test: Grasberg is a captive chain."
+  }
+ ]
+}

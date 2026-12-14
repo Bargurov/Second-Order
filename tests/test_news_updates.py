@@ -4,6 +4,7 @@ preparation steps through the existing batches with a simulated model, partial f
 processing, publication timing, the brief's history for readers, and reads that change nothing. Nothing reaches a
 network or a provider."""
 import json
+from dataclasses import replace
 import tempfile
 import unittest
 from datetime import timedelta
@@ -89,6 +90,18 @@ class PlanTest(unittest.TestCase):
         self.assertIn("not a billing ceiling", plan["paid"]["statement"])
         soon = news_updates.plan(world.desk, START + timedelta(minutes=10), official=False)  # Requested at START.
         self.assertEqual({row["action"] for row in soon["sources"]}, {"cooldown"})
+
+    def test_bls_is_plannable_only_when_the_desks_reader_returns_a_contact(self):
+        world = UpdateWorld(self)
+        official = replace(world.desk, publishers=dict(news_registry.PUBLISHERS))
+
+        def action(desk) -> str:
+            rows = news_updates.sources(desk, T2, official=True)
+            return next(row["action"] for row in rows if row["source"] == "bls-cpi")
+        self.assertEqual(action(official), "needs_contact")  # The desk's reader returns no contact.
+        with_contact = replace(official, contact_reader=lambda: ("TEST VALUE contact (test@example.org)", "process"))
+        self.assertEqual(action(with_contact), "request")
+        self.assertNotIn("test@example.org", json.dumps(news_updates.sources(with_contact, T2, official=True)))
 
 
 class RunTest(unittest.TestCase):

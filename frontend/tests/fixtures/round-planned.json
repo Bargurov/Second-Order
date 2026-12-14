@@ -1,0 +1,90 @@
+{
+  "view_version": "fuels-round-view-0.4",
+  "provider_called": false,
+  "round_id": "eia-weekly:WDISTUS1:2026-10-30",
+  "trial": {
+    "state": "ready",
+    "problem": null,
+    "status": "proposed",
+    "sha256": "33c16f25f2e9af8935921eabdc6b685557dbfcf3274d7f5b1127a8c5df590966",
+    "schedule_source": {
+      "title": "SYNTHETIC: EIA schedule",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "read_on": "2026-11-01"
+    }
+  },
+  "schedule_file": "trial",
+  "in_file": true,
+  "round": {
+    "round": 1,
+    "series_id": "WDISTUS1",
+    "week_ending": "2026-10-30",
+    "scheduled": "2026-11-04T10:30:00-05:00",
+    "scheduled_utc": "2026-11-04T15:30:00+00:00",
+    "moves": [],
+    "window_close": "2026-11-04T15:30:00+00:00",
+    "expected_at": "2026-11-04T15:30:00+00:00",
+    "not_held": null,
+    "note": null
+  },
+  "state": "planned",
+  "postponed": false,
+  "missed": false,
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": null
+  },
+  "thread": {
+    "state": null,
+    "latest_note_id": null,
+    "records": []
+  },
+  "expectation_of_record": null,
+  "later_expectations": [],
+  "figure": {
+    "state": "not_held",
+    "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+    "first_held": null,
+    "first_value": null,
+    "previous": null,
+    "change": null,
+    "change_problem": null,
+    "range": null,
+    "revisions": [],
+    "newest_without_week": null,
+    "first_null": null
+  },
+  "held_now": {
+    "store": "missing",
+    "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+    "snapshots_checked": 0,
+    "newest_snapshot_id": null,
+    "newest_retrieved_at": null,
+    "latest_week_held": null,
+    "week_held": false
+  },
+  "before_entry": {
+    "shown": {
+      "state": "none",
+      "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+      "snapshot_id": null,
+      "retrieved_at": null,
+      "week": null,
+      "value": null,
+      "previous": null,
+      "change": null,
+      "change_problem": null,
+      "range": null
+    },
+    "snapshot_ids": [],
+    "sha256": "9bf522b237d00f44ee1812c9aa73f7d3317d71d8b7e544c8327a0aa82a225c5b"
+  },
+  "publication": null,
+  "verdict_terms": {
+    "words": [],
+    "against": null
+  },
+  "verdict_of_record": null,
+  "later_verdicts": []
+}

@@ -42,7 +42,6 @@ TEXTS_DIR = ROOT / "data" / "news-texts"  # Runtime records; data/ is ignored by
 USER_AGENT = ("SecondOrder/0.1 (local research tool; one official publication fetched on the operator's explicit "
               "request)")
 MAX_PER_RUN = 30
-STATES = ("full_text", "partial_text", "failed", "not_retrieved", "not_supported")
 NUMBER = re.compile(r"(\d{6})\.json")
 
 
@@ -157,12 +156,7 @@ def _entry_folder(folder: Path, entry_id: str) -> Path:
     return folder / "texts" / source / digest
 
 
-def _read_json(path: Path) -> dict | None:
-    try:
-        value = json.loads(path.read_bytes().decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    return value if isinstance(value, dict) else None
+_read_json = market_store.read_object
 
 
 def snapshots(folder: Path, entry_id: str) -> list[dict]:

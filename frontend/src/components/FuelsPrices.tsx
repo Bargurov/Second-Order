@@ -1,9 +1,11 @@
 import { formatDay } from "../format";
 import type { FuelsView, SeriesView } from "../fuels";
 import { sparklinePath } from "../fuelsBarrel";
+import { markFor, type EventLink, type TileMark } from "../fuelsEvent";
 import { publishedText } from "../fuelsNote";
 import { BARREL_LABELS, behindText, money, UNIT_SHORT } from "../fuelsText";
 import { Kind, SectionHead } from "./CopperBits";
+import { CitedMark } from "./FuelsBits";
 
 const TILE_ROLES = ["brent", "gasoline", "diesel"] as const;
 const SPARK_WIDTH = 200;
@@ -36,11 +38,12 @@ function Missing({ title, problem }: { title: string; problem: string | null }) 
   );
 }
 
-function SeriesTile({ row, states }: { row: SeriesView; states: Record<string, string> | undefined }) {
+function SeriesTile({ row, states, mark }: { row: SeriesView; states: Record<string, string> | undefined;
+  mark: TileMark | null }) {
   const latest = row.latest;
   return (
     <li className="fu-tile" data-tile={row.role} data-state={row.state}>
-      <p className="fu-tile-label">{row.label} · {UNIT_SHORT[row.unit]}</p>
+      <p className="fu-tile-label">{row.label} · {UNIT_SHORT[row.unit]}<CitedMark mark={mark} /></p>
       {latest ? (
         <>
           <p className="fu-tile-value">{money(latest.shown)}<Kind kind="published"
@@ -77,7 +80,7 @@ function CrackTile({ view }: { view: FuelsView }) {
 }
 
 /** Spot price tiles for the three inputs and the crack, then the coverage strip of the other series on the chain. */
-export function FuelsPrices({ view }: { view: FuelsView }) {
+export function FuelsPrices({ view, link }: { view: FuelsView; link: EventLink | null }) {
   const byRole = new Map(view.series.map((row) => [row.role, row]));
   const bySeries = new Map(view.series.map((row) => [row.series_id, row]));
   const states = view.labels.series_states;
@@ -90,7 +93,8 @@ export function FuelsPrices({ view }: { view: FuelsView }) {
       <ul className="fu-tiles">
         {TILE_ROLES.map((role) => {
           const row = byRole.get(role);
-          return row ? <SeriesTile key={role} row={row} states={states} /> : null;
+          return row ? <SeriesTile key={role} row={row} states={states}
+            mark={markFor(link, row.series_id, view.snapshot.id, row.latest?.date ?? null)} /> : null;
         })}
         <CrackTile view={view} />
       </ul>

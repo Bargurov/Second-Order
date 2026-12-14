@@ -328,7 +328,7 @@ def checked(economics: object, facts: list[dict], found: dict, version: str = AN
         _shape(row, {"id", "text"}, "An assumption")
         assumptions.append({"id": row["id"], "text": _text(row["text"], LIMITS["short"], "An assumption")})
     names = _ids(assumptions, "assumptions")
-    change, change_basis = base["change"], base["change"]["basis"]
+    change = base["change"]
     conditional = change["stage"] in CONDITIONAL_STAGES
     significance = _shape(economics["significance"], {"text", "basis"}, "significance")
     channels = []

@@ -1,0 +1,19 @@
+{
+  "view_version": "event-follow-up-view-0.1",
+  "provider_called": false,
+  "id": "refinery-runs-and-distillate",
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": null
+  },
+  "event": {
+    "version": 1,
+    "sha256": "46427ef388515c7d9c1d3117b603bbc7a6775e2b933753e97731e80c5685c09a",
+    "title": "U.S. refineries: high run rates and a shift to middle distillates",
+    "latest": 1
+  },
+  "event_problem": null,
+  "records": [],
+  "thread": null
+}

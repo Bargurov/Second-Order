@@ -6,10 +6,10 @@ import {
 } from "../copperResearch";
 import { formatUtc } from "../format";
 import { guardLeaving } from "../leave";
+import { PERSONAL_MARK } from "../personalMark";
 import { Link } from "../router";
 
-export const PERSONAL_MARK =
-  "Personal note: the owner's view. Not a source, not an AI draft, not part of any research score.";
+export { PERSONAL_MARK };
 const DISCARD_QUESTION = "Discard your unsaved note?";
 const CONFLICT = "Another note was saved from the same starting point. Nothing was sent again; reload to see it.";
 const NOT_SAVED = "Not saved. Your text is kept; you may send it again.";
@@ -80,7 +80,7 @@ export function NoteBlock({ note }: { note: NoteView }) {
 // ---------------------------------------------------------------- writing a note
 
 /** Unsaved text is guarded on a link, Back or Forward and on the browser's own unload. */
-function useUnsavedGuard(dirty: boolean) {
+export function useUnsavedGuard(dirty: boolean) {
   const flag = useRef(false);
   flag.current = dirty;
   useEffect(() => guardLeaving(() => (flag.current ? DISCARD_QUESTION : null)), []);
@@ -90,6 +90,22 @@ function useUnsavedGuard(dirty: boolean) {
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
+}
+
+/** As useUnsavedGuard, but `unsaved` is asked as the page is left (a link, Back or Forward, the browser's unload), not
+ * at the last render: words kept elsewhere between two renders are known then. `question` is the page's own words for
+ * what would be lost (the browser's unload asks in its own words). */
+export function useUnsavedCheck(unsaved: () => boolean, question: string) {
+  const check = useRef(unsaved);
+  check.current = unsaved;
+  useEffect(() => guardLeaving(() => (check.current() ? question : null)), [question]);
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (check.current()) event.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, []);
 }
 
 /** The note being written. It lives above the form, so a reload that closes or removes the form keeps it. */

@@ -58,12 +58,26 @@ test("reads each captured fixture", () => {
 });
 
 test("refuses the wrong version, a provider call and an extra field of the reply", () => {
-  refusedAt("view_version", "available", (view) => { view.view_version = "copper-research-view-0.2"; });
+  refusedAt("view_version", "available", (view) => { view.view_version = "copper-research-view-0.1"; });
   refusedAt("provider_called", "available", (view) => { loose(view).provider_called = true; });
   refusedAt("provider_called", "available", (view) => { loose(view).provider_called = null; });
   refusedAt("reply", "available", (view) => { loose(view).extra = 1; });
   refusedAt("reply", "available", (view) => { delete loose(view).desk; });
   assert.equal(copperResearchRefusal(null), "reply: does not have exactly the expected fields");
+});
+
+test("reads a comparison's pinned copies with the notes' basis-document reader, and refuses a malformed one", () => {
+  // Captured with the 10-Q's retained copy one byte off: the reply's own check of each pinned copy says so.
+  assert.deepEqual(fixture("withheld").comparisons[0].basis_documents.map((item) => [item.ref, item.state]),
+    [["fcx:10k-2025", "verified"], ["fcx:10q-2026q3", "changed"]]);
+  const basis = (view: CopperResearchView) => loose(view.comparisons[0]).basis_documents as Record<string, unknown>[];
+  refusedAt("comparisons[0]", "available", (view) => { delete loose(view.comparisons[0]).basis_documents; });
+  refusedAt(`${COMPARISON}.basis_documents`, "available", (view) => {
+    loose(view.comparisons[0]).basis_documents = {};
+  });
+  refusedAt(`${COMPARISON}.basis_documents[1]`, "available", (view) => { delete basis(view)[1].detail; });
+  refusedAt(`${COMPARISON}.basis_documents[0]`, "available", (view) => { basis(view)[0].state = "settled"; });
+  refusedAt(`${COMPARISON}.basis_documents`, "available", (view) => { basis(view).reverse(); });
 });
 
 test("refuses a row that carries a change: no row computes one", () => {

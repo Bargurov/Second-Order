@@ -1,0 +1,60 @@
+/* The Weekly section of the fuels page (spec 2026-11-16-fuels-weekly-supply-design.md, section 7). */
+.fw-section { min-width: 0; }
+.fw-lede { margin: 0 0 4px; max-width: 80ch; font-size: 14px; color: var(--ink-2); }
+.fw-dates { margin: 6px 0 0; }
+.fw-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 14px 0 0; padding: 0;
+  list-style: none; border-top: 1px solid var(--ink); border-left: 1px solid var(--rule); }
+@media (max-width: 900px) { .fw-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .fw-tiles { grid-template-columns: minmax(0, 1fr); } }
+.fw-tile { overflow-wrap: anywhere; }
+.fw-value { margin: 6px 0 2px; font: 500 27px/1.15 var(--serif); color: var(--ink); }
+.fw-value small { margin-left: 4px; font: 400 14px/1 var(--sans); color: var(--ink-3); }
+.fw-mark { display: inline-block; margin-left: 6px; padding: 0 4px; border: 1px solid var(--ink-3);
+  font: 500 9px/1.5 var(--mono); letter-spacing: 0.08em; color: var(--ink-3); vertical-align: 6px; }
+.fw-week { margin: 0; font: 400 10.5px/1.5 var(--mono); color: var(--ink-3); }
+.fw-retrieved { margin: 2px 0 0; font: 400 10.5px/1.5 var(--mono); color: var(--ink-3); }
+.fw-change { margin: 0; font: 500 12.5px/1.5 var(--mono); color: var(--ink); }
+.fw-word { margin-left: 2px; padding: 0 5px; border: 1px solid var(--rule-strong); font-size: 11px; color: var(--ink-2); }
+.fw-when { margin: 0; font: 400 10.5px/1.5 var(--mono); color: var(--ink-3); }
+.fw-kind { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.fw-range { margin: 8px 0 0; padding: 5px 8px; border: 1px solid var(--rule); background: var(--paper);
+  font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+.fw-range b { font: 500 11px/1.5 var(--mono); letter-spacing: 0.04em; color: var(--ink); }
+.fw-pos { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--accent); color: var(--accent);
+  font: 500 10.5px/1.5 var(--mono); }
+.fw-flag { margin: 6px 0 0; padding: 4px 8px; border-left: 3px solid var(--ochre); background: var(--ochre-soft);
+  font-size: 12px; color: var(--ink-2); }
+.fw-problem { margin: 6px 0 0; padding: 4px 8px; border-left: 3px solid var(--stamp); background: var(--paper);
+  font-size: 12.5px; color: var(--ink-2); }
+.fw-spark figcaption { overflow-wrap: anywhere; }
+.fw-reading { margin-top: 12px; max-width: 92ch; }
+.fw-season { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft);
+  max-width: 92ch; font-size: 13px; color: var(--ink-2); }
+.fw-state pre { margin: 6px 0 0; overflow-x: auto; }
+.fw-more h3 { margin: 18px 0 6px; font: 600 14px/1.3 var(--sans); }
+.fw-table-wrap { max-width: 100%; overflow-x: auto; }
+.fw-table td, .fw-table thead th { white-space: nowrap; }
+/* A column's head and its values share one alignment: left (the shared table rule), or right for a column of figures,
+   whose head and cells both carry fw-num; the doubled class outranks .ct-table th/td whatever the stylesheet order. */
+.ct-table.fw-table .fw-num { text-align: right; }
+.fw-table .fw-cell-week { display: block; }
+.fw-table tbody th { min-width: 180px; white-space: normal; }
+.fw-table td.fw-wrap { white-space: normal; min-width: 160px; }
+.fw-table td.fw-unit { font: 400 11px/1.5 var(--mono); color: var(--ink-3); }
+.fw-table tr.fw-part th { padding-left: 24px; font-weight: 400; color: var(--ink-2); }
+.fw-table tr.fw-group th, .fw-table tr.fw-group td { border-top: 1px solid var(--rule-strong); }
+.fw-method { columns: 2 320px; column-gap: 28px; font-size: 13px; color: var(--ink-2); }
+.fw-method p { margin: 0 0 8px; break-inside: avoid; }
+.fw-method b { color: var(--ink); }
+.fw-ids { margin: 8px 0 0; font: 400 11.5px/1.6 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.fw-credit { margin: 8px 0 0; }
+.fw-range-name { margin: 10px 0 4px; font: 500 13px/1.4 var(--sans); color: var(--ink); }
+/* The expectation trial's rounds under the distillate figure: each round's line and its link, at least 44 px high. */
+.fw-rounds { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--rule); }
+.fw-rounds-head { margin: 0 0 2px; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); }
+.fw-rounds ul { margin: 0; padding: 0; list-style: none; }
+.fw-rounds li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px;
+  min-height: 44px; font-size: 12.5px; color: var(--ink-2); }
+.fw-rounds li span { min-width: 0; }
+.fw-rounds li a { display: inline-flex; align-items: center; min-height: 44px; font: 500 12px/1.3 var(--mono); }

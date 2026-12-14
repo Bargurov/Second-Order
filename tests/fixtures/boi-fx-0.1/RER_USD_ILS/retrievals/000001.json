@@ -1,0 +1,41 @@
+{
+  "retrieval_version": "boi-fx-retrieval-0.1",
+  "number": 1,
+  "series": "RER_USD_ILS",
+  "request_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?format=csv&labels=both&locale=en&lastNObservations=5",
+  "started_at": "2026-10-30T14:00:05+00:00",
+  "finished_at": "2026-10-30T14:00:07+00:00",
+  "outcome": "ok",
+  "http_status": 200,
+  "content_type": "text/csv;charset=UTF-8",
+  "detail": null,
+  "body_sha256": "8b4f6da631704f308a556b386e5cef309744e1f3da5e604af0041457680c6e35",
+  "body_bytes": 546,
+  "records": [
+    {
+      "day": "2026-10-26",
+      "value": "3.91026",
+      "release_status": "YP"
+    },
+    {
+      "day": "2026-10-27",
+      "value": "3.91027",
+      "release_status": "YP"
+    },
+    {
+      "day": "2026-10-28",
+      "value": "3.91028",
+      "release_status": "YP"
+    },
+    {
+      "day": "2026-10-29",
+      "value": "3.91029",
+      "release_status": "YP"
+    },
+    {
+      "day": "2026-10-30",
+      "value": "3.91030",
+      "release_status": "YP"
+    }
+  ]
+}

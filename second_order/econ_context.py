@@ -36,7 +36,6 @@ from . import market_store, news_texts, newsroom_store as ns
 from .accounts import AccountsRefused
 
 CONTEXT_VERSION = "econ-context-0.2"
-VERSIONS = ("econ-context-0.1", CONTEXT_VERSION)
 METHODOLOGY_VERSION = "econ-methodology-0.1"
 METHODOLOGY = Path(__file__).with_name("econ_methodology.json")
 KINDS = ("publication", "observation", "expectation", "methodology")
@@ -65,12 +64,7 @@ def _folder(desk, story_id: str) -> Path:
     return desk.newsroom.path.parent / "context" / story_id
 
 
-def _read(path: Path) -> dict | None:
-    try:
-        value = json.loads(path.read_bytes().decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    return value if isinstance(value, dict) else None
+_read = market_store.read_object
 
 
 def timing(published: object, first_at: str | None) -> str:
@@ -158,7 +152,7 @@ def _publication(desk, story: dict, row: dict, item_id: str, role: str, relevanc
     else:
         shown, basis = "\n".join(part for part in (row["title"], row["excerpt"]) if part), "headline_and_excerpt"
     return {"item_id": item_id, "kind": "publication", "role": role, "relevance": relevance,
-            "story_id": story["story_id"], "story_title": story["title"], "entry_id": row["entry_id"],
+            "story_id": story["story_id"], "story_title": story["analysis_title"], "entry_id": row["entry_id"],
             "publisher": row["publisher"], "title": row["title"], "link": row["link"],
             "published": row["published_utc"] or row["published"], "reported_at": story["first_at"], "text": shown,
             "text_basis": basis, "attribution": row["attribution"]}

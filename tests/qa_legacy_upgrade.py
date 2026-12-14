@@ -30,6 +30,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from account_fakes import ACCOUNT, BASE, PASSWORDS, SESSION_WRITE, USER_WRITE  # noqa: E402
 from second_order import accounts as acc  # noqa: E402
+from round_world import write_proposed_trial  # noqa: E402
 from second_order.api import create_app  # noqa: E402
 
 EARLIER = r'''
@@ -80,7 +81,10 @@ def app(root: Path, moment: datetime):
     return create_app(root / "no-dossiers", None, root / "prepared-drafts", root / "reviews", root / "intake",
                       root / "attempts", paid=None, links=root / "links", research_analyses=root / "research-analyses",
                       accounts=root / "accounts" / "accounts.db", client_static=None, accounts_clock=lambda: moment,
-                      inbox=root / "event-inbox")
+                      inbox=root / "event-inbox", manual_events_dir=root / "manual-events",
+                      event_follow_ups_dir=root / "event-follow-ups",
+                      round_notes_dir=root / "release-rounds",
+                      round_trial=write_proposed_trial(root / "proposed-trial.json"))
 
 
 def main() -> int:

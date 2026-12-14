@@ -91,7 +91,7 @@ def desk_in(root: Path, chosen: dict[str, Publisher] | None = None, network: Fee
         news_feeds.fetcher_for(refreshable, httpx.MockTransport(_refuse))
     return news_views.Desk(newsroom_store.open_at(root / "newsroom"), root / "event-inbox", root / "news-feeds",
                            root / "story-deeper", chosen, fetcher, drafting, texts=root / "news-texts",
-                           index=root / "news-index")
+                           index=root / "news-index", contact_reader=lambda: (None, None))
 
 
 def _refuse(request: httpx.Request) -> httpx.Response:

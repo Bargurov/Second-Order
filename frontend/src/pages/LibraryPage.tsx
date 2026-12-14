@@ -50,7 +50,7 @@ export function LibraryPage({ search }: { search: string }) {
       <CompanyList style={order(4)} />
       <ResearchViews style={order(5)} />
       <p className="muted library-footnote">
-        These cases are separate from the <Link to="/">Tracker</Link>'s frozen hypotheses: they have no legs, scores or
+        These cases are separate from the <Link to="/tracker">Tracker</Link>'s frozen hypotheses: they have no legs, scores or
         evaluations and never enter research summaries. Library counts are editorial counts, not research denominators.
       </p>
     </article>

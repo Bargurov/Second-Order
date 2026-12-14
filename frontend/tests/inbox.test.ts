@@ -10,6 +10,7 @@ import {
   type InboxView,
 } from "../src/inbox.ts";
 import { intakePayload, type IntakeFields } from "../src/intake.ts";
+import { bindAdminAccount } from "../src/admin/adminApi.ts";
 
 /** The zone this process started in. Deleting TZ does not make Node resolve its zone again, so it is set back by name. */
 const STARTING_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -125,6 +126,25 @@ test("a refresh is one explicit POST with the inbox header and no options", asyn
   assert.equal((await withFetch(reply(500, {}), () => refreshInbox())).state, "unconfirmed");
   const lost = await withFetch((async () => { throw new TypeError("network"); }) as typeof fetch, () => refreshInbox());
   assert.equal(lost.state, "unconfirmed");
+  // Local operator (no account bound): no binding is sent.
+  assert.equal("X-Second-Order-Account" in (init?.headers as Record<string, string>), false);
+});
+
+test("the Events refresh names the administrator the page was opened for; a changed account is refused", async () => {
+  const sent: { url: string; init?: RequestInit }[] = [];
+  bindAdminAccount("synthetic-admin-a");
+  try {
+    await withFetch(reply(200, { ...VIEW, refreshed: [] }, sent), () => refreshInbox());
+    await withFetch(reply(200, { ...VIEW, refreshed: [] }, sent), () => refreshInbox());
+    assert.deepEqual(sent.map(({ init }) => (init?.headers as Record<string, string>)["X-Second-Order-Account"]),
+                     ["synthetic-admin-a", "synthetic-admin-a"]);
+    const detail = "This page was opened for another account than the one now signed in on this browser. Nothing was "
+      + "read or changed. Reload the page to continue as the account now signed in.";
+    assert.deepEqual(await withFetch(reply(401, { contract: "user-api-0.5", code: "account_changed", detail }),
+      () => refreshInbox()), { state: "failed", message: detail });
+  } finally {
+    bindAdminAccount(null);
+  }
 });
 
 test("only https links on the publishers' own hosts are official", () => {

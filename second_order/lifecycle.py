@@ -35,7 +35,6 @@ preparation) is a separate step, see assessment.
 """
 from datetime import date, datetime, timedelta, timezone
 import json
-from pathlib import Path
 import re
 import sqlite3
 from typing import Callable
@@ -55,7 +54,6 @@ from .snapshots import list_snapshots, load_snapshot, snapshot_readiness
 from .store import (FRESHNESS_POLICY, bound_provider, check_freshness, connect_read_only, digest, freeze_with_action,
                     migrate_store, open_store, request_identity, store_schema)
 
-ROOT = Path(__file__).resolve().parent.parent
 MAX_BODY = 64_000
 SHA = re.compile(r"[0-9a-f]{64}")
 INPUT_FIELDS = ("origin", "manual", "draft_id", "baseline_snapshot_id")

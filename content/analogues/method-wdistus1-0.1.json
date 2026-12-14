@@ -1,0 +1,47 @@
+{
+  "method_version": "historical-analogues-0.1",
+  "series_id": "WDISTUS1",
+  "status": "frozen",
+  "frozen_on": "2026-12-13",
+  "norm_years": 5,
+  "season_days": 42,
+  "bands_pp": {
+    "A": "6.25",
+    "C4": "2.25",
+    "C13": "4.00"
+  },
+  "band_rule": "half the population standard deviation of each feature over every week with a full state in the long history, computed from the unrounded deviation and rounded half-even to 0.25 pp only at the end, at least 0.25",
+  "calibration": {
+    "long_id": "03e2cf4559f3dfa6054a8064e84bbce83a9ae0ec402c3801ca13820e25baa492",
+    "through_week": "2026-11-27",
+    "weeks_with_state": 2025,
+    "sd_pp": {
+      "A": "12.261087673083",
+      "C4": "4.253396122247",
+      "C13": "8.036277163351"
+    }
+  },
+  "horizons": [
+    4,
+    8,
+    13,
+    26
+  ],
+  "path_before": 13,
+  "path_after": 26,
+  "run_gap_weeks": 4,
+  "separation_weeks": 26,
+  "pool_minimum": 10,
+  "set_minimum": 5,
+  "sensitivity": [
+    "0.75",
+    "1.25"
+  ],
+  "cross_check": {
+    "distance_cap": "0.75",
+    "distance_k": 8,
+    "path_weeks": 13,
+    "path_cap_pp": "3.00"
+  },
+  "breaks": []
+}

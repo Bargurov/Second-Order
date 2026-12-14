@@ -18,8 +18,10 @@ from unittest.mock import patch
 import warnings
 import zipfile
 
+import thesis_chain_fakes
 import thesis_fakes
-from second_order import market_package, thesis_arithmetic, thesis_sources, thesis_workbook
+from second_order import market_package, thesis_arithmetic, thesis_schema, thesis_sources, thesis_view, thesis_workbook
+from second_order.thesis_rules import ThesisRefused
 
 ROOT = Path(__file__).resolve().parent.parent
 READ_BYTES = Path.read_bytes
@@ -95,7 +97,7 @@ class VerifyTests(Sources):
         self.assertEqual(thesis_sources.SOURCES_DIR, ROOT / "data" / "sector-sources" / "copper")
         self.assertEqual(thesis_sources.SOURCES_REL, "data/sector-sources/copper")
         self.assertEqual(thesis_sources.KINDS, ("html", "xlsx", "csv", "pdf"))
-        self.assertEqual(thesis_sources.ORIGINS, ("get", "owner_download"))
+        self.assertEqual(thesis_sources.ORIGINS, ("get", "owner_download", "selection"))
         self.assertEqual((thesis_sources.MAX_PARAGRAPHS, thesis_sources.MAX_CHARS), (60_000, 8_000_000))
         self.assertEqual((thesis_workbook.MAX_ENTRIES, thesis_workbook.MAX_ENTRY, thesis_workbook.MAX_TOTAL,
                           thesis_workbook.MAX_RATIO), (400, 256 * 1024 * 1024, 1024 * 1024 * 1024, 200))
@@ -233,6 +235,194 @@ class VerifyTests(Sources):
 
 
 # ---------------------------------------------------------------- the readers
+
+SALES = "Synthetic copper sales were 4,120 million pounds in 2025."
+KEPT = [(3, None, [SALES]), (4, "Synthetic sensitivity heading", [SENSITIVITY])]
+
+
+class SelectionTests(Sources):
+    """A selection: sentences kept from a verified page, verified against its own record and the page's acquisition
+    record, read without the page."""
+
+    def select(self, change=None, paragraphs=None) -> dict:
+        return thesis_fakes.select(self.sources, "sec-producer-2025", paragraphs or KEPT, change)
+
+    def selection_record(self) -> Path:
+        return self.sources / "acquisitions" / thesis_fakes.GET_APPROVAL / "selection-1.json"
+
+    def change_selection_record(self, **changes) -> None:
+        path = self.selection_record()
+        record = json.loads(path.read_text(encoding="utf-8"))
+        for key, value in changes.items():
+            record[key] = {**record[key], **value} if isinstance(value, dict) else value
+        path.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+    def restore_page(self) -> None:
+        thesis_fakes.retain(self.sources, "sec-producer-2025", thesis_fakes.source_bytes("sec-producer-2025"))
+
+    def test_a_selection_verifies_and_is_read_without_the_page(self):
+        entry = self.select()
+        self.file("sec-producer-2025").unlink()  # The page is not kept; the selection does not need it.
+        state, raw = thesis_sources.verify(entry, self.sources)
+        self.assertEqual(state["state"], "verified", state["detail"])
+        self.assertIn("selection", state["detail"])
+        self.assertIn("page itself is not kept here", state["detail"])
+        self.assertEqual(raw, (self.sources / "sec-producer-2025" / "selection.json").read_bytes())
+        self.assertNotEqual(entry["sha256"], entry["selection"]["page_sha256"])  # Two hashes: the kept file, the page.
+        held = thesis_sources.content(entry, raw)
+        self.assertEqual(held, {3: SALES, 4: SENSITIVITY})
+        for item in (passage("sec-producer-2025", {"paragraph": 3, "quote": "copper sales were 4,120 million pounds"}),
+                     figure("sec-producer-2025", "410", "410", {"paragraph": 4, "quote": SENSITIVITY})):
+            with self.subTest(item=item["locator"]["paragraph"]):
+                self.assertEqual(thesis_sources.locate(item, entry, held), [])
+
+    def test_a_quote_outside_the_selection_or_altered_is_not_found(self):
+        entry = self.select()
+        state, raw = thesis_sources.verify(entry, self.sources)
+        held = thesis_sources.content(entry, raw)
+        outside = passage("sec-producer-2025", {"paragraph": 2, "quote": "Annual report on Form 10-K"})
+        self.assertEqual(thesis_sources.locate(outside, entry, held),
+                         ["Paragraph 2 is not in the retained selection, which keeps paragraphs 3, 4"])
+        altered = passage("sec-producer-2025", {"paragraph": 3, "quote": "copper sales were 4,121 million pounds"})
+        self.assertEqual(len(thesis_sources.locate(altered, entry, held)), 1)
+
+    def test_a_missing_selection_record_or_page_record_is_missing(self):
+        cases = {"selection file": lambda: (self.sources / "sec-producer-2025" / "selection.json").unlink(),
+                 "selection record": lambda: self.selection_record().unlink(),
+                 "page record": lambda: thesis_fakes.record_path(self.sources, "sec-producer-2025").unlink()}
+        for case, remove in cases.items():
+            with self.subTest(case=case):
+                entry = self.select()
+                remove()
+                state, raw = thesis_sources.verify(entry, self.sources)
+                self.assertEqual((state["state"], raw), ("missing", None), state["detail"])
+                self.restore_page()
+
+    def test_a_changed_selection_or_a_disagreeing_record_is_changed(self):
+        kept = self.sources / "sec-producer-2025" / "selection.json"
+        cases = {
+            "selection bytes": lambda: kept.write_bytes(kept.read_bytes() + b"\n"),
+            "record's selection hash": lambda: self.change_selection_record(selection={"sha256": "0" * 64}),
+            "record's retained path": lambda: self.change_selection_record(selection={"retained": "elsewhere.json"}),
+            "record's page hash": lambda: self.change_selection_record(page={"sha256": "0" * 64}),
+            "record's page attempt": lambda: self.change_selection_record(page={"attempt": 4}),
+            "record's paragraphs": lambda: self.change_selection_record(paragraphs=[{"paragraph": 3, "heading": None}]),
+            "record's origin": lambda: self.change_selection_record(origin="get"),
+            "record's address": lambda: self.change_selection_record(url="https://example.org/other"),
+            "page record's status": lambda: self.change_record("sec-producer-2025", http_status=203),
+            "page record's hash": lambda: self.change_record("sec-producer-2025", sha256="1" * 64),
+        }
+        for case, change in cases.items():
+            with self.subTest(case=case):
+                entry = self.select()
+                change()
+                state, raw = thesis_sources.verify(entry, self.sources)
+                self.assertEqual((state["state"], raw), ("changed", None), state["detail"])
+                self.restore_page()
+        entry = self.select()
+        self.assertEqual(thesis_sources.verify({**entry, "selection": {**entry["selection"], "page_bytes": 1}},
+                                               self.sources)[0]["state"], "changed")
+
+    def test_the_selection_file_is_read_strictly(self):
+        cases = {
+            "markup in a sentence": lambda body: body["paragraphs"][0]["sentences"].append("Synthetic <b>bold</b>."),
+            "another page": lambda body: body["page"].update(sha256="2" * 64),
+            "an empty sentence list": lambda body: body["paragraphs"][0].update(sentences=[]),
+            "an unknown field": lambda body: body.update(extra=True),
+            "another version": lambda body: body.update(selection_version="thesis-selection-9.9"),
+            "paragraphs out of order": lambda body: body["paragraphs"].reverse(),
+            "a heading other than recorded": lambda body: body["paragraphs"][1].update(heading="Another heading"),
+        }
+        for case, change in cases.items():
+            with self.subTest(case=case):
+                thesis_sources._MEMO.clear()
+                entry = self.select(change)
+                if case == "paragraphs out of order":  # The record and entry name the kept paragraphs in page order.
+                    entry["selection"]["paragraphs"].reverse()
+                    self.change_selection_record(paragraphs=entry["selection"]["paragraphs"])
+                if case == "a heading other than recorded":
+                    entry["selection"]["paragraphs"][1]["heading"] = "Synthetic sensitivity heading"
+                    self.change_selection_record(paragraphs=entry["selection"]["paragraphs"])
+                state, raw = thesis_sources.verify(entry, self.sources)
+                self.assertEqual(state["state"], "verified", state["detail"])  # The bytes match their record...
+                with self.assertRaises(thesis_sources.Unreadable):  # ...but are not a selection that can be read.
+                    thesis_sources.content(entry, raw)
+
+
+class SelectionInThesisTests(Sources):
+    """A selection named by a SYNTHETIC thesis-0.2 version (thesis_schema, thesis_view): allowed only there, only for an
+    HTML page, only for the paragraphs it keeps; served with both hashes, and enough without the page."""
+
+    def setUp(self):
+        super().setUp()
+        self.selection = thesis_fakes.select(self.sources, "sec-producer-2025", KEPT)
+        self.v1 = thesis_fakes.thesis_v1(self.sources)
+        self.v2 = thesis_chain_fakes.chain_v2(self.v1, self.sources)
+        self.v2["sources"] = [self.selection if item["id"] == "sec-producer-2025" else item
+                              for item in self.v2["sources"]]
+        self.content = self.root / "content"
+
+    def write(self, v1: dict | None = None, v2: dict | None = None) -> None:
+        shutil.rmtree(self.content, ignore_errors=True)
+        thesis_fakes.write_theses(self.content, [v1 or self.v1, v2 or self.v2], ["2026-11-02", None])
+
+    def refused(self, where: str, v1: dict | None = None, v2: dict | None = None, version: int = 2) -> str:
+        self.write(v1, v2)
+        with self.assertRaises(ThesisRefused) as caught:
+            thesis_schema.load_version(thesis_fakes.THESIS_ID, version, self.content)
+        self.assertIn(f"({where}", str(caught.exception))
+        return str(caught.exception)
+
+    def changed_selection(self, **changes) -> dict:
+        return thesis_fakes.changed(self.v2, lambda body: next(
+            item for item in body["sources"] if item["id"] == "sec-producer-2025")["selection"].update(changes))
+
+    def test_a_thesis_0_2_version_names_a_selection_that_is_enough_without_the_page(self):
+        self.write()
+        self.assertEqual(thesis_schema.load_version(thesis_fakes.THESIS_ID, 2, self.content)["sources"][6]["origin"],
+                         "selection")
+        self.file("sec-producer-2025").unlink()
+        body = thesis_view.view(thesis_fakes.THESIS_ID, 2, self.content, self.sources)
+        served = next(item for item in body["sources"] if item["id"] == "sec-producer-2025")
+        self.assertEqual((served["state"], served["origin"], served["sha256"], served["selection"]),
+                         ("verified", "selection", self.selection["sha256"], self.selection["selection"]))
+        self.assertEqual(body["counts"]["elements"]["unavailable"] + body["counts"]["elements"]["needs_revalidation"],
+                         0)
+        self.assertNotIn("selection", next(item for item in body["sources"] if item["id"] == "sec-maker-2025"))
+        version_1 = thesis_view.view(thesis_fakes.THESIS_ID, 1, self.content, self.sources)
+        self.assertFalse(any("selection" in item for item in version_1["sources"]))  # thesis-view-0.1 unchanged.
+        (self.sources / "sec-producer-2025" / "selection.json").unlink()  # The selection missing: its parts withheld.
+        thesis_sources._MEMO.clear()
+        body = thesis_view.view(thesis_fakes.THESIS_ID, 2, self.content, self.sources)
+        cell = next(item for item in body["chain"]["cells"] if item["id"] == "cell-mining-control")
+        self.assertEqual((cell["state"], cell["statement"]), ("unavailable", None))
+        self.assertEqual(next(item for item in body["sources"] if item["id"] == "sec-producer-2025")["state"],
+                         "missing")
+
+    def test_a_selection_is_read_only_by_a_thesis_0_2_version_and_only_for_an_html_page(self):
+        v1 = thesis_fakes.changed(self.v1, lambda body: body["sources"].__setitem__(6, self.selection))
+        self.refused("sources[sec-producer-2025].origin", v1=v1, version=1)
+        self.refused("sources[6]", v2=thesis_fakes.changed(self.v2, lambda body: body["sources"][6].pop("selection")))
+        self.refused("sources[0]", v2=thesis_fakes.changed(self.v2, lambda body: body["sources"][0].update(
+            selection=self.selection["selection"])))
+        self.refused("sources[sec-producer-2025].kind", v2=thesis_fakes.changed(
+            self.v2, lambda body: body["sources"][6].update(kind="pdf")))
+
+    def test_the_selection_names_two_hashes_and_its_kept_paragraphs(self):
+        where = "sources[sec-producer-2025].selection"
+        self.refused(where, v2=self.changed_selection(page_sha256=self.selection["sha256"]))  # Not the kept file's.
+        self.refused(where, v2=self.changed_selection(page_sha256="xyz"))
+        self.refused(where, v2=self.changed_selection(page_bytes=0))
+        self.refused(where, v2=self.changed_selection(record=0))
+        self.refused(where, v2=self.changed_selection(paragraphs=[]))
+        self.refused(where, v2=self.changed_selection(paragraphs=list(reversed(KEPT_PARAGRAPHS))))
+        self.refused(where, v2=self.changed_selection(paragraphs=[{"paragraph": 3}]))
+        message = self.refused("figures[", v2=self.changed_selection(paragraphs=KEPT_PARAGRAPHS[:1]))
+        self.assertIn("is not a paragraph its selection keeps", message)
+
+
+KEPT_PARAGRAPHS = [{"paragraph": number, "heading": heading} for number, heading, _ in KEPT]
+
 
 class ReaderTests(unittest.TestCase):
     def test_html_paragraphs_drop_markup_and_hidden_text(self):

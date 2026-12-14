@@ -1,0 +1,95 @@
+{
+  "calendar_version": "israel-cbs-calendar-0.1",
+  "source": {
+    "release": "362/2026",
+    "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2026/362/10_26_362e.pdf",
+    "read_on": "2026-12-13",
+    "heading": "The price indices will be published at the following times during the next 12 months:"
+  },
+  "releases": [
+    {
+      "index_month": "2026-11",
+      "printed_label": "November 2026",
+      "date": "2026-12-15",
+      "time_israel": "18:30",
+      "note": null
+    },
+    {
+      "index_month": "2026-12",
+      "printed_label": "December 2026 and Annual Summary of 2026",
+      "date": "2027-01-15",
+      "time_israel": "14:00",
+      "note": null
+    },
+    {
+      "index_month": "2027-01",
+      "printed_label": "January 2027",
+      "date": "2027-02-15",
+      "time_israel": "18:30",
+      "note": null
+    },
+    {
+      "index_month": "2027-02",
+      "printed_label": "February 2027",
+      "date": "2027-03-15",
+      "time_israel": "18:30",
+      "note": null
+    },
+    {
+      "index_month": "2027-03",
+      "printed_label": "March 2027",
+      "date": "2027-04-15",
+      "time_israel": "18:30",
+      "note": null
+    },
+    {
+      "index_month": "2027-04",
+      "printed_label": "April 2027",
+      "date": "2027-05-14",
+      "time_israel": "14:00",
+      "note": null
+    },
+    {
+      "index_month": "2027-05",
+      "printed_label": "May 2027",
+      "date": "2027-06-15",
+      "time_israel": "18:30",
+      "note": null
+    },
+    {
+      "index_month": "2027-06",
+      "printed_label": "June 2027",
+      "date": "2027-07-15",
+      "time_israel": "18:30",
+      "note": null
+    },
+    {
+      "index_month": "2027-07",
+      "printed_label": "July 2027",
+      "date": "2027-08-15",
+      "time_israel": "18:30",
+      "note": null
+    },
+    {
+      "index_month": "2027-08",
+      "printed_label": "August 2027",
+      "date": "2027-09-15",
+      "time_israel": "18:30",
+      "note": null
+    },
+    {
+      "index_month": "2027-09",
+      "printed_label": "September 2027",
+      "date": "2027-10-15",
+      "time_israel": "14:00",
+      "note": null
+    },
+    {
+      "index_month": "2027-10",
+      "printed_label": "October 2026",
+      "date": "2027-11-15",
+      "time_israel": "18:30",
+      "note": "Printed as October 2026 in release 362/2026; the row follows September 2027."
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import {
   type ManualLeg, type Preview, type StoreState,
 } from "../lifecycle";
 import { Link } from "../router";
+import { DRAFT_BASE } from "../routes";
 import { BaselineCard, EffectiveContent, FreshnessList, ScoringNote } from "./FrozenParts";
 
 type Outcome =
@@ -230,7 +231,7 @@ function DraftChoice({ drafts, chosen, onChoose, onRetry }: {
   drafts: Loaded<Drafts>;
   chosen: string | null; onChoose: (id: string) => void; onRetry: () => void;
 }) {
-  if (drafts.state === "loading") return <p className="freeze-note" role="status">Loading the Tracker's drafts…</p>;
+  if (drafts.state === "loading") return <p className="freeze-note" role="status">Loading the drafts…</p>;
   if (drafts.state !== "ready") {
     return <div className="freeze-problem" role="alert"><p>{drafts.message}</p>
       <button type="button" className="button" onClick={onRetry}>Try again</button></div>;
@@ -240,7 +241,7 @@ function DraftChoice({ drafts, chosen, onChoose, onRetry }: {
     <div className="freeze-drafts">
       <p className="freeze-note">Only a real provider draft built under {drafts.data.contract} (H.15 observables), with a
         current review marked Human-reviewed, can be frozen. {drafts.data.note}</p>
-      {rows.length === 0 ? <p className="freeze-empty">No Tracker analyses yet.</p> : (
+      {rows.length === 0 ? <p className="freeze-empty">No saved analyses yet.</p> : (
         <ul className="freeze-draft-list">
           {rows.map((row) => (
             <li key={row.draft_id} className={row.eligible ? "is-eligible" : "is-ineligible"} data-draft={row.draft_id}>
@@ -252,7 +253,7 @@ function DraftChoice({ drafts, chosen, onChoose, onRetry }: {
               <span className="freeze-draft-meta">{row.mode} · {row.outcome.replace("_", " ")} · {row.prompt_version} ·
                 review: {row.review.state}{row.review.status ? ` (${row.review.status.replace("_", " ")})` : ""}</span>
               {!row.eligible && <ul className="freeze-reasons">{row.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
-              <Link to={`/?draft=${row.draft_id}`}>Open review</Link>
+              <Link to={`${DRAFT_BASE}?draft=${row.draft_id}`}>Open review</Link>
             </li>
           ))}
         </ul>

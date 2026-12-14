@@ -22,7 +22,6 @@ GRID_STATUSES = {
     "unreconciled_value_on_calendar_holiday": False,  # Unexplained disagreement: kept as missing.
     "issuer_observation_on_calendar_holiday": True,
 }
-EXPLAINED_GAPS = {"calendar_holiday", "issuer_no_observation"}
 
 
 def load_exceptions(path: Path = EXCEPTIONS_PATH) -> dict:

@@ -1,0 +1,100 @@
+{
+  "schema": "analogue-method-1.0",
+  "method_id": "synthetic-company-quarterly",
+  "method_version": "1.0",
+  "status": "draft",
+  "frozen_on": null,
+  "tier": "descriptive",
+  "engine": "analogue-core-1",
+  "domain": "companies",
+  "title": "SYNTHETIC quarterly company statements: revenue growth, operating margin and its change (acceptance example; no real company)",
+  "synthetic": true,
+  "state_definition": {
+    "id": "synthetic-company-quarterly",
+    "version": "1.0",
+    "sha256": "8f097c6ece68b38ce61f193a89f2019c0ae2f82e047f24d40495543476491560"
+  },
+  "breaks_file": null,
+  "features": [
+    {
+      "id": "G",
+      "words": "year-on-year revenue growth",
+      "unit": "%",
+      "band_step": "0.25"
+    },
+    {
+      "id": "M",
+      "words": "operating margin",
+      "unit": "pp",
+      "band_step": "0.25"
+    },
+    {
+      "id": "M4",
+      "words": "4-quarter change in the margin",
+      "unit": "pp",
+      "band_step": "0.25"
+    }
+  ],
+  "primary": "G",
+  "match": {
+    "season_window": 0,
+    "eligibility": "available",
+    "run_gap": 1,
+    "separation": 4,
+    "pool_minimum": 10,
+    "set_minimum": 5,
+    "set_pool_minimum": 10,
+    "coverage_scope": "target",
+    "sensitivity": [
+      "0.75",
+      "1.25"
+    ],
+    "pool_from": null,
+    "regimes": [],
+    "cross_check": {
+      "distance_cap": "0.75",
+      "distance_k": 8,
+      "path_feature": "G",
+      "path_periods": 4,
+      "path_cap": "4.00"
+    }
+  },
+  "followed": {
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "features": [
+      "M"
+    ],
+    "series": [
+      "revenue"
+    ],
+    "path_before": 4,
+    "path_after": 4,
+    "outcome_window": {
+      "first": 1,
+      "last": 4
+    },
+    "summarised_horizons": [
+      1,
+      2,
+      4
+    ],
+    "season_benchmark": true
+  },
+  "bands": null,
+  "calibration": null,
+  "not_compared": [
+    "the share price and valuation",
+    "guidance",
+    "the balance sheet",
+    "the industry cycle",
+    "management changes"
+  ],
+  "words": {
+    "norm": "none",
+    "unit": "%"
+  }
+}

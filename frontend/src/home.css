@@ -1,0 +1,152 @@
+/* The Events home (/): the region quick filters beside the Desk's filters, the count line, the feed's rows with their
+   checkbox column, a manual event's row with its reports inside it, Older events, the selection bar, and on a phone (at
+   most 640 pixels) My tracking as a one-line strip and the other filters behind one button. The Desk's shared rules
+   (desk.css) give the type switch, the selects, the type mark, the folds and the buttons. A state is always a word;
+   colour only repeats it. Every line wraps, so nothing scrolls sideways at 375 pixels. */
+.home-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; }
+.home-regions { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--rule-strong);
+  border-radius: 2px; }
+.home-regions button { padding: 8px 12px; border: 0; border-left: 1px solid var(--rule-strong);
+  background: var(--paper-raised); color: var(--ink); font: 500 12.5px/1.1 var(--sans); cursor: pointer; }
+.home-regions button:first-child { border-left: 0; }
+.home-regions button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.home-n { font: 500 11.5px/1 var(--mono); opacity: 0.8; }
+.home-filters { margin: 0; }
+.home-filters-toggle { display: none; }
+.home-count { flex: 1 1 100%; margin: 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.home-undated { flex: 1 1 100%; margin: -4px 0 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.home-tracking-strip { display: none; }
+
+/* The feed beside My tracking (desk.css: .desk-columns). */
+.home-feed { flex: 999 1 560px; }
+.home-tracking { flex: 1 1 300px; min-width: 0; }
+
+/* One row: the checkbox column, then the row's parts in the spec's order. */
+.home-list { margin: 0; padding: 0; list-style: none; }
+.home-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 8px; min-width: 0; padding: 12px 0;
+  border-top: 1px solid var(--rule); }
+.home-list[data-home-list="feed"] > .home-row:first-child { border-top: 0; padding-top: 4px; }
+.home-row.is-selected { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.home-check { grid-column: 1; display: flex; justify-content: center; padding-top: 2px; cursor: pointer; }
+.home-check input { width: 17px; height: 17px; margin: 0; }
+.home-row-main { grid-column: 2; min-width: 0; }
+.home-row-source { margin: 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.home-import { margin: 2px 0 0; font: 500 11px/1.5 var(--mono); letter-spacing: 0.04em; color: var(--stamp); }
+.home-row-title { margin: 4px 0 2px; font: 500 19px/1.3 var(--serif); overflow-wrap: anywhere; }
+.home-row-title a { color: var(--ink); text-decoration: none; }
+.home-row-title a:hover { text-decoration: underline; }
+.home-row-dates { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.home-seen { padding: 0 5px; border: 1px dotted var(--rule-strong); border-radius: 2px; }
+.home-credit { font-style: italic; }
+.home-row-region, .home-row-topic { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 4px 0 0;
+  font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.home-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--rule-strong); border-radius: 2px;
+  background: var(--paper-raised); font: 500 11px/1.5 var(--mono); color: var(--ink); }
+.home-tag.is-none { border-style: dashed; color: var(--ink-3); }
+.home-processing { padding: 0 6px; border: 1px solid var(--rule-strong); font-size: 12px; color: var(--ink-2); }
+.home-processing.is-done { border-color: var(--accent); color: var(--accent); }
+.home-processing.is-warn { border-color: var(--stamp); color: var(--stamp); }
+.home-row-summary { margin: 4px 0 0; max-width: 70ch; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.home-also { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.home-also mark { padding: 0 3px; background: color-mix(in srgb, var(--stamp) 22%, var(--paper-raised)); color: var(--ink); }
+.home-also-why { color: var(--ink-3); }
+.home-row-foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 16px; margin-top: 8px; }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0; font-size: 13px; }
+.home-analyze { padding: 5px 12px; }
+.home-details { flex: 1 1 240px; }
+
+/* A manual event's row: the row's own parts, then its reports, each with its own checkbox column and actions, set in
+   under a rule; the background after them; then the event's links. */
+.home-event-updated { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.home-event-updated .home-tag { margin-right: 2px; }
+.home-event-times { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 0; font-size: 13px; color: var(--ink-2);
+  overflow-wrap: anywhere; }
+.home-members { margin: 8px 0 0; padding: 0 0 0 10px; list-style: none; border-left: 2px solid var(--rule); }
+.home-member { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 8px; min-width: 0; padding: 7px 0;
+  border-top: 1px dotted var(--rule); }
+.home-member:first-child { border-top: 0; padding-top: 2px; }
+.home-member.is-selected { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.home-member-main { grid-column: 2; min-width: 0; }
+.home-member-title { margin: 0; font: 500 15.5px/1.35 var(--serif); overflow-wrap: anywhere; }
+.home-member-meta { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.home-member-meta .home-processing { margin-left: 4px; }
+.home-member-state { font-weight: 600; color: var(--stamp); }
+.home-member .home-actions { margin-top: 4px; }
+.home-members-label { margin: 10px 0 0; font: 500 10.5px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); }
+.home-event-more { margin: 8px 0 0; }
+.home-event-foot { margin-top: 10px; }
+
+/* Show more, the hidden-sources line, Older events and the selection bar. */
+.home-more { margin: 12px 0 0; }
+.home-hidden { margin: 10px 0 0; }
+.home-older { margin-top: 14px; border-top: 1px solid var(--rule-strong); }
+.home-older > summary { padding: 10px 0; font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
+.home-older-title { font-weight: 600; }
+.home-older-body { padding: 0 0 8px; }
+.home-older-body .inbox-snapshot-link { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); }
+.home-imports { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+.home-imports h3 { margin: 0 0 4px; font: 600 14px/1.3 var(--sans); }
+.home-imports-note { margin: 0 0 6px; max-width: 72ch; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.home-selected { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 12px; margin: 12px 0 0; padding: 8px 10px; border: 1px solid var(--accent); background: var(--paper-raised);
+  font-size: 13px; font-weight: 600; color: var(--accent); }
+
+/* The official feeds' recorded requests and kept copies in the sources fold (inbox.css draws the cards). */
+.desk-retrievals { flex: 1 1 100%; min-width: 0; }
+.desk-retrievals .inbox-sources { margin: 0; }
+.desk-retrievals .inbox-retention { margin: 8px 0 0; }
+
+/* The region scopes in the sources fold. */
+.desk-scopes { flex: 1 1 100%; min-width: 0; }
+.desk-scopes-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.desk-scopes-table th, .desk-scopes-table td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: left;
+  vertical-align: top; overflow-wrap: anywhere; }
+.desk-scopes-table th { font: 500 10.5px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); }
+.desk-scopes-table p { margin: 0 0 4px; }
+
+@media (pointer: coarse) and (min-width: 641px) {
+  .home-check { width: 44px; height: 44px; margin: -10px 0 0 -8px; align-items: center; }
+}
+
+/* A phone: one column; the region quick filters on the face, three buttons of at least 44 pixels; the other filters
+   behind one button; My tracking as a one-line strip that opens in place above the feed; every action and the
+   checkbox's tap area at least 44 pixels. */
+@media (max-width: 640px) {
+  .home-controls { gap: 8px 10px; }
+  .home-regions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .home-regions button { min-height: 44px; padding: 6px 4px; font-size: 13px; }
+  .home-filters-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--rule-strong); border-radius: 2px; background: var(--paper-raised); color: var(--ink);
+    font: 500 13px/1.2 var(--sans); cursor: pointer; }
+  .home-filters { display: none; flex: 1 1 100%; }
+  .home-filters.is-open { display: grid; }
+  .home-count { flex: 1 1 auto; }
+  .home-count .desk-link, .home-undated .desk-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .home-tracking-strip { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+    min-height: 44px; margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 2px;
+    background: var(--paper-raised); color: var(--ink); font: 500 13.5px/1.3 var(--sans); text-align: left;
+    cursor: pointer; }
+  .home-tracking { display: none; order: -1; flex-basis: 100%; }
+  .home-tracking.is-open { display: block; }
+  .home-tracking > .desk-tracking { padding-top: 0; border-top: 0; }
+  .home-row { grid-template-columns: 44px minmax(0, 1fr); gap: 0 4px; }
+  .home-check { width: 44px; height: 44px; margin-top: -10px; align-items: center; }
+  .home-check input { width: 20px; height: 20px; }
+  .home-row-title { font-size: 17.5px; }
+  .home-members { padding-left: 6px; }
+  .home-member { grid-template-columns: 44px minmax(0, 1fr); gap: 0 4px; }
+  .home-member .home-also a { display: inline-flex; align-items: center; min-height: 44px; }
+  .home-event .home-actions a { min-width: 44px; justify-content: center; }
+  .home-event-more { width: 100%; }
+  .home-actions { gap: 4px 18px; }
+  .home-actions .desk-button, .home-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+  .home-feed .triage .button { min-height: 44px; }
+  .home-more { width: 100%; }
+  .home-older > summary { min-height: 44px; padding-top: 11px; padding-bottom: 11px; }
+  .desk-scopes-table thead { display: none; }
+  .desk-scopes-table, .desk-scopes-table tbody, .desk-scopes-table tr, .desk-scopes-table td { display: block; width: 100%; }
+  .desk-scopes-table tr { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  .desk-scopes-table td { padding: 2px 0; border: 0; }
+}

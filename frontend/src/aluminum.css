@@ -1,0 +1,221 @@
+/* The aluminium page's engraved figure. Colour is by token; only .al-power* uses the barrel's mustard and ochre. */
+.al-figure { margin: 0 0 24px; }
+.al-figure button { min-height: 44px; min-width: 0; padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+
+.al-fill-raised { fill: var(--paper-raised); }
+.al-fill-sunk { fill: var(--paper-sunk); }
+.al-fill-ink { fill: var(--ink); }
+.al-fill-ink2 { fill: var(--ink-2); }
+.al-fill-ink3 { fill: var(--ink-3); }
+.al-ore-ground { fill: var(--barrel-crude); }
+.al-st-ink { stroke: var(--ink); }
+.al-st-ink3 { stroke: var(--ink-3); }
+.al-st-rule2 { stroke: var(--rule-strong); }
+.al-line-only { fill: none; }
+.al-faint { stroke-opacity: 0.45; }
+.al-lump { fill: none; stroke: var(--paper); stroke-opacity: 0.4; }
+.al-seam { stroke: var(--paper); stroke-opacity: 0.35; }
+.al-power-ground { fill: var(--barrel-crack); }
+.al-power-hatch { stroke: var(--barrel-crack-hatch); }
+.al-power-solid { fill: var(--barrel-crack); stroke: var(--barrel-crack-hatch); }
+.al-power-edge { stroke: var(--barrel-crack-hatch); }
+
+.al-stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 72px minmax(0, 1fr);
+  row-gap: 10px; padding: 14px 0 8px;
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule-strong);
+}
+.al-figure .al-stage {
+  position: relative; display: flex; justify-content: center; padding: 12px 10px 14px;
+  background: var(--paper-raised); border: 1px solid var(--rule);
+}
+.al-stage:hover, .al-stage:focus-visible { border-color: var(--accent); }
+.al-open { position: absolute; top: 9px; right: 12px; color: var(--ink-3); font: 16px/1 var(--sans); }
+.al-stage:hover .al-open, .al-stage:focus-visible .al-open { color: var(--accent); }
+.al-plate { display: grid; justify-items: center; align-content: start; gap: 10px; text-align: center; }
+.al-plate svg { display: block; height: 120px; width: 100%; }
+/* Keep the fine engraving legible after scaling down the vessel drawings. */
+.al-plate svg [stroke-width] { stroke-width: 2; }
+.al-plate svg [stroke-width="1.5"] { stroke-width: 2.75; }
+.al-step, .al-power-word, .al-scrap-label, .al-figure .al-arrow {
+  font: 500 10.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-2);
+}
+.al-step, .al-stage-line, .al-product { display: block; }
+.al-product { margin: 4px 0 2px; font: 500 24px/1.15 var(--serif); }
+.al-stage-line { font: 400 13.5px/1.4 var(--sans); color: var(--ink-2); text-wrap: balance; }
+.al-figure .al-arrow { align-self: start; margin-top: 50px; }
+.al-arrow svg { display: block; margin: 3px auto 0; width: 48px; }
+.al-figure .al-power-label, .al-figure .al-scrap {
+  display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; gap: 2px 10px;
+  text-align: left; font: 400 13.5px/1.4 var(--sans); color: var(--ink-2);
+}
+.al-figure .al-power-label { grid-column: 5; grid-row: 2; justify-content: center; text-align: center; }
+.al-figure .al-scrap { grid-column: 1 / 5; grid-row: 2; padding-right: 16px; }
+.al-scrap-label, .al-power-word, .al-links button {
+  color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.al-figure button:hover :is(.al-scrap-label, .al-power-word), .al-links button:hover { text-decoration-thickness: 2px; }
+.al-figure .al-arrow:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.al-note { margin: 8px 0 0; color: var(--stamp); font-size: 14px; }
+.al-caption { margin: 10px 0 0; color: var(--ink-3); font-size: 13px; line-height: 1.5; }
+.al-links { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 16px; }
+.al-links button { font: 500 14px/1.4 var(--sans); text-align: left; }
+dialog .al-plate { box-sizing: border-box; padding-inline: 16px; margin: 0 auto 20px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 720px) {
+  .al-stages { display: flex; flex-direction: column; row-gap: 0; }
+  .al-figure .al-stage { padding: 10px 26px 10px 8px; justify-content: start; }
+  .al-plate {
+    grid-template-columns: minmax(64px, 28%) 1fr; width: 100%;
+    justify-items: start; align-items: center; gap: 12px; text-align: left;
+  }
+  .al-plate svg { height: 84px; }
+  .al-product { font-size: 22px; }
+  .al-figure .al-arrow { display: flex; align-items: center; gap: 8px; margin: 0 0 0 14%; }
+  .al-arrow svg { order: -1; width: 32px; margin: 0 0 0 -16px; transform: rotate(90deg); }
+  .al-figure .al-power-label { justify-content: start; text-align: left; padding: 8px 0; }
+  .al-figure .al-scrap { padding: 8px 0 0; border-top: 1px dashed var(--rule-strong); }
+}
+
+/* The page around the figure: crumbs, header, the detail dialog, the case and the folds. Tokens only. */
+.al-crumbs li:nth-child(2)::before { content: "·"; content: "·" / ""; }
+.al-crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.al-header { max-width: none; padding-bottom: 0; border-bottom: 0; }
+.al-header h1 { margin-bottom: 6px; }
+.al-lead { margin: 0 0 8px; max-width: 70ch; font: 400 18px/1.45 var(--serif); color: var(--ink-2); }
+.al-status { margin: 0; font: 400 11.5px/1.5 var(--mono); color: var(--stamp); }
+.al-page .al-figure { margin-top: 18px; }
+.al-page h2[tabindex="-1"]:focus { outline: none; }
+.al-page h2[tabindex="-1"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.al-detail .kicker { padding-right: 36px; }
+.al-detail h2, .al-case-head h2 { margin: 2px 0 0; font: 400 25px/1.2 var(--serif); }
+.al-detail-lead { margin: 6px 0 10px; max-width: 86ch; font-size: 14px; color: var(--ink-2); }
+.al-row { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 4px 12px; padding: 9px 0;
+  border-top: 1px solid var(--rule); }
+.al-row-figure { min-width: 0; font: 500 15px/1.4 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.al-row[data-state="withheld"] .al-row-figure { color: var(--ink-3); }
+.al-body { min-width: 0; }
+.al-line { margin: 0; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.al-kind {
+  display: inline-block; min-width: 20px; margin-right: 8px; padding: 0 3px; text-align: center;
+  border: 1px solid var(--ink); font: 600 10px/1.7 var(--mono); color: var(--ink);
+}
+.al-label {
+  display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px dashed var(--stamp);
+  font: 500 10.5px/1.7 var(--mono); color: var(--stamp);
+}
+.al-withheld-word { margin-right: 6px; font: 500 13px/1.5 var(--mono); color: var(--ink-3); }
+.al-withheld { margin: 2px 0 0; font-size: 13px; color: var(--ink-3); }
+.al-conditions { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+.al-formula, .al-src { margin: 2px 0 0; font: 400 11.5px/1.5 var(--mono); overflow-wrap: anywhere; }
+.al-formula { color: var(--ink-2); }
+.al-src { color: var(--ink-3); }
+.al-caveats { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--stamp); background: var(--paper); }
+.al-caveats-title { margin: 0 0 2px; font: 600 10.5px/1.5 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--stamp); }
+.al-caveats ul { margin: 0; padding: 0; list-style: none; }
+.al-caveats li { margin: 3px 0 0; font-size: 13.5px; color: var(--ink); }
+.al-legend { margin: 10px 0 0; font: 400 11.5px/1.5 var(--mono); color: var(--ink-3); }
+
+.al-case { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--ink); }
+.al-case-head { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+.al-case-head > div { flex: 1 1 260px; min-width: 0; }
+.al-echo { flex: none; width: 76px; height: auto; }
+.al-case-table { width: 100%; margin-top: 14px; border-collapse: collapse; table-layout: fixed;
+  border: 1px solid var(--rule-strong); background: var(--paper-raised); }
+.al-case-table th, .al-case-table td { padding: 9px 12px; border-top: 1px solid var(--rule); text-align: left;
+  vertical-align: top; font-size: 14px; overflow-wrap: anywhere; }
+.al-case-table thead th, .al-case-table thead td { border-top: 0; background: var(--paper); }
+.al-case-table thead th { border-left: 1px solid var(--rule); font: 500 17px/1.3 var(--serif); }
+.al-case-table thead td { width: 200px; }
+.al-case-table tbody th { font: 500 10.5px/1.6 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-3); }
+.al-case-table td { border-left: 1px solid var(--rule); }
+.al-case-cards { display: none; }
+.al-plant { border: 1px solid var(--rule-strong); background: var(--paper-raised); }
+.al-plant + .al-plant { margin-top: 10px; }
+.al-plant h3 { margin: 0; padding: 9px 12px; background: var(--paper); font: 500 17px/1.3 var(--serif); }
+.al-plant dl { margin: 0; }
+.al-plant dl > div { padding: 8px 12px; border-top: 1px solid var(--rule); }
+.al-plant dt { font: 500 10px/1.6 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.al-plant dd { margin: 1px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.al-closing { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.al-folds { margin-top: 12px; }
+.al-timeline { margin: 0; padding: 0; list-style: none; }
+.al-step-row { display: grid; grid-template-columns: 104px 112px minmax(0, 1fr); gap: 4px 12px; padding: 8px 0;
+  border-top: 1px solid var(--rule); }
+.al-when { font: 500 12.5px/1.6 var(--mono); color: var(--ink-2); }
+.al-tags { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.al-tag { padding: 0 7px; border: 1px solid var(--ink); background: var(--paper-raised); color: var(--ink);
+  font: 600 10px/1.9 var(--mono); letter-spacing: 0.1em; }
+.al-tag[data-tag="POWER"] { background: var(--barrel-crack); border-color: var(--barrel-crack-hatch); }
+.al-tag[data-tag="TARIFF"] { background: var(--paper-sunk); border-color: var(--ink-3); }
+.al-tag[data-tag="OUTCOME"] { background: var(--ink); color: var(--paper-raised); }
+.al-subhead { margin: 18px 0 6px; font: 600 15px/1.3 var(--sans); color: var(--ink); }
+.al-after { margin: 8px 0 0; max-width: 86ch; font-size: 13.5px; color: var(--ink-2); }
+.al-quote { margin: 0; padding: 8px 0; border-top: 1px solid var(--rule); }
+.al-quote blockquote { margin: 0; font: 400 16px/1.45 var(--serif); color: var(--ink); }
+.al-row .al-quote { padding: 2px 0 0; border-top: 0; }
+.al-item { padding: 8px 0; border-top: 1px solid var(--rule); }
+.al-item:first-child { border-top: 0; }
+
+.al-lower { margin-top: 26px; }
+.al-lower .al-fold-body { max-width: 86ch; }
+.al-fold > summary { box-sizing: border-box; min-height: 44px; }
+.al-page .state-panel .button { min-height: 44px; }
+.al-basis { margin: 0; padding: 8px 12px; border: 1px solid var(--rule-strong); background: var(--paper-raised);
+  font: 400 12px/1.6 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.al-basis-source { display: block; color: var(--ink-3); }
+.al-basis-note { margin: 10px 0 4px; font: 600 14px/1.4 var(--sans); color: var(--ink); }
+.al-basis-note span { font-weight: 400; color: var(--ink-2); }
+.al-uses { margin: 4px 0 0; padding-left: 20px; list-style: square; font-size: 14.5px; }
+.al-uses li { padding: 3px 0; }
+.al-uses b { font-weight: 600; }
+.al-id { margin-left: 8px; font: 400 11px/1.5 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.al-kinds { display: grid; gap: 4px; margin: 0 0 12px; }
+.al-kinds > div { display: flex; align-items: baseline; gap: 4px; }
+.al-kinds dd { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+.al-sources { margin: 0; padding: 0; list-style: none; }
+.al-sources li { padding: 8px 0; border-top: 1px solid var(--rule); }
+.al-sources li[data-state]:not([data-state="verified"]) .al-line b { color: var(--stamp); }
+
+@media (max-width: 720px) {
+  .al-row { grid-template-columns: minmax(0, 1fr); }
+  .al-case-table { display: none; }
+  .al-case-cards { display: block; margin-top: 14px; }
+  .al-step-row { grid-template-columns: minmax(0, 1fr); }
+  .al-tags { flex-direction: row; flex-wrap: wrap; }
+}
+
+/* What drives demand (#demand, spec 6): copper's plates (demand.css) on this page. Aluminium is marked by the ruling
+   the figure gives the metal, fine horizontal lines on the sunk tone, never gold: on this page gold stands for
+   electricity. The only percentages are the shares the tiles print; no width or bar is set in one. */
+.al-dm { margin: 28px 0 0; padding-top: 18px; border-top: 4px solid var(--ink); scroll-margin-top: 16px; }
+.al-dm h2 { margin: 2px 0 6px; font: 500 28px/1.2 var(--serif); }
+.al-dm .dm-intro { max-width: 46rem; }
+.al-dm-basis { margin: 12px 0 0; padding: 8px 10px; border: 1px solid var(--rule-strong);
+  background: var(--paper-raised); font: 400 12px/1.55 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.al-dm-basis .al-dm-stamp { margin-left: 0; }
+.al-dm-stamp { display: inline-block; margin: 4px 6px 0 0; padding: 0 6px; border: 1px solid var(--ink);
+  background: var(--paper); font: 500 10.5px/1.7 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); }
+.al-dm-oneyear { margin: 8px 0 0; font: 400 12px/1.5 var(--mono); color: var(--ink-3); }
+.dm-swatch-ruled, .al-dm-key-mark.ruled {
+  background: repeating-linear-gradient(180deg, var(--ink-2) 0 1px, var(--paper-sunk) 1px 4px); }
+.dm-swatch-ruled { border: 1px solid var(--ink); }
+.al-dm .dm-tile { flex: 1 1 220px; }
+.al-dm .dm-tile .al-dm-stamp { margin-top: 2px; }
+.al-dm-tile-withheld { margin: 6px 0 4px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.al-dm .dm-grid { margin-top: 12px; }
+/* Closed, a row's tiles stand level (demand.css pushes them down with an auto margin); opened, the open region takes the
+   row's spare height instead, so a plate's tile stays under its own sentence. */
+.al-dm .dm-standard .dm-opened { flex-grow: 1; }
+.al-dm-lead-tile { margin-top: 14px; }
+.al-dm-step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 2px; }
+.al-dm-step-head .dm-tag { margin-right: 0; }
+.al-dm .dm-passage + .dm-opened-text { margin-top: 8px; }
+.al-dm-key-mark { display: inline-block; flex: 0 0 14px; width: 14px; height: 10px; margin: 4px 0 0;
+  border: 1px solid var(--ink); }
+.al-dm-key-mark.ink { background: var(--ink-2); }
+.al-dm .al-fold-body { max-width: 86ch; }

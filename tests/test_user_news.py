@@ -13,7 +13,7 @@ from second_order.accounts import AccountsRefused, Identity
 from second_order.event_inbox import RETAIN
 
 from news_fakes import fed_link, refreshed, standard_feeds
-from test_event_inbox import EIA, FED, WTO, eia_item, eia_rss, rss, rss_item, wto_item, wto_rss
+from test_event_inbox import EIA, FED, WTO, eia_item, eia_rss, rss_item, wto_item, wto_rss
 
 READER = Identity("u-00000000000000aa", "reader-a", "Reader A", "user")
 SOURCE_FIELDS = {"source", "label", "publisher", "interest", "kind", "attribution", "catalogue_url", "terms_url",
@@ -143,10 +143,10 @@ class Interests(Base):
         vocabulary = user_news.vocabulary()
         self.assertEqual([row["interest"] for row in vocabulary["interests"]],
                          ["monetary-policy", "employment", "inflation", "energy", "trade", "markets", "technology",
-                          "companies"])
-        self.assertEqual(vocabulary["vocabulary_version"], "news-interests-0.2")
-        # The three publisher interests have no official feed: they are found only by their terms.
-        self.assertEqual([row["sources"] for row in vocabulary["interests"][5:]], [[], [], []])
+                          "companies", "metals"])
+        self.assertEqual(vocabulary["vocabulary_version"], "news-interests-0.3")
+        # The four interests after the official feeds' have no official feed: they are found only by their terms.
+        self.assertEqual([row["sources"] for row in vocabulary["interests"][5:]], [[], [], [], []])
         self.assertEqual(user_news.validate_interests(["trade", "energy"]), ["energy", "trade"])
         self.assertEqual(user_news.validate_interests([]), [])
         for bad in (["energy", "energy"], ["weather"], "energy", [1], None):

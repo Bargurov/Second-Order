@@ -173,3 +173,161 @@ Retained but not cited: `worldbank/CMO-Historical-Data-Monthly.xlsx` (decision a
 `worldbank/summary-terms-of-use.html` (read for the decision above),
 `iea-2021/TheRoleofCriticalMineralsinCleanEnergyTransitions.pdf` (decision above) and
 `usgs-csv-2025/mcs2025-coppe_salient.csv` (ruling R19 above).
+
+## Version 2 (draft, prepared 2026-12-06)
+
+Version 2 is a thesis-0.2 draft for the owner's review: version 1's content unchanged (every source, figure and passage
+entry kept exactly, so the metals page, its demand text and the event chains read the same ids), plus a supply chain
+table, two readings of low treatment charges, dated short-term observations and links to sources outside the retained
+set. Version 1, its file (SHA-256 of its bytes `62003ff7…7478c9`) and its index entry (canonical SHA-256
+`4893928f…956f`, published 2026-11-03) are unchanged. The provenance is the same: AI-assisted, not reviewed, excluded
+from research use. Reviewing the implementation is not a review of the thesis.
+
+### Acquisition
+
+| Approval | Resource | Outcome |
+| --- | --- | --- |
+| `copper-iea-commentary-01` (owner, in chat, 2026-12-06: "שמור את הטקסט המותר בפרשנות ה־IEA מ־2 במרץ 2026, עם ייחוס, תאריך, כתובת, hash ומיקום בפסקה.") | n=1 GET https://www.iea.org/commentaries/copper-prices-have-hit-record-highs-but-smelters-face-mounting-strategic-pressures | complete, HTTP 200, 296,395 bytes, SHA-256 `6c510452e4d9310ec9c3df7b08f163fbe3ffb60184b217c4a8f84ce02e2a29b0`, retained as `iea-commentary-2026-03/copper-smelters-commentary.html`; body completed 2026-12-06T12:59:07.980054+02:00 |
+
+The plan, attempt and outcome records and the script sit in `acquisitions/copper-iea-commentary-01/`, as for the
+earlier approvals. **The page is not kept for the thesis** (owner, 2026-12-06): it carries Wood Mackenzie chart data in
+its markup. It stays only in the branch's worktree data and goes neither into the main folder's data nor into the
+activation backup.
+
+**What is kept: a selection of the page's sentences** (owner's approval, 2026-12-06: "הפק מקומית מהעותק שכבר אומת את
+משפטי ה־IEA בלבד"), made on this machine by `acquisitions/copper-iea-commentary-01/select.py` from the verified page,
+with no request. It holds, for each passage version 2 quotes, the whole IEA sentence or sentences that hold it, as
+printed, under the paragraph number the project's HTML reader gives the page and the page's own section heading above
+that paragraph; the authors, date printed (02 March 2026), citation, licence (CC BY 4.0) and address, copied from the
+page's paragraphs 134 to 136 and 139; and the page's size and SHA-256. It is a selection of the source, not the source:
+the page's markup, navigation, charts and their data, notes and source lines, and every sentence the IEA attributes by a
+link to another publisher are left out. Paragraphs 155, 181 and 186 also hold such linked claims (BHP, S&P Global,
+Fastmarkets, Reuters, mining.com, Bloomberg); only their IEA sentences are kept. The script refuses to write if any kept
+sentence holds the text of a link to a site other than iea.org, or any of a list of chart, markup and third-party
+strings; the opt-in test checks the kept file again.
+
+| Record | Holds |
+| --- | --- |
+| `iea-commentary-2026-03/copper-smelters-commentary-iea-sentences.json` (thesis-selection-0.1) | 17 sentence entries (two hold two sentences each) from paragraphs 154, 155, 159, 173, 174, 175, 181, 185 and 186; 5,459 bytes, SHA-256 `d7a43aa73d864ba4b7b063424f36fbd667c91fb9ae7c9652f8bd7e0a06e89d40` |
+| `acquisitions/copper-iea-commentary-01/selection-1.json` (thesis-selection-record-0.1) | The page as received: attempt 1, 296,395 bytes, SHA-256 `6c510452e4d9310ec9c3df7b08f163fbe3ffb60184b217c4a8f84ce02e2a29b0`, completed 2026-12-06T12:59:07.980054+02:00. The selection kept: its retained path, 5,459 bytes, SHA-256 `d7a43aa7…9d40`. The paragraphs and headings kept, how it was made and the strings checked absent |
+
+Version 2's source entry for the commentary has origin `selection`: its sha256 and bytes are the kept selection's,
+and selection.page_sha256 and page_bytes are the page's. On each read the app checks the page's acquisition record
+(outcome-1.json, a JSON file of hashes and times, which goes into main's data with the selection), the selection
+record and the selection; the page itself is not needed. The page's Sources footer says what was kept and what was
+not, gives both hashes, and tells a reader how to find each sentence: open the address, go to the section heading
+listed for its paragraph, and search for the quoted words.
+
+### Terms and decisions
+
+- **IEA commentary: retained and quoted, its own sentences only.** The page's citation box states "Licence: CC BY 4.0"
+  and asks to be cited as "IEA (2026), Copper prices have hit record highs, but smelters face mounting strategic
+  pressures, IEA, Paris"; the authors are Shobhan Dhir, Mari Nishiumi and Tae-Yoon Kim; the printed date is 2 March
+  2026 (the edition date). The IEA terms (https://www.iea.org/terms, read 2026-12-06) license IEA material under CC BY
+  4.0, and the CC notice (https://www.iea.org/terms/creative-commons-cc-licenses) says the IEA licenses no component
+  attributed to a third party. So version 2 quotes only sentences that are the IEA's own: paragraphs 154, 155, 159,
+  173, 174, 175, 181, 185 and 186 of the page as the project's reader numbers them. It quotes no chart, chart note or
+  source line, and no sentence whose claim the IEA attributes by a link to another publisher (BHP, S&P Global,
+  Fastmarkets, news reports). The default run pins that list of paragraphs.
+- **Wood Mackenzie: kept out.** Two charts are "IEA analysis based on Wood Mackenzie": the treatment charges chart
+  (an image the page loads separately; it was not requested) and the smelter cost curve. Neither is cited. **For the
+  owner:** the page as served carries every interactive chart's data in its markup (`data-chart-csv`), the cost curve
+  included, so the page holds that data too. It is therefore not what the thesis keeps: the selection above holds
+  none of it.
+- **BHP: link and attribution only.** The commentary attributes the decline in "the average global grade of copper
+  mines" since 1991 to BHP, by a link to https://www.bhp.com/news/bhp-insights/2024/09/how-copper-will-shape-our-future.
+  bhp.com refused automated reads (HTTP 403), so neither the article nor BHP's terms could be read. The estimate is not
+  verified in a source this thesis may retain, so its figure appears nowhere in version 2. The link sits beside mining
+  rigidity.
+- **S&P Global: not used.** The commentary's statistic on recent copper discoveries links to S&P Global Market
+  Intelligence research. No permission to retain it has been given, and spglobal.com refused automated reads of the
+  article and of its terms (HTTP 403). The statistic appears in no cell. Mining rigidity rests on the IEA's own sentence
+  on lead times (about 17 years from discovery to production), so no cell is left open for want of it; the decision is
+  shown beside that cell.
+- **ICSG: link, with its direction checked in the original.** The official release is "ICSG Press Release: Copper
+  Market Forecast 2026/2027", dated 14 October 2026, listed at https://icsg.org/press-releases/ and served at
+  https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/?wpdmdl=9365. The PDF
+  (253,219 bytes, SHA-256 `94b3400bd73acee37f7700074013f52945ce309d8a3d5623d731fd432d20311b`) was read once on
+  2026-12-06 from its text layer. Page one states a world refined copper surplus projected for 2026 and for 2027, on a
+  China apparent-usage basis. The note beside smelting and refining quantity gives that direction only, attributed, with
+  no quantities. ICSG's copyright notice (https://icsg.org/index.php/copyright/) allows no reproduction without
+  permission beyond reasonable extracts for comment or review, so the PDF is not retained. A contrast beside the link
+  cites the IEA commentary: ICSG forecasts the refined market over two years, while the IEA writes about a possible gap
+  between mined supply and demand by 2035. No secondary report is used. ICSG was excluded from version 1 by design; it
+  appears in version 2 only as this link, at the owner's instruction.
+- **Exchange prices stay excluded.** As in version 1, no LME or COMEX row is cited. The mining price cell uses
+  Freeport-McMoRan's own pricing terms and its recorded average price of provisionally priced copper sales at yearend
+  2025, so it is partial: one producer.
+- **The ICSG forecast is shown apart from the observations.** Beside the dated observations a line says how far they
+  reach (2 March 2026, the IEA commentary's printed date, the latest edition date of anything they cite; the schema
+  checks that the line names that day) and what period each price describes. The October forecast is newer than that
+  but is not retained, so it is shown below the observations in a block of its own, marked "not an observation", with
+  only its checked, attributed direction. No retained source records a peak in September 2026 or a fall in November
+  2026, so neither is stated.
+- **Economic logic.** Supply rigidity, scarcity rent and shutdown conditions appear beside the readings as reasoning,
+  labelled "Economic logic: reasoning, not a statement any source makes"; they cite nothing and state no figures.
+
+### Coverage map
+
+Each cell asks its question of the whole stage, worldwide. The owner's test (2026-12-06): **covered** when the
+evidence answers it for the stage; **partial** when it answers only for one company, one country or part of the
+question; **not covered** when no retained source answers it. Pricing terms are not a price where the source gives no
+price. Covered and partial cells cite retained sources at exact places (a paragraph, a CSV row or a transcribed PDF
+page) and show a period, a scope and their sources; a partial cell's scope says what was measured and a line says what
+is missing; a cell that is not covered says why.
+
+| Stage | Quantity | Price at this stage | Who controls it | Short-run rigidity | Inventories |
+| --- | --- | --- | --- | --- | --- |
+| Mining | Covered: world mine output 2025 (USGS CSV) | Partial: FCX pricing terms and its recorded price, yearend 2025 (FCX 10-K). Missing: a price for the stage | Partial: Chile, Congo (Kinshasa), Peru of the world total, 2025 (USGS CSV). Missing: owners | Covered: about 17 years from discovery to production (IEA); 2025 US mine events (USGS). BHP link; S&P Global not used | Partial: FCX's recoverable copper in leach and mill stockpiles, 31 Dec 2025 (FCX 10-K ¶4302). Missing: stage-wide stocks |
+| Concentrate market | Partial: FCX sold 43% of its mined copper in concentrate in 2025 (FCX 10-K ¶219). Missing: world output or trade | Covered: benchmark USD 0 in January 2026, around USD 21 in 2025, spot negative since 2024 (IEA) | Covered: Antofagasta and major Chinese smelters set the benchmark; custom supply declining (IEA) | Covered: what a structural change in TC/RCs would need (IEA) | Not covered: no concentrate stock figure |
+| Smelting and refining | Covered: world refinery output 2025 (USGS CSV). ICSG link with its direction | Partial: by-products and premiums in smelter revenue, no premium figure (IEA); U.S. producer cathode price 2025 (USGS CSV). Missing: a price or premium outside the US | Partial: China's refinery output of the world total (USGS CSV); share of smelter output and state ownership in China (IEA). Missing: owners outside China | Covered: cuts or closures as the balancing mechanism, closures in China unlikely, custom smelters most exposed (IEA); US smelter maintenance (USGS) | Partial: US refined stocks, yearend 2025 and 2024 (USGS CSV). Missing: world stocks |
+| Semi-finished products | Partial: US brass and rod mills; US reported refined consumption 2025 (USGS). Missing: output, US or world | Partial: Mueller's pass-through and spreads (Mueller 10-K), terms only. Missing: any price | Partial: China as the largest consumer of refined copper, no share (FCX 10-K); US plants (USGS). Missing: makers by country or company | Not covered: no source on how fast fabricators' output can change | Partial: Mueller's open futures on about $164.9 million of copper against its inventory, 27 Dec 2025 (Mueller 10-K ¶2925). Missing: stage-wide stocks, tonnes |
+| End use | Covered: world demand 2025, energy technologies and other uses (IEA dataset) | Not covered: no source states what end users pay for the copper in goods | Partial: US end uses by sector (CDA via USGS). Missing: world shares by sector | Partial: aluminum substitution in named uses (USGS; Mueller 10-K). Missing: how fast | Not covered: no source states copper held in goods or by end users |
+
+**8 covered, 13 partial and 4 not covered: 25.** The page counts them from the cells it shows. Against the first
+count (18 covered, 7 not covered), ten covered cells became partial (mining price and control; smelting price, control
+and inventories; semis quantity, price and control; end-use control and rigidity) and three cells not covered became
+partial on passages of retained filings (mining inventories, concentrate quantity, semis inventories). A search of the
+fiscal 2025 FCX, Southern Copper and Mueller filings found no concentrate stocks stated as such (Southern Copper counts
+concentrates among finished goods with anodes, cathodes and rod, without a separate figure) and nothing on how fast
+fabricators' output can change, so those cells, with end-use price and inventories, stay not covered. The opt-in test
+(`SECOND_ORDER_THESIS_SOURCES`) finds all 14 sources verified and all 54 parts available, also on a copy without the
+IEA page (its selection is enough). With the selection, its record or the page's acquisition record removed or altered,
+exactly its 15 parts are withheld; every partial cell's Missing line and every reason stay. The classes still
+read 8, 13 and 4 (they are what the evidence answers, not whether it checks out now), while the caption, the map and
+each cell mark apart the 7 cells not verified on this read (5 covered, 2 partial).
+
+### Open for the owner
+
+- **Why version 2 meets the version chain's rules** (SPEC, Theses, "Files and versions"). It keeps opened_on
+  (2026-11-03) and version 1's log as an exact prefix, and adds one entry (a note dated 2026-12-06, after version 1's
+  publication on 2026-11-03). Its view text and confidence level are version 1's, so no view or confidence entry is due.
+  It is the last version and the only draft (published_on null), prepared on 2026-12-06. It names thesis-0.2 and does
+  not go back. Version 1's file, its SHA-256 and its index entry are unchanged. The tests pin each of these
+  (`tests/test_thesis_api.py`, CommittedVersionTwoTests).
+- **Why the chain's stated limits are not reached** ("to be settled before version 2 is written"). (a) A log entry is
+  required only for a new view text or confidence level. Version 2 changes no reason or risk status, no view status or
+  citation, no confidence basis, no condition and no exposure entry: those fields equal version 1's, a test checks it.
+  So no unlogged change is hidden. (b) Log refs are checked against the current reasons and risks. Version 2 keeps every
+  reason and risk and its new note names none, so no kept entry points at a retired id.
+- **When a later change needs a decision first.** Any of these in a version 3 (or in version 2 after publication, which
+  makes it a version 3):
+  1. a changed reason or risk status, view status or citations, or confidence basis without a new view text or level:
+     the rules accept it with no log entry (limit a), so say whether such a change must be logged;
+  2. retiring a reason or risk that a kept log entry names: the rules refuse the whole thesis (limit b), so the rule
+     must change before the retirement;
+  3. a change to the thesis-0.2 parts (a cell's class, its evidence or Missing line, a reading, an observation or the
+     line on how far they reach, a link): no chain rule asks for a log entry, so say whether one is required;
+  4. publishing version 2 (setting published_on), which is the owner's alone; once published its file is frozen and
+     any change, the IEA source record included, is a new version.
+  While version 2 is a draft its file may still change: each change updates only version 2's index hash, as on
+  2026-12-06.
+- **IEA retention: built as approved** (2026-12-06; see Acquisition above). The proposal's dry run counted 18 quoted
+  passages (3,272 bytes); the selection as built keeps the 17 whole sentence entries those passages come from (5,459
+  bytes). Two files beyond the proposal's list were changed, both on Part A's original list: `second_order/thesis_view.py`
+  (the reply serves a selection's facts) and `frontend/src/pages/ThesisPage.tsx` (the Sources footer is there; it calls
+  the new `SourceRetention` in `components/ThesisSections.tsx`). The frontend fixtures are unchanged: the synthetic
+  versions keep their GET sources, and a synthetic selection is tested in `tests/test_thesis_sources.py`.
+- **Draft display.** Once integrated and activated, /theses/copper opens on the version 2 draft with its draft banner,
+  as the index rules serve a thesis's latest version; version 1 stays at /theses/copper/versions/1. The Desk, the
+  event chains and copper research read the latest *published* version, which stays version 1.

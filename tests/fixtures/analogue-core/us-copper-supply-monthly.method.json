@@ -1,0 +1,101 @@
+{
+  "schema": "analogue-method-1.0",
+  "method_id": "synthetic-us-copper-supply-monthly",
+  "method_version": "1.0",
+  "status": "draft",
+  "frozen_on": null,
+  "tier": "descriptive",
+  "engine": "analogue-core-1",
+  "domain": "metals",
+  "title": "SYNTHETIC U.S. refined copper: stocks against their norm, the stock change, and the growth of refined supply",
+  "synthetic": true,
+  "state_definition": {
+    "id": "synthetic-us-copper-supply-monthly",
+    "version": "1.0",
+    "sha256": "2d018f34f2dbef8201d69f6fcd7eadba8933210f720d88ce5d9eb86248cfd450"
+  },
+  "breaks_file": null,
+  "features": [
+    {
+      "id": "S",
+      "words": "stock gap to the five-year same-month average",
+      "unit": "pp",
+      "band_step": "0.25"
+    },
+    {
+      "id": "S3",
+      "words": "3-month change in the stock gap",
+      "unit": "pp",
+      "band_step": "0.25"
+    },
+    {
+      "id": "G",
+      "words": "12-month growth of 3-month average refined supply",
+      "unit": "pp",
+      "band_step": "0.25"
+    }
+  ],
+  "primary": "S",
+  "match": {
+    "season_window": 1,
+    "eligibility": "available",
+    "run_gap": 2,
+    "separation": 12,
+    "pool_minimum": 10,
+    "set_minimum": 5,
+    "set_pool_minimum": 15,
+    "coverage_scope": "every_season",
+    "sensitivity": [
+      "0.75",
+      "1.25"
+    ],
+    "pool_from": null,
+    "regimes": [],
+    "cross_check": {
+      "distance_cap": "0.75",
+      "distance_k": 8,
+      "path_feature": "S",
+      "path_periods": 6,
+      "path_cap": "8.00"
+    }
+  },
+  "followed": {
+    "horizons": [
+      3,
+      6,
+      12
+    ],
+    "features": [
+      "S"
+    ],
+    "series": [
+      "stocks"
+    ],
+    "path_before": 6,
+    "path_after": 12,
+    "outcome_window": {
+      "first": 1,
+      "last": 12
+    },
+    "summarised_horizons": [
+      3,
+      6,
+      12
+    ],
+    "season_benchmark": true
+  },
+  "bands": null,
+  "calibration": null,
+  "not_compared": [
+    "prices and the futures curve",
+    "exchange stocks (LME, COMEX, SHFE)",
+    "scrap supply",
+    "demand by end use",
+    "China",
+    "policy and tariffs"
+  ],
+  "words": {
+    "norm": "five-year same-month average",
+    "unit": "kt"
+  }
+}

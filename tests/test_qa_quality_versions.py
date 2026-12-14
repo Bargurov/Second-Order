@@ -17,7 +17,7 @@ import re
 import unittest
 
 import news_contract_fixtures
-from second_order import research_quality
+from second_order import research_quality, spec_files
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "frontend" / "tests" / "fixtures"
@@ -35,8 +35,8 @@ class QualityVersions(unittest.TestCase):
             "docs/news-usage-contract.md Quality heading": re.findall(
                 rf"^### Quality \(({VERSION.pattern})", (ROOT / "docs" / "news-usage-contract.md").read_text(
                     encoding="utf-8"), re.M),
-            "SPEC.md rubric description": re.findall(
-                rf"research-quality rubric \(({VERSION.pattern})", (ROOT / "SPEC.md").read_text(encoding="utf-8")),
+            "spec rubric description": re.findall(
+                rf"research-quality rubric \(({VERSION.pattern})", spec_files.assemble(ROOT)),
         }
         for name in ("news-contract-quality", "news-contract-quality-flagged"):
             fixture = json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))

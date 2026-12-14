@@ -182,8 +182,8 @@ try {
   const requestHash = () => evaluate(`[...document.querySelectorAll(".intake-facts code")][1]?.textContent ?? ""`);
 
   // 1. The complete zero-cost path.
-  await open("/");
-  check("the Tracker exposes Analyze an event", await waitFor(`!!document.querySelector(".event-intake .intake-form")`));
+  await open("/events/analyze");
+  check("the Analyze an event page exposes the form", await waitFor(`!!document.querySelector(".event-intake .intake-form")`));
   const source = "The committee kept its policy rate unchanged.\nIt said future decisions remain data-dependent.";
   await fillEvent("Central bank keeps its policy rate unchanged", source);
   check("the exact saved request preview appears", await waitFor(`!!document.querySelector(".intake-preview")`));
@@ -229,7 +229,7 @@ try {
   check("the review was persisted without JSON or command-line interaction",
     reviewFolders.length === 1 && folder("reviews", reviewFolders[0]).length === 1);
 
-  await open(`/?draft=${firstDraft}`);
+  await open(`/events/analyze?draft=${firstDraft}`);
   check("refresh: the mock draft is still reviewable with its saved version",
     await waitFor(`document.querySelector(".review-dirty")?.textContent === "All changes saved · version 1"`) &&
     (await notesValue()) === "Reviewed through the Tracker interface.");
@@ -290,7 +290,7 @@ try {
   check("refresh: declining keeps the notes after the refresh",
     (await notesValue()) === "Notes kept through a slow and failed refresh." &&
     (await reviewStatus()) === "Unsaved changes");
-  await open("/");  // Leaves the scratch notes (the unload prompt is accepted) before the next scenarios.
+  await open("/events/analyze");  // Leaves the scratch notes (the unload prompt is accepted) before the next scenarios.
   await waitFor(`!!document.querySelector(".event-intake .intake-form")`);
 
   // 4. A lost dispatch reply is settled by reading the recorded state, never by sending again.
@@ -356,7 +356,7 @@ try {
   await setValue(notes, "Refusal reviewed.");
   await click(".review-save-bar button");
   await waitFor(`!!document.querySelector(".review-message.is-saved")`);
-  await open(`/?draft=${refusalDraft}`);
+  await open(`/events/analyze?draft=${refusalDraft}`);
   check("refusal: after a refresh it is still reviewable with its saved version",
     await waitFor(`document.querySelector(".review-dirty")?.textContent === "All changes saved · version 1"`) &&
     (await notesValue()) === "Refusal reviewed." && (await text(".draft-outcome .outcome-chip")) === "No draft");
@@ -367,7 +367,7 @@ try {
     "--attempt", join(served, "pilot", "no-draft"), "--out", join(served, "prepared-drafts")],
   { cwd: repo, encoding: "utf-8" });
   check("prepare-drafts: the documented command succeeds", prepared.status === 0, prepared.stderr);
-  await open(`/?draft=${firstDraft}`);
+  await open(`/events/analyze?draft=${firstDraft}`);
   await waitFor(`document.querySelectorAll(".draft-choice").length > 0`);
   const after = (await listedHeadlines()).filter((headline) => headline !== PILOT).sort();
   check("prepare-drafts: every Tracker draft is still listed",
@@ -380,7 +380,7 @@ try {
   const zoneRuns = [];
   for (const zone of ["America/Los_Angeles", "Asia/Tokyo"]) {
     await send("Emulation.setTimezoneOverride", { timezoneId: zone });
-    await open("/");
+    await open("/events/analyze");
     const active = await evaluate("Intl.DateTimeFormat().resolvedOptions().timeZone");
     await fillEvent("Time zone check", "Synthetic text for the time zone check.",
                     { date: "2026-09-15", time: "14:00", offset: "-04:00" });

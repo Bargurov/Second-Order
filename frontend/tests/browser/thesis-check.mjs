@@ -274,8 +274,10 @@ try {
     await waitFor(`location.pathname === ${q(`/theses/${id}`)} && ${loaded(id, latest.version)}`) &&
     (await text("article.thesis h1")) === latest.title);
 
-  // 2. The 12 sections in order, their plain notes and the Sources footer.
-  const sections = await evaluate(`[...document.querySelectorAll("[data-thesis-section]")].map((e) => e.dataset.thesisSection)`);
+  // 2. The 12 sections in order, their plain notes and the Sources footer. A thesis-0.2 version (copper version 2, a
+  // draft, with the real sources) adds its own four, which thesis-v2-check.mjs checks: they are set aside here.
+  const sections = (await evaluate(`[...document.querySelectorAll("[data-thesis-section]")].map((e) => e.dataset.thesisSection)`))
+    .filter((key) => latest.thesis_version !== "thesis-0.2" || !["chain", "readings", "observations", "outside"].includes(key));
   check("the page shows the 12 sections in order", same(sections, SECTIONS), JSON.stringify(sections));
   const plain = await evaluate(`Object.fromEntries([...document.querySelectorAll("[data-thesis-section]")].map((e) =>
     [e.dataset.thesisSection, [...e.children].find((c) => c.matches(".thesis-plain"))?.querySelector(".thesis-plain-text")?.textContent ?? null]))`);

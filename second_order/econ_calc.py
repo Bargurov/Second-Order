@@ -59,7 +59,7 @@ quotes and their qualifiers, claims, and the stops for a number the evidence doe
 groups is joined only when it can be one number: each group after the first has exactly three digits, and no digit group
 stands directly before it, or after it by a space or a hyphen, so press contacts such as "+32 2 295 75 01" and "+32
 229-69776" read as they did; a grouped number written straight after another number ("2025 350 000") also stays apart, a
-stated limit. Figures checked under 0.2 to 0.5 read numbers as those versions did (SPACE_GROUPED), so a refusal or
+stated limit. Figures checked under 0.2 to 0.5 read numbers as those versions did (READING_OF), so a refusal or
 acceptance recorded under them reproduces.
 
 0.7 (2026-11-04, docs/news-number-boundaries-2026-11-04.md (private; not in the public repository)). Codex reproduced
@@ -102,10 +102,9 @@ STOCK_FLOW_OF = {"econ-calc-0.2": STOCK_FLOW_03, "econ-calc-0.3": STOCK_FLOW_03,
 PERIODS_OF = {"flow_per_month": "months", "flow_per_quarter": "quarters", "flow_per_year": "years",
               "flow_annual_rate": "years"}
 # 0.5: only flows whose kind establishes how long they last (those of PERIODS_OF) combine with one another.
-# Calculation versions that refuse flows of no established length; whose figure checks read space-grouped thousands as
-# one number; and that take no figure from an unjoined run of digit groups, nor a point from one end of a range (0.7).
+# Calculation versions that refuse flows of no established length; and that take no figure from an unjoined run of
+# digit groups, nor a point from one end of a range (0.7). How each version reads grouped thousands is READING_OF.
 LENGTH_CHECKED = ("econ-calc-0.5", "econ-calc-0.6", "econ-calc-0.7")
-SPACE_GROUPED = ("econ-calc-0.6", "econ-calc-0.7")
 RUNS_CHECKED = ("econ-calc-0.7",)
 OPERATIONS = ("difference", "percent_change", "share", "stock_to_flow", "deflate")
 UNSIGNED_OPERATIONS = ("ratio", "share", "stock_to_flow")  # "ratio": econ-calc-0.1, kept for reading old versions.

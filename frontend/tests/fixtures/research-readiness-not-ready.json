@@ -3,7 +3,7 @@
   "freeze_now": "Nothing can be frozen prospectively for 2026-09-15 yet. The 4 connected observables need a baseline that classifies 2026-09-14, the last expected session before 2026-09-15. Held now: kept H.15 package p20260914T120000000000Z-251648c7fa95 through 2026-09-11, not imported. The other 8 registry entries are concepts with no provider.",
   "next_action": "Wait until 2026-09-15 16:15 New York time before downloading (the Board posts the H.15 release on business days at 4:15 p.m. New York time, with values through the previous business day): 2026-09-14 can appear no earlier than that release, and a download before then returns data through an earlier session. Then approve one download of the Board's H.15 release package (Market context, on a server started with --enable-market-retrieval), and validate and import it locally.",
   "outcomes": "A freeze on 2026-09-15 would score from 2026-09-16; the 1-, 5- and 20-observation targets are expected on 2026-09-17, 2026-09-23, 2026-10-15 (SIFMA calendar: expected, not measured). Outcome data for a target can exist only after its date ends, so their absence never blocks a freeze.",
-  "research": "Not possible now. INCLUSION.md: research intake has not started. The freeze-draft command and the Hypotheses page freeze prospective showcase drafts only; the general freeze command stores any valid hypothesis, but a research-usage leg on a dated-only observable is recorded as unavailable. The 4 connected observables are dated, not timed (the daily date convention): a research-usage leg on them is recorded as unavailable, because research requires verified observation timestamps. The 8 registry concepts have no provider, so a research leg on them could never be measured."
+  "research": "Not possible now. INCLUSION.md: research intake has not started. The freeze-draft command and the Hypotheses page freeze prospective showcase drafts only; the general freeze command stores any valid hypothesis, but a research-usage leg on a dated-only observable is recorded as unavailable, except in a prospective research hypothesis whose every leg is one of the Board's two H.15 yields, which daily-h15-research-0.1 measures. The 2 connected observables are dated, not timed (the daily date convention): a research-usage leg on them is recorded as unavailable, because research requires verified observation timestamps. The Board's 2 H.15 yields are measured for research only under daily-h15-research-0.1, in a prospective hypothesis whose every leg is one of them; the rule does not open research intake. The 8 registry concepts have no provider, so a research leg on them could never be measured."
  },
  "demonstration": {
   "fixture": "demo-market.json",
@@ -430,7 +430,7 @@
    "research": {
     "eligible": false,
     "reasons": [
-     "Its observations are dated, not timed (the daily date convention), so a research-usage leg on it is recorded as unavailable: research requires verified observation timestamps."
+     "Its observations are dated, not timed. A research leg on it is measured only under daily-h15-research-0.1: a prospective research hypothesis whose every leg is one of the Board's two H.15 yields, labelled on the first package received that covers its target and summarised apart. Any other research leg on it is recorded as unavailable."
     ]
    },
    "retained": {
@@ -507,7 +507,7 @@
    "research": {
     "eligible": false,
     "reasons": [
-     "Its observations are dated, not timed (the daily date convention), so a research-usage leg on it is recorded as unavailable: research requires verified observation timestamps."
+     "Its observations are dated, not timed. A research leg on it is measured only under daily-h15-research-0.1: a prospective research hypothesis whose every leg is one of the Board's two H.15 yields, labelled on the first package received that covers its target and summarised apart. Any other research leg on it is recorded as unavailable."
     ]
    },
    "retained": {
@@ -659,15 +659,17 @@
  "research": {
   "decisions": [
    "Record a start timestamp and an allowed source list in INCLUSION.md and commit the rule before any research hypothesis (owner decision).",
-   "Decide how dated-only observations meet the research timestamp gate: connect a source with verified observation times, or adopt a new rules version that defines a separate daily-date research class. Neither is made here."
+   "The research timestamp gate: daily-h15-research-0.1 (the owner's option B, 2026-12-12) measures prospective research on the Board's two H.15 yields only. Every other dated-only series still needs verified observation times or a rule of its own.",
+   "Before research intake opens under daily-h15-research-0.1, its revision check and its pilot-night check must pass; on 2026-12-12 both had insufficient evidence (research/daily-h15)."
   ],
   "inclusion_status": "research intake has not started.",
   "measurable_observables": [],
-  "plain": "Not possible now. INCLUSION.md: research intake has not started. The freeze-draft command and the Hypotheses page freeze prospective showcase drafts only; the general freeze command stores any valid hypothesis, but a research-usage leg on a dated-only observable is recorded as unavailable. The 4 connected observables are dated, not timed (the daily date convention): a research-usage leg on them is recorded as unavailable, because research requires verified observation timestamps. The 8 registry concepts have no provider, so a research leg on them could never be measured.",
+  "plain": "Not possible now. INCLUSION.md: research intake has not started. The freeze-draft command and the Hypotheses page freeze prospective showcase drafts only; the general freeze command stores any valid hypothesis, but a research-usage leg on a dated-only observable is recorded as unavailable, except in a prospective research hypothesis whose every leg is one of the Board's two H.15 yields, which daily-h15-research-0.1 measures. The 2 connected observables are dated, not timed (the daily date convention): a research-usage leg on them is recorded as unavailable, because research requires verified observation timestamps. The Board's 2 H.15 yields are measured for research only under daily-h15-research-0.1, in a prospective hypothesis whose every leg is one of them; the rule does not open research intake. The 8 registry concepts have no provider, so a research leg on them could never be measured.",
   "reasons": [
    "INCLUSION.md: research intake has not started.",
-   "The freeze-draft command and the Hypotheses page freeze prospective showcase drafts only; the general freeze command stores any valid hypothesis, but a research-usage leg on a dated-only observable is recorded as unavailable.",
-   "The 4 connected observables are dated, not timed (the daily date convention): a research-usage leg on them is recorded as unavailable, because research requires verified observation timestamps.",
+   "The freeze-draft command and the Hypotheses page freeze prospective showcase drafts only; the general freeze command stores any valid hypothesis, but a research-usage leg on a dated-only observable is recorded as unavailable, except in a prospective research hypothesis whose every leg is one of the Board's two H.15 yields, which daily-h15-research-0.1 measures.",
+   "The 2 connected observables are dated, not timed (the daily date convention): a research-usage leg on them is recorded as unavailable, because research requires verified observation timestamps.",
+   "The Board's 2 H.15 yields are measured for research only under daily-h15-research-0.1, in a prospective hypothesis whose every leg is one of them; the rule does not open research intake.",
    "The 8 registry concepts have no provider, so a research leg on them could never be measured."
   ]
  },

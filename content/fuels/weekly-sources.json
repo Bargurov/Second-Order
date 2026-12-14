@@ -1,0 +1,402 @@
+{
+  "sources_version": "fuels-weekly-sources-0.2",
+  "prepared_on": "2026-12-13",
+  "credit": "Weekly supply estimates from the U.S. Energy Information Administration (EIA), retrieved through its open data API. EIA does not endorse this page.",
+  "terms": [
+    {
+      "id": "eia-reuse",
+      "title": "EIA Copyrights and Reuse",
+      "url": "https://www.eia.gov/about/copyrights_reuse.php",
+      "read_on": "2026-11-16"
+    },
+    {
+      "id": "eia-api-terms",
+      "title": "EIA API Terms of Service Agreement",
+      "url": "https://www.eia.gov/opendata/terms-of-service.php",
+      "read_on": "2026-11-16"
+    },
+    {
+      "id": "eia-wpsr-notes",
+      "title": "Weekly Petroleum Status Report, Appendix B: explanatory notes",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/pdf/appendixb.pdf",
+      "read_on": "2026-11-16"
+    },
+    {
+      "id": "eia-weekly-stocks-notes",
+      "title": "EIA weekly stocks: definitions, sources and notes",
+      "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_stoc_wstk_tbldef2.asp",
+      "read_on": "2026-11-16"
+    },
+    {
+      "id": "eia-weekly-inputs-notes",
+      "title": "EIA weekly inputs and utilization: definitions, sources and notes",
+      "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_wiup_tbldef2.asp",
+      "read_on": "2026-11-16"
+    },
+    {
+      "id": "eia-weekly-production-notes",
+      "title": "EIA weekly refiner and blender net production: definitions, sources and notes",
+      "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_wprodrb_tbldef2.asp",
+      "read_on": "2026-12-13"
+    },
+    {
+      "id": "eia-weekly-trade-notes",
+      "title": "EIA weekly imports and exports: definitions, sources and notes",
+      "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp",
+      "read_on": "2026-12-13"
+    },
+    {
+      "id": "eia-weekly-supplied-notes",
+      "title": "EIA weekly product supplied: definitions, sources and notes",
+      "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_cons_wpsup_tbldef2.asp",
+      "read_on": "2026-12-13"
+    }
+  ],
+  "series": [
+    {
+      "series_id": "WPULEUS3",
+      "role": "utilization",
+      "label": "Refinery utilization",
+      "unit": "percent",
+      "kind": "share",
+      "eia_route": "petroleum/pnp/wiup",
+      "eia_description": "U.S. Percent Utilization of Refinery Operable Capacity",
+      "eia_units": "%",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WPULEUS3&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-inputs-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WGIRIUS2",
+      "role": "gross_inputs",
+      "label": "Gross inputs into refineries",
+      "unit": "kb_per_day",
+      "kind": "rate",
+      "eia_route": "petroleum/pnp/wiup",
+      "eia_description": "U.S. Gross Inputs into Refineries (Thousand Barrels per Day)",
+      "eia_units": "MBBL/D",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WGIRIUS2&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-inputs-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WCRRIUS2",
+      "role": "crude_input",
+      "label": "Refiner net input of crude oil",
+      "unit": "kb_per_day",
+      "kind": "rate",
+      "eia_route": "petroleum/pnp/wiup",
+      "eia_description": "U.S. Refiner Net Input of Crude Oil (Thousand Barrels per Day)",
+      "eia_units": "MBBL/D",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRRIUS2&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-inputs-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WOCLEUS2",
+      "role": "capacity",
+      "label": "Operable crude oil distillation capacity",
+      "unit": "kb_per_calendar_day",
+      "kind": "rate",
+      "eia_route": "petroleum/pnp/wiup",
+      "eia_description": "U. S. Operable Crude Oil Distillation Capacity  (Thousand Barrels per Calendar Day)",
+      "eia_units": "MBBL/D",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WOCLEUS2&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-inputs-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WGTSTUS1",
+      "role": "gasoline_stocks",
+      "label": "Total motor gasoline stocks",
+      "unit": "kb",
+      "kind": "stock",
+      "eia_route": "petroleum/stoc/wstk",
+      "eia_description": "U.S. Ending Stocks of Total Gasoline (Thousand Barrels)",
+      "eia_units": "MBBL",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WGTSTUS1&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-stocks-notes"
+      ],
+      "range": true
+    },
+    {
+      "series_id": "WGFSTUS1",
+      "role": "finished_gasoline",
+      "label": "Finished motor gasoline stocks",
+      "unit": "kb",
+      "kind": "stock",
+      "eia_route": "petroleum/stoc/wstk",
+      "eia_description": "U.S. Ending Stocks of Finished Motor Gasoline (Thousand Barrels)",
+      "eia_units": "MBBL",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WGFSTUS1&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-stocks-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WBCSTUS1",
+      "role": "blending_components",
+      "label": "Gasoline blending components stocks",
+      "unit": "kb",
+      "kind": "stock",
+      "eia_route": "petroleum/stoc/wstk",
+      "eia_description": "U.S. Ending Stocks of Gasoline Blending Components (Thousand Barrels)",
+      "eia_units": "MBBL",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WBCSTUS1&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-stocks-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WDISTUS1",
+      "role": "distillate_stocks",
+      "label": "Distillate fuel oil stocks (diesel fuels and fuel oils)",
+      "unit": "kb",
+      "kind": "stock",
+      "eia_route": "petroleum/stoc/wstk",
+      "eia_description": "U.S. Ending Stocks of Distillate Fuel Oil (Thousand Barrels)",
+      "eia_units": "MBBL",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDISTUS1&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-stocks-notes"
+      ],
+      "range": true
+    },
+    {
+      "series_id": "WD0ST_NUS_1",
+      "role": "distillate_0_15",
+      "label": "Distillate fuel oil, 15 ppm sulfur and under",
+      "unit": "kb",
+      "kind": "stock",
+      "eia_route": "petroleum/stoc/wstk",
+      "eia_description": "U.S. Ending Stocks of Distillate Fuel Oil, 0 to 15 ppm Sulfur (Thousand Barrels)",
+      "eia_units": "MBBL",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WD0ST_NUS_1&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-stocks-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WD1ST_NUS_1",
+      "role": "distillate_15_500",
+      "label": "Distillate fuel oil, over 15 to 500 ppm sulfur",
+      "unit": "kb",
+      "kind": "stock",
+      "eia_route": "petroleum/stoc/wstk",
+      "eia_description": "U.S. Ending Stocks of Distillate Fuel Oil, Greater than 15 to 500 ppm Sulfur (Thousand Barrels)",
+      "eia_units": "MBBL",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WD1ST_NUS_1&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-stocks-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WDGSTUS1",
+      "role": "distillate_over_500",
+      "label": "Distillate fuel oil, over 500 ppm sulfur",
+      "unit": "kb",
+      "kind": "stock",
+      "eia_route": "petroleum/stoc/wstk",
+      "eia_description": "U.S. Ending Stocks of Distillate Fuel Oil, Greater Than 500 ppm Sulfur (Thousand Barrels)",
+      "eia_units": "MBBL",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDGSTUS1&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-stocks-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WDIRPUS2",
+      "role": "distillate_production",
+      "label": "Distillate fuel oil net production (refiners and blenders)",
+      "unit": "kb_per_day",
+      "kind": "rate",
+      "eia_route": "petroleum/pnp/wprodrb",
+      "eia_description": "U.S. Refiner and Blender Net Production of Distillate Fuel Oil (Thousand Barrels per Day)",
+      "eia_units": "MBBL/D",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDIRPUS2&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-production-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WDIIMUS2",
+      "role": "distillate_imports",
+      "label": "Distillate fuel oil imports",
+      "unit": "kb_per_day",
+      "kind": "rate",
+      "eia_route": "petroleum/move/wkly",
+      "eia_description": "U.S. Imports of Distillate Fuel Oil (Thousand Barrels per Day)",
+      "eia_units": "MBBL/D",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDIIMUS2&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA states that U.S. government publications are in the public domain and asks for an acknowledgment. These are EIA's own weekly survey estimates (Forms EIA-800 to EIA-809), not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-trade-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WDIEXUS2",
+      "role": "distillate_exports",
+      "label": "Distillate fuel oil exports",
+      "unit": "kb_per_day",
+      "kind": "rate",
+      "eia_route": "petroleum/move/wkly",
+      "eia_description": "U.S. Exports of Total Distillate (Thousand Barrels per Day)",
+      "eia_units": "MBBL/D",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDIEXUS2&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "EIA's weekly estimates built from U.S. Customs and Border Protection export filings and EIA's own models, not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-trade-notes"
+      ],
+      "range": false
+    },
+    {
+      "series_id": "WDIUPUS2",
+      "role": "distillate_supplied",
+      "label": "Distillate fuel oil product supplied",
+      "unit": "kb_per_day",
+      "kind": "rate",
+      "eia_route": "petroleum/cons/wpsup",
+      "eia_description": "U.S. Product Supplied of Distillate Fuel Oil (Thousand Barrels per Day)",
+      "eia_units": "MBBL/D",
+      "cadence": "weekly",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDIUPUS2&f=W",
+      "scope": "personal_and_private_demo",
+      "basis": "Computed by EIA from its weekly estimates as production plus imports minus stock change minus exports, not a vendor's data. This project uses them personally and in private demonstrations, with attribution, and does not redistribute them; distribution is not assessed. A reading of the published terms, not legal advice.",
+      "public": "not_assessed",
+      "terms": [
+        "eia-reuse",
+        "eia-api-terms",
+        "eia-wpsr-notes",
+        "eia-weekly-supplied-notes"
+      ],
+      "range": false
+    }
+  ]
+}

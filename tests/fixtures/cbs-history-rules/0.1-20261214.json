@@ -1,0 +1,487 @@
+{
+  "rules_version": "cbs-history-rules-0.1",
+  "series": {
+    "120010": {
+      "code": 120010,
+      "names": [
+        "Consumer Price Index - General"
+      ],
+      "name_he": "מדד המחירים לצרכן",
+      "catalogue_first": "1951-09",
+      "first_served": "1951-09",
+      "definitions": [
+        {
+          "id": "cpi-general",
+          "from": "1951-09",
+          "to": null,
+          "text": "Consumer Price Index, the general index: a series of chained indices from September 1951 on a uniform basis (CBS Table 1.2). The basket and measurement changes are described in the Q1 findings, not as definition entries.",
+          "source": "cbs_cpi_definitions_breaks.md Q1 (CBS Price Statistics Monthly 10/2026, Table 1.2 a1_2_e)"
+        }
+      ],
+      "null_changes": {
+        "percent": [
+          {
+            "from": "1951-09",
+            "to": "1951-09",
+            "source": "cbs_api_probes.md section 2: percent is null in each series' first month, percentYear in its first twelve months (120010: September 1951)"
+          }
+        ],
+        "percent_year": [
+          {
+            "from": "1951-09",
+            "to": "1952-08",
+            "source": "cbs_api_probes.md section 2: percent is null in each series' first month, percentYear in its first twelve months (120010: September 1951 to August 1952)"
+          }
+        ]
+      },
+      "count_excess": [],
+      "bases": [
+        {
+          "id": "sep1951",
+          "label": "September 1951",
+          "first": "1951-09",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full')"
+        },
+        {
+          "id": "jan1959",
+          "label": "January 1959",
+          "first": "1959-02",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); the API applies this base from February 1959 (section 3)"
+        },
+        {
+          "id": "avg1964",
+          "label": "Average 1964",
+          "first": "1965-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full')"
+        },
+        {
+          "id": "avg1969",
+          "label": "Average 1969",
+          "first": "1970-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full')"
+        },
+        {
+          "id": "avg1976",
+          "label": "Average 1976",
+          "first": "1977-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full')"
+        },
+        {
+          "id": "avg1980",
+          "label": "Average 1980",
+          "first": "1981-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full')"
+        },
+        {
+          "id": "avg1980-1985",
+          "label": "Average 1980",
+          "first": "1985-01",
+          "scale": "1/100",
+          "source": "CBS \"Explanations of the Tables\" 10/2026, Hebrew, \"צמצום מדדים\": Consumer Price Index, the year 1985, multiplication coefficient 100 (cbs_cpi_definitions_breaks.md Q2); probe p06 and the full answers (cbs_api_probes.md section 4)"
+        },
+        {
+          "id": "avg1985",
+          "label": "Average 1985",
+          "first": "1986-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg1987",
+          "label": "Average 1987",
+          "first": "1988-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg1993",
+          "label": "Average 1993",
+          "first": "1994-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg1998",
+          "label": "Average 1998",
+          "first": "1999-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2000",
+          "label": "Average 2000",
+          "first": "2001-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2002",
+          "label": "Average 2002",
+          "first": "2003-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2006",
+          "label": "Average 2006",
+          "first": "2007-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2008",
+          "label": "Average 2008",
+          "first": "2009-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2010",
+          "label": "Average 2010",
+          "first": "2011-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2012",
+          "label": "Average 2012",
+          "first": "2013-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2014",
+          "label": "Average 2014",
+          "first": "2015-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2016",
+          "label": "Average 2016",
+          "first": "2017-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2018",
+          "label": "Average 2018",
+          "first": "2019-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2020",
+          "label": "Average 2020",
+          "first": "2021-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2022",
+          "label": "Average 2022",
+          "first": "2023-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2024",
+          "label": "Average 2024",
+          "first": "2025-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        }
+      ]
+    },
+    "140690": {
+      "code": 140690,
+      "names": [
+        "Fuel, chagingand and oils for vehicles"
+      ],
+      "name_he": "דלק ושמנים לכלי רכב",
+      "catalogue_first": "1983-01",
+      "first_served": "1983-01",
+      "definitions": [
+        {
+          "id": "fuel-oils",
+          "from": "1983-01",
+          "to": "2024-12",
+          "text": "fuel and oils for vehicles (Hebrew: דלק ושמנים לכלי רכב)",
+          "source": "cbs_cpi_definitions_breaks.md Q3 (CBS tables through January 2023 and the June 2024 definitions)"
+        },
+        {
+          "id": "fuel-charging-oils",
+          "from": "2025-01",
+          "to": null,
+          "text": "fuel, charging and oils for vehicles (Hebrew: דלק, הטענה ושמנים לכלי רכב)",
+          "source": "cbs_cpi_definitions_breaks.md Q3 (CBS tables from the January 2025 basket and 10/2026)"
+        }
+      ],
+      "null_changes": {
+        "percent": [
+          {
+            "from": "1983-01",
+            "to": "1983-01",
+            "source": "cbs_api_probes.md section 2: percent is null in each series' first month, percentYear in its first twelve months (140690: 1983)"
+          }
+        ],
+        "percent_year": [
+          {
+            "from": "1983-01",
+            "to": "1983-12",
+            "source": "cbs_api_probes.md section 2: percent is null in each series' first month, percentYear in its first twelve months (140690: 1983)"
+          }
+        ]
+      },
+      "count_excess": [],
+      "bases": [
+        {
+          "id": "avg1980",
+          "label": "Average 1980",
+          "first": "1983-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg1980-1985",
+          "label": "Average 1980",
+          "first": "1985-01",
+          "scale": "1/100",
+          "source": "CBS \"Explanations of the Tables\" 10/2026, Hebrew, \"צמצום מדדים\": Consumer Price Index, the year 1985, multiplication coefficient 100 (cbs_cpi_definitions_breaks.md Q2); probe p06 and the full answers (cbs_api_probes.md section 4)"
+        },
+        {
+          "id": "avg1985",
+          "label": "Average 1985",
+          "first": "1986-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg1987",
+          "label": "Average 1987",
+          "first": "1988-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg1993",
+          "label": "Average 1993",
+          "first": "1994-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg1998",
+          "label": "Average 1998",
+          "first": "1999-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2000",
+          "label": "Average 2000",
+          "first": "2001-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2002",
+          "label": "Average 2002",
+          "first": "2003-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2006",
+          "label": "Average 2006",
+          "first": "2007-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2008",
+          "label": "Average 2008",
+          "first": "2009-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2010",
+          "label": "Average 2010",
+          "first": "2011-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2012",
+          "label": "Average 2012",
+          "first": "2013-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2014",
+          "label": "Average 2014",
+          "first": "2015-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2016",
+          "label": "Average 2016",
+          "first": "2017-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2018",
+          "label": "Average 2018",
+          "first": "2019-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2020",
+          "label": "Average 2020",
+          "first": "2021-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2022",
+          "label": "Average 2022",
+          "first": "2023-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        },
+        {
+          "id": "avg2024",
+          "label": "Average 2024",
+          "first": "2025-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 140690 follows the same bases from Average 1980 (1983-01) on (section 3)"
+        }
+      ]
+    },
+    "110045": {
+      "code": 110045,
+      "names": [
+        "The index, excluding energy"
+      ],
+      "name_he": "המדד ללא אנרגיה",
+      "catalogue_first": "2007-01",
+      "first_served": "2007-02",
+      "definitions": [
+        {
+          "id": "excluded-without-charging",
+          "from": "2007-01",
+          "to": "2024-12",
+          "text": "computed identically to the CPI but excluding energy products consumed by households: electricity for private consumption, gas, kerosene for home use, diesel for home heating, and car fuels (petrol and diesel)",
+          "source": "cbs_cpi_definitions_breaks.md Q4 (CBS Table 1.1 definition, para 7, editions 1/2019 to 6/2024)"
+        },
+        {
+          "id": "excluded-with-charging",
+          "from": "2025-01",
+          "to": null,
+          "text": "as before, and also electric charging (Hebrew: וכן הטענה חשמלית)",
+          "source": "cbs_cpi_definitions_breaks.md Q4 (CBS Table 1.1 definition, para 7, 1/2025 and 10/2026)"
+        }
+      ],
+      "null_changes": {
+        "percent": [],
+        "percent_year": [
+          {
+            "from": "2007-02",
+            "to": "2007-12",
+            "source": "cbs_api_probes.md section 2: 110045 percentYear null February to December 2007; percent is not null in the first served month"
+          }
+        ]
+      },
+      "count_excess": [
+        {
+          "decade": 2000,
+          "most": 1,
+          "evidence": "cbs_api_probes.md section 2 (probe p05 and the full answer): the catalogue starts 2007-01-16 and February 2007 carries a monthly change, but the API never returns January 2007 and total_items counts it (238 for 237 rows; 3 for the 2 rows of December 2006 to March 2007): CBS's count states one more month than it served"
+        }
+      ],
+      "bases": [
+        {
+          "id": "avg2006",
+          "label": "Average 2006",
+          "first": "2007-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3: 110045 follows the bases from Average 2006 on; every base change falls in a January, so the identity starts at the catalogue's 2007-01 although the API first serves 2007-02 (section 2)"
+        },
+        {
+          "id": "avg2008",
+          "label": "Average 2008",
+          "first": "2009-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        },
+        {
+          "id": "avg2010",
+          "label": "Average 2010",
+          "first": "2011-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        },
+        {
+          "id": "avg2012",
+          "label": "Average 2012",
+          "first": "2013-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        },
+        {
+          "id": "avg2014",
+          "label": "Average 2014",
+          "first": "2015-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        },
+        {
+          "id": "avg2016",
+          "label": "Average 2016",
+          "first": "2017-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        },
+        {
+          "id": "avg2018",
+          "label": "Average 2018",
+          "first": "2019-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        },
+        {
+          "id": "avg2020",
+          "label": "Average 2020",
+          "first": "2021-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        },
+        {
+          "id": "avg2022",
+          "label": "Average 2022",
+          "first": "2023-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        },
+        {
+          "id": "avg2024",
+          "label": "Average 2024",
+          "first": "2025-01",
+          "scale": "1",
+          "source": "cbs_api_probes.md section 3 (base table, probe 'full'); 110045 follows the same bases from Average 2006 (section 3)"
+        }
+      ]
+    }
+  }
+}

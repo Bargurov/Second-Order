@@ -1,0 +1,90 @@
+{
+  "view_version": "chain-settle-0.1",
+  "history": {
+    "state": "valid",
+    "problem": null,
+    "latest": "b83c73945b263194db0026b7f714500209887863a4370619f5a76e8f05318639"
+  },
+  "record": {
+    "account": {
+      "user_id": "u-1",
+      "username": "owner-test"
+    },
+    "approval_id": "198fdd99e2562d803f4530ae35ed69ef2706099f8312f79389a4d98144b78943",
+    "basis_id": "cfdc076608cc2ca378b582251dbaeee76528c372abd0ff38f0e321bb020ae36c",
+    "chain": {
+      "id": "refinery-runs",
+      "sha256": "7d0c0355ca7dcf36fc01edfbdafb1b4b1b18153785d952dd0080602f8df11231",
+      "version": 1
+    },
+    "chain_id": "refinery-runs",
+    "horizon": {
+      "days": 90,
+      "from": "2026-10-25",
+      "from_basis": "the day this machine first saw the entry; not a verified publication date",
+      "through": "2027-01-23"
+    },
+    "judgments": {
+      "cargo-owners": {
+        "long_term": "not_sure",
+        "short_term": "holds"
+      },
+      "fixed-carriers": {
+        "long_term": "not_sure",
+        "short_term": "holds"
+      }
+    },
+    "line": "TEST VALUE, not the owner's view: the freight parties look closest to me",
+    "parent_reading_id": null,
+    "reading_id": "b83c73945b263194db0026b7f714500209887863a4370619f5a76e8f05318639",
+    "record_version": "event-chain-reading-0.2",
+    "request_id": "00000000000000000000000000000002",
+    "saved_at": "2026-11-08T09:00:00+00:00",
+    "seen": {
+      "approval_id": "198fdd99e2562d803f4530ae35ed69ef2706099f8312f79389a4d98144b78943",
+      "chain": {
+        "id": "refinery-runs",
+        "sha256": "7d0c0355ca7dcf36fc01edfbdafb1b4b1b18153785d952dd0080602f8df11231",
+        "version": 1
+      },
+      "cited": {
+        "capacity": "same",
+        "cargo-owners": "same",
+        "fixed-carriers": "same",
+        "run-rates": "same",
+        "season": "same"
+      },
+      "documents": [],
+      "entry": {
+        "content_sha256": "59652a9c70c44de9aeacc41dffc16d49aa8d4dec2d7fbf06eb42acd2d157621b",
+        "item_id": "eia-todayinenergy:2a2d67884b035117ce49",
+        "version": 1,
+        "versions": 1
+      },
+      "snapshot": "71d4f7c85e0669c45ab14d8fc13e8996b7b1056a5890c23d5ade711b03dfac15",
+      "steps": {
+        "basket": 2,
+        "capacity": 5,
+        "cargo-owners": 7,
+        "cracks-apart": 10,
+        "event": 1,
+        "fixed-carriers": 8,
+        "producers": 9,
+        "run-rates": 4,
+        "season": 6,
+        "split": 3
+      },
+      "thesis": null,
+      "watch": [
+        {
+          "ids": [
+            "eia-todayinenergy:1bca4b2eab4d57f61838",
+            "eia-todayinenergy:2a2d67884b035117ce49"
+          ],
+          "source": "eia-todayinenergy"
+        }
+      ]
+    },
+    "sequence": 1
+  }
+}

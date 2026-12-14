@@ -19,7 +19,7 @@ test("the captured replies pass", () => {
     "fuels-view-analysis.json"]) {
     assert.equal(fuelsRefusal(fixture(name)), null);
   }
-  assert.equal(FUELS_VIEW_VERSION, "fuels-view-0.5");
+  assert.equal(FUELS_VIEW_VERSION, "fuels-view-0.7");
 });
 
 test("a synthetic mark is absent or exactly true: anything else is refused", () => {
@@ -194,9 +194,20 @@ test("drivers and transmission: order, lists, https and fields are checked; not_
   assert.notEqual(refusal((b) => { b.drivers = { state: "not_written", items: [] }; }), null);
 });
 
-test("events must stay not_connected", () => {
-  named((b) => { b.events.state = "connected"; }, /events\.state/);
+test("events: not_connected has no items and connected has them; the part is required", () => {
+  named((b) => { b.events.state = "connected"; }, /events/);
+  named((b) => { delete b.events.items; }, /events\.items/);
   assert.notEqual(refusal((b) => { delete b.events; }), null);
+});
+
+test("the rounds part is read fail-closed: a captured group passes, a missing or malformed one is refused", () => {
+  const group = fixture("rounds-group.json");
+  assert.equal(refusal((b) => { b.rounds = group; }), null);
+  assert.equal(refusal((b) => { b.rounds = { state: "unreadable", problem: "SYNTHETIC: cannot be read", items: [] }; }),
+    null);
+  assert.match(refusal((b) => { delete b.rounds; }) ?? "", /^rounds/);
+  assert.match(refusal((b) => { b.rounds = { ...group, items: [{ ...group.items[0], state: "met" }] }; }) ?? "",
+    /^rounds\.items\[0\]\.state/);
 });
 
 test("a wrong version or a provider call is refused", () => {

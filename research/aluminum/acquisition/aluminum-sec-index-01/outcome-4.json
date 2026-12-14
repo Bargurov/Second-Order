@@ -1,0 +1,28 @@
+{
+ "n": 4,
+ "approval_id": "aluminum-sec-index-01",
+ "url": "https://www.sec.gov/Archives/edgar/data/949157/000110465926009212/index.json",
+ "kind": "json",
+ "outcome": "not_200",
+ "http_status": 503,
+ "sha256": "3907718ad0c8e2b5dabf7a6d0c0e31d2130f761a0db8b13125a77e22eeaee4da",
+ "bytes": 7747,
+ "hash_kind": "partial_or_rejected_response",
+ "retained": null,
+ "dispatched_at": "2026-11-16T23:36:01.692028+02:00",
+ "body_completed_at": "2026-11-16T23:36:07.765563+02:00",
+ "media_type": "text/html",
+ "named_headers": {
+  "content-type": "text/html",
+  "content-encoding": "gzip",
+  "last-modified": "Mon, 15 Dec 2025 19:01:17 GMT",
+  "etag": "\"ea3469ed6f56095717b550884a6a0143:1765825277.092986\"",
+  "content-length": "2406"
+ },
+ "contact_declared": true,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 2097152,
+ "body_excerpt_hex_prefix": "3c21444f43545950452068746d6c3e0a3c68746d6c206c616e673d22656e223e0a0a3c686561643e0a202020203c6d65746120687474702d65717569763d2258",
+ "error_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width initial-scale=1.0 maximum-scale=3.0\" />\n    <meta name=\"origin\" content=\"WCM\" />\n    <script type=\"text/javascript\">\n\t  WebFontConfig = {\n\t    google: { families: [ 'Raleway"
+}

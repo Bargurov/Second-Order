@@ -1,4 +1,4 @@
-/* My analyses: the Tracker's saved analyses and their human reviews. Private and local; read-only; never scored. */
+/* My analyses: the saved analyses and their human reviews. Private and local; read-only; never scored. */
 
 .analyses { padding: 40px 0 8px; }
 .analyses-header { max-width: 780px; }

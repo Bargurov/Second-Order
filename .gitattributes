@@ -2,5 +2,13 @@
 /fixtures/demo-market.json text eol=lf
 /content/market-context/** -text
 /content/case-library/*.json text eol=lf
+/content/analogues/*.json text eol=lf
 /content/news-relevance/*.json text eol=crlf
 /content/news-relevance/private/*.json text eol=crlf
+/tests/fixtures/event-chains-view-golden.json text eol=lf
+/tests/fixtures/event-overview-golden.json text eol=lf
+/tests/fixtures/fuels-history/*.xls binary
+/SPEC.md text eol=lf
+/spec/** text eol=lf
+/tests/fixtures/boi-fx-0.1/** -text
+/tests/fixtures/boi-fx-0.1/**/*.body binary

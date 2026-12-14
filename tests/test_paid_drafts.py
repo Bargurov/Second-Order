@@ -3,7 +3,6 @@
 The fake provider is an httpx MockTransport injected through PaidSender: nothing here can reach the network.
 Each test checks what the fake received, what was recorded and what the review screen can open.
 """
-from datetime import datetime, timezone
 import hashlib
 import json
 import os

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLoad } from "../api";
 import { Skeleton } from "../components/Chrome";
 import { Kind, SectionHead } from "../components/CopperBits";
@@ -6,21 +6,26 @@ import { AnalysisToggle, FuelsAnalysis } from "../components/FuelsAnalysis";
 import { FuelsBarrel } from "../components/FuelsBarrel";
 import { SourceLine, StatementKind } from "../components/FuelsBits";
 import { FuelsDrivers } from "../components/FuelsDrivers";
+import { FuelsFreshness } from "../components/FuelsFreshness";
 import { FuelsPrices } from "../components/FuelsPrices";
+import { FuelsWeekly } from "../components/FuelsWeekly";
 import { FuelsSituation } from "../components/FuelsSituation";
 import { FuelsTransmission } from "../components/FuelsTransmission";
 import { isRec } from "../copperTools";
+import { eventBar, eventLink, type EventLink } from "../fuelsEvent";
 import { formatDay, formatUtc, shortHash } from "../format";
 import { fetchFuels, isText, type FuelsView } from "../fuels";
 import { barrelGeometry } from "../fuelsBarrel";
+import { REFRESH_COMMAND } from "../fuelsFreshness";
 import { authorship, DRIVERS, noNewerText, noteRowLine, prose, publishedText, refreshedText } from "../fuelsNote";
 import { mechanismSources, mechanismsNote, METHOD_COPY } from "../fuelsSituation";
 import { BARREL_LABELS, CAPTION, GLOSSARY, NOT_LIST, SCOPE_TEXT, SYNTHETIC_TEXT, UNIT_SHORT } from "../fuelsText";
+import { Link, useLocation } from "../router";
+import { safeDecode } from "../routes";
 import "../library.css";
 import "../copperTools.css";
 import "../fuels.css";
 
-const COMMAND = "python -m second_order fuels refresh";
 /** A snapshot's provider as the refresh log names it; a FRED snapshot is kept, and its prices withheld. */
 const PROVIDER_NAME: Record<string, string> = { eia: "EIA", fred: "FRED (kept; prices withheld)" };
 const NO_NOTE_HEADLINE = "Brent spot and the New York Harbor 3-2-1 crack";
@@ -34,7 +39,9 @@ const NOTE_STATE: Record<string, string> = {
  * situation note, the spot price tiles and the method; Stage 2 (2026-11-06-fuels-stage-2-design.md) adds Situation Now,
  * Market Drivers and Economic Transmission between them, each in its component. The reply is shown only after the
  * fail-closed reader (fuels.ts) has recomputed the barrel, its changes, the crack history and every Situation Now
- * figure; prices are refreshed only by the operator's command, never from this page, which has no button.
+ * figure; prices are refreshed only by the operator's command, never from this page. 0.5.62 adds the freshness line at
+ * the top of the barrel card (FuelsFreshness); from a week after the retrieval its notice holds a button that copies
+ * the command; nothing here refreshes prices.
  */
 export function FuelsPage() {
   const [loaded] = useLoad(fetchFuels, "fuels");
@@ -47,21 +54,75 @@ export function FuelsPage() {
         <h1>The fuels page could not be read</h1>
         <p>{loaded.message}</p>
         <p className="muted">Reload the page to read it again. This page never fetches prices; the operator refreshes
-          them with <code>{COMMAND}</code>.</p>
+          them with <code>{REFRESH_COMMAND}</code>.</p>
       </section>
     );
   }
   return <Fuels view={loaded.data} />;
 }
 
-function Fuels({ view }: { view: FuelsView }) {
+/** The event and version the address names (?event=<id>&version=<n>), when the events part lists them. */
+function useEventLink(view: FuelsView): EventLink | null {
+  const params = new URLSearchParams(useLocation().search);
+  return eventLink(view.events, params.get("event"), params.get("version"));
+}
+
+/** The bar back to the event at the version this page was opened from. It stays on top as the page scrolls (spec 7, "the
+ * back bar kept on top"), so a link from the event that lands on #prices, #weekly or #barrel keeps the way back in view:
+ * the bar is sticky, and the page's own sticky section nav and the parts' scroll margins sit below it, by the heights
+ * measured here (the bar wraps on a phone). */
+function EventBar({ link }: { link: EventLink }) {
+  const bar = eventBar(link);
+  const own = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const element = own.current;
+    const page = element?.parentElement;
+    const sections = page?.querySelector<HTMLElement>(":scope > .fu-sections") ?? null;
+    if (!element || !page) return undefined;
+    const measure = () => {
+      page.style.setProperty("--fu-bar-height", `${element.offsetHeight}px`);
+      page.style.setProperty("--fu-sections-height", `${sections?.offsetHeight ?? 0}px`);
+    };
+    measure();
+    const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    watch?.observe(element);
+    if (sections) watch?.observe(sections);
+    return () => {
+      watch?.disconnect();
+      page.style.removeProperty("--fu-bar-height");
+      page.style.removeProperty("--fu-sections-height");
+    };
+  }, []);
   return (
-    <article className="library-case fu-page" data-page="fuels">
+    <nav ref={own} className="fu-event-bar" aria-label="Back to the event" data-event-bar={link.item.id}
+         data-event-version={link.version}>
+      <Link to={bar.href}>{bar.text}</Link>
+    </nav>
+  );
+}
+
+/** Opened from an event's link (in the app, where the address changes without a page load), land on the part its hash
+ * names, as a page load does; below the sticky bar and section nav, by the parts' scroll margins. Once, when the page is
+ * shown. */
+function useHashArrival(): void {
+  useEffect(() => {
+    const id = safeDecode(window.location.hash.slice(1));  // A malformed hash names no part.
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+}
+
+function Fuels({ view }: { view: FuelsView }) {
+  const link = useEventLink(view);
+  useHashArrival();
+  return (
+    <article className={`library-case fu-page${link ? " has-event-bar" : ""}`} data-page="fuels">
+      {link && <EventBar link={link} />}
       <header className="library-case-header fu-header" aria-labelledby="fu-title">
         <p className="kicker">Fuels · reference page</p>
         <h1 id="fu-title">Fuels: the barrel and the crack</h1>
         <p className="fu-page-label">{view.page_label}</p>
       </header>
+      <p><Link to="/fuels/balance">Decompose the weekly change in distillate stocks →</Link></p>
       {view.synthetic && (
         <div className="fu-synthetic" data-synthetic="banner" role="note">
           <span className="stamp">{SYNTHETIC_TEXT.head}</span><p>{SYNTHETIC_TEXT.body}</p>
@@ -70,6 +131,7 @@ function Fuels({ view }: { view: FuelsView }) {
       <nav className="fu-sections" aria-label="Sections of this page">
         <a href="#barrel">Barrel</a>
         <a href="#prices">Prices</a>
+        <a href="#weekly">Weekly</a>
         <a href="#situation">Situation</a>
         <a href="#drivers">Drivers</a>
         <a href="#transmission">Transmission</a>
@@ -77,7 +139,8 @@ function Fuels({ view }: { view: FuelsView }) {
         {view.synthetic && <span className="fu-synthetic-stamp" data-synthetic="stamp">{SYNTHETIC_TEXT.stamp}</span>}
       </nav>
       <Hero view={view} />
-      <FuelsPrices view={view} />
+      <FuelsPrices view={view} link={link} />
+      <FuelsWeekly link={link} rounds={view.rounds} />
       <FuelsSituation view={view} />
       <FuelsDrivers drivers={view.drivers} events={view.events} />
       <FuelsTransmission transmission={view.transmission} />
@@ -101,10 +164,7 @@ function Hero({ view }: { view: FuelsView }) {
             : snapshot.state === "verified" ? "Barrel withheld" : "Prices missing"}</span>
           <span className="stamp-note">Brent spot · NY Harbor 3-2-1</span>
         </div>
-        {barrel.date && (
-          <p className="fu-dates">{publishedText(barrel.published_on)}
-            {barrel.retrieved_at && <> · retrieved {formatDay(barrel.retrieved_at)}</>}</p>
-        )}
+        {barrel.date && <p className="fu-dates">{publishedText(barrel.published_on)}</p>}
         {placed ? (
           <>
             <h2 id="barrel-title" className="fu-headline">{placed.headline}</h2>
@@ -144,11 +204,12 @@ function Hero({ view }: { view: FuelsView }) {
         {snapshot.state !== "verified" ? (
           <div className="fu-problem" data-snapshot={snapshot.state}>
             <p>{snapshot.problem}</p>
-            {snapshot.state === "missing" && <pre><code>{COMMAND}</code></pre>}
+            {snapshot.state === "missing" && <pre><code>{REFRESH_COMMAND}</code></pre>}
           </div>
         ) : barrel.state === "withheld" && <div className="fu-problem" data-barrel="withheld"><p>{barrel.problem}</p></div>}
       </div>
       <figure className="fu-barrel-card">
+        <FuelsFreshness view={view} />
         <div className="fu-barrel-frame"><FuelsBarrel barrel={barrel} geometry={geometry} /></div>
         <figcaption>{CAPTION}</figcaption>
       </figure>
@@ -182,8 +243,8 @@ function Method({ view }: { view: FuelsView }) {
             rel="noreferrer">{term.title}</a> (read {formatDay(term.read_on)})</span>
         ))}</p>
       <p className="fu-refresh">{snapshot.retrieved_at
-        ? <>Last refresh: retrieved {formatUtc(snapshot.retrieved_at)} with <code>{COMMAND}</code>.</>
-        : <>No refresh is recorded on this machine. The operator runs <code>{COMMAND}</code>; this page never fetches.</>}
+        ? <>Last refresh: retrieved {formatUtc(snapshot.retrieved_at)} with <code>{REFRESH_COMMAND}</code>.</>
+        : <>No refresh is recorded on this machine. The operator runs <code>{REFRESH_COMMAND}</code>; this page never fetches.</>}
       </p>
       <p className="fu-mech-note" data-note="mechanisms">{mechanismsNote(view.drivers, view.transmission)}</p>
 

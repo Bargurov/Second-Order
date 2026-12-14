@@ -2,6 +2,8 @@ import { useState, type ReactNode } from "react";
 import type { Block, Cell, Chapter, MetalsView, Mineral, Series } from "../metals";
 import { DEMAND_YEARS, partsFor, relianceCount, SCENARIOS } from "../metalsSections";
 import { ConcentrationRisk } from "./MetalsConcentration";
+import { ALUMINUM_RESEARCH } from "../metalsResearch";
+import { Link } from "../router";
 import { Exposure } from "./MetalExposure";
 import {
   Fold, items, Leader, percentOf, Reason, Scroll, Share, str, strings, TabList, TopThree, YearCell, YearHead,
@@ -11,6 +13,8 @@ import { MetalSnapshot } from "./MetalSnapshot";
 import { SupplyChain } from "./MetalSupply";
 import { Transmission } from "./MetalTransmission";
 import { IndustrialUses } from "./MetalUses";
+import { DemandBlock } from "./DemandBlock";
+import { withheldLine } from "../demandCopy";
 
 const SUPPLY_YEARS = ["2025", "2030", "2035", "2040"];
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -20,9 +24,10 @@ const OTHER_LABEL = "Other countries (one group, not split by USGS)";
 /**
  * By metal: the picked metals as tabs, and one metal at a time. Each metal opens on its snapshot (always shown); then
  * parts that open on demand, in this order: production and reserves (USGS), the supply chain, concentration and risk,
- * industrial uses, geopolitical exposure and economic transmission (each block naming its source), US imports and
- * reliance and the USGS file's notes, and the IEA part for the six minerals it covers. The two sources are never added,
- * compared or joined by country.
+ * industrial uses (for copper, with its demand part available, "What drives demand" in their place; withheld, one line
+ * above them saying why; for aluminum, one line above them linking to "What drives demand" on its page), geopolitical
+ * exposure and economic transmission (each block naming its source), US imports and reliance and the USGS file's notes,
+ * and the IEA part for the six minerals it covers. The two sources are never added, compared or joined by country.
  */
 export function MetalsByMetal({ view, picked, opened, onOpen, onPick }: {
   view: MetalsView; picked: Picked[]; opened: string | null; onOpen: (id: string) => void; onPick: () => void;
@@ -52,6 +57,7 @@ function MetalDetail({ view, pick }: { view: MetalsView; pick: Picked }) {
   const parts = partsFor(view, pick.id);
   const ieaProblem = str(view.iea.problem);
   const iea = frame !== undefined;
+  const demandWithheld = withheldLine(pick.id, view.demand);
   return (
     <>
       <header className="mt-metal-head">
@@ -60,13 +66,30 @@ function MetalDetail({ view, pick }: { view: MetalsView; pick: Picked }) {
           : ""}{critical !== "" && <> · <span className="mt-fact">2025 critical mineral, as the USGS file marks it:
           {" "}{critical}</span></>}</p>
       </header>
+      {pick.id === "aluminum" && (
+        <p className="mt-entry-line" data-aluminum-entry="">
+          Aluminum has a research page: from bauxite to metal, electricity at the smelter and one documented case.{" "}
+          <Link to={ALUMINUM_RESEARCH.path}>Open the aluminum page</Link>
+        </p>)}
       <MetalSnapshot pick={pick} parts={parts} />
       <Usgs pick={pick} problem={str(view.usgs.problem)} />
       <section className="mt-part mt-research" data-research="" aria-label={`${pick.name}: supply chain and research`}>
         <p className="kicker">Supply chain and research · each block names its source</p>
         <SupplyChain pick={pick} parts={parts} mineral={mineral} ieaProblem={ieaProblem} iea={iea} />
         <ConcentrationRisk pick={pick} parts={parts} />
-        <IndustrialUses pick={pick} parts={parts} mineral={mineral} ieaProblem={ieaProblem} iea={iea} />
+        {pick.id === "copper" && view.demand.state === "available" && view.demand.copper !== null
+          ? <DemandBlock pick={pick} part={view.demand.copper} parts={parts} mineral={mineral} ieaProblem={ieaProblem}
+                         iea={iea} />
+          : (
+            <>
+              {demandWithheld !== null && <p className="mt-none" data-demand-withheld="">{demandWithheld}</p>}
+              {pick.id === "aluminum" && (
+                <p className="mt-entry-line" data-aluminum-demand-link="">
+                  What drives demand for aluminum, use by use, is on its research page.{" "}
+                  <Link to={ALUMINUM_RESEARCH.demand}>Go to What drives demand</Link>
+                </p>)}
+              <IndustrialUses pick={pick} parts={parts} mineral={mineral} ieaProblem={ieaProblem} iea={iea} />
+            </>)}
         <Exposure pick={pick} parts={parts} />
         <Transmission pick={pick} parts={parts} />
       </section>

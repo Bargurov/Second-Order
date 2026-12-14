@@ -1,0 +1,12 @@
+{
+ "index_version": "magnitudes-index-0.1",
+ "id": "copper",
+ "versions": [
+  {
+   "version": 1,
+   "file": "v1.json",
+   "sha256": "9d97c84d16a622f8bee5194ea034330eec9cad41a175c40e9614f41ee8d22e16",
+   "published_on": null
+  }
+ ]
+}

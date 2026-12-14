@@ -1,0 +1,28 @@
+{
+ "trial_version": "fuels-trial-0.1",
+ "status": "approved",
+ "series_id": "WDISTUS1",
+ "schedule_source": {
+  "title": "SYNTHETIC: EIA schedule",
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+  "read_on": "2026-11-01"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "week_ending": "2026-10-30",
+   "scheduled": "2026-11-04T10:30:00-05:00",
+   "moves": [],
+   "not_held": null,
+   "note": null
+  },
+  {
+   "round": 2,
+   "week_ending": "2026-11-06",
+   "scheduled": "2026-11-11T10:30:00-05:00",
+   "moves": [],
+   "not_held": null,
+   "note": null
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-// Browser acceptance check for the case library: discovery from the Tracker and the top bar; all twenty-seven cases
+// Browser acceptance check for the case library: discovery from the top bar; all twenty-seven cases
 // read in full, with the source check and reading aid on the two enriched BIS cases (flagged discrepancies, statuses,
 // unread references, the historical comparison; no retained copy on the test machine); search, topic and sector filters (combined, case-insensitive, counts, multi-sector cases shown once,
 // no results, reset) kept in the address across a reload and Back; keyboard use; moving between the library and its
@@ -230,41 +230,28 @@ try {
   const focused = () => evaluate(`document.activeElement?.id || document.activeElement?.textContent?.trim() || ""`);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-  // 1. Discovery: a compact Tracker section with the latest case in each topic, and links by topic and by sector.
-  const latest = ["fomc-2025-06-18", "empsit-2025-07-03", "cpi-2025-07-15", "bis-2026-07-10", "g17-2026-09-18",
-                  "h8-2026-09-25", "eia-tie-2026-09-30", "wto-2026-10-08"];
-  await open("/");
-  check("the Tracker shows a compact Case library section: the latest case in each of the eight topics",
-    await waitFor(`document.querySelectorAll("#case-library .library-entry").length === 8`) &&
-    same(await listed("#case-library"), latest));
-  const entries = await evaluate(`[...document.querySelectorAll("#case-library .library-entry")].map((e) => ({
-    category: e.querySelector(".library-category")?.textContent, meta: e.querySelector(".library-entry-meta")?.textContent,
-    title: e.querySelector(".library-entry-title")?.textContent, summary: e.querySelector(".library-entry-summary")?.textContent }))`);
-  check("each Tracker entry shows its title, topic, publication date and summary",
-    entries.every((entry, i) => entry.category === CASES.find((item) => item.id === latest[i]).category &&
-      entry.title.length > 20 && entry.summary.length > 80 && /\d{1,2} [A-Z][a-z]{2} 202[56]/.test(entry.meta)));
-  const links = await evaluate(`[...document.querySelectorAll("#case-library .library-more a")]
-    .map((a) => [a.textContent, a.getAttribute("href")])`);
-  check("the Tracker links to the full collection, to each topic and to each sector",
-    same(links, [[`Browse all ${TOTAL} cases`, "/library"],
-      ...TOPICS.map((topic) => [`${topic} (${ids(topic).length})`, `/library?category=${slug(topic)}`]),
-      ...SECTORS.map((sector) => [`${sector} (${ids(null, sector).length})`, `/library?sector=${slug(sector)}`])]),
-    JSON.stringify(links));
-  const labels = await all("#case-library .library-labels li");
-  check("the collection is labelled retrospective, AI-assisted, not human-reviewed and never scored",
-    labels.includes("AI-assisted editorial illustration") && labels.includes("Not human-reviewed") &&
-    labels.includes("Never scored · not research evidence") && labels.includes("Retrospective"));
-  check("the top bar links to the library", (await all(".site-nav a", "textContent")).includes("Library"));
+  // 1. Discovery: the top bar's Library link (the old home's compact case-library section was dropped with it); the
+  // library stays out of the Tracker's research sections.
+  await open("/tracker");
+  check("the top bar links to the library", await waitFor(`!!document.querySelector('.site-nav a[href="/library"]')`) &&
+    (await all(".site-nav a", "textContent")).includes("Library"));
+  await waitFor(`!!document.querySelector(".tracker .intake-closed")`);
   const tracker = await evaluate(`document.querySelector(".tracker")?.textContent ?? ""`);
-  check("the library stays out of the Tracker's research sections, and research intake stays closed",
-    (await text(".intake-closed")) === "Closed" && tracker.includes("No research cases are recorded.") &&
-    entries.every((entry) => !tracker.includes(entry.title)));
+  const intake = await text(".intake-closed");
 
   // 2. The full library: every case in publication order, then search and topic filters.
-  await click('#case-library .library-more a[href="/library"]');
+  await click('.site-nav a[href="/library"]');
   check(`the full library lists all ${TOTAL} cases, oldest first`,
     await waitFor(`document.querySelectorAll(".library-index .library-entry").length === ${TOTAL}`) &&
     same(await listed(".library-index"), ids()) && (await text(".library-result-count")).startsWith(`Showing all ${TOTAL} cases`));
+  const labels = await all(".library-labels li");
+  check("the collection is labelled retrospective, AI-assisted, not human-reviewed and never scored",
+    labels.includes("AI-assisted editorial illustration") && labels.includes("Not human-reviewed") &&
+    labels.includes("Never scored · not research evidence") && labels.includes("Retrospective"));
+  const titles = await all(".library-index .library-entry-title");
+  check("the library stays out of the Tracker's research sections, and research intake stays closed",
+    intake === "Closed" && tracker.includes("No research cases are recorded.") && titles.length === TOTAL &&
+    titles.every((title) => !tracker.includes(title)));
   check("the search is labelled for what it covers, not as full-text search",
     (await text(".library-search span")) === "Search titles, summaries, topics and publishers");
   for (const category of TOPICS) {
@@ -556,8 +543,7 @@ try {
   check("a direct reload of a case shows it again", await waitFor(caseShown("empsit-2025-05-02")) &&
     (await pageTitle()) === seen[4].title);
   await click('.site-nav a[href="/"]');
-  check("the Tracker is one click away and still shows the library section",
-    await waitFor(`location.pathname === "/" && document.querySelectorAll("#case-library .library-entry").length === 8`));
+  check("the Events home is one click away", await waitFor(`location.pathname === "/" && !!document.querySelector('[data-page="home"]')`));
   await open("/library/no-such-case");
   check("an unknown case is reported within the app, with a way back",
     await waitFor(`document.querySelector("#missing-case-title")?.textContent === "There is no case at this address"`) &&
@@ -565,12 +551,11 @@ try {
 
   // 8. Narrow screens: no sideways scrolling, readable text, usable controls, facts stacked.
   await viewport(375, 812, true);
-  const narrow = ["/", "/library", "/library?q=april&category=employment", "/library?sector=energy",
+  const narrow = ["/library", "/library?q=april&category=employment", "/library?sector=energy",
                   ...CASES.map((item) => `/library/${item.id}`)];
   for (const path of narrow) {
     await open(path);
-    await waitFor(path === "/" ? `document.querySelectorAll("#case-library .library-entry").length === 7`
-      : path === "/library?sector=energy" ? `document.querySelectorAll(".library-index .library-entry").length === ${ids(null, "Energy").length}`
+    await waitFor(path === "/library?sector=energy" ? `document.querySelectorAll(".library-index .library-entry").length === ${ids(null, "Energy").length}`
       : path.startsWith("/library?") ? `document.querySelectorAll(".library-index .library-entry").length === 2`
       : path === "/library" ? `document.querySelectorAll(".library-index .library-entry").length === ${TOTAL}`
       : `!!document.querySelector(".library-case h1")`);

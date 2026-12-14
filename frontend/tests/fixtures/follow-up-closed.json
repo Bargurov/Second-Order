@@ -1,0 +1,127 @@
+{
+  "view_version": "follow-up-view-0.2",
+  "item_id": "eia-todayinenergy:2a2d67884b035117ce49",
+  "held": true,
+  "current": {
+    "content_sha256": "92237f2551f0c1509c052352b36722c6db772c9cdd70072161a808452e144f2a",
+    "version": 1,
+    "versions": 1,
+    "title": "Synthetic refinery margins article",
+    "excerpt": "Synthetic: refinery margins widened across the coastal region during the week",
+    "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+    "feed_timestamp_raw": "Wed, 07 Oct 2026  09:00:00 EST"
+  },
+  "versions": [
+    {
+      "title": "Synthetic refinery margins article",
+      "title_truncated": false,
+      "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+      "excerpt": "Synthetic: refinery margins widened across the coastal region during the week",
+      "excerpt_truncated": false,
+      "excerpt_repeats_title": false,
+      "feed_timestamp": {
+        "raw": "Wed, 07 Oct 2026  09:00:00 EST",
+        "origin": "RSS pubDate",
+        "instant_utc": null,
+        "suggestion": null,
+        "problem": "The feed's timestamp names EST (UTC-05:00), but US Eastern time was UTC-04:00 then, so the zone contradicts the date and its time is ambiguous."
+      },
+      "content_sha256": "92237f2551f0c1509c052352b36722c6db772c9cdd70072161a808452e144f2a",
+      "first_seen_at": "2026-11-11T15:00:00+00:00",
+      "last_seen_at": "2026-11-11T15:00:00+00:00"
+    }
+  ],
+  "archive": {
+    "state": "ok",
+    "problem": null
+  },
+  "records": [
+    {
+      "about": {
+        "id": "eia-todayinenergy:2a2d67884b035117ce49",
+        "kind": "event"
+      },
+      "account": {
+        "user_id": "local-operator",
+        "username": "operator"
+      },
+      "basis": {
+        "event": {
+          "content_sha256": "92237f2551f0c1509c052352b36722c6db772c9cdd70072161a808452e144f2a",
+          "feed_timestamp_raw": "Wed, 07 Oct 2026  09:00:00 EST",
+          "item_id": "eia-todayinenergy:2a2d67884b035117ce49",
+          "link": "https://www.eia.gov/todayinenergy/detail.php?id=90001",
+          "location": "current",
+          "source": "eia-todayinenergy",
+          "title": "Synthetic refinery margins article",
+          "version": 1,
+          "versions": 1
+        }
+      },
+      "check_by": "2026-11-20",
+      "expectation": "TEST VALUE, not the owner's view: margins narrow by the next release.",
+      "follows": null,
+      "note_id": "03cba8be28800f7f46c15c318b771d3e0ca539073da21ea8f9c00cd63a0c60cf",
+      "parent_note_id": null,
+      "question": "TEST VALUE, not the owner's view: what does the next release say?",
+      "record_kind": "event_note",
+      "record_version": "follow-up-0.1",
+      "saved_at": "2026-11-11T15:00:00+00:00",
+      "sequence": 1,
+      "text": "TEST VALUE, not the owner's view: a note on this entry.",
+      "saved_on": {
+        "version": 1,
+        "versions": 1
+      },
+      "on_latest": true,
+      "differs": [],
+      "basis_held": true
+    },
+    {
+      "about": {
+        "id": "eia-todayinenergy:2a2d67884b035117ce49",
+        "kind": "event"
+      },
+      "account": {
+        "user_id": "local-operator",
+        "username": "operator"
+      },
+      "closes": {
+        "ledger": "follow-ups",
+        "note_id": "03cba8be28800f7f46c15c318b771d3e0ca539073da21ea8f9c00cd63a0c60cf"
+      },
+      "note_id": "775623458575eba2fbeb4ab19b46548cccaad6a38602fec386b440ca65f78338",
+      "parent_note_id": "03cba8be28800f7f46c15c318b771d3e0ca539073da21ea8f9c00cd63a0c60cf",
+      "record_kind": "closing",
+      "record_version": "follow-up-0.1",
+      "saved_at": "2026-11-11T15:00:00+00:00",
+      "sequence": 2,
+      "text": "TEST VALUE, not the owner's view: nothing is left to check."
+    }
+  ],
+  "thread": {
+    "about": {
+      "kind": "event",
+      "id": "eia-todayinenergy:2a2d67884b035117ce49"
+    },
+    "ledger": "follow-ups",
+    "state": "closed",
+    "latest_note_id": "03cba8be28800f7f46c15c318b771d3e0ca539073da21ea8f9c00cd63a0c60cf",
+    "notes": 1,
+    "question": null,
+    "expectation": null,
+    "check_by": null,
+    "due": "undated",
+    "opening_words": "TEST VALUE, not the owner's view: a note on this entry.",
+    "last_saved_at": "2026-11-11T15:00:00+00:00",
+    "closed": {
+      "note_id": "775623458575eba2fbeb4ab19b46548cccaad6a38602fec386b440ca65f78338",
+      "saved_at": "2026-11-11T15:00:00+00:00"
+    }
+  },
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": "775623458575eba2fbeb4ab19b46548cccaad6a38602fec386b440ca65f78338"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": "cpi-weights-0.1",
+  "sets": [
+    {
+      "effective": "1994-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "207.7"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "1999-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "214.2"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2001-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "206.4"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2003-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "231.6"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2005-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "216.2"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2007-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "210.28",
+        "110045": "930.44"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2009-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "206.91",
+        "110045": "925.92"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2011-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "244.27",
+        "110045": "935.01"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2013-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "252.20",
+        "110045": "927.86"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2015-01",
+      "price_reference": null,
+      "codes": {
+        "120010": "1000",
+        "120450": "247.46",
+        "110045": "927.76"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2017-01",
+      "price_reference": "2016 prices",
+      "codes": {
+        "120010": "1000",
+        "120450": "249.58",
+        "110045": "943.01"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2019-01",
+      "price_reference": "2018 prices",
+      "codes": {
+        "120010": "1000",
+        "120450": "241.26",
+        "110045": "940.85"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13)"
+    },
+    {
+      "effective": "2021-01",
+      "price_reference": "2020 prices",
+      "codes": {
+        "120010": "1000",
+        "120450": "247.34",
+        "110045": "950.49",
+        "140690": "25.90"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13); 140690 from CBS basket release 044/2021 Table 1"
+    },
+    {
+      "effective": "2023-01",
+      "price_reference": "2022 prices",
+      "codes": {
+        "120010": "1000",
+        "120450": "260.16",
+        "110045": "947.90",
+        "140690": "27.10"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13); 140690 from CBS basket release 046/2023 Table 1"
+    },
+    {
+      "effective": "2025-01",
+      "price_reference": "2024 prices",
+      "codes": {
+        "120010": "1000",
+        "120450": "267.86",
+        "110045": "948.32",
+        "140690": "26.46"
+      },
+      "source": "CBS Price Statistics Monthly 10/2026, Table 1.4 (a1_4_h.pdf), as quoted in cbs_cpi_definitions_breaks.md (read 2026-12-13); 140690 from CBS basket release 043/2025 Table 1"
+    }
+  ]
+}

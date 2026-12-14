@@ -79,8 +79,8 @@ function Browser({ library, filters }: { library: AnalysesLibrary; filters: Anal
         <div className="analyses-empty">
           <p className="analyses-empty-title">{damaged.length ? "No analysis could be shown." : "No analyses yet."}</p>
           <p>
-            Analyze an event on the <Link to="/">Tracker</Link>. Once its response is recorded and published for review,
-            it is listed here with its outcome, response mode and review status.
+            Start one on the <Link to="/events/analyze">Analyze an event</Link> page. Once its response is recorded and
+            published for review, it is listed here with its outcome, response mode and review status.
           </p>
         </div>
       ) : (
@@ -261,13 +261,14 @@ function NotListed({ library }: { library: AnalysesLibrary }) {
         {waiting > 0 && (
           <li>
             {plural(waiting, "saved event has", "saved events have")} no published review view yet ({reasons}). They
-            stay under Saved events in Analyze an event on the <Link to="/">Tracker</Link>.
+            stay under Saved events on the <Link to="/events/analyze">Analyze an event</Link> page.
           </li>
         )}
         {prepared ? (
           <li>
             {plural(prepared, "prepared pilot draft is", "prepared pilot drafts are")} listed under Drafts for review on
-            the Tracker. They come from offline pilot runs, not from Analyze an event.
+            the <Link to="/events/analyze">Analyze an event</Link> page. They come from offline pilot runs, not from
+            Analyze an event itself.
           </li>
         ) : null}
       </ul>

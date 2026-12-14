@@ -58,7 +58,7 @@ export function SnapshotPage() {
   }
   return (
     <article className="snapshot-page">
-      <nav className="library-crumbs" aria-label="Event inbox"><Link to="/">← Event inbox</Link></nav>
+      <nav className="library-crumbs" aria-label="Events"><Link to="/">← Events</Link></nav>
       <header className="snapshot-head">
         <p className="kicker">Event inbox · retained snapshot</p>
         <h1>{view.label}</h1>
@@ -366,7 +366,7 @@ function ImportPanel({ selected, byKey, limit, onClear, onImported }: {
               <li key={row.key}><Link to={overviewHref("inbox", row.id)}>{row.title ?? row.id}</Link> · {row.outcome}</li>
             ))}
           </ul>
-          <p><Link to="/">Back to the Event inbox</Link>, where imported records are listed apart from the feeds.</p>
+          <p><Link to="/">Back to Events</Link>, where imported records are listed under Older events.</p>
         </div>
       )}
     </section>

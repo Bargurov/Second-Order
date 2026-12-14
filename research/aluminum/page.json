@@ -1,0 +1,1032 @@
+{
+ "page_version": "aluminum-page-2",
+ "header": {
+  "kicker": "Metals · Aluminum",
+  "title": "From bauxite to metal",
+  "lead": "Three stages in three kinds of place. The last one runs on electricity.",
+  "status": "AI-drafted research, awaiting your review"
+ },
+ "figure": {
+  "parts": {
+   "bauxite": "r.s0.stage-rule.bauxite",
+   "alumina": "r.s0.stage-rule.alumina",
+   "aluminum": "r.s0.stage-rule.aluminum"
+  },
+  "stages": [
+   {
+    "id": "bauxite",
+    "step": "1 · Mined",
+    "product": "Bauxite",
+    "line": "the ore",
+    "input": "depends on ore grade"
+   },
+   {
+    "id": "alumina",
+    "step": "2 · Refined",
+    "product": "Alumina",
+    "line": "the oxide",
+    "input": "takes heat and caustic soda"
+   },
+   {
+    "id": "aluminum",
+    "step": "3 · Smelted",
+    "product": "Aluminium",
+    "line": "the metal",
+    "input": "runs on electricity"
+   }
+  ],
+  "electricity": {
+   "label": "ELECTRICITY",
+   "line": "the input this stage runs on"
+  },
+  "scrap": {
+   "line": "Scrap is remelted into metal without passing these stages.",
+   "label": "Recycled metal"
+  },
+  "case_pin": "Century Aluminum case",
+  "caption": "The fills stand in the proportion of a rule of thumb that USGS prints for the chain from ore to metal. It is a rule of thumb, not a measurement of any plant or year, and nothing else in the drawing is to scale. Arrows show material moving on, not trade between countries.",
+  "rule_control": "The rule, its numbers and its source ›"
+ },
+ "details": [
+  {
+   "id": "bauxite",
+   "kicker": "Mined · 2025",
+   "title": "Bauxite",
+   "lead": "Who mines the ore. Shares are computed here from the USGS data release of 2026.",
+   "rows": [
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.share.bauxite.guinea"
+     },
+     "text": "Guinea's share of the reported world mine output."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.share.bauxite.australia"
+     },
+     "text": "Australia's share."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.share.bauxite.china"
+     },
+     "text": "China's share."
+    },
+    {
+     "figure": "{a}",
+     "records": {
+      "a": "r.s0.bauxite.united-states"
+     },
+     "text": "US mine output is withheld by USGS. Withheld is not zero."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.share.reserves.guinea"
+     },
+     "text": "Guinea's share of world bauxite reserves."
+    }
+   ],
+   "caveats": [
+    "Shares are of the reported total, which excludes US production.",
+    "The US figure is withheld by USGS. Withheld is not zero.",
+    "Reserves are an economic subset of deposits. They are not output."
+   ]
+  },
+  {
+   "id": "alumina",
+   "kicker": "Refined · 2025",
+   "title": "Alumina",
+   "lead": "Who refines the oxide, and what a refinery takes in. The input figures are Alcoa's.",
+   "rows": [
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.share.alumina.china"
+     },
+     "text": "China's share of world refinery output."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.share.alumina.guinea"
+     },
+     "text": "Guinea's share of world refinery output."
+    },
+    {
+     "figure": "{a} t",
+     "records": {
+      "a": "r.aa.input.refining.bauxite"
+     },
+     "text": "Bauxite per tonne of alumina at Alcoa's refineries."
+    },
+    {
+     "figure": "{a} GJ",
+     "records": {
+      "a": "r.aa.input.refining.fuel"
+     },
+     "text": "Fuel per tonne of alumina at Alcoa."
+    },
+    {
+     "figure": "{a} kg",
+     "records": {
+      "a": "r.aa.input.refining.caustic-soda"
+     },
+     "text": "Caustic soda per tonne of alumina at Alcoa."
+    },
+    {
+     "figure": "about {a}%",
+     "records": {
+      "a": "r.aa.energy-share.refining-2025"
+     },
+     "text": "Energy's share of Alcoa's alumina refining costs in 2025."
+    },
+    {
+     "figure": "{a} Mt/yr",
+     "records": {
+      "a": "r.mcs-bx.us.gramercy-capacity"
+     },
+     "text": "Gramercy, Louisiana: the refinery's annual refining capacity. It produced alumina in 2025; USGS gives no output figure."
+    },
+    {
+     "figure": "{a} t/yr",
+     "records": {
+      "a": "r.mcs-bx.us.burnside-idle"
+     },
+     "text": "Burnside, a US refinery idle since August 2020."
+    }
+   ],
+   "caveats": [
+    "Alcoa's ranges are an \"approximate range across relevant facilities\", with no year.",
+    "One company's figures are not the world's."
+   ]
+  },
+  {
+   "id": "aluminum",
+   "kicker": "Smelted · 2025",
+   "title": "Aluminium",
+   "lead": "Who smelts the metal, and annual output set against year-end capacity.",
+   "rows": [
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.share.smelter.china"
+     },
+     "text": "China's share of world smelter output."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.share.capacity.china"
+     },
+     "text": "China's share of year-end smelter capacity."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.output-to-capacity.world"
+     },
+     "text": "World: annual output over year-end capacity."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.output-to-capacity.united-states"
+     },
+     "text": "United States: the same ratio."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.output-to-capacity.united-states.2024"
+     },
+     "text": "United States in 2024: the same ratio."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.output-to-capacity.malaysia"
+     },
+     "text": "Malaysia: the same ratio."
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "r.mcs-al.us.smelters-2025"
+     }
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "r.mcs-al.us.smelter-status-2025"
+     }
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "r.mcs-al.us.smelters-shut"
+     }
+    },
+    {
+     "figure": "{a} kt",
+     "records": {
+      "a": "r.s0.us.industry-stocks"
+     },
+     "text": "\"Aluminum industry\" stocks at year end 2025."
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "r.myb-al.industry-stocks-coverage"
+     }
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "i.us-ratio-is-not-idle-capacity"
+     }
+    }
+   ],
+   "caveats": [
+    "The ratio sets a year's output against a year-end level. It is not a utilisation rate, and no idle capacity is computed.",
+    "Producers' stocks are never divided by US consumption."
+   ]
+  },
+  {
+   "id": "electricity",
+   "kicker": "Smelted · the marked input",
+   "title": "Electricity at the smelter",
+   "lead": "How much electricity a tonne takes, what it weighs in cost, and how it is bought. Most figures are one company's.",
+   "rows": [
+    {
+     "figure": "{a} to {b} MWh",
+     "records": {
+      "a": "r.aa.input.smelting.electricity-low",
+      "b": "r.aa.input.smelting.electricity-high"
+     },
+     "text": "Electricity per tonne of aluminium at Alcoa, an \"approximate range across relevant facilities\"."
+    },
+    {
+     "figure": "about {a} MWh",
+     "records": {
+      "a": "c.cenx.power-usage-per-tonne-capacity"
+     },
+     "text": "Century: expected power use at full load, over capacity, per tonne. A ratio from full-load operation, not a measurement of any year."
+    },
+    {
+     "figure": "about {a} kWh per kg",
+     "records": {
+      "a": "c.doe.electrolysis-kwh-per-kg"
+     },
+     "text": "DOE's current typical electrolysis on a 2010 basis. It counts all on-site energy, not electricity only."
+    },
+    {
+     "figure": "{a} to {b} MWh",
+     "records": {
+      "a": "c.aa.refining-electricity-per-t-aluminum.low",
+      "b": "c.aa.refining-electricity-per-t-aluminum.high"
+     },
+     "text": "For scale: the electricity at the refinery behind a tonne of aluminium, from Alcoa's ranges."
+    },
+    {
+     "figure": "about {a}%",
+     "records": {
+      "a": "r.aa.power-share.smelting-2025"
+     },
+     "text": "Electric power's share of Alcoa's primary aluminium production costs in 2025."
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "r.aa.power.pricing-forms"
+     }
+    },
+    {
+     "figure": "${a}M · ${b}M · ${c}M",
+     "records": {
+      "a": "r.cenx.sebree.power-sensitivity-1usd",
+      "b": "r.cenx.mtholly.power-sensitivity-1usd",
+      "c": "r.cenx.grundartangi.power-sensitivity-1usd"
+     }
+    },
+    {
+     "figure": "${a}M",
+     "records": {
+      "a": "r.cenx.all.power-sensitivity-1usd-total"
+     }
+    },
+    {
+     "figure": "${a}M",
+     "records": {
+      "a": "c.cenx.power-sensitivity-1usd-plant-sum"
+     }
+    },
+    {
+     "figure": "${a} to ${b} per t",
+     "records": {
+      "a": "c.aa.power-price-10-per-mwh.low",
+      "b": "c.aa.power-price-10-per-mwh.high"
+     }
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "m.power-price-scale"
+     }
+    },
+    {
+     "figure": "{a} · {b} · {c} ¢/kWh",
+     "records": {
+      "a": "r.epm.industrial.us.2026-08",
+      "b": "r.epm.industrial.ky.2026-08",
+      "c": "r.epm.industrial.sc.2026-08"
+     },
+     "text": "EIA's average industrial prices for August 2026, preliminary: United States, Kentucky, South Carolina. Context only."
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "i.electricity-is-a-smelting-input"
+     }
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "i.contract-type-sets-what-moves-cost"
+     }
+    }
+   ],
+   "caveats": [
+    "One company's figures are not world averages.",
+    "Century's printed total does not match its three plant lines, and the filing does not explain the difference. It stays unexplained here.",
+    "A state average covers all industrial customers. It is never multiplied into a cost per tonne.",
+    "Whether a smelter curtails depends on its realised price, contracts, hedges and restart costs. None is measured here."
+   ]
+  },
+  {
+   "id": "stages",
+   "kicker": "The rule the figure is drawn to",
+   "title": "Through the stages",
+   "lead": "USGS prints a rule of thumb for the chain from ore to metal. The fills in the figure stand in its proportion. Beside it, what the world totals of 2025 give.",
+   "rows": [
+    {
+     "figure": "{a} : {b} : {c}",
+     "records": {
+      "a": "r.s0.stage-rule.bauxite",
+      "b": "r.s0.stage-rule.alumina",
+      "c": "r.s0.stage-rule.aluminum"
+     },
+     "text": "USGS's rule by weight: dried bauxite, then alumina, then aluminium."
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "r.s0.stage-rule"
+     },
+     "show": "quote"
+    },
+    {
+     "figure": "{a}",
+     "records": {
+      "a": "c.s0.ratio.alumina-per-aluminium"
+     },
+     "text": "World alumina output over world smelter output: close to the rule."
+    },
+    {
+     "figure": "{a}",
+     "records": {
+      "a": "c.s0.ratio.bauxite-per-alumina"
+     },
+     "text": "Reported world bauxite output over world alumina output: well above the rule."
+    },
+    {
+     "figure": "about {a}%",
+     "records": {
+      "a": "r.mcs-bx.us.bayer-share-2025"
+     },
+     "text": "United States only: the share of bauxite consumed that went through the Bayer process."
+    },
+    {
+     "figure": "about {a}%",
+     "records": {
+      "a": "r.mcs-bx.us.alumina-to-smelters-2025"
+     },
+     "text": "United States only: the share of alumina produced that went to smelters."
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "i.stages-led-by-different-countries"
+     }
+    }
+   ],
+   "caveats": [
+    "A rule of thumb, not a measurement of any plant or year. The figure is drawn to it and to nothing else.",
+    "The bauxite total excludes the US, and no source explains the gap. The US shares cannot be applied to the world."
+   ]
+  },
+  {
+   "id": "scrap",
+   "kicker": "Outside the three stages",
+   "title": "Recycled metal",
+   "lead": "How much US output is secondary, what it takes in energy, and how long scrap takes to return.",
+   "rows": [
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.us.secondary-share"
+     },
+     "text": "US secondary output as a share of primary plus secondary output in 2025. New (manufacturing) scrap is included."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.us.new-scrap-share"
+     },
+     "text": "New scrap's share of that secondary output."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.s0.us.old-scrap-to-consumption"
+     },
+     "text": "Old-scrap output over US apparent consumption."
+    },
+    {
+     "figure": "about {a}%",
+     "records": {
+      "a": "r.mcs-al.us.old-scrap-vs-consumption"
+     },
+     "text": "USGS's own printed figure for old scrap against apparent consumption."
+    },
+    {
+     "figure": "{a}% less",
+     "records": {
+      "a": "r.tie14.secondary-energy-saving"
+     },
+     "text": "Energy against primary metal, EIA citing DOE. No basis is stated."
+    },
+    {
+     "figure": "{a}%",
+     "records": {
+      "a": "c.doe.secondary-vs-primary-pct"
+     },
+     "text": "Energy on DOE's on-site stage table: secondary as a share of the primary chain."
+    },
+    {
+     "figure": "{a} days · {b} years · {c} years",
+     "records": {
+      "a": "r.tie14.lag.cans",
+      "b": "r.tie14.lag.automobiles",
+      "c": "r.tie14.lag.construction"
+     },
+     "text": "How long scrap takes to return: cans, cars, construction."
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "r.jrc.old-scrap-contamination"
+     }
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "m.jrc.scrap-drives-secondary"
+     }
+    },
+    {
+     "figure": null,
+     "records": {
+      "a": "i.recycling-cushions-not-replaces"
+     }
+    }
+   ],
+   "caveats": [
+    "Not a recycling rate, and not a share of consumption. United States only.",
+    "The energy figures stand on different bases and are not merged."
+   ]
+  }
+ ],
+ "case": {
+  "kicker": "One documented case · at the smelting stage, on the power input",
+  "title": "Century Aluminum: two US smelters, two ways of buying power",
+  "columns": [
+   "Hawesville, Kentucky",
+   "Mt. Holly, South Carolina"
+  ],
+  "rows": [
+   {
+    "label": "Power bought",
+    "cells": [
+     "at market prices",
+     "at the utility's cost of service, which is not a fixed price"
+    ],
+    "records": [
+     "r.cenx.hawesville.power-contract-2024",
+     "r.cenx.hawesville.miso-pricing-2024",
+     "r.cenx.mtholly.cost-of-service"
+    ]
+   },
+   {
+    "label": "What happened",
+    "cells": [
+     "idled in 2022; the site was sold in 2026",
+     "a project to restore curtailed capacity, begun in 2025"
+    ],
+    "records": [
+     "r.cenx.hawesville.fully-curtailed-2022",
+     "r.cenx.hawesville.sale-announced-2026",
+     "r.cenx.mtholly.restore-project-began-2025"
+    ]
+   },
+   {
+    "label": "The company's stated reason",
+    "cells": [
+     "power cost, stated three ways; a statement in the 10-K for 2024 adds metal prices",
+     "a tariff programme"
+    ],
+    "records": [
+     "r.cenx.hawesville.ukraine-framing-2022",
+     "r.cenx.hawesville.weather-framing-2024",
+     "r.cenx.hawesville.cause-energy-lme-2024",
+     "r.cenx.mtholly.section-232-statement-2025"
+    ]
+   },
+   {
+    "label": "What is known since",
+    "cells": [
+     "the buyer intends a data centre on the site",
+     "completion is not reported in the approved sources"
+    ],
+    "records": [
+     "r.cenx.hawesville.sale-announced-2026",
+     "r.cenx.mtholly.restart-forward-looking-2026"
+    ]
+   }
+  ],
+  "closing": "Shown side by side, not compared. No outcome is attributed to how a plant bought its power. What the filings do not show is in the details.",
+  "timeline_title": "Timeline",
+  "timeline_teaser": "dated steps, each with its kind and source",
+  "timeline": [
+   {
+    "when": "22 Jun 2022",
+    "tags": [
+     "POWER"
+    ],
+    "records": [
+     "r.cenx.hawesville.idle-announced-2022",
+     "r.cenx.hawesville.power-cost-tripled-2022"
+    ]
+   },
+   {
+    "when": "22 Jun 2022",
+    "tags": [
+     "OUTCOME"
+    ],
+    "records": [
+     "g.cenx.hawesville.idle-period-2022"
+    ]
+   },
+   {
+    "when": "Aug 2022",
+    "tags": [
+     "OUTCOME"
+    ],
+    "records": [
+     "r.cenx.hawesville.fully-curtailed-2022"
+    ]
+   },
+   {
+    "when": "10-K for 2024",
+    "tags": [
+     "POWER"
+    ],
+    "records": [
+     "r.cenx.hawesville.power-contract-2024"
+    ]
+   },
+   {
+    "when": "10-K for 2024",
+    "tags": [
+     "POWER",
+     "METAL PRICE"
+    ],
+    "records": [
+     "r.cenx.hawesville.cause-energy-lme-2024"
+    ]
+   },
+   {
+    "when": "Mar to Jun 2025",
+    "tags": [
+     "TARIFF"
+    ],
+    "records": [
+     "r.mcs-al.us.tariff-march-2025",
+     "r.mcs-al.us.tariff-june-2025"
+    ]
+   },
+   {
+    "when": "7 Aug 2025",
+    "tags": [
+     "TARIFF"
+    ],
+    "records": [
+     "r.cenx.mtholly.restore-announced-2025",
+     "r.cenx.mtholly.section-232-statement-2025"
+    ]
+   },
+   {
+    "when": "FY 2025",
+    "tags": [
+     "POWER"
+    ],
+    "records": [
+     "r.cenx.mtholly.cost-of-service",
+     "r.cenx.mtholly.sufficient-energy"
+    ]
+   },
+   {
+    "when": "FY 2025",
+    "tags": [
+     "OUTCOME"
+    ],
+    "records": [
+     "g.cenx.mtholly.full-production-2026"
+    ]
+   },
+   {
+    "when": "2 Feb 2026",
+    "tags": [
+     "OUTCOME"
+    ],
+    "records": [
+     "r.cenx.hawesville.sale-announced-2026",
+     "r.cenx.hawesville.sale-price-2026",
+     "r.cenx.hawesville.sale-equity-2026"
+    ]
+   },
+   {
+    "when": "5 Nov 2026",
+    "tags": [
+     "OUTCOME"
+    ],
+    "records": [
+     "r.cenx.mtholly.restart-forward-looking-2026"
+    ]
+   },
+   {
+    "when": "5 Nov 2026",
+    "tags": [
+     "POWER"
+    ],
+    "records": [
+     "r.cenx.power-hot-weather-q3-2026"
+    ]
+   }
+  ],
+  "causes_title": "The cause of the 2022 curtailment, stated three ways",
+  "causes_teaser": "Century's own words, verbatim and not merged",
+  "causes_lead": "Century's own words, in its filings. They are kept apart and not reconciled.",
+  "causes": [
+   "r.cenx.hawesville.ukraine-framing-2022",
+   "r.cenx.hawesville.weather-framing-2024",
+   "r.cenx.hawesville.cause-energy-lme-2024"
+  ],
+  "fold_words": {
+   "outlook": {
+    "title": "Outlook against outcome",
+    "teaser": "what the company expected, and what a later source reports"
+   },
+   "checks": {
+    "title": "Checks against USGS",
+    "teaser": "each a check or an illustration, never an explanation"
+   },
+   "open": {
+    "title": "What stays open",
+    "teaser": "the open items in the case"
+   }
+  },
+  "folds": {
+   "outlook": [
+    "g.cenx.hawesville.idle-period-2022",
+    "r.mcs-al.us.smelters-shut",
+    "r.cenx.hawesville.sale-price-2026",
+    "g.cenx.mtholly.full-production-2026",
+    "r.cenx.mtholly.restart-forward-looking-2026",
+    "g.cenx.mtholly.us-output-increase",
+    "g.mcs-al.sc-smelter-restart-plan",
+    "r.cenx.mtholly.output-2025"
+   ],
+   "checks": [
+    "c.case.illustration-output-to-capacity-less-shut-plants",
+    "c.check.us-smelter-capacity-plant-sum",
+    "c.case.restore-vs-us-output",
+    "c.check.cenx-2024-sensitivity-four-sum"
+   ],
+   "open": [
+    "g.cenx.mtholly.full-production-2026",
+    "r.cenx.mtholly.restart-forward-looking-2026",
+    "r.cenx.mtholly.expansion-costs-q3-2026",
+    "r.cenx.hawesville.ukraine-framing-2022",
+    "r.cenx.hawesville.weather-framing-2024",
+    "r.cenx.ukraine-market-power-prices-2024",
+    "r.cenx.hawesville.cause-energy-lme-2024",
+    "r.cenx.hawesville.power-contract-2024",
+    "r.cenx.mtholly.emergency-energy-q3-2026",
+    "g.cenx.mtholly.us-output-increase",
+    "c.case.restore-vs-us-output"
+   ]
+  }
+ },
+ "uses": {
+  "title": "Uses and substitution",
+  "teaser": "the US shares by use, as USGS prints them",
+  "records": [
+   "r.mcs-al.us.end-use.transportation",
+   "r.mcs-al.us.end-use.packaging",
+   "r.mcs-al.us.end-use.building",
+   "r.mcs-al.us.end-use.electrical",
+   "r.mcs-al.us.end-use.consumer-durables",
+   "r.mcs-al.us.end-use.machinery",
+   "r.mcs-al.us.end-use.other"
+  ],
+  "names": [
+   "Transportation",
+   "Packaging",
+   "Building",
+   "Electrical",
+   "Consumer durables",
+   "Machinery",
+   "Other"
+  ],
+  "figure": "{a}%",
+  "basis": "USGS, Mineral Commodity Summaries 2026, Aluminum · 2025 · United States · shares of \"domestic consumption\", in USGS's words · published by the source",
+  "basis_note": "Basis not stated in the source",
+  "basis_detail": "USGS does not say whether these are shares by weight or by value",
+  "sum": {
+   "figure": "They add to {a}.",
+   "records": {
+    "a": "c.mcs-al.us.end-use-sum"
+   }
+  },
+  "after": "USGS ties them to no tonnage, so no tonnes per use are shown. United States only: no retained source splits world demand by use.",
+  "substitution_title": "Substitution runs both ways",
+  "substitution": [
+   "r.mcs-al.substitute.copper",
+   "r.mcs-cu.aluminum-for-copper"
+  ],
+  "substitution_after": "Each sentence says a substitute exists. Neither gives a quantity, a price or how much switching happens."
+ },
+ "demand": {
+  "kicker": "Aluminium · United States",
+  "title": "What drives demand",
+  "intro": "Each use is drawn with a sentence on why it takes aluminium, where a retained source backs it, and the share USGS prints for it. Transportation comes first, as the worked example; the rest follow in USGS’s order, largest first.",
+  "single_year": "A single year: USGS prints this split for 2025 alone, so no change is shown, and it ties the shares to no tonnage.",
+  "legend": "Ruled: where the sentence places the aluminium, drawn in general",
+  "illustration": "General illustration · not to scale",
+  "row_named": "as USGS names the use",
+  "tile": {
+   "head": "Share of US use, as printed",
+   "line": "of domestic consumption, in USGS’s words",
+   "labels": [
+    "Year",
+    "Out of",
+    "Source",
+    "Kind"
+   ],
+   "out_of": "US domestic consumption; no tonnage given",
+   "kind": "Published by USGS"
+  },
+  "sources": {
+   "usgs-mcs2026-aluminum": "USGS, aluminum chapter",
+   "usgs-mcs2026-copper": "USGS, copper chapter",
+   "jrc-2024": "JRC",
+   "doe-bandwidth-2017": "DOE",
+   "aa-10k-2025": "Alcoa, 10-K for 2025",
+   "cck-10k-2025": "Crown, 10-K for 2025"
+  },
+  "lead": {
+   "use": "Transportation",
+   "share": "r.mcs-al.us.end-use.transportation",
+   "stamp": "First example",
+   "heading": "Why vehicles are built with aluminium",
+   "drawing": "al-transport",
+   "sentence": "Aluminium is light for its strength, and a lighter vehicle needs less fuel to move.",
+   "backs": [
+    "r.jrc.property.light",
+    "r.aa.characteristics",
+    "r.doe.use.transport-fuel-economy",
+    "r.doe.use.automotive-parts",
+    "r.doe.use.aerospace-parts"
+   ],
+   "after": "The steps behind the sentence, with the quotes, are in the opened plate.",
+   "steps": [
+    {
+     "label": "It is light",
+     "sentence": "JRC describes aluminium as light; Alcoa names its light weight and strength where it competes with other materials.",
+     "passages": [
+      "r.jrc.property.light",
+      "r.aa.characteristics"
+     ]
+    },
+    {
+     "label": "Less mass, less fuel",
+     "sentence": "DOE writes that aluminium is used in transportation, where cutting mass can save energy as fuel economy improves.",
+     "passages": [
+      "r.doe.use.transport-fuel-economy"
+     ]
+    },
+    {
+     "label": "Where it goes in a vehicle",
+     "sentence": "DOE’s study names vehicle chassis, body and doors, and aircraft fairings, fuselages and floor panels, among its application areas; USGS names aircraft fuselages and wings where composites can take its place.",
+     "passages": [
+      "r.doe.use.automotive-parts",
+      "r.doe.use.aerospace-parts",
+      "r.mcs-al.substitute.aircraft"
+     ]
+    }
+   ],
+   "key": [
+    {
+     "mark": "ruled",
+     "line": "Body, doors and chassis · ruled. General illustration of the parts DOE names as examples, not from any source’s drawing."
+    },
+    {
+     "mark": "ruled",
+     "line": "Aircraft · fuselage and wings ruled. General illustration of the parts DOE and USGS name."
+    },
+    {
+     "mark": "ink",
+     "line": "Wheels, glass and lamps · Not marked as aluminium: no retained source says what they hold."
+    }
+   ],
+   "substitutes": [
+    "r.mcs-al.substitute.ground-transportation",
+    "r.mcs-al.substitute.aircraft"
+   ],
+   "closed": "Why, step by step, with the quotes · the share as printed · substitutes USGS names"
+  },
+  "others_heading": "The other uses",
+  "others_order": "in USGS’s order, largest first",
+  "plates": [
+   {
+    "use": "Packaging",
+    "share": "r.mcs-al.us.end-use.packaging",
+    "drawing": "al-can",
+    "sentence": "Light and resistant to corrosion, it makes cans, and Crown calls aluminium cans infinitely recyclable.",
+    "backs": [
+     "r.jrc.property.light",
+     "r.jrc.property.corrosion-recyclability",
+     "r.jrc.uses.mechanical-properties",
+     "r.cck.cans-recyclable"
+    ],
+    "after": null,
+    "substitutes": [
+     "r.mcs-al.substitute.packaging"
+    ]
+   },
+   {
+    "use": "Building",
+    "share": "r.mcs-al.us.end-use.building",
+    "drawing": "al-building",
+    "sentence": "It is light and resists corrosion, and JRC lists building and construction among its uses.",
+    "backs": [
+     "r.jrc.property.light",
+     "r.jrc.property.corrosion-recyclability",
+     "r.jrc.uses.mechanical-properties"
+    ],
+    "after": "Which parts of a building hold it, no retained source says; the frames are the assistant’s reading.",
+    "substitutes": [
+     "r.mcs-al.substitute.construction"
+    ]
+   },
+   {
+    "use": "Electrical",
+    "share": "r.mcs-al.us.end-use.electrical",
+    "drawing": "al-power-line",
+    "sentence": "It carries current in power cable and electrical equipment, where USGS says it can take copper’s place, and copper its own.",
+    "backs": [
+     "r.mcs-cu.aluminum-for-copper",
+     "r.mcs-al.substitute.copper"
+    ],
+    "after": null,
+    "substitutes": [
+     "r.mcs-al.substitute.copper"
+    ]
+   },
+   {
+    "use": "Consumer durables",
+    "share": "r.mcs-al.us.end-use.consumer-durables",
+    "drawing": "al-durables",
+    "sentence": "JRC counts consumer durables among the uses its mechanical properties suit, and USGS names cooling and refrigeration tube where it stands in for copper.",
+    "backs": [
+     "r.jrc.uses.mechanical-properties",
+     "r.mcs-cu.aluminum-for-copper"
+    ],
+    "after": "That such tube is counted here is the assistant’s reading.",
+    "substitutes": [
+     "r.mcs-al.substitute.copper"
+    ]
+   },
+   {
+    "use": "Machinery",
+    "share": "r.mcs-al.us.end-use.machinery",
+    "drawing": "al-machinery",
+    "sentence": "JRC counts machinery among the uses its mechanical properties suit, and names no part, so none is marked.",
+    "backs": [
+     "r.jrc.uses.mechanical-properties"
+    ],
+    "after": null,
+    "substitutes": []
+   }
+  ],
+  "other": {
+   "use": "Other",
+   "share": "r.mcs-al.us.end-use.other",
+   "stamp": "Combined row",
+   "drawing": "crate",
+   "sentence": "USGS prints it as a single row and does not say what it holds, so no reason is given and nothing is drawn inside the crate.",
+   "tag": "Reason not stated by the source",
+   "closed": "The share as printed"
+  },
+  "closed": "The reason and the quotes · the share as printed · substitutes USGS names",
+  "closed_none": "The reason and the quote · the share as printed · no substitute named",
+  "labels": {
+   "r.aa.characteristics": "A producer’s own description",
+   "r.cck.cans-recyclable": "A can maker’s own statement"
+  },
+  "notes": {
+   "r.aa.characteristics": "Alcoa sells aluminium; this is its own account of where the metal competes.",
+   "r.cck.cans-recyclable": "Crown speaks of aluminium and steel cans alike.",
+   "r.doe.use.transport-fuel-economy": "The study measures the energy used to make aluminium; it does not size the fuel saved in use."
+  },
+  "opened": {
+   "steps": "Why, step by step",
+   "steps_intro": "Each step is the assistant’s sentence, tagged, followed by the passages that back it, quoted as printed.",
+   "marks": "What the drawing marks, and what it does not",
+   "key": "In the drawing",
+   "share": "The share as printed",
+   "substitutes": "What may change it: substitutes USGS names",
+   "reason": "The reason, quoted"
+  },
+  "substitutes_after": "Each sentence says a substitute exists. None gives a quantity, a price or how much switching happens.",
+  "no_substitute": "No retained source names a substitute for this use.",
+  "unchecked_step": "The passage that backs this step could not be checked on this read.",
+  "unchecked_plate": "A passage behind this sentence could not be checked on this read, so its backing line is not shown.",
+  "not_shown_title": "Not shown, and why",
+  "not_shown_teaser": "no change, no tonnes, no world split",
+  "not_shown": [
+   "No change and no part of a change: USGS prints this split for 2025 only, and no share from another year, edition or publication is set against it.",
+   "No tonnes per use: USGS ties the shares to no tonnage, and the US consumption the package holds is not multiplied by them.",
+   "No world split: no retained source splits world demand by use.",
+   "No company percent: figures such as a can maker’s cost shares divide by other totals; they stay in “What users’ filings say”."
+  ],
+  "caption": "The drawings show where aluminium sits in each use, in general. They are not drawn to scale, and USGS does not say which products its rows count."
+ },
+ "lower": [
+  {
+   "id": "companies",
+   "title": "Companies by stage",
+   "teaser": "Alcoa and Century as evidence",
+   "records": [
+    "r.aa.bauxite-production-2025",
+    "r.aa.alumina-production-2025",
+    "r.aa.aluminum-production-2025",
+    "r.aa.smelting.consolidated-capacity-2025",
+    "r.cenx.all.capacity-2025",
+    "r.cenx.all.output-2025",
+    "r.cenx.jamalco.interest",
+    "r.cenx.jamalco.output-2025",
+    "r.cenx.jamalco.share-to-century-smelters-2025",
+    "r.aa.south32.approval-consideration",
+    "r.aa.south32.assets",
+    "g.aa.south32.closing"
+   ]
+  },
+  {
+   "id": "users",
+   "title": "What users' filings say",
+   "teaser": "Crown, Ball and Ford; not demand shares",
+   "records": [
+    "r.cck.aluminum-cost-share-2025",
+    "r.cck.pass-through-partial",
+    "r.cck.pass-through-sales-increase",
+    "r.ball.pass-through-provisions",
+    "r.ball.pass-through-timing",
+    "r.ball.aluminum-price-sensitivity",
+    "r.f.novelis.fires",
+    "r.f.novelis.headwind-2025",
+    "g.f.novelis.2026-supply-costs"
+   ]
+  },
+  {
+   "id": "method",
+   "title": "Method, kinds and sources",
+   "teaser": "every source with its terms",
+   "records": []
+  }
+ ]
+}

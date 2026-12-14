@@ -207,7 +207,7 @@ try {
   // ---------------------------------------------------------------- an admin signs in: the Admin build
   await signIn("admin");
   check("an admin is handed the Admin build: the operator pages under an administrator bar",
-    await waitFor(`!!document.querySelector(".admin-bar") && document.body.textContent.includes("Tracker")`, 15000));
+    await waitFor(`!!document.querySelector(".admin-bar") && document.querySelector('.site-nav a[href="/"]')?.textContent === "Events"`, 15000));
   await open("/admin");
   check("the Users screen lists the synthetic accounts", await waitFor(
     `["admin", "reader-a", "reader-b"].every((name) => !!document.querySelector('tr[data-user="' + name + '"]'))`));

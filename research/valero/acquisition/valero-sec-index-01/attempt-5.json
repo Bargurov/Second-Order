@@ -1,0 +1,9 @@
+{
+ "approval_id": "valero-sec-index-01",
+ "n": 5,
+ "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026003974/index.json",
+ "kind": "json",
+ "state": "about_to_send",
+ "recorded_at": "2026-11-16T21:37:49.070299+02:00",
+ "user_agent": "SecondOrder/0.1 (local research tool; contact from SECOND_ORDER_FEED_CONTACT, user level)"
+}

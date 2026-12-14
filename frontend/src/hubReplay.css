@@ -1,0 +1,27 @@
+.dh-replay-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+.dh-replay-title h1 { overflow-wrap: anywhere; }
+.dh-replay-button { padding: 8px 12px; font: 500 12px var(--sans); color: var(--accent); background: var(--paper-raised);
+  border: 1px solid var(--accent); border-radius: 2px; cursor: pointer; }
+.dh-replay-button:hover, .dh-replay-button[aria-pressed="true"] { color: var(--paper); background: var(--accent); }
+.dh-replay { border-top: 1px solid var(--ink); }
+.dh-replay h2 { margin-top: 16px; }
+.dh-replay .dh-controls { margin: 14px 0; }
+.dh-replay input[type="date"] { min-width: 0; background: var(--paper-raised); border: 1px solid var(--rule-strong);
+  padding: 5px 9px; font: 12px var(--mono); color: var(--ink); }
+.dh-replay-levels { display: flex; flex-wrap: wrap; gap: 12px 36px; border-block: 1px solid var(--rule-strong); padding: 12px 0; }
+.dh-replay-levels dt { font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.dh-replay-levels dd { font: 400 22px/1.5 var(--mono); margin: 0; }
+.dh-replay .dh-badge { background: var(--accent-soft); color: var(--accent); }
+.dh-replay .dh-wrap { margin-bottom: 12px; }
+.dh-replay .dh-table { white-space: nowrap; }
+@media (max-width: 720px) {
+  .dh-replay .dh-table, .dh-replay tbody { display: block; }
+  .dh-replay thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .dh-replay tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
+    gap: 3px 12px; border-top: 1px solid var(--rule-strong); padding: 10px 0; }
+  .dh-replay td { padding: 0; border: 0; }
+  .dh-replay-period { font-weight: 600; }
+  .dh-replay-change { grid-area: 1 / 2; color: var(--ink-3); font-size: 12.5px; }
+  .dh-replay td[data-label] { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; }
+  .dh-replay td[data-label]::before { content: attr(data-label); color: var(--ink-3); font: 12px/1.55 var(--sans); }
+}

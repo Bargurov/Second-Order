@@ -1,0 +1,451 @@
+{
+ "catalog": {
+  "sha256": "4289c1cc1fc202d93ae35d597121ed6e8936e71661414e2e1137c07701ddd1c9",
+  "version": "data-hub-catalog-0.1"
+ },
+ "families": [
+  {
+   "desk_family_empty": null,
+   "desk_family_note": null,
+   "id": "eia-prices",
+   "problem": null,
+   "restriction": null,
+   "series": [
+    {
+     "first": "2026-10-01",
+     "frequency": "daily",
+     "hub_id": "eia:RBRTE",
+     "label": "Brent spot",
+     "last": "2026-11-03",
+     "newest_retrieved_at": "2026-11-13T14:00:00+00:00",
+     "sentence": "Refresh due: last requested 2026-11-13, 31 days ago.",
+     "source_id": "RBRTE",
+     "state": "refresh_due",
+     "unit": "usd_per_bbl",
+     "vintages": 2
+    },
+    {
+     "first": "2026-10-01",
+     "frequency": "daily",
+     "hub_id": "eia:RWTC",
+     "label": "WTI spot (Cushing)",
+     "last": "2026-11-03",
+     "newest_retrieved_at": "2026-11-13T14:00:00+00:00",
+     "sentence": "Refresh due: last requested 2026-11-13, 31 days ago.",
+     "source_id": "RWTC",
+     "state": "refresh_due",
+     "unit": "usd_per_bbl",
+     "vintages": 2
+    },
+    {
+     "first": "2026-10-01",
+     "frequency": "daily",
+     "hub_id": "eia:EER_EPMRU_PF4_Y35NY_DPG",
+     "label": "NY Harbor conventional regular gasoline spot",
+     "last": "2026-11-03",
+     "newest_retrieved_at": "2026-11-13T14:00:00+00:00",
+     "sentence": "Refresh due: last requested 2026-11-13, 31 days ago.",
+     "source_id": "EER_EPMRU_PF4_Y35NY_DPG",
+     "state": "refresh_due",
+     "unit": "usd_per_gal",
+     "vintages": 2
+    },
+    {
+     "first": "2026-10-01",
+     "frequency": "daily",
+     "hub_id": "eia:EER_EPD2DXL0_PF4_Y35NY_DPG",
+     "label": "NY Harbor ULSD spot",
+     "last": "2026-11-03",
+     "newest_retrieved_at": "2026-11-13T14:00:00+00:00",
+     "sentence": "Refresh due: last requested 2026-11-13, 31 days ago.",
+     "source_id": "EER_EPD2DXL0_PF4_Y35NY_DPG",
+     "state": "refresh_due",
+     "unit": "usd_per_gal",
+     "vintages": 2
+    },
+    {
+     "first": "2026-10-01",
+     "frequency": "daily",
+     "hub_id": "eia:RNGWHHD",
+     "label": "Henry Hub natural gas spot",
+     "last": "2026-11-03",
+     "newest_retrieved_at": "2026-11-13T14:00:00+00:00",
+     "sentence": "Refresh due: last requested 2026-11-13, 31 days ago.",
+     "source_id": "RNGWHHD",
+     "state": "refresh_due",
+     "unit": "usd_per_mmbtu",
+     "vintages": 2
+    }
+   ],
+   "terms_ref": "content/fuels/sources.json",
+   "title": "EIA spot prices",
+   "use_classes": [
+    {
+     "basis": "spec 4300; AGENTS.md rule 6",
+     "class": "context"
+    }
+   ]
+  },
+  {
+   "desk_family_empty": null,
+   "desk_family_note": null,
+   "id": "eia-weekly",
+   "problem": null,
+   "restriction": null,
+   "series": [
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WPULEUS3",
+     "label": "Refinery utilization",
+     "last": null,
+     "newest_retrieved_at": "2026-11-23T15:00:00+00:00",
+     "sentence": "Never stored: the newest request, on 2026-11-23, was refused: EIA returned no observations for WPULEUS3",
+     "source_id": "WPULEUS3",
+     "state": "never_stored",
+     "unit": "percent",
+     "vintages": 0
+    },
+    {
+     "first": "2026-11-06",
+     "frequency": "weekly",
+     "hub_id": "eia:WGIRIUS2",
+     "label": "Gross inputs into refineries",
+     "last": "2026-11-13",
+     "newest_retrieved_at": "2026-12-04T16:00:00+00:00",
+     "sentence": "The last request failed; values shown are from 2026-11-20.",
+     "source_id": "WGIRIUS2",
+     "state": "last_request_failed",
+     "unit": "kb_per_day",
+     "vintages": 1
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WCRRIUS2",
+     "label": "Refiner net input of crude oil",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WCRRIUS2",
+     "state": "never_requested",
+     "unit": "kb_per_day",
+     "vintages": 0
+    },
+    {
+     "first": "2026-11-20",
+     "frequency": "weekly",
+     "hub_id": "eia:WOCLEUS2",
+     "label": "Operable crude oil distillation capacity",
+     "last": "2026-11-27",
+     "newest_retrieved_at": "2026-12-04T16:00:00+00:00",
+     "sentence": "Refresh due: last requested 2026-12-04, 10 days ago.",
+     "source_id": "WOCLEUS2",
+     "state": "refresh_due",
+     "unit": "kb_per_calendar_day",
+     "vintages": 1
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WGTSTUS1",
+     "label": "Total motor gasoline stocks",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WGTSTUS1",
+     "state": "never_requested",
+     "unit": "kb",
+     "vintages": 0
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WGFSTUS1",
+     "label": "Finished motor gasoline stocks",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WGFSTUS1",
+     "state": "never_requested",
+     "unit": "kb",
+     "vintages": 0
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WBCSTUS1",
+     "label": "Gasoline blending components stocks",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WBCSTUS1",
+     "state": "never_requested",
+     "unit": "kb",
+     "vintages": 0
+    },
+    {
+     "first": "2020-11-20",
+     "frequency": "weekly",
+     "hub_id": "eia:WDISTUS1",
+     "label": "Distillate fuel oil stocks (diesel fuels and fuel oils)",
+     "last": "2026-11-20",
+     "newest_retrieved_at": "2026-11-23T15:00:00+00:00",
+     "sentence": "Refresh due: last requested 2026-11-23, 21 days ago.",
+     "source_id": "WDISTUS1",
+     "state": "refresh_due",
+     "unit": "kb",
+     "vintages": 2
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WD0ST_NUS_1",
+     "label": "Distillate fuel oil, 15 ppm sulfur and under",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WD0ST_NUS_1",
+     "state": "never_requested",
+     "unit": "kb",
+     "vintages": 0
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WD1ST_NUS_1",
+     "label": "Distillate fuel oil, over 15 to 500 ppm sulfur",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WD1ST_NUS_1",
+     "state": "never_requested",
+     "unit": "kb",
+     "vintages": 0
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WDGSTUS1",
+     "label": "Distillate fuel oil, over 500 ppm sulfur",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WDGSTUS1",
+     "state": "never_requested",
+     "unit": "kb",
+     "vintages": 0
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WDIRPUS2",
+     "label": "Distillate fuel oil net production (refiners and blenders)",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WDIRPUS2",
+     "state": "never_requested",
+     "unit": "kb_per_day",
+     "vintages": 0
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WDIIMUS2",
+     "label": "Distillate fuel oil imports",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WDIIMUS2",
+     "state": "never_requested",
+     "unit": "kb_per_day",
+     "vintages": 0
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WDIEXUS2",
+     "label": "Distillate fuel oil exports",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WDIEXUS2",
+     "state": "never_requested",
+     "unit": "kb_per_day",
+     "vintages": 0
+    },
+    {
+     "first": null,
+     "frequency": "weekly",
+     "hub_id": "eia:WDIUPUS2",
+     "label": "Distillate fuel oil product supplied",
+     "last": null,
+     "newest_retrieved_at": null,
+     "sentence": "Never requested on this machine.",
+     "source_id": "WDIUPUS2",
+     "state": "never_requested",
+     "unit": "kb_per_day",
+     "vintages": 0
+    }
+   ],
+   "terms_ref": "content/fuels/weekly-sources.json",
+   "title": "EIA weekly supply",
+   "use_classes": [
+    {
+     "basis": "spec 4300; AGENTS.md rule 6",
+     "class": "context"
+    }
+   ]
+  },
+  {
+   "desk_family_empty": false,
+   "desk_family_note": null,
+   "id": "h15",
+   "problem": null,
+   "restriction": null,
+   "series": [
+    {
+     "first": "2026-09-01",
+     "frequency": "daily",
+     "hub_id": "h15:RIFLGFCY02_N.B",
+     "label": "2-year Treasury yield",
+     "last": "2026-10-15",
+     "newest_retrieved_at": "2026-10-16T22:00:01.000000+00:00",
+     "sentence": "Refresh due: last requested 2026-10-16, 59 days ago.",
+     "source_id": "RIFLGFCY02_N.B",
+     "state": "refresh_due",
+     "unit": "percent",
+     "vintages": 2
+    },
+    {
+     "first": "2026-09-01",
+     "frequency": "daily",
+     "hub_id": "h15:RIFLGFCY10_N.B",
+     "label": "10-year Treasury yield",
+     "last": "2026-10-15",
+     "newest_retrieved_at": "2026-10-16T22:00:01.000000+00:00",
+     "sentence": "Refresh due: last requested 2026-10-16, 59 days ago.",
+     "source_id": "RIFLGFCY10_N.B",
+     "state": "refresh_due",
+     "unit": "percent",
+     "vintages": 2
+    }
+   ],
+   "terms_ref": "spec 1700",
+   "title": "Federal Reserve Board H.15 release packages",
+   "use_classes": [
+    {
+     "basis": "spec 1700",
+     "class": "context"
+    },
+    {
+     "basis": "a board-h15 store snapshot, AGENTS.md rule 2",
+     "class": "showcase"
+    }
+   ]
+  },
+  {
+   "desk_family_empty": null,
+   "desk_family_note": null,
+   "id": "fred",
+   "problem": null,
+   "restriction": "FRED's API terms, as this repo recorded them (spec 4300; changes 0.5.39), prohibit using the API in connection with software development and storing, caching or archiving FRED content (\"Prohibitions for FRED API\" (k) and (l)). The Hub therefore shows FRED's coverage only: no value, chart or revision, and no FRED command.",
+   "series": [
+    {
+     "first": "2026-09-01",
+     "frequency": "daily",
+     "hub_id": "fred:DGS2",
+     "label": "2-year Treasury constant maturity yield (FRED)",
+     "last": "2026-10-14",
+     "newest_retrieved_at": "2026-10-17T00:00:00+00:00",
+     "sentence": "Not offered: nothing is offered to refresh this series.",
+     "source_id": "DGS2",
+     "state": "not_offered",
+     "unit": "percent",
+     "vintages": 1
+    },
+    {
+     "first": "2026-09-01",
+     "frequency": "daily",
+     "hub_id": "fred:DGS10",
+     "label": "10-year Treasury constant maturity yield (FRED)",
+     "last": "2026-10-14",
+     "newest_retrieved_at": "2026-10-17T00:00:00+00:00",
+     "sentence": "Not offered: nothing is offered to refresh this series.",
+     "source_id": "DGS10",
+     "state": "not_offered",
+     "unit": "percent",
+     "vintages": 1
+    }
+   ],
+   "terms_ref": "spec 4300; changes 0.5.39",
+   "title": "FRED snapshots",
+   "use_classes": [
+    {
+     "basis": "showcase hypothesis cf8524e8",
+     "class": "showcase"
+    }
+   ]
+  },
+  {
+   "desk_family_empty": null,
+   "desk_family_note": null,
+   "id": "cbs",
+   "problem": null,
+   "restriction": null,
+   "series": [
+    {
+     "first": "2026-08",
+     "frequency": "monthly",
+     "hub_id": "cbs:120010",
+     "label": "Consumer Price Index - General",
+     "last": "2026-10",
+     "newest_retrieved_at": "2026-11-16T09:00:01+00:00",
+     "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest.",
+     "source_id": "120010",
+     "state": "current",
+     "unit": "index",
+     "vintages": 4
+    },
+    {
+     "first": "2026-10",
+     "frequency": "monthly",
+     "hub_id": "cbs:140690",
+     "label": "Vehicle fuel, charging and oils",
+     "last": "2026-10",
+     "newest_retrieved_at": "2026-11-16T09:00:01+00:00",
+     "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest.",
+     "source_id": "140690",
+     "state": "current",
+     "unit": "index",
+     "vintages": 1
+    },
+    {
+     "first": "2026-10",
+     "frequency": "monthly",
+     "hub_id": "cbs:110045",
+     "label": "Consumer price index excluding energy",
+     "last": "2026-10",
+     "newest_retrieved_at": "2026-11-16T09:00:01+00:00",
+     "sentence": "Within its usual update interval. This does not confirm that the retained copy is the publisher's latest.",
+     "source_id": "110045",
+     "state": "current",
+     "unit": "index",
+     "vintages": 1
+    }
+   ],
+   "terms_ref": "second_order/cbs_cpi.py LICENCE_URL; changes 0.5.77",
+   "title": "CBS consumer price index",
+   "use_classes": [
+    {
+     "basis": "spec change 0.5.77",
+     "class": "context"
+    }
+   ]
+  }
+ ],
+ "problems": [],
+ "read_at": "2026-12-14T15:30:00+00:00",
+ "view_version": "data-hub-view-0.1"
+}

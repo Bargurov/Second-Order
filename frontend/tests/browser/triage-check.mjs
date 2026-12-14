@@ -1,7 +1,9 @@
 // Browser acceptance check for headline triage, in one headless Chrome against tests/review_browser_server.py with
 // --simulated-feeds triage (SYNTHETIC feeds behind the five allowlisted URLs) and --simulated-triage (an in-process fake
 // that answers triage requests by the supplied titles and records every request it receives). Model calls are counted
-// from the fake's own records, not from the page. The journey:
+// from the fake's own records, not from the page. The entries are selected on the Events home (/), on a server without
+// accounts: most are dated before its 14-day window, so they are rows under Older events, and the one without a date
+// is a row of the feed after Show more. The journey:
 // refresh -> select seven entries -> preview the planned request -> approve one simulated response -> add one entry: only
 // it is triaged, with earlier entries as comparison context -> previewing again, reloading and restarting request
 // nothing -> grouped and ungrouped views, sources and Analyze this event -> failure probes stay unresolved and are
@@ -141,11 +143,35 @@ try {
     await send("Page.navigate", { url: base + path });
     await waitFor("document.readyState === 'complete' && !!document.querySelector('.triage-bar')");
   };
-  const entryJs = (title, tail = "") => `[...document.querySelectorAll(".inbox-item")].find((li) =>
-    li.querySelector("h3").textContent === ${JSON.stringify(title)} &&
-    (li.querySelector(".inbox-item-meta a")?.getAttribute("href") ?? "").endsWith(${JSON.stringify(tail)}))`;
-  const select = (title, tail = "") => evaluate(`(() => { const input = (${entryJs(title, tail)})
-    ?.querySelector(".inbox-select input"); if (!input || input.disabled) return false; input.click(); return true; })()`);
+  /** Shows every row of the home: the feed's (Show more) and Older events' (opened, then its Show more). */
+  const showAll = async () => {
+    for (let i = 0; i < 20 && await evaluate(`!!document.querySelector("button[data-show-more]")`); i++) {
+      await click("button[data-show-more]");
+      await sleep(60);
+    }
+    await evaluate(`(() => { const d = document.querySelector("#home-older"); if (d && !d.open) d.querySelector("summary")
+      .click(); return true; })()`);
+    await waitFor(`!!document.querySelector("#home-older .home-older-body")`);
+    for (let i = 0; i < 20 && await evaluate(`!!document.querySelector("button[data-older-more]")`); i++) {
+      await click("button[data-older-more]");
+      await sleep(60);
+    }
+  };
+  const homeRows = "li[data-home-item]";
+  /** The home once its reads have answered and a refresh, if any, has finished. */
+  const homeSettled = `!!document.querySelector('article[data-page="home"] [data-home-count]')
+    && !document.querySelector("button[data-refresh]").disabled`;
+  /** An entry by its title and the end of its official link, which the row no longer shows: read from the inbox API. */
+  const idOf = (title, tail = "") => evaluate(`(async () => { const view = await (await fetch("/api/inbox")).json();
+    const found = [...view.items, ...(view.retained ?? [])].find((item) => item.title === ${JSON.stringify(title)} &&
+      item.link.endsWith(${JSON.stringify(tail)})); return found ? found.id : null; })()`);
+  const select = async (title, tail = "") => {
+    await showAll();
+    const id = await idOf(title, tail);
+    return !!id && evaluate(`(() => { const input = document.querySelector('li[data-home-item="' +
+      CSS.escape(${JSON.stringify(id)}) + '"] input[data-triage]'); if (!input || input.disabled) return false;
+      input.click(); return true; })()`);
+  };
   const selectAll = async (list) => { let ok = true; for (const [title, tail] of list) ok = (await select(title, tail)) && ok; return ok; };
   const rowJs = (title, tail = "") => `[...document.querySelectorAll(".triage-results .triage-row")].filter((li) =>
     li.querySelector(".triage-row-title").textContent === ${JSON.stringify(title)} &&
@@ -167,12 +193,13 @@ try {
 
   // 1. A first visit: nothing selected, nothing planned, nothing requested.
   await open("/");
-  check("the Event inbox shows headline triage with nothing selected and preview unavailable",
+  check("the Events home shows headline triage with nothing selected and preview unavailable",
     (await text(".triage-count")) === "0 of 25 selected" && await evaluate(`document.querySelector(".triage-preview").disabled`) &&
     await evaluate(`document.querySelector('.triage-mode-choice input[value="paid"]').disabled`));
-  await click(".inbox-refresh");
-  check("Refresh events lists the twelve simulated entries and triages nothing",
-    await waitFor(`document.querySelectorAll(".inbox-item").length === 12`, 15000) && calls() === 0 &&
+  await click("button[data-refresh]");
+  check("Refresh lists the twelve simulated entries, in the feed and under Older events, and triages nothing",
+    await waitFor(homeSettled, 15000) &&
+    (await showAll(), await waitFor(`document.querySelectorAll(${JSON.stringify(homeRows)}).length === 12`)) && calls() === 0 &&
     savedRequests().length === 0);
 
   // 2. Seven entries: everything is missing, so one request is planned and saved, and nothing is sent.
@@ -229,7 +256,8 @@ try {
     (await text(".triage-message")).includes("Nothing to request") && calls() === 2 && savedRequests().length === recordsBefore &&
     !(await evaluate(`!!document.querySelector(".triage-approve")`)));
   await open("/");
-  await waitFor(`document.querySelectorAll(".inbox-item").length === 12`);
+  await waitFor(homeSettled);
+  await showAll();
   await selectAll([...SEVEN, [NOTE]]);
   await preview();
   check("after a reload the same selection reuses every saved result with no request",
@@ -252,10 +280,16 @@ try {
     await waitFor(`!document.querySelector(".triage-group") && document.querySelectorAll(".triage-results .triage-row").length === 8`) &&
     await evaluate(`[...document.querySelectorAll(".triage-results .triage-row")].every((row) => {
       const a = row.querySelector(".triage-row-meta a"); return a && a.target === "_blank" && !row.querySelector(".triage-analyze").disabled; })`));
+  const selectionBefore = await text(".triage-count");
   await evaluate(`(${rowJs(CPI)})[0].querySelector(".triage-analyze").click()`);
-  check("Analyze this event from a triage row fills the Analyze an event form",
+  check("Analyze this event from a triage row opens the Analyze an event page with that entry",
     await waitFor(`!!document.querySelector(".intake-origin")`) &&
-    await evaluate(`document.querySelector('.intake-form input[type="url"]').value.endsWith("cpi_09112026.htm")`));
+    await evaluate(`location.pathname === "/events/analyze" && location.search.startsWith("?inbox=") &&
+      document.querySelector('.intake-form input[type="url"]').value.endsWith("cpi_09112026.htm")`));
+  await click("a.analyze-back");
+  check("the way back returns to the Events home with the triage selection kept",
+    await waitFor(`location.pathname === "/" && !!document.querySelector(".triage-count")`) &&
+    (await text(".triage-count")) === selectionBefore, `${selectionBefore} -> ${await text(".triage-count")}`);
 
   // 7. Failure probes: recorded, never shown as triage, never re-queued on their own.
   for (const probe of [MALFORMED, MISSING, NO_REPLY]) {
@@ -298,14 +332,23 @@ try {
     calls() === 7, JSON.stringify(concurrent));
 
   // 9. A refresh drops one entry (retained history, result reused) and edits another (a new version, pending).
-  await click(".inbox-refresh");
-  await waitFor(`document.querySelectorAll(".inbox-items:not(.inbox-retained-items) > .inbox-item").length === 11`, 15000);
+  await click("button[data-refresh]");
+  await waitFor(`!!document.querySelector("[data-refresh-outcome]") && ${homeSettled}`, 15000);
+  await showAll();
+  // The page reads the home again after the refresh: the edited title shows once those reads have answered.
+  await waitFor(`[...document.querySelectorAll("li[data-home-item] [data-headline]")].some((h) =>
+    h.textContent.trim() === ${JSON.stringify(NOTE + " (edited)")})`);
+  await waitFor(`document.querySelectorAll(${JSON.stringify(homeRows)}).length === 12`);
   check("the refresh made no model call", calls() === 7);
-  check("the dropped entry is offered as retained history", (await text(".inbox-history-toggle")) === "Show retained headlines (1)");
-  await click(".inbox-history-toggle");
-  check("retained history shows when it was last seen in its feed",
-    await waitFor(`!!document.querySelector(".inbox-retained-items .inbox-item.is-retained")`) &&
-    (await text(".inbox-retained-items .inbox-item-fresh")).startsWith("Retained history: last seen in its feed"));
+  const augustId = await idOf(AUGUST);
+  const dropped = await evaluate(`(() => { const li = document.querySelector('li[data-home-item="' +
+    CSS.escape(${JSON.stringify(augustId)}) + '"]'); return li ? { older: !!li.closest("#home-older"),
+    triage: !!li.querySelector("input[data-triage]"), retrieved: li.querySelector('[data-detail="retrieved"]')
+      ?.textContent ?? "" } : null; })()`);
+  check("the dropped entry is still a row under Older events, with its checkbox",
+    !!augustId && dropped?.older === true && dropped.triage, JSON.stringify(dropped));
+  check("the older entry says it is no longer in its feed: its details give when it was last seen there",
+    (dropped?.retrieved ?? "").endsWith("when it was last seen in its feed"), JSON.stringify(dropped));
   await click(".triage-clear");
   await selectAll([[AUGUST], [JOBS], [NOTE + " (edited)"]]);
   await preview();
@@ -330,7 +373,8 @@ try {
   await sleep(500);
   ({ base, server } = await startServer(["--keep-records", "--simulated-paid-triage"]));
   await open("/");
-  await waitFor(`document.querySelectorAll(".inbox-items:not(.inbox-retained-items) > .inbox-item").length === 11`);
+  await waitFor(homeSettled);
+  await showAll();
   await selectAll([[JOBS], [CPI]]);
   await preview();
   check("after a restart the saved simulated results are reused with no request",
@@ -350,9 +394,9 @@ try {
   // 12. Only explicit actions wrote, and nothing outside the local server was requested.
   const writes = requests.filter((r) => r.method !== "GET").map((r) => new URL(r.url).pathname
     .replace(/\/api\/triage\/triage-[0-9a-f]{24}\//, "/api/triage/*/"));
-  const allowed = new Set(["/api/inbox/refresh", "/api/triage", "/api/triage/*/simulated", "/api/triage/*/paid"]);
-  check("every write was an explicit action: refreshes, previews and approvals",
-    writes.every((path) => allowed.has(path)) && writes.filter((p) => p === "/api/inbox/refresh").length === 2 &&
+  const allowed = new Set(["/api/desk/refresh", "/api/triage", "/api/triage/*/simulated", "/api/triage/*/paid"]);
+  check("every write was an explicit action: refreshes (the home's one Refresh), previews and approvals",
+    writes.every((path) => allowed.has(path)) && writes.filter((p) => p === "/api/desk/refresh").length === 2 &&
     writes.filter((p) => p.endsWith("/paid")).length === 1, JSON.stringify(writes));
   const outside = requests.filter(({ url }) => !url.startsWith("http://127.0.0.1:") && !url.startsWith("data:") && url !== "about:blank");
   check("the page requested nothing outside the local server", outside.length === 0, outside.map((r) => r.url).join(", "));

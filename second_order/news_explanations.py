@@ -29,10 +29,9 @@ earlier version is outdated, as before.
 0.5 and 0.6 (docs/news-claims-conditions-2026-10-29.md (private; not in the public repository),
 docs/news-econ-consistency-2026-10-29.md (private; not in the public repository)): explanations of econ-explanation-0.4
 and 0.5, with econ-calc-0.3, are read as current; only 0.3 is reassessed. """
-import json
 from pathlib import Path
 
-from . import econ_calc, econ_classification, econ_framework, news_rank, story_economics
+from . import econ_calc, econ_classification, econ_framework, market_store, news_rank, story_economics
 
 EXPLANATIONS_VERSION = "news-explanations-0.4"
 STATES = ("ready", "insufficient", "drafted", "failed", "outdated", "pending", "restricted", "not_listed")
@@ -51,12 +50,7 @@ READER_TEXT = {
 }
 
 
-def _read(path: Path) -> dict | None:
-    try:
-        value = json.loads(path.read_bytes().decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    return value if isinstance(value, dict) else None
+_read = market_store.read_object
 
 
 def failures(newsroom_folder: Path) -> dict[str, list[dict]]:

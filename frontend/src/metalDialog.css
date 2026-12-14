@@ -1,0 +1,35 @@
+.metal-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  width: min(42rem, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(90dvh, 58rem);
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: 0 14px 52px rgb(18 15 12 / 24%);
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.metal-dialog::backdrop { background: rgb(17 19 20 / 66%); }
+.metal-content { padding: 22px clamp(16px, 4vw, 32px) 14px; }
+.metal-dismiss {
+  display: grid;
+  place-items: center;
+  position: sticky;
+  top: 4px;
+  margin: 4px 4px -48px auto;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  color: var(--ink-2);
+  background: var(--paper-raised);
+  cursor: pointer;
+}
+.metal-dismiss:hover, .metal-dismiss:focus-visible { color: var(--accent); border-color: var(--rule-strong); }

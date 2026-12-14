@@ -3,6 +3,8 @@ import { useLoad } from "../api";
 import {
   MODE_INFO, OUTPUT_LABEL, REVIEW_INFO, modeDetail, noteExcerpt, publicationTimes, reviewDetail, reviewKey,
 } from "../analyses";
+import { EventChainBlock } from "../components/EventChainBlock";
+import { EventFollowUp } from "../components/EventFollowUp";
 import { ViewSection } from "../components/EventMarketContext";
 import { FindingsBand } from "../components/FindingsBand";
 import { RatePath } from "../components/RatePath";
@@ -56,7 +58,9 @@ export function EventOverviewPage({ kind, id }: { kind: OverviewKind; id: string
         <>
           <nav className="overview-toc" aria-label="Sections of this overview">
             {ready.history && <a href="#overview-history">Processing history</a>}
-            <a href="#overview-source">Source</a><a href="#overview-triage">Headline triage</a>
+            <a href="#overview-source">Source</a>
+            {kind === "inbox" && <a href="#follow-up">Your follow-up</a>}
+            <a href="#overview-triage">Headline triage</a>
             <a href="#overview-analysis">Draft and review</a>
             {kind === "capture" && <a href="#overview-research-analysis">Research analysis</a>}
             <a href="#overview-market">Market context</a>
@@ -67,6 +71,8 @@ export function EventOverviewPage({ kind, id }: { kind: OverviewKind; id: string
           {ready.history && <HistoryView history={ready.history} />}
           {ready.source.kind === "inbox" ? <InboxSourceView source={ready.source} />
             : <CaptureSourceView source={ready.source} />}
+          {kind === "inbox" && <Section id="follow-up" title="Your follow-up"><EventFollowUp itemId={id} /></Section>}
+          {kind === "inbox" && <Section id="chain-analysis" title="Chain analysis"><EventChainBlock itemId={id} /></Section>}
           <TriageView section={ready.triage} kind={kind} />
           <AnalysisView overview={ready} />
           {kind === "capture" && <ResearchAnalysisLink captureId={id} history={ready.history} />}
@@ -340,7 +346,7 @@ function AnalysisView({ overview }: { overview: EventOverview }) {
       <Section id="overview-analysis" title="Draft and human review">
         {captures.length === 0 ? (
           <p className="overview-gap" data-gap="none">No saved event records this entry as its origin, so no draft or
-            review is linked. Analyze this event in the Event Inbox on the <Link to="/">Tracker</Link> starts one;
+            review is linked. Analyze on this entry's row in <Link to="/">Events</Link> starts one;
             nothing is captured or sent until you preview and approve it there.</p>
         ) : (
           <>

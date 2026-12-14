@@ -1,0 +1,146 @@
+{
+  "view_version": "fuels-round-view-0.4",
+  "provider_called": false,
+  "synthetic": true,
+  "round_id": "eia-weekly:WDISTUS1:2026-10-30",
+  "trial": {
+    "state": "ready",
+    "problem": null,
+    "status": "approved",
+    "sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+    "schedule_source": {
+      "title": "SYNTHETIC: EIA schedule",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "read_on": "2026-11-01"
+    }
+  },
+  "schedule_file": "trial",
+  "in_file": true,
+  "round": {
+    "round": 1,
+    "series_id": "WDISTUS1",
+    "week_ending": "2026-10-30",
+    "scheduled": "2026-11-04T10:30:00-05:00",
+    "scheduled_utc": "2026-11-04T15:30:00+00:00",
+    "moves": [],
+    "window_close": "2026-11-04T15:30:00+00:00",
+    "expected_at": "2026-11-04T15:30:00+00:00",
+    "not_held": null,
+    "note": null
+  },
+  "state": "open",
+  "postponed": false,
+  "missed": false,
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": null
+  },
+  "thread": {
+    "state": null,
+    "latest_note_id": null,
+    "records": []
+  },
+  "expectation_of_record": null,
+  "later_expectations": [],
+  "figure": {
+    "state": "not_held",
+    "problem": "No figure is held for the week ending 30 October 2026.",
+    "first_held": null,
+    "first_value": null,
+    "previous": null,
+    "change": null,
+    "change_problem": null,
+    "range": null,
+    "revisions": [],
+    "newest_without_week": {
+      "snapshot_id": "a2f94df0fa3968b11bb7e87cccbc6df6aded04dd7c9b5f60e5e00e0628e86a02",
+      "retrieved_at": "2026-10-28T06:00:00+00:00",
+      "source": null
+    },
+    "first_null": null
+  },
+  "held_now": {
+    "store": "verified",
+    "problem": null,
+    "snapshots_checked": 1,
+    "newest_snapshot_id": "a2f94df0fa3968b11bb7e87cccbc6df6aded04dd7c9b5f60e5e00e0628e86a02",
+    "newest_retrieved_at": "2026-10-28T06:00:00+00:00",
+    "latest_week_held": "2026-10-23",
+    "week_held": false
+  },
+  "before_entry": {
+    "shown": {
+      "state": "shown",
+      "problem": null,
+      "snapshot_id": "a2f94df0fa3968b11bb7e87cccbc6df6aded04dd7c9b5f60e5e00e0628e86a02",
+      "retrieved_at": "2026-10-28T06:00:00+00:00",
+      "week": "2026-10-23",
+      "value": "102824",
+      "previous": {
+        "week": "2026-10-16",
+        "value": "104286"
+      },
+      "change": {
+        "value": "-1462",
+        "word": "draw"
+      },
+      "change_problem": null,
+      "range": {
+        "state": "computed",
+        "problem": null,
+        "weeks": [
+          {
+            "year": 2025,
+            "target": "2025-10-23",
+            "week": "2025-10-24",
+            "held": true,
+            "value": "110000"
+          },
+          {
+            "year": 2024,
+            "target": "2024-10-23",
+            "week": "2024-10-25",
+            "held": true,
+            "value": "111000"
+          },
+          {
+            "year": 2023,
+            "target": "2023-10-23",
+            "week": "2023-10-20",
+            "held": true,
+            "value": "112000"
+          },
+          {
+            "year": 2022,
+            "target": "2022-10-23",
+            "week": "2022-10-21",
+            "held": true,
+            "value": "113000"
+          },
+          {
+            "year": 2021,
+            "target": "2021-10-23",
+            "week": "2021-10-22",
+            "held": true,
+            "value": "114000"
+          }
+        ],
+        "low": "110000",
+        "high": "114000",
+        "position": "below"
+      }
+    },
+    "snapshot_ids": [
+      "a2f94df0fa3968b11bb7e87cccbc6df6aded04dd7c9b5f60e5e00e0628e86a02"
+    ],
+    "sha256": "12a10332c8a63d83f7439532ee9c00ce9ea4be1e12cb33f84585661be45c7e54"
+  },
+  "publication": null,
+  "verdict_terms": {
+    "words": [],
+    "against": null
+  },
+  "verdict_of_record": null,
+  "later_verdicts": []
+}

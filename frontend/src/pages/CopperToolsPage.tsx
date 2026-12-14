@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLoad } from "../api";
 import { Skeleton } from "../components/Chrome";
+import { CopperCrumbs } from "../components/CopperCrumbs";
 import { Plain, SectionHead } from "../components/CopperBits";
 import { CopperCoverage } from "../components/CopperCoverage";
 import { CopperProducers } from "../components/CopperProducers";
@@ -45,11 +46,7 @@ function Tools({ view }: { view: CopperToolsView }) {
   const verified = view.sources.filter((source) => source.state === "verified").length;
   return (
     <article className="library-case ct-page" data-tools="copper">
-      <nav className="library-crumbs" aria-label="Case library">
-        <Link to="/theses/copper">← Copper thesis</Link>
-        <Link to="/copper" className="desk-link" data-desk-link="">Copper desk</Link>
-        <span>Tools</span>
-      </nav>
+      <CopperCrumbs page="Tools" />
       <header className="library-case-header ct-header" aria-labelledby="ct-title">
         <p className="kicker">01 · Copper tools</p>
         <h1 id="ct-title">Copper coverage and producer costs</h1>

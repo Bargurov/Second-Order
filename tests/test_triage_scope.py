@@ -8,7 +8,6 @@ other two items is rejected whole, and only scoped pairs count as compared. Requ
 SYNTHETIC feeds through an injected MockTransport and a fake provider that counts every request, in temporary folders.
 Nothing here reaches a network, reads a real key or touches data/.
 """
-from itertools import combinations
 import json
 import unittest
 from unittest.mock import patch
@@ -25,7 +24,7 @@ from second_order.headline_triage import (LEGACY_TRIAGE_VERSION, MODEL, TRIAGE_V
                                           build_request, canonical_pairs, config, cost_estimate, parse_response,
                                           payload_json, sha256, snapshot_item)
 from second_order.store import canonical
-from second_order.triage_flow import (LEGACY, TriageRefused, TriageSenders, dispatch, listing, load_record,
+from second_order.triage_flow import (LEGACY, TriageRefused, dispatch, listing, load_record,
                                       read_attempt, request_view, requests_dir)
 
 

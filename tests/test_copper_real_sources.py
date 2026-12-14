@@ -20,8 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OPT_IN = "SECOND_ORDER_THESIS_SOURCES"
 COMMITTED = ROOT / "content" / "tools" / "copper-coverage"
 THESIS = ROOT / "content" / "theses" / "copper"
-INDEX_SHA256 = "6c9e5464496500fca39536d41690eff8412d81a51a8dfacc50008930fc0c9b5a"  # index.json's bytes
 V1_CANONICAL = "4893928f936d3dd3a75ffb37238526d69c809131c72351f938b134d2249e956f"  # v1.json's canonical JSON
+# v1's own index entry, as the index held it alone (index.json bytes 6c9e5464…c9b5a before version 2 was added).
+V1_ENTRY = {"version": 1, "file": "v1.json", "sha256": V1_CANONICAL, "published_on": "2026-11-03"}
 SET_A = {"ev": {"source": "scenario", "scenario": "cps"},
          "networks": {"source": "technology_case", "scenario": "steps"},
          "mine": {"source": "total", "kt": "-294.8350405", "reference": "ptfi-sales-change"}}
@@ -36,12 +37,14 @@ def fingerprint(folder: Path) -> dict:
 
 class ThesisUnchanged(unittest.TestCase):
     def test_thesis_v1_and_its_index_are_unchanged(self):
-        self.assertEqual(hashlib.sha256((THESIS / "index.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
-                         INDEX_SHA256)
+        index = json.loads((THESIS / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["versions"][0], V1_ENTRY)  # Later versions append; v1's entry stays as it was.
         v1 = json.loads((THESIS / "v1.json").read_text(encoding="utf-8"))
         self.assertEqual(bis_snapshot.sha256(bis_snapshot.canonical(v1)), V1_CANONICAL)
-        # No other thesis version file; the event chains have their own folder below (event-chains/).
-        self.assertEqual(sorted(path.name for path in THESIS.iterdir() if path.is_file()), ["index.json", "v1.json"])
+        # The version files the index lists (version 2 is a draft); the event chains have their own folder below.
+        self.assertEqual(sorted(path.name for path in THESIS.iterdir() if path.is_file()),
+                         ["index.json", *(entry["file"] for entry in index["versions"])])
+        self.assertEqual([entry["file"] for entry in index["versions"]], ["v1.json", "v2.json"])
 
     def test_the_catalogue_copies_the_thesis_source_entries_unchanged(self):
         catalog, _ = copper_inputs.load_catalog(COMMITTED)

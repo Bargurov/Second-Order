@@ -1,0 +1,4 @@
+{
+  "news_version": "desk-news-0.1",
+  "listed_only_when_chosen": ["prnewswire-business", "techcrunch"]
+}

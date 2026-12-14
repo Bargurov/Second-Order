@@ -1,0 +1,18 @@
+{
+  "view_version": "follow-up-view-0.2",
+  "item_id": "eia-todayinenergy:0123456789abcdef0123",
+  "held": false,
+  "current": null,
+  "versions": [],
+  "archive": {
+    "state": "unreadable",
+    "problem": "The local archive is not readable JSON"
+  },
+  "records": [],
+  "thread": null,
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": null
+  }
+}

@@ -80,6 +80,7 @@ code, pre { font-family: var(--mono); font-size: 0.86em; }
 
 .topbar-primary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.site-subnav { display: flex; flex-wrap: wrap; gap: 2px 4px; }
 .site-link {
   padding: 4px 8px 3px;
   border-bottom: 2px solid transparent;
@@ -91,6 +92,22 @@ code, pre { font-family: var(--mono); font-size: 0.86em; }
 }
 .site-link:hover { color: var(--ink); border-bottom-color: var(--rule-strong); }
 .site-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Give the six admin sections one line on a 375px screen. Keep wrapping
+   available for larger text and narrower devices. */
+@media (max-width: 560px) {
+  .admin-sections { flex: 1 0 100%; gap: 2px; }
+  .admin-sections .site-link {
+    flex: 1 0 auto;
+    min-width: 44px;
+    min-height: 28px;
+    padding: 5px 3px 4px;
+    font: 600 13px/1.25 var(--sans);
+    letter-spacing: normal;
+    text-align: center;
+    text-transform: none;
+  }
+}
 
 .case-nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .case-link {

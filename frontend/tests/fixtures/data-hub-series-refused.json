@@ -1,0 +1,3013 @@
+{
+ "about": {
+  "file": "content/fuels/weekly-sources.json",
+  "key": "WPULEUS3",
+  "label": "Refinery utilization"
+ },
+ "citations": [],
+ "compared_observations": [],
+ "first_held": {},
+ "header": {
+  "count": 0,
+  "family_id": "eia-weekly",
+  "family_title": "EIA weekly supply",
+  "first": null,
+  "frequency": "weekly",
+  "hub_id": "eia:WPULEUS3",
+  "label": "Refinery utilization",
+  "last": null,
+  "newest_retrieved_at": "2026-11-23T15:00:00+00:00",
+  "nulls": 0,
+  "observable_id": null,
+  "problem": null,
+  "refusal": {
+   "problem": "EIA returned no observations for WPULEUS3",
+   "record_changed": false,
+   "retrieved_at": "2026-11-23T15:00:00+00:00",
+   "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+  },
+  "requests": null,
+  "sentence": "Never stored: the newest request, on 2026-11-23, was refused: EIA returned no observations for WPULEUS3",
+  "source_id": "WPULEUS3",
+  "state": "never_stored",
+  "unit": "percent",
+  "vintages": 0
+ },
+ "hub_id": "eia:WPULEUS3",
+ "observations": [],
+ "observations_basis": "selected_vintage",
+ "periods": {
+  "counts": {
+   "held": 0,
+   "missing_in_comparable": 0,
+   "never_requested": 0,
+   "not_listed": 0,
+   "null_to_value": 0,
+   "outside_window": 3,
+   "provider_null": 0,
+   "refused": 313,
+   "revised": 0,
+   "unverifiable": 0,
+   "value_to_null": 0
+  },
+  "items": [
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2020-11-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2020-12-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2020-12-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2020-12-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2020-12-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-01-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-01-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-01-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-01-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-01-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-02-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-02-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-02-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-02-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-03-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-03-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-03-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-03-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-04-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-04-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-04-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-04-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-04-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-05-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-05-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-05-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-05-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-06-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-06-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-06-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-06-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-07-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-07-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-07-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-07-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-07-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-08-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-08-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-08-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-08-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-09-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-09-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-09-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-09-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-10-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-10-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-10-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-10-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-10-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-11-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-11-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-11-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-11-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-12-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-12-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-12-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-12-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2021-12-31"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-01-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-01-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-01-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-01-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-02-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-02-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-02-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-02-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-03-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-03-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-03-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-03-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-04-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-04-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-04-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-04-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-04-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-05-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-05-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-05-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-05-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-06-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-06-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-06-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-06-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-07-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-07-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-07-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-07-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-07-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-08-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-08-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-08-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-08-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-09-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-09-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-09-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-09-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-09-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-10-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-10-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-10-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-10-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-11-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-11-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-11-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-11-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-12-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-12-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-12-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-12-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2022-12-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-01-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-01-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-01-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-01-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-02-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-02-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-02-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-02-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-03-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-03-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-03-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-03-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-03-31"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-04-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-04-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-04-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-04-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-05-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-05-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-05-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-05-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-06-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-06-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-06-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-06-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-06-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-07-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-07-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-07-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-07-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-08-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-08-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-08-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-08-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-09-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-09-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-09-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-09-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-09-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-10-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-10-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-10-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-10-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-11-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-11-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-11-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-11-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-12-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-12-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-12-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-12-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2023-12-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-01-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-01-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-01-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-01-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-02-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-02-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-02-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-02-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-03-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-03-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-03-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-03-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-03-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-04-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-04-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-04-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-04-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-05-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-05-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-05-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-05-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-05-31"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-06-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-06-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-06-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-06-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-07-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-07-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-07-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-07-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-08-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-08-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-08-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-08-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-08-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-09-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-09-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-09-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-09-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-10-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-10-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-10-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-10-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-11-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-11-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-11-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-11-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-11-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-12-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-12-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-12-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2024-12-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-01-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-01-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-01-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-01-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-01-31"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-02-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-02-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-02-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-02-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-03-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-03-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-03-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-03-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-04-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-04-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-04-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-04-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-05-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-05-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-05-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-05-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-05-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-06-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-06-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-06-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-06-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-07-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-07-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-07-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-07-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-08-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-08-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-08-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-08-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-08-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-09-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-09-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-09-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-09-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-10-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-10-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-10-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-10-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-10-31"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-11-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-11-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-11-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-11-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-12-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-12-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-12-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2025-12-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-01-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-01-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-01-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-01-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-01-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-02-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-02-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-02-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-02-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-03-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-03-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-03-20"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-03-27"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-04-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-04-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-04-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-04-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-05-01"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-05-08"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-05-15"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-05-22"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-05-29"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-06-05"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-06-12"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-06-19"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-06-26"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-07-03"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-07-10"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-07-17"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-07-24"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-07-31"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-08-07"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-08-14"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-08-21"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-08-28"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-09-04"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-09-11"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-09-18"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-09-25"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-10-02"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-10-09"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-10-16"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-10-23"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-10-30"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-11-06"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-11-13"
+   },
+   {
+    "condition": "refused",
+    "detail": {
+     "problem": "EIA returned no observations for WPULEUS3",
+     "record_changed": false,
+     "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de"
+    },
+    "period": "2026-11-20"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2020-11-22",
+      "2026-11-23"
+     ]
+    },
+    "period": "2026-11-27"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2020-11-22",
+      "2026-11-23"
+     ]
+    },
+    "period": "2026-12-04"
+   },
+   {
+    "condition": "outside_window",
+    "detail": {
+     "nearest_window": [
+      "2020-11-22",
+      "2026-11-23"
+     ]
+    },
+    "period": "2026-12-11"
+   }
+  ]
+ },
+ "plumbing": [
+  "content/fuels/weekly-sources.json",
+  "second_order/fuels_weekly_sources.py"
+ ],
+ "refresh": [
+  {
+   "command": "python -m second_order fuels refresh",
+   "cost": "free",
+   "key": "EIA key (EIA_API_KEY, else the stored key)",
+   "requests": "The 5 price series (1 page each), then the 15 weekly series. A price abort sends no weekly request.",
+   "then_changes": "The Fuels page, manual events' \"newer data is held\", the Desk's fuel-prices family. A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+   "writes": "data/fuels/snapshots/<sha>.json (0.2) and data/fuels/weekly/<sha>.json (0.1, speaks for all fifteen)"
+  },
+  {
+   "command": "python -m second_order fuels refresh --weekly-only",
+   "cost": "free",
+   "key": "EIA key (EIA_API_KEY, else the stored key)",
+   "requests": "The 15 weekly series.",
+   "then_changes": "The Fuels page, manual events' \"newer data is held\", the Desk's fuel-prices family. A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+   "writes": "data/fuels/weekly/<sha>.json (0.1)"
+  },
+  {
+   "command": "python -m second_order fuels refresh --weekly-only --series <id>",
+   "cost": "free",
+   "key": "EIA key (EIA_API_KEY, else the stored key)",
+   "requests": "1 weekly series.",
+   "then_changes": "The selected series in the Data Hub and any Fuels page or round that uses it. The four distillate flows feed the balance only. A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+   "writes": "a one-series file (0.2) that speaks for that series only"
+  },
+  {
+   "command": "python -m second_order fuels refresh --weekly-only --series <id> --history-file --expect WEEK=VALUE",
+   "cost": "free",
+   "key": "No key",
+   "requests": "1 GET of https://www.eia.gov/dnav/pet/hist_xls/<id>w.xls. --expect is optional. Refuses WPULEUS3.",
+   "then_changes": "As for the one-series refresh. A round using the file shows \"From EIA's history file ...\". A week's first-held time, and a round's figure on that week, change only if the stored file lists a week that no earlier verified file listed.",
+   "writes": "data/fuels/weekly-files/<sha>.xls and a 0.3 file"
+  },
+  {
+   "command": "python -m second_order fuels status",
+   "cost": "free",
+   "key": "No key",
+   "requests": "Nothing.",
+   "then_changes": "Nothing.",
+   "writes": "Nothing."
+  }
+ ],
+ "restriction": null,
+ "revisions": null,
+ "selected": null,
+ "timeline": [
+  {
+   "kind": "snapshot",
+   "label": "snapshot retrieved 2026-11-23T15:00:00+00:00",
+   "problem": "EIA returned no observations for WPULEUS3",
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-11-23T15:00:00+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "refused",
+   "terms_changed": false,
+   "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de",
+   "window": [
+    "2020-11-22",
+    "2026-11-23"
+   ]
+  }
+ ],
+ "use_classes": [
+  {
+   "basis": "spec 4300; AGENTS.md rule 6",
+   "class": "context"
+  }
+ ],
+ "uses": [
+  "/fuels",
+  "content/events/refinery-runs-and-distillate",
+  "/events/event/",
+  "/fuels/balance",
+  "content/balance/us-distillate-weekly/definition.json"
+ ],
+ "view_version": "data-hub-view-0.1",
+ "vintages": [
+  {
+   "count": 0,
+   "kind": "snapshot",
+   "label": "snapshot retrieved 2026-11-23T15:00:00+00:00",
+   "problem": "EIA returned no observations for WPULEUS3",
+   "provider_prepared": null,
+   "provider_prepared_note": null,
+   "published": null,
+   "published_basis": null,
+   "record_changed": false,
+   "retrieved_at": "2026-11-23T15:00:00+00:00",
+   "server_last_modified": null,
+   "server_last_modified_note": null,
+   "source": "api",
+   "state": "refused",
+   "terms_changed": false,
+   "vintage_id": "15ba1dda80322a67429c32dadd88ea96bb346e2854c0bd9c569065209533f4de",
+   "window": [
+    "2020-11-22",
+    "2026-11-23"
+   ]
+  }
+ ]
+}

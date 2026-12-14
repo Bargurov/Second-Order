@@ -1,8 +1,10 @@
 # Second Order: development and operations guide
 
 How to install, run, test and operate Second Order, and how each screen and command behaves. The
-[README](../README.md) is the short overview; [SPEC.md](../SPEC.md) is the specification, with every rule
-and version, and [AGENTS.md](../AGENTS.md) holds the project rules. This guide was the README until
+[README](../README.md) is the short overview. The specification, with every rule and version, is kept in
+[spec/](../spec/) and indexed by [SPEC.md](../SPEC.md): a slice adds its release entry as a new file,
+`spec/changes/next-<slug>.md`, numbered only at integration, and `python -m second_order.spec_files assemble`
+prints the whole text. [AGENTS.md](../AGENTS.md) holds the project rules. This guide was the README until
 2026-11-08; its sections are unchanged apart from this introduction, the paths of its links and the
 verification note under Run.
 
@@ -61,7 +63,7 @@ This repository contains a small offline research core and local screens:
 
 The Tracker's Event inbox lists official monetary-policy, employment and inflation
 releases, energy analysis articles and international trade news from five publisher
-feeds, refreshed only on request. It can start the Analyze an event form from an entry,
+feeds, refreshed only on request. It can open the Analyze an event form from an entry,
 and it keeps headlines locally after they leave their feeds. Headline triage sorts a
 selection of its entries, reusing saved results and requesting only missing work after
 an explicit approval. Market context shows daily Treasury yields around selected Federal
@@ -476,6 +478,12 @@ folder's caches (`--records data`) and, with `--newsroom data/newsroom/newsroom.
 the real newsroom's stories, topics and briefs, every SYNTHETIC story marked as such on every
 page; it never writes to the real data folder.
 
+`npm run test:browser:news-update` walks an operator's update run on the same launcher
+(`--simulated-drafting --later-feeds`): the plan, one refresh, a relevance batch and the two
+brief stages with their approvals, publication and the reader, every model request answered by
+the in-process fake. It reads each brief stage's output limit from `second_order/brief_stages.py`
+(`MAX_TOKENS`), so it follows the configured value rather than a copy.
+
 ## Offline Dossier
 
 Building the client needs Node and npm (see **Run**); serving needs only Python:
@@ -502,7 +510,7 @@ Writes are explicit local actions from this server's own page, for example captu
 event, recording a mock response or saving a review. Only these contact the network, and
 each only when you choose it:
 
-- **Refresh events** requests the five fixed publisher feeds.
+- **Refresh** on the Events home (`/`) requests the five fixed publisher feeds, then the connected publishers' feeds.
 - A paid draft or a paid headline-triage request sends one approved Claude request,
   only on a server started with `--enable-paid-drafts` or `--enable-paid-triage`.
 - Market context sends one approved keyless download of the Board's H.15 release
@@ -543,10 +551,9 @@ draws prepared values; it does not recompute scores.
 
 ### Case library
 
-The Tracker's **Case library** section, and the **Library** link in the top bar, open
-twenty-seven close readings: twenty-four official US releases and three WTO news items. The
-selection rule for the releases is consecutive releases, not interest or later market
-outcomes.
+The **Library** link in the top bar opens twenty-seven close readings: twenty-four official
+US releases and three WTO news items. The selection rule for the releases is consecutive
+releases, not interest or later market outcomes.
 
 Twelve macro cases from the first half of 2025, four in each of three topics:
 
@@ -609,9 +616,8 @@ EIA and BIS pages give a date. These cases therefore record the publication date
 and their pages say "date only: the source states no time". On a shared date, a case with
 a stated time is listed before date-only ones.
 
-This is an editorial collection, not a preregistered research cohort. The Tracker shows
-the latest case in each topic and links to the full library, to each topic and to each
-sector. At `/library`, a search box matches case titles, summaries, topics and publishers
+This is an editorial collection, not a preregistered research cohort. At `/library`, a
+search box matches case titles, summaries, topics and publishers
 (it does not search the full text of each case); topic controls and sector controls each
 narrow the list, and all three combine. Every control shows how many cases it would show
 with the other choices kept. The page shows how many cases match, states a chosen
@@ -938,11 +944,13 @@ stays the same:
 The simulated tests below prove only the code's handling of these shapes. Whether the
 live feeds keep working is known only after a real refresh.
 
-It is discovery, not analysis. **Refresh events** is the only action that contacts the
+It is discovery, not analysis. **Refresh** on the Events home (`/`) is the only action that contacts the
 publishers. It requests each feed once, one after another, with no retry, and nothing
 refreshes in the background. Loading or reloading the page, and choosing an entry, only
-read the local cache. **Analyze this event** fills the Analyze an event form below it;
-nothing is captured, sent, drafted, frozen or evaluated until you preview and approve
+read the local cache. **Analyze this event** opens the Analyze an event form with that
+entry, on its own page (`/events/analyze`, linked back to the inbox, which restores your
+filters and place when you return); **Analyze an event** beside the inbox title opens it
+empty. Nothing is captured, sent, drafted, frozen or evaluated until you preview and approve
 there, exactly as for an event typed in by hand. On Federal Reserve and BLS entries,
 **Market context** opens daily Treasury yields around a date you confirm (see **Market
 context for selected events**); energy and trade entries say that they are outside it.
@@ -1009,8 +1017,10 @@ page already holds: filtering requests no feed, calls no API and writes nothing.
 selected entry that a filter hides stays selected for triage, and the count under the
 filters says so.
 
-**Local archive (retained history).** Each successful refresh also adds what it retrieved
-to `data/event-inbox/archive/<source>.json`:
+**Local archive (retained history).** Each successful refresh first adds what it retrieved
+to `data/event-inbox/archive/<source>.json`, and only then moves the source's record to the
+new entries, so an entry version on screen is archived first, unless the archive is
+structurally unreadable at that refresh (the last point below):
 
 - An entry keeps its stable source identity. While its meaningful content (title, link,
   excerpt, feed timestamp and their truncation marks) is unchanged, only its last-seen
@@ -1029,8 +1039,21 @@ to `data/event-inbox/archive/<source>.json`:
   model, and items, their fingerprints and triage inputs are unchanged. Earlier retrievals
   have no copy and none is reconstructed. A missing archive starts from the source's
   existing record on the next refresh.
-- An archive that cannot be read is reported on its source's card and left exactly as it
-  is; a refresh never writes over it.
+- If the archive cannot be written, or the system cannot open or read it during the
+  refresh, that source's refresh fails and nothing changes. Its card says "The publisher
+  answered, but the local archive could not be written (...), so nothing was changed: the
+  entries shown are from the last successful refresh. Refresh again.", with "read" in
+  place of "written" for a read. For a source with nothing held yet, the sentence ends
+  "nothing is held for this source yet. Refresh again." Nothing is kept raw, and the
+  retrieval record is a refused one with no entries. On Windows a page read can hold the
+  archive or a record open for a moment; a write refused for that reason is retried four
+  times within a second before it fails. A record write that fails after the archive was
+  written leaves the archive one retrieval ahead: it then holds a version that was
+  retrieved but never shown.
+- An archive that reads but is not valid (bad JSON or a failed check) is reported on its
+  source's card and left exactly as it is; a refresh never writes over it, and the entries
+  are still refreshed, with a note. The versions shown while it is in that state are not
+  archived, and a note bound to one is shown from its own record.
 
 **Retrieval records.** Every request a refresh makes, accepted or not, leaves one numbered,
 write-once, read-only record under `data/event-inbox/acquisitions/<source>/` (version
@@ -1052,10 +1075,13 @@ Each record holds:
 - how its entries compared with what was held before: new, changed or unchanged, by stable
   identity and content (never by title), and which entries the feed no longer lists.
 
-Each source card shows its latest record: for example "Request 1, 2026-10-12 19:27 UTC: HTTP
+Each official feed's card, under "Official feeds: recorded requests and kept copies" in the Events home's Sources and
+data status fold (read from `/api/inbox`), shows its latest record: for example "Request 1, 2026-10-12 19:27 UTC: HTTP
 200, body received complete, 9,649 bytes after undoing the server's gzip encoding (SHA-256 …),
-kept privately. … Entries: 0 new, 15 unchanged, 0 changed." After **Refresh events**, the message lists what each source added,
-reused, changed or refused, and says that nothing was triaged or analyzed. A record that
+kept privately. … Entries: 0 new, 15 unchanged, 0 changed." A kept copy that no longer matches its record or is missing
+says so there, as does a newer record that cannot be read, beside the kept and skipped counts, the local archive and
+the retention statement. After **Refresh** on the Events home, the message lists
+what each source added, reused, changed or refused, and says that nothing was triaged or analyzed. A record that
 cannot be read is reported and never used or rewritten; a new request takes the next number.
 Retrieval time, feed order and last-seen time never change an entry's content fingerprint or
 its triage input, so an unchanged refresh adds no version and makes no saved result
@@ -1131,12 +1157,15 @@ blocking is not predictable. On 2026-10-07 one contact-free request from curl wa
 answered `403 Access Denied`, while one from this inbox's own client got the feed.
 To follow the policy, the inbox sends your contact in its User-Agent and requests the
 BLS feeds only when you have set one. It never disguises itself as a browser. Set the
-contact in the shell that starts the server, then restart it:
+contact in the environment variable below. The server reads it when a refresh starts, from the process first and, on
+Windows, from the current user's own environment when the process has none, so setting it needs no restart:
 
 ```powershell
-$env:SECOND_ORDER_FEED_CONTACT = "you@example.org"   # an address or URL you choose; one line, at most 200 characters
-python -m second_order serve
+setx SECOND_ORDER_FEED_CONTACT "you@example.org"   # an address or URL you choose; one line, at most 200 characters
 ```
+
+`setx` stores the value in the user's saved environment and the shell history, and shells that are already open keep
+their old environment.
 
 Without it, the BLS sources show "Not requested" and the other feeds still refresh. BLS
 and Federal Reserve content is public domain; cite the publisher (BLS emblems and Board
@@ -1162,12 +1191,31 @@ Set-Cookie handling, complete, partial and unread bodies, refused and failed req
 independent successful ones, unchanged, reordered, added, old-dated, changed and same-title
 entries, damaged records, and refreshes that never triage, with saved results still reused
 after one new entry and after a restart. `tests/test_inbox_raw.py` covers the kept copies. The browser check
-covers the whole journey with simulated feeds, from Refresh events to a saved review and
+covers the whole journey with simulated feeds, from Refresh to a saved review and
 a reload. It also covers a refusal, an entry without a timestamp, the edit and preview
 protections, a partly failed second refresh, and the absence of outside requests:
 
 ```powershell
 cd frontend; npm run build; npm run test:browser:inbox; cd ..
+```
+
+The news-first list has its own check on a large synthetic inbox (`--simulated-feeds many`: 58 entries, then a
+refresh in which two sources fail): the first screen, Show more by key with focus on the first new row, filters over
+the whole list, the twelve WTO entries without a readable feed time reached from the counter in one step and in the
+list's order, the selected count and Go to triage by key, Analyze from a later row, the one fault line and the Sources
+fold it opens, older events under the filters, and a phone width with a 44 px tap area per checkbox:
+
+```powershell
+cd frontend; npm run build; npm run test:browser:inbox-list; cd ..
+```
+
+Analyze an event and the saved drafts live on `/events/analyze`. Their check opens the form empty and from an entry
+(in the list, Older events and the triage results), reloads it, leaves it with unsaved edits by the link, the nav bar
+and Back, follows old draft addresses, and checks that the way back restores the filters, Show only these, the rows
+shown and the selection, at a desktop and a phone width:
+
+```powershell
+cd frontend; npm run build; npm run test:browser:analyze-page; cd ..
 ```
 
 `tests/test_inbox_sources.py` covers the energy and trade sources with synthetic feeds
@@ -1182,9 +1230,9 @@ shaped like the real ones:
 - triage: earlier entries keep their fingerprints and results when the sources are
   added, and no pair crosses publishers.
 
-The sources browser check covers this in the page: the source cards and their credits,
-labels, filters, a failed trade refresh, retained energy history, simulated triage and
-Analyze this event:
+The sources browser check covers this on the Events home: each row's source, kind and credit, labels, filters, a failed
+trade refresh, retained energy history, simulated triage and Analyze this event. Each official feed's card, with its
+credit and recorded requests, is in the home's Sources and data status fold, which the inbox browser check reads:
 
 ```powershell
 cd frontend; npm run build; npm run test:browser:sources; cd ..
@@ -2603,6 +2651,43 @@ cd frontend; npm run build; npm run test:browser:thesis; cd ..
 Remove-Item Env:SECOND_ORDER_THESIS_SOURCES
 ```
 
+#### Decision sheet and the magnitudes check
+
+`/theses/copper/decision` (linked from the copper thesis page at version 2 or later) sets the
+thesis's two readings side by side with the magnitudes that bear on them, read from
+`GET /api/theses/copper/decision-sheet` (decision-sheet-0.1). It shows the header ("AI-prepared
+draft · not reviewed", the thesis version, the horizon, and the magnitudes version with its
+SHA-256 shortened to 12 characters), the latest retained price and how many days before the
+sheet it ends, the treatment-charge line and the IEA quote, readings A and B with what weakens
+each, their AI-drafted thresholds and magnitude, and the statement that both can hold, the
+Grasberg scale with its basis, its method note and "Loss not computed" with its examples, and
+the watch list (a table, stacked under 600 px). The sheet is read only: it has no form, reads
+no notes and records no stance ("No stance is recorded on this sheet."); its one request is
+the GET. Every number comes from a resolved record. A line whose record is missing or changed
+is withheld with its problem; when the magnitudes are refused (no magnitudes folder, or the
+thesis version they pin changed), their problem shows once under the header and the readings
+still show.
+
+The magnitudes live in `content/theses/copper/magnitudes/` (`index.json` and `v1.json`,
+magnitudes-0.1, a draft), pinned by canonical SHA-256. `magnitudes check` reads the latest
+version against the held thesis, FCX research and retained sources, recomputes every computed
+record exactly, and prints `OK`, or one `FAIL` line for each record that is not shown. It reads
+only. Point it at the retained folders:
+
+```powershell
+python -m second_order magnitudes check --thesis-sources data\sector-sources\copper --company-sources data\company-sources\fcx
+```
+
+Tested with a SYNTHETIC magnitudes version on the event-chain world (`tests/test_magnitudes*.py`,
+`tests/test_decision_sheet_api.py`; the served reply is captured in
+`frontend/tests/fixtures/decision-sheet-view.json`). `npm run test:browser:decision-sheet`
+checks the page against `tests/review_browser_server.py --decision-sheet synthetic`, at
+1280x800 and on a 375x667 phone (the readings stack and nothing scrolls sideways):
+
+```powershell
+cd frontend; npm run build; npm run test:browser:decision-sheet; cd ..
+```
+
 ### Evidence-first research analysis (saved events)
 
 A second analysis mode for a saved event, beside the market-hypothesis draft. After an
@@ -2721,6 +2806,24 @@ cd frontend; npm run build; npm run test:browser:metals; cd ..
 The real files are checked only on request and read-only: set `SECOND_ORDER_THESIS_SOURCES` to the retained
 `data/sector-sources/copper` folder before the same commands.
 
+### Aluminium page (private research page)
+
+The aluminium page is `/metals/aluminum` (admin and local-operator builds; reached from Metals). It reads the package
+`research/aluminum/` against retained files on every read (`second_order/aluminum_view.py`, GET /api/metals/aluminum).
+Unit and browser checks run on a SYNTHETIC package below a temporary root, never on `data/`:
+
+```powershell
+python -m unittest discover -s tests -p "test_aluminum_*.py"
+cd frontend; npm test; npm run build; npm run test:browser:aluminum; cd ..
+python -I research/aluminum/tools/check_facts.py
+```
+
+The checker needs pypdf and ends INCOMPLETE (exit 2) without the private files. The real page needs, never committed:
+`data/sector-sources/aluminum/`, the copper thesis's `data/sector-sources/copper/usgs-csv-2026/` and `usgs-2026/`, and
+their records in `data/sector-sources/copper/acquisitions/copper-usgs-01/` and `copper-usgs-csv-01/`. The review server
+takes `--aluminum verified|csv-changed|copper-missing`. Do not run a browser check at the same time as the unit tests
+in one clone. Details are in `SPEC.md` ("Changes in 0.5.69").
+
 ### Copper event chains (past events, mechanisms and the owner's readings)
 
 The page at `/theses/copper/events` (admin build) shows three chains from a retained event to a reason or risk of the
@@ -2747,6 +2850,22 @@ The browser check starts `tests/review_browser_server.py --copper-events synthet
 approves and records a reading, edits one cited record, flips one byte of a retained file, restores both, and uses the
 keyboard and phone width. Do not run it at the same time as the unit tests in one clone. Details are in `SPEC.md`
 ("Event chains (copper thesis)").
+
+### Company pages (FCX and Valero)
+
+The company pages are `/companies` (the index), `/companies/fcx` and `/companies/valero` (admin build). The browser
+checks are `company`, `company-scenarios` and `company-valero`:
+
+```powershell
+cd frontend; npm test; npm run build; npm run test:browser:company; npm run test:browser:company-scenarios; npm run test:browser:company-valero; cd ..
+```
+
+The review server serves each company's research against its documents: `--company-fcx synthetic|retained|changed|
+release-changed|missing` for FCX, and `--company-valero synthetic|missing|changed|10q-missing` for Valero (the
+SYNTHETIC package verified; the results release removed; one byte of the Houston release's exhibit changed; the
+third-quarter 10-Q removed). Valero's research is written below the temporary root, never read from `data/`. Do not run
+a browser check at the same time as the unit tests in one clone. Details are in `SPEC.md` ("Changes in 0.5.66" and
+"Changes in 0.5.74").
 
 ### Copper research (the desk, publication comparisons and the owner's notes)
 
@@ -2777,6 +2896,246 @@ holds one comparison; notes go to `research-notes/` below the check's temporary 
 `copper-research-*.json` are captured from the routes: regenerate them with
 `SECOND_ORDER_WRITE_FRONTEND_FIXTURES=1 python -m unittest discover -s tests -p test_copper_research_api.py`. Details are
 in `SPEC.md` ("Copper research").
+
+### Desk (the home page, follow-ups and freshness)
+
+The Desk's read (desk-view-0.5) feeds the Events home at `/`: the feed, My tracking and, folded, Sources and data status
+from one read of local records (see the Events home below; the rules are content/desk/news.json, desk-news-0.1).
+Run the modules one
+after the other, then the Desk browser check, which starts its own server on simulated feeds and temporary folders:
+
+```powershell
+python -m unittest discover -s tests -p "test_desk_view.py"
+python -m unittest discover -s tests -p "test_desk_news.py"
+python -m unittest discover -s tests -p "test_desk_refresh.py"
+python -m unittest discover -s tests -p "test_follow_ups.py"
+cd frontend; npm test; npm run build; npm run test:browser:desk; cd ..
+```
+
+The Desk's one Refresh (`POST /api/desk/refresh`, desk-refresh-0.1) requests the five Event Inbox feeds, then every
+connected publisher feed, under one usage reservation, and holds both existing refresh locks; with accounts it must name
+the account its page was opened for (a missing binding is 428, another account's 401, both before any reservation), as
+must `POST /api/inbox/refresh` (kept, though the home's Refresh is the one control); a
+server without accounts refreshes the inbox feeds only. Nothing in the tests or the launcher reaches a real feed. The
+review launcher
+`tests/review_browser_server.py --desk --simulated-feeds inbox --accounts synthetic --desk-publishers synthetic` serves
+the Desk over SYNTHETIC publishers (more reports than the first view, a third report of one publisher, one headline
+from two publishers, a report thirty days old); without `--desk-publishers`, a server with accounts gets a publisher
+fetcher that refuses every request, so each publisher feed reads as failed and no refresh can leave the machine. The
+launcher's pilot is dated from `--desk-clock`. The browser check (`npm run test:browser:desk`) starts both worlds
+itself; it covers the first view, the folds, the filters, the one Refresh and the faults, and (N12) a second
+administrator, made through the Admin route, signing in in a second tab while the home opened for the first stays open:
+its Refresh is refused with no feed requested and no reservation taken; read again, it takes one reservation from the
+quota (the accounts store is read, read-only, for who took each refresh reservation). Run it alone, never at the same
+time as unittest in one clone.
+
+The frontend fixtures `desk-*.json` and `follow-up-*.json` are captured from the routes: regenerate them with
+`SECOND_ORDER_WRITE_FRONTEND_FIXTURES=1 python -m unittest discover -s tests -p test_desk_api.py`. The Desk with a
+general chain whose evidence changed, `desk-chain-evidence-changed.json`, and the Desk with a copper chain whose
+evidence changed, `desk-copper-chain-evidence-changed.json`, are captured by `tests/test_chain_fixtures.py` (the same
+variable).
+
+A member's state is one of, most severe first: Cannot be verified, Evidence changed, Never requested, Not requested (no
+contact at its last attempt), Newer data is held, No newer data returned, Refresh due, Newer publication expected (not
+confirmed), Current. Evidence changed belongs to a chain that was checked and whose evidence differs from what was
+approved; it is never Cannot be verified or Newer data is held, and a chain that also cannot be verified stays Cannot be
+verified with the change shown apart. The copper event chains follow the same distinctions by their engine's own
+reasons (a register event or passage they pinned that now holds other content), on their member and their row alike;
+a later acquisition is newer data held only while the pinned copy still verifies by the latest version's own
+verification, and a pinned copy missing or changed is Cannot be verified, the later acquisition shown apart. A
+publication comparison's later acquisition follows the same rule, by the copper research reply's own verification of
+its pinned copies (copper-research-view-0.2, `basis_documents`). `tests/test_desk_copper_chains.py` holds the cases.
+
+The feed contact needs no restart: it is read when a refresh starts, from the process environment and, on Windows, from
+the current user's own environment when the process has none. The server never shows, stores or logs the value.
+`data/research-notes/follow-ups/` holds the owner's follow-ups and closings. It is private, git-ignored and not
+exported; the copper notes beside it are never written by the Desk. Details are in `SPEC.md` ("Desk").
+
+### Events home (the feed at /)
+
+`/` is the Events home: one feed of the last 14 days with Older events, region and Source and Topic filters (which also
+list what lies only under Older events), Show only these for undated rows, and the one Refresh. `/events` forwards to
+it. The page reads `GET /api/desk`, `/api/inbox` and `/api/events/processing` on load and again after each refresh
+reply; it makes no publisher fetch and no model call. Region comes only from `content/desk/regions.json` (four series
+scopes, all proposed); a regions file that is missing, not JSON, of another version or malformed (a list where text
+belongs included) gives no row a region and one fault line, and the rest of the home renders. The Sources and data
+status fold also holds each official feed's card from the Event Inbox read: its latest recorded request, whether its
+kept copy still matches its record, unreadable newer records, the kept and skipped counts, the local archive and the
+retention statement, as 0.5.64's Sources and retrievals showed them. The check starts its own servers on SYNTHETIC worlds
+and temporary folders; run it alone:
+
+```powershell
+python -m unittest discover -s tests -p "test_desk_api.py"
+cd frontend; npm test; npm run build; npm run test:browser:events-home; cd ..
+```
+
+`npm run test:browser:events-home` (`frontend/tests/browser/events-home-check.mjs`) covers the acceptance items of
+`docs/superpowers/specs/2026-11-18-events-home-feed-design.md` (private; not in the public repository)
+section 11: the feed and Older events, region, dates,
+undated rows, an identical refresh and one that adds an entry (shown and analysed with no reload), Analyze and the way
+back, groups, the Source filter including a source found only under Older events, triage, the refresh's account binding,
+old addresses, a phone width, faults, credits, and that nothing is read but the three GETs on load. Its launcher is
+`tests/review_browser_server.py --home-world synthetic --accounts synthetic --usage-policy synthetic
+--desk-publishers synthetic`: `--home-world synthetic` writes the SYNTHETIC world of `test_desk_api.home_world` and
+implies `--desk-clock 2026-11-18T12:00:00Z`; `--home-regions broken` (needs `--home-world`) makes the regions file
+unreadable for that process, so no row has a region and the home says why. `--desk-clock` is also allowed with
+`--simulated-feeds`, where it pins the 14-day window over feeds with fixed dates.
+
+### Manual fuels event (step 1, read only)
+
+The event is committed under `content/events/<id>/` (an `index.json` and one file per version, written once) and holds
+no figure. `events check` loads it and verifies every version against this checkout's `data/event-inbox` and
+`data/fuels` (or `--events`, `--inbox`, `--snapshots`, `--weekly-snapshots`), prints what each version changed and exits
+1 when anything does not verify; it only reads. The browser check starts its own server on a SYNTHETIC world, whose
+manual events are read from `manual-events/` below its root, never from `content/events`; run it alone. Details are in
+`SPEC.md` ("Changes in 0.5.67"):
+
+```powershell
+python -B -m second_order events check refinery-runs-and-distillate
+cd frontend; npm test; npm run build; npm run test:browser:manual-event; cd ..
+```
+
+### Manual fuels event, step 2 (Follow and Reopen)
+
+The owner's notes and closings about a manual event are saved only to `data/research-notes/event-follow-ups/`, each
+bound to the event version on screen and carrying the request id its page drew; nothing is written to `follow-ups/` or
+`release-rounds/`. The browser check starts its own server in local-operator mode on a SYNTHETIC world
+(`tests/review_browser_server.py --home-world synthetic --fuels synthetic --fuels-weekly synthetic --manual-events
+synthetic --event-follow synthetic`, built by `tests/event_follow_review.py`) whose event starts at version 1. As it
+runs it moves the staged version 2, an identical refresh and version 3 into that server's folders, and reads the event
+ledger below the server's root. Run it alone; it saves its screenshots in `SECOND_ORDER_EVENT_FOLLOW_SCREENS`, or in a
+new folder under the system's temporary folder that it names at the end. Details are in `SPEC.md` ("Changes in
+0.5.76"):
+
+```powershell
+python -B -m unittest discover -s tests -p "test_event_follow*.py"
+cd frontend; npm test; npm run build; npm run test:browser:event-follow; cd ..
+```
+
+### Weekly stocks expectation trial
+
+`content/fuels/expectation-trial.json` is committed `proposed` with no rounds, so no expectation can be saved until the
+owner writes both rounds from EIA's official schedule, sets `read_on` and the status `approved`. A round's notes and
+closing are written only to `data/research-notes/release-rounds/`, never to `follow-ups/`;
+`tests/test_follow_ups_rollback.py` reads the follow-up folder with the code of the version before the trial. The
+browser check starts its own server on a SYNTHETIC trial world (`--fuels synthetic --trial-world <name>`, with a
+test-only clock file it rewrites); run it alone, and set `SECOND_ORDER_SHOTS` to a folder for its screenshots. Details
+are in `SPEC.md` ("Changes in 0.5.68"):
+
+```powershell
+python -B -m unittest discover -s tests -p "test_fuels_round*.py"
+cd frontend; npm test; npm run build; npm run test:browser:round; cd ..
+```
+
+#### The standing round
+
+From the week ending 11 Dec 2026 the rounds come from `content/fuels/standing-round.json`, committed `proposed`. To
+activate it:
+
+1. Read EIA's schedule page for the weekly petroleum status report.
+2. List each week's planned time that differs from the rule as an exception, with `recorded_on` before that week's rule
+   day (the Wednesday) and before the scheduled day; the checker refuses an exception recorded on or after the earlier
+   of the two. An exception has these fields:
+   - `week_ending`: the week's Friday;
+   - `scheduled`: a time with its offset (`-05:00` until Sun 14 Mar 2027, `-04:00` from then);
+   - `reason`;
+   - `recorded_on`.
+3. Set `read_on` and `until_week`, and set `status` to `approved`.
+4. After editing the file, run `python -m unittest discover -s tests -p test_fuels_standing.py` and
+   `python -m unittest discover -s tests -p test_fuels_round_view.py`.
+5. Commit only that file.
+6. A change EIA announces later is a move: add it to `moves`. Never edit a scheduled time. A move has `week_ending`,
+   `to` (a time with its offset), `reason` and `recorded_on`. A week EIA did not publish goes in `not_held`, with
+   `week_ending`, `reason` and `recorded_on`.
+
+The server reads the file on every read, so no restart is needed. The browser check now includes a standing server
+(`--trial-world standing`), and a "judged" server and two tabs for the call record (spec entry "the EIA round
+improvements"):
+
+```powershell
+cd frontend; node tests/browser/round-check.mjs; cd ..
+```
+
+Each week: EIA's release is scheduled for Wednesday at 10:30 New York. After it, run the history-file refresh the round
+page recommends:
+
+```powershell
+python -m second_order fuels refresh --weekly-only --series WDISTUS1 --history-file
+```
+
+The round page then shows the figure, with the release day EIA's history file states (date only: the file gives a day,
+not a time). Close the round with your verdict and your words. A closing made before the figure is held carries your
+words only; add a note and close again for the verdict. The full `python -m second_order fuels refresh` still updates
+the Fuels page.
+
+#### The call record
+
+`/events/record` ("Call record" in My tracking) lists every EIA round with its stage, the counters ("EIA round counts"), the
+expectations in your notes and, apart, the FOMC pilot. It only reads: one `GET /api/record`, no write. The checks:
+
+```powershell
+python -B -m unittest discover -s tests -p "test_record_*.py"
+cd frontend; npm test; npm run build; npm run test:browser:record; cd ..
+```
+
+The browser check starts two servers on SYNTHETIC worlds (`--trial-world record` at 26 Nov 2026 12:00 UTC and
+`--trial-world standing` at 12 Nov 2026) in temporary folders. `SECOND_ORDER_SHOTS=<folder>` also saves each page at 1280
+and 375 px. The five fixtures in `frontend/tests/fixtures/record-*.json` are captured, never hand-written:
+
+```powershell
+$env:SECOND_ORDER_WRITE_FRONTEND_FIXTURES = "1"; python -B -m unittest discover -s tests -p test_record_fixtures.py; Remove-Item Env:SECOND_ORDER_WRITE_FRONTEND_FIXTURES
+```
+
+### Sectors (the catalogue)
+
+`/sectors` lists one card per item of the top bar's Sectors row, from `frontend/src/sectors.ts`. A new sector is one
+record there (the row label it enters by, its name, one sentence and the link's words) beside its item in `SECTIONS`
+(`frontend/src/routes.ts`); a record without an item is left out. The page reads and fetches nothing:
+
+```powershell
+cd frontend; npm test; npm run build; npm run test:browser:sectors; cd ..
+```
+
+`SECOND_ORDER_SECTORS_SCREENS=<folder>` also saves the page at 1280 and 375 px.
+
+### General event chains (from an event to a chain)
+
+The Chains pages (`/events/chains` and `/events/chains/:id`, admin build, in the Events row) show general chains: content
+files under `content/chains/<chain id>/`, pinned on the local records they rest on. A chain version is written as
+`"chain_version": "event-chain-0.3"` with `"pin": null` and published by one command in a working session, which copies
+in what it rests on (the Inbox entry, the latest verified fuels snapshot, the cited content words, the copper records
+when a link is stated or a thesis element is an exposure, the entry ids of each watched source, and what each link shows
+beside its cited words: a driver's "changes when" lines, a sector party's claim sentence, the channel's lag and whether
+it is sourced), checks the chain as the app would load it and appends the version to the chain's index with its SHA-256.
+It refuses a version written as another `chain_version` (event-chain-0.2 versions stay as published and still load,
+but none is pinned any more) and a version already in the index, and writes only the chain's folder:
+
+```powershell
+python -m second_order chains pin --chain <chain id> --version <N, the next after the index> --published-on <YYYY-MM-DD>
+```
+
+The owner's reviews and readings are saved under `data/chains/` (private, git-ignored, not exported). Run the modules
+one after the other, then the browser check, which starts its own server on a SYNTHETIC world (a simulated Inbox feed,
+synthetic fuels files and snapshots, one pinned chain, all in temporary folders) and never touches the real records:
+
+```powershell
+python -m unittest discover -s tests -p "test_chain_*.py"
+python -m unittest discover -s tests -p "test_fuels_changes.py"
+python -m unittest discover -s tests -p "test_desk_chains.py"
+cd frontend; npm test; npm run build; npm run test:browser:chains; cd ..
+```
+
+The check has twenty-two steps: the Chains list and the event page's block, every link with Rests on, Assumes and
+Missing, the horizons line, the Desk row, a review and a reading, the claims and offsets, a note with an expectation,
+a snapshot with the same data, with new dates and one arriving while the page is open (409, the draft kept), a lost
+reply, new and changed feed entries, a removed snapshot, a user session refused, a server without accounts and phone
+width; then, on a third server with a world of its own, the owner's two reproductions with the synthetic mechanism
+content edited by `tests/chains_browser_world.py edit-content` (a cited driver's "changes when" line changed under an
+open draft: 409, nothing written, the draft kept, then Evidence changed with the pinned line still shown; and the
+Desk's Evidence changed; and the line step 4 cites reworded: the page still loads, Evidence changed). Steps 20 to 22
+live in `frontend/tests/browser/chains-reproductions.mjs`, and the plumbing and page helpers both files use in
+`chains-kit.mjs`. Do not run it at the same time as the unit tests in one clone. Details are in `SPEC.md` ("Event
+chains (general)").
 
 ### Fuels page (reference, personal use)
 
@@ -2823,6 +3182,72 @@ so the page shows "publication date not given by EIA" rather than guessing one. 
 FRED's API terms bar storing or archiving its content, which these snapshots do, so the page now reads EIA, the
 original publisher. A FRED snapshot left on a machine is kept and listed, and its prices are withheld.
 
+One `fuels refresh` also fetches the fifteen weekly supply series (utilization, refinery inputs and capacity, gasoline
+and distillate stocks, distillate production, imports, exports and product supplied) after the price half,
+and writes a second file, in `data/fuels/weekly/`, the sibling of
+`data/fuels/snapshots/`. The two halves write their own files: if the price half aborts, no weekly request is sent; if
+the weekly half aborts, or a weekly record or write fails, the price file is kept, the report names both halves and the
+command exits 1. `--weekly-snapshots PATH` names the weekly folder (default: the sibling of `--snapshots`, so a worktree
+that passes `--snapshots` needs nothing more). `serve --fuels-weekly PATH` (default `data/fuels/weekly`) points the
+server at it. `fuels status` reports each weekly series' state, last week and row count, never a value. The weekly
+files are gitignored like the prices, and EIA gives no publication date for them either.
+
+The Fuels page still lists eleven weekly series. The Data Hub lists all fifteen, including the four distillate
+flows used by the physical balance. The two historical versions of the eleven-series source record have distinct
+SHA-256 digests. A full weekly file carrying either digest covers only those eleven series. Until a flow is
+requested, its status is `missing` with no snapshot, source or retrieval time. A missing entry for a series that
+the file did request still blocks fallback to an earlier figure.
+
+When the price half keeps failing (for example `Failed: EIA request for RBRTE failed (ReadTimeout); nothing was written
+and the weekly figures were not requested`), the weekly half can be run on its own:
+
+```powershell
+python -m second_order fuels refresh --weekly-only
+```
+
+It requests only the fifteen weekly series, writes only the weekly file (the same file a full refresh writes, so the
+release rounds and Fuels read it as usual) and leaves the price snapshots as they are. Its report shows
+`"prices": {"state": "not_requested"}` beside the weekly half; it exits 1 when the weekly half aborts, with the reason
+in `weekly.problem` and nothing written. It cannot be combined with `--start`, which only sets the price window.
+
+When one weekly series keeps failing before the one you need (for example HTTP 503 on WPULEUS3 before WDISTUS1
+is requested), you can request a single series.
+
+```powershell
+python -m second_order fuels refresh --weekly-only --series WDISTUS1
+```
+
+It requests only that series, with the same checks and window as the weekly half, and writes a weekly file
+(fuels-weekly-snapshot-0.2) whose `series_requested` names it. Every reader takes each series from the newest file that
+requested it, so the other fourteen keep their own file and retrieval date. The weekly section names a tile's own retrieval
+day when it differs from the dates line ("Retrieved 3 Dec 2026, on its own."). The report's `complete` is true, and the
+exit 0, only when that series is stored: a refused series is written with its refusal and exits 1; an abort writes
+nothing and exits 1. `--series` takes one of the fifteen ids and needs `--weekly-only`. A server running code from
+before 0.5.72 withholds every weekly figure once such a file exists, so restart it after updating.
+
+When EIA's API itself does not answer (HTTP 503 even for the one series), the series can be read from EIA's official
+history file, the "Download Data (XLS File)" of its EIA page:
+
+```powershell
+python -m second_order fuels refresh --weekly-only --series WDISTUS1 --history-file --expect 2026-11-27=106809
+```
+
+It sends one GET to `https://www.eia.gov/dnav/pet/hist_xls/WDISTUS1w.xls` (redirects are not followed) and never reads
+the API key. Before anything is kept it checks, from the file itself, the series key (`Sourcekey`), the units in the
+title against the record's EIA units, the title against `Weekly ` and the record's EIA description, every row (a Friday,
+in order, a number or EIA's null), the Contents sheet's stated latest week and release date, and the same six-year
+window as the API path. `--expect WEEK=VALUE` (optional, a plain decimal) writes nothing unless the file holds exactly
+that value for that week; the value is never stored. Only then does it keep the exact file as
+`data/fuels/weekly-files/<sha256>.xls` and write a weekly file (fuels-weekly-snapshot-0.3) whose `source_file` holds the
+address, the size, the SHA-256, the server's `Last-Modified` (verbatim, or null) and the file's stated release date;
+`retrieved_at` is our clock after the last byte. Any refusal writes nothing and exits 1 with the reason in
+`weekly.problem`. A round shows a figure read this way as "From EIA's history file for WDISTUS1 (WDISTUS1w.xls),
+released …", and the Fuels tile says "Retrieved … from EIA's history file, on its own." `fuels status` says for each
+series whether it came from the API or a history file, and whether the kept copy still matches (`matches`, `missing`,
+`changed`); its `weekly.history_files` lists every history file with its copy's state, so round 1's evidence stays
+checked after a later API refresh. WPULEUS3 (percent) is refused: its file's layout has not been seen. It needs `xlrd`
+(requirements.txt); `--history-file` needs `--series`, and `--expect` needs `--history-file`.
+
 `fuels status` reads the local snapshots and notes and prints states, dates and counts, never a price value. Neither
 command prints a price. Snapshots live in `data/fuels/snapshots/` as write-once files named by their SHA-256; `data/` is
 gitignored, so snapshots are never committed. The page reads them and never fetches. Notes are committed under
@@ -2856,10 +3281,96 @@ main checkout's folder), and start a worktree's server with `serve --fuels-snaps
 snapshot is lost when the worktree is removed. A snapshot file can also be copied between checkouts as is: its name is
 its hash, so a copy verifies itself.
 
+Since 0.5.62 the barrel card opens with a freshness line, "Prices as of <date> · retrieved <date>". From seven UTC
+calendar days after the retrieval a quiet note under it says the page shows the saved prices and gives the refresh
+command with a "Copy command" button; the page still never fetches, and the note leaves after the next refresh. The
+days are counted in the browser from the snapshot's retrieved_at and the page clock, for display only. The browser
+checks pin the page clock (`Page.addScriptToEvaluateOnNewDocument`): `fuels-freshness-check.mjs` to 18 Nov 2026, where
+the synthetic world's snapshot is 12 days old, `fuels-check.mjs` to 7 Nov 2026, where it is current, and
+`fuels-weekly-check.mjs` to 17 Nov 2026, a day after its weekly world's retrieval, where the price snapshot is 11 days
+old and the notice is always shown. None of the three depends on the day it runs.
+
 ```powershell
 python -m unittest discover -s tests -p "test_fuels_*.py"
-cd frontend; npm run build; npm run test:browser:fuels; cd ..
+cd frontend; npm run build; npm run test:browser:fuels; npm run test:browser:fuels-weekly; npm run test:browser:fuels-freshness; cd ..
 ```
+
+### CBS CPI (series 120010)
+
+Two commands: `python -m second_order cbs refresh [--last N] [--folder PATH]` and
+`python -m second_order cbs status [--folder PATH]`. `--folder` defaults to `data/cbs`; N is from 1 to 24 (default 3).
+
+- For this monitor, `cbs refresh` sends one GET of the documented price-index address for
+  series 120010 (no key). It writes one retrieval record and the answer's bytes under `retrievals/`, whatever the
+  outcome; nothing is rewritten. One refresh runs per folder: a second one refuses with "A CBS refresh is already
+  running on this folder. Nothing was requested." before any request. Its result names `state`, the folder's view
+  state after the write, and says `complete` only when the retrieval is ok and the folder reads (state `ok`);
+  otherwise the command exits 1.
+- `cbs status` and `serve` read `data/cbs` only: they take no lock, request nothing and create nothing.
+- Keep stored records readable. Records are append-only and are never rewritten, so a change to `cbs_cpi` must keep
+  every record already written verifying. An ok record verifies only while `parse`, under the rules as they then
+  stand, gives exactly the months it stores, and only while its `retrieval_version` equals `RETRIEVAL_VERSION`.
+  Tightening a rule of the answer's shape, changing what `parse` writes for a month, or bumping `RETRIEVAL_VERSION`
+  without keeping a reader for `cbs-retrieval-0.1` makes every stored ok record fail verification, and the whole CBS
+  view unreadable. A failed record is verified by its detail's fixed form only, so a rule relaxed later leaves it
+  readable.
+- The licence assumption is the one in the design spec, 2.2
+  (`docs/superpowers/specs/2026-12-03-events-freshness-cbs-cpi-design.md` (private; not in the public repository)).
+- Tests never request CBS: they inject a fetch, or give `real_fetch` an httpx `MockTransport`, and use a temporary folder.
+
+### Israel overview
+
+Administrators can open `/israel` and inspect `GET /api/israel`. Both the page and its retry read
+only the records already held. The three CPI panels link to the same series in Data. The date on a
+held release, the next entry on the printed schedule and the UTC retrieval time stay separate.
+
+- Before integration the owner verifies `python -m second_order cbs status` reports a successful general
+  CPI retrieval. Compare both readers on a copy, including the Events rows. Keep the original folder intact.
+- After integration the owner can run `python -m second_order cbs refresh --series all --last 24`.
+  The default remains 120010 under `data/cbs/retrievals/`. Components 140690 and 110045 each use
+  `data/cbs/series/<code>/retrievals/`. Use `python -m second_order cbs status --series all` to check.
+- Next, for the owner's personal research only, `python -m second_order boi refresh --series all --last 750`
+  requests RER_USD_ILS and RER_EUR_ILS in order. A single code can replace `all`. Each folder
+  `data/boi/fx/<code>/retrievals/` holds append-only records and response bytes. Read both with
+  `python -m second_order boi status`. The usual EIA fuels refresh follows separately.
+
+The Bank of Israel's terms require its prior written consent to copy or publish its content. Consent has not been sought or given. These rates are stored and shown for the owner's personal research use only, by the owner's decision; this is not the Bank of Israel's authorization.
+
+The restriction also covers computed figures. Keep the private source record and case notes out of public
+builds. Use `npm run build` and `npm run test:browser:israel` from `frontend` for a local synthetic review.
+The review server accepts `--israel full`, `--israel no-boi`, `--israel never` and `--israel faults`.
+Only the explicit local option `--israel-private-content` with an Israel world selects private notes.
+
+### CBS long history
+
+The owner runs `python -m second_order cbs-history refresh --series all` to collect all three series.
+Only the history refresh sends requests for this archive. In December 2026 the full plan makes 19 sequential
+GETs. To limit a run, replace `all` with 120010, 140690 or 110045 and optionally give a decade such as
+`--decade 2010`. A single decade still requests the series' chain. The command appends each attempt under
+`data/cbs-history/<series>/retrievals`. A failed or incomplete run can leave successful attempts in place.
+
+Read coverage, disagreements and remedies with `python -m second_order cbs-history status`. This works offline,
+including before the first refresh. `--folder` selects a different history root. The status option `--cbs-folder`
+selects the monitor archive for comparison (default `data/cbs`). Neither archive replaces the other.
+
+- Base changes. When CBS announces a new base, review the label, first month and source, then append its identity
+  to the series in `content/israel-history/cbs-history-rules.json` before refreshing. Until then the current
+  decade and chain can fail validation on the unknown base. Keep prior identities and retrievals intact.
+- Series 110045. CBS returned the English name 'The index, excluding energy' on 14 December 2026.
+  Inspect the served name reported by `status --series 110045` against the retained reply and the series identity.
+  Append the exact name only after review. A later owner refresh creates a new attempt.
+- Tests use temporary folders and synthetic answers. Run
+  `python -m unittest discover -s tests -p "test_cbs_history*.py"` for the history modules.
+
+### Data Hub (read-only, every held series)
+
+The Data section (`/data`, administrator only) reads `GET /api/data` and `GET /api/data/series/<id>`. Both read local
+files only: the fuels snapshots, the market store, the research store, the CBS folder and the saved records that cite a
+series. Nothing requests a provider, writes a file or calls a model, and no refresh runs from the page: its Copy button
+puts the refresh command on the clipboard. To see it on synthetic data, without `data/`:
+`cd frontend; npm run build; npm run test:browser:data-hub`; the check starts `tests/review_browser_server.py --data-hub`
+on its own port. Design: `docs/superpowers/specs/2026-12-13-economic-data-hub-design.md` (private; not in the public
+repository).
 
 ## What is implemented
 

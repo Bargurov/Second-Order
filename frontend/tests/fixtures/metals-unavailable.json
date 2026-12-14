@@ -1,5 +1,5 @@
 {
-  "view_version": "metals-view-0.5",
+  "view_version": "metals-view-0.6",
   "provider_called": false,
   "deep": [
     "copper",
@@ -42,7 +42,7 @@
         "note": "Synthetic: made-up files for tests."
       },
       "retrieved_at": "2026-11-05T08:02:00+00:00",
-      "sha256": "60572543788ab5d348c8d7de34d027fd26f4af30cf63f77eb34cd6f8c5ac7012",
+      "sha256": "04756ae34e0ec083799d03efe2799631ff603506fe26ab1da1b1e43ce0b279c1",
       "state": "missing",
       "detail": "The acquisition record (approval synthetic-metals-owner-01, attempt 2) is not on this machine; the retained file is not read."
     }
@@ -702,6 +702,12 @@
         "chapter": "yttrium"
       }
     ]
+  },
+  "demand": {
+    "engine": "metals-demand-0.1",
+    "state": "withheld",
+    "problem": "The acquisition record (approval synthetic-metals-owner-01, attempt 2) is not on this machine; the retained file is not read.",
+    "copper": null
   },
   "research": {
     "engine": "metals-research-0.3",

@@ -1,0 +1,24 @@
+{
+ "n": 6,
+ "approval_id": "aluminum-open-01",
+ "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+ "kind": "html",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "6b5cb5867ba3748fca6d255ae5cb7bfbf249d87103294366020817e97501f80b",
+ "bytes": 105681,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/eia-epm-table-5-6-a/epm_table_5_6_a.html",
+ "dispatched_at": "2026-11-16T23:40:16.087370+02:00",
+ "body_completed_at": "2026-11-16T23:40:19.154017+02:00",
+ "media_type": "text/html",
+ "named_headers": {
+  "content-type": "text/html; charset=UTF-8",
+  "content-encoding": "gzip",
+  "content-length": "17444"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

@@ -2,7 +2,10 @@
 // and what an entry offers the Analyze an event form. Feed text arrives as plain text and is rendered as text, never
 // as HTML. Publication information is the feed's own timestamp: shown raw with the element it came from, and offered
 // as a date, time and offset only when the server found it unambiguous. Nothing here reads a time through the
-// browser's time zone.
+// browser's time zone. With accounts the refresh POST names the administrator this page was opened for
+// (adminApi.accountBinding), so a page left open after another sign-in in this browser is refused by the server
+// (account_changed) before anything is locked, reserved or requested; a server without accounts binds nothing.
+import { accountBinding } from "./admin/adminApi.ts";
 import type { Loaded } from "./api.ts";
 import type { IntakeFields } from "./intake.ts";
 import { SNAPSHOT_SOURCE, pressReleaseLink, type SnapshotRecord } from "./snapshot.ts";
@@ -214,13 +217,15 @@ export async function fetchInbox(signal?: AbortSignal): Promise<Loaded<InboxView
 
 export type RefreshResult = { state: "done"; view: InboxView } | { state: "failed" | "unconfirmed"; message: string };
 
-/** The one explicit refresh: each listed feed requested once by the local server. It takes no options. */
+/** The one explicit refresh: each listed feed requested once by the local server. It takes no options and names the
+ * page's account; a refusal, a changed account among them, is failed in the server's words. */
 export async function refreshInbox(): Promise<RefreshResult> {
   let response: Response;
   try {
     response = await fetch("/api/inbox/refresh", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json", "X-Second-Order-Inbox": "1" },
+      headers: { "Content-Type": "application/json", Accept: "application/json", "X-Second-Order-Inbox": "1",
+                 ...accountBinding() },
       body: "{}",
     });
   } catch {

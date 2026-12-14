@@ -1,0 +1,13 @@
+/* Analyze an event on its own page: the way back to Events, and the line about the entry the address names. */
+.analyze-back-row { margin: 0 0 12px; }
+.analyze-back { font-size: 14px; color: var(--accent); text-decoration: none; }
+.analyze-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.analyze-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.analyze-entry-state { margin: 0 0 12px; padding: 7px 10px; border-left: 3px solid var(--rule); background: var(--paper-raised);
+  font-size: 13px; color: var(--ink-2); }
+.analyze-entry-state.is-error { border-left-color: var(--stamp); color: var(--ink); }
+
+/* On a phone or a touch screen the way back is a 44 px tap target. */
+@media (max-width: 640px), (pointer: coarse) {
+  .analyze-back { display: inline-flex; align-items: center; min-height: 44px; }
+}

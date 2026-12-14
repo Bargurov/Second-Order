@@ -2,16 +2,24 @@
 the entry leaves its feed.
 
 The inbox keeps each source's latest retrieval (event_inbox). This archive is written only by a successful refresh of
-that source, right after its record, in `archive/<source>.json` inside the inbox cache (under data/, ignored by git).
-An entry keeps its stable source identity (GUID or Atom id, else link). When its meaningful content (title, link,
-excerpt, feed timestamp and their truncation marks) is unchanged, only its last-seen time moves; when the content
-changes, a new version is appended and the earlier one is kept. Retrieval time alone never makes a version. Nothing is
-fetched for the archive: it holds only what refreshes already retrieved and validated. A missing archive starts from
-the source's existing record, whose entries were retrieved by an earlier refresh.
+that source, before its record, in `archive/<source>.json` inside the inbox cache (under data/, ignored by git): the
+record moves to a retrieval only once the archive holds it, so an entry version the inbox shows is archived first,
+unless the archive is unreadable (bad JSON or a failed check) at that refresh. While it is, the entries are still
+refreshed and the versions shown then are not archived; a note bound to one is shown from its own record. An archive
+that the system cannot open or read during a refresh (an OSError) fails that refresh, like one it cannot write. An
+entry keeps its stable source identity (GUID or Atom id, else link). When its meaningful content (title, link, excerpt,
+feed timestamp and their truncation marks) is unchanged, only its last-seen time moves; when the content changes, a new
+version is appended and the earlier one is kept. Retrieval time alone never makes a version. Nothing is fetched for the
+archive: it holds only what refreshes already retrieved and validated. A missing archive starts from the source's
+existing record, whose entries were retrieved by an earlier refresh.
 
 Reading only reads. An archive that cannot be read is reported and left exactly as it is; a refresh never writes over
 it, and nothing is repaired or re-fetched. Nothing expires or is deleted: a retained entry is shown with when it was
 last seen in its feed.
+
+The archive and the inbox's records are replaced through one helper (replace_retrying): on Windows a file that another
+handle holds open, such as a page read in progress, cannot be replaced for that moment, so a refused replace is retried
+a few times within a second before the write fails.
 """
 import copy
 from datetime import datetime
@@ -20,7 +28,10 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import time
 from typing import Callable
+
+from . import feed_credits
 
 ARCHIVE_VERSION = "event-inbox-archive-0.1"
 CONTENT_FIELDS = ("title", "title_truncated", "link", "excerpt", "excerpt_truncated", "excerpt_repeats_title",
@@ -31,7 +42,13 @@ VERSION_FIELDS = set(CONTENT_FIELDS) | {"content_sha256", "first_seen_at", "last
 # A publisher feed whose licence asks for its creator to be credited (event_inbox.Source.credit_creator) also keeps
 # ``creator`` with each entry; it is part of the content then. Entries without it are fingerprinted exactly as before.
 CREATOR = "creator"
+# A publisher feed whose entries' rights are read one by one (event_inbox.Source.own_credits, feed_credits item rights)
+# keeps ``rights`` with each entry the same way: part of the content, and an excerpt only beside "own".
+RIGHTS = "rights"
+EXTRA_FIELDS = (CREATOR, RIGHTS)
 TIMESTAMP_FIELDS = {"raw", "origin", "instant_utc", "suggestion", "problem"}
+REPLACE_WAITS = (0.05, 0.1, 0.2, 0.4)  # Seconds before each retry of a refused replace; 0.75 in all.
+REPLACE_ATTEMPTS = len(REPLACE_WAITS) + 1  # Derived here only: a first attempt, then one after each wait.
 
 
 def entry_id(key: str, identity: str) -> str:
@@ -42,8 +59,7 @@ def entry_id(key: str, identity: str) -> str:
 def content_sha256(item: dict) -> str:
     """The fingerprint of an entry's meaningful content; retrieval and first-seen times are not part of it."""
     content = {field: item[field] for field in CONTENT_FIELDS}
-    if CREATOR in item:
-        content[CREATOR] = item[CREATOR]
+    content.update({field: item[field] for field in EXTRA_FIELDS if field in item})
     return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
                           .encode("utf-8")).hexdigest()
 
@@ -60,10 +76,11 @@ def _moment(value: object) -> bool:
 
 
 def _problem(record: object, key: str, feed_url: str, valid_link: Callable[[str], bool],
-             creator: bool = False) -> str | None:
+             creator: bool = False, own_credits: tuple[str, ...] = ()) -> str | None:
     """Why an archive cannot be trusted, or None. Every field a reader uses is checked. ``creator``: the source keeps
-    each entry's creator."""
-    fields = VERSION_FIELDS | ({CREATOR} if creator else set())
+    each entry's creator; ``own_credits``: its rights, read by these credits (feed_credits item rights), which must
+    agree with the credits and notice they record."""
+    fields = VERSION_FIELDS | ({CREATOR} if creator else set()) | ({RIGHTS} if own_credits else set())
     if not isinstance(record, dict) or set(record) != RECORD_FIELDS or not isinstance(record["entries"], list):
         return "The local archive does not have the expected fields"
     if (record["archive_version"], record["source"], record["feed_url"]) != (ARCHIVE_VERSION, key, feed_url):
@@ -77,7 +94,10 @@ def _problem(record: object, key: str, feed_url: str, valid_link: Callable[[str]
         seen.add(entry["id"])
         previous = None
         for version in entry["versions"]:
-            if not isinstance(version, dict) or set(version) != fields or                     not (version.get(CREATOR) is None or isinstance(version[CREATOR], str)) or \
+            if not isinstance(version, dict) or set(version) != fields or \
+                    not (version.get(CREATOR) is None or isinstance(version[CREATOR], str)) or \
+                    (RIGHTS in version and not feed_credits.rights_valid(version[RIGHTS], version["excerpt"],
+                                                                         own_credits)) or \
                     not all(isinstance(version[field], str) for field in ("title", "link", "content_sha256")) or \
                     not (version["excerpt"] is None or isinstance(version["excerpt"], str)) or \
                     not isinstance(version["feed_timestamp"], dict) or \
@@ -91,16 +111,26 @@ def _problem(record: object, key: str, feed_url: str, valid_link: Callable[[str]
 
 
 def read_archive(inbox: Path, key: str, feed_url: str, valid_link: Callable[[str], bool],
-                 creator: bool = False) -> tuple[str, dict | None, str | None]:
-    """("missing" | "ok" | "unreadable", archive, problem). Reads only; an unreadable archive is never repaired."""
+                 creator: bool = False, raise_os_errors: bool = False,
+                 own_credits: tuple[str, ...] = ()) -> tuple[str, dict | None, str | None]:
+    """("missing" | "ok" | "unreadable", archive, problem). Reads only; an unreadable archive is never repaired.
+    ``raise_os_errors``: an OSError while reading the file is raised instead of reported as unreadable (a refresh, which
+    must not take a passing read failure for a broken archive). An OSError finding out whether it exists is raised
+    either way, as before."""
     path = archive_path(inbox, key)
     if not path.exists():
         return "missing", None, None
     try:
-        record = json.loads(path.read_bytes().decode("utf-8"))
-    except (OSError, UnicodeDecodeError, ValueError):
+        data = path.read_bytes()
+    except OSError:
+        if raise_os_errors:
+            raise
         return "unreadable", None, "The local archive is not readable JSON"
-    problem = _problem(record, key, feed_url, valid_link, creator)
+    try:
+        record = json.loads(data.decode("utf-8"))
+    except ValueError:  # Not UTF-8 (UnicodeDecodeError) or not JSON.
+        return "unreadable", None, "The local archive is not readable JSON"
+    problem = _problem(record, key, feed_url, valid_link, creator, own_credits)
     return ("unreadable", None, problem) if problem else ("ok", record, None)
 
 
@@ -125,14 +155,32 @@ def updated_archive(archive: dict | None, key: str, feed_url: str, previous: dic
             latest["last_seen_at"] = max(latest["last_seen_at"], last_seen)  # Both are UTC stamps of one form.
         else:
             entry["versions"].append({**{field: item[field] for field in CONTENT_FIELDS},
-                                      **({CREATOR: item[CREATOR]} if CREATOR in item else {}),
+                                      **{field: item[field] for field in EXTRA_FIELDS if field in item},
                                       "content_sha256": fingerprint, "first_seen_at": first_seen,
                                       "last_seen_at": last_seen})
     return archive
 
 
+def replace_retrying(temporary: str, target: Path, replace: Callable[[str, Path], None] | None = None,
+                     sleep: Callable[[float], None] | None = None) -> None:
+    """Replace ``target`` with ``temporary`` in up to REPLACE_ATTEMPTS attempts, retrying only PermissionError (on
+    Windows, ``target`` held open by another handle) after the next of REPLACE_WAITS; the last attempt's error is
+    raised, and any other error at once. ``replace`` and ``sleep`` are os.replace and time.sleep, looked up when
+    called, unless a test passes its own."""
+    replace, sleep = replace or os.replace, sleep or time.sleep
+    for attempt in range(REPLACE_ATTEMPTS):
+        try:
+            replace(temporary, target)
+            return
+        except PermissionError:
+            if attempt == REPLACE_ATTEMPTS - 1:
+                raise
+            sleep(REPLACE_WAITS[attempt])
+
+
 def write_archive(inbox: Path, key: str, archive: dict) -> None:
-    """Atomically replace one source's archive: the old file stays intact until the new one is complete."""
+    """Atomically replace one source's archive: the old file stays intact until the new one is complete. A replace
+    refused while a reader holds the file open is retried (replace_retrying)."""
     folder = archive_path(inbox, key).parent
     folder.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(archive, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
@@ -142,7 +190,7 @@ def write_archive(inbox: Path, key: str, archive: dict) -> None:
             file.write(data)
             file.flush()
             os.fsync(file.fileno())
-        os.replace(temporary, archive_path(inbox, key))
+        replace_retrying(temporary, archive_path(inbox, key))
     finally:
         if os.path.exists(temporary):
             os.remove(temporary)
@@ -156,16 +204,7 @@ def retained_items(archive: dict | None, current_ids: set[str]) -> list[dict]:
             continue
         latest = entry["versions"][-1]
         retained.append({"id": entry["id"], **{field: latest[field] for field in CONTENT_FIELDS},
-                         **({CREATOR: latest[CREATOR]} if CREATOR in latest else {}),
+                         **{field: latest[field] for field in EXTRA_FIELDS if field in latest},
                          "first_seen_at": latest["first_seen_at"], "last_seen_at": latest["last_seen_at"],
                          "versions": len(entry["versions"])})
     return retained
-
-
-def earlier_versions(archive: dict | None, item: dict) -> int:
-    """How many archived versions of this entry differ from its current content."""
-    fingerprint = content_sha256(item)
-    for entry in (archive or {}).get("entries", []):
-        if entry["id"] == item["id"]:
-            return sum(version["content_sha256"] != fingerprint for version in entry["versions"])
-    return 0

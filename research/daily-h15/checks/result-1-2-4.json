@@ -1,0 +1,167 @@
+{
+ "check_2": {
+  "RIFLGFCY02_N.B": {
+   "comparable_dates": 9,
+   "first": "2026-09-28",
+   "last": "2026-10-08",
+   "revised": 0,
+   "revised_dates": [],
+   "outcome": "insufficient evidence",
+   "reported_any_age": {
+    "common_dates": 13138,
+    "differing": 0,
+    "differing_since_2025_01_02": 0,
+    "examples": []
+   }
+  },
+  "RIFLGFCY10_N.B": {
+   "comparable_dates": 9,
+   "first": "2026-09-28",
+   "last": "2026-10-08",
+   "revised": 0,
+   "revised_dates": [],
+   "outcome": "insufficient evidence",
+   "reported_any_age": {
+    "common_dates": 16898,
+    "differing": 0,
+    "differing_since_2025_01_02": 0,
+    "examples": []
+   }
+  }
+ },
+ "market_diff_since_2025_01_02": {
+  "changes": 0,
+  "examples": []
+ },
+ "check_1": {
+  "treasury_values_rounded": 0,
+  "RIFLGFCY02_N.B": {
+   "compared_dates": 213,
+   "exact_matches_by_lag": {
+    "-1": 22,
+    "0": 213,
+    "1": 22
+   },
+   "lag0_match_share": 1.0,
+   "lag0_mismatches": [],
+   "h15_only": [],
+   "treasury_only": [],
+   "outcome": "passed"
+  },
+  "RIFLGFCY10_N.B": {
+   "compared_dates": 213,
+   "exact_matches_by_lag": {
+    "-1": 14,
+    "0": 213,
+    "1": 14
+   },
+   "lag0_match_share": 1.0,
+   "lag0_mismatches": [],
+   "h15_only": [],
+   "treasury_only": [],
+   "outcome": "passed"
+  }
+ },
+ "check_4": {
+  "rules_version": "0.5.0",
+  "rules_hash": "a9692f0a5c0715d810370de6e2b9b269c54e9e7f8f0673c861fb70634eada7c6",
+  "RIFLGFCY10_N.B": {
+   "anchor": "2026-11-05",
+   "grid_sessions": 462,
+   "up": {
+    "requested": 50,
+    "selected": 50,
+    "eligible": 50,
+    "unavailable": 0,
+    "counts": {
+     "supported": 12,
+     "contradicted": 8,
+     "inconclusive": 30
+    },
+    "rates": {
+     "supported": 0.24,
+     "contradicted": 0.16,
+     "inconclusive": 0.6
+    },
+    "first_date": "2026-01-06",
+    "last_date": "2026-10-29"
+   },
+   "down": {
+    "requested": 50,
+    "selected": 50,
+    "eligible": 50,
+    "unavailable": 0,
+    "counts": {
+     "supported": 8,
+     "contradicted": 12,
+     "inconclusive": 30
+    },
+    "rates": {
+     "supported": 0.16,
+     "contradicted": 0.24,
+     "inconclusive": 0.6
+    },
+    "first_date": "2026-01-06",
+    "last_date": "2026-10-29"
+   },
+   "test": {
+    "chi_square": "4/5",
+    "chi_square_float": 0.8,
+    "p_value": 0.6703200460356393,
+    "largest_gap_points": "4",
+    "gap_condition_met": false,
+    "p_condition_met": false
+   },
+   "outcome": "passed"
+  },
+  "RIFLGFCY02_N.B": {
+   "anchor": "2026-11-05",
+   "grid_sessions": 462,
+   "up": {
+    "requested": 50,
+    "selected": 50,
+    "eligible": 50,
+    "unavailable": 0,
+    "counts": {
+     "supported": 15,
+     "contradicted": 9,
+     "inconclusive": 26
+    },
+    "rates": {
+     "supported": 0.3,
+     "contradicted": 0.18,
+     "inconclusive": 0.52
+    },
+    "first_date": "2026-01-06",
+    "last_date": "2026-10-29"
+   },
+   "down": {
+    "requested": 50,
+    "selected": 50,
+    "eligible": 50,
+    "unavailable": 0,
+    "counts": {
+     "supported": 9,
+     "contradicted": 15,
+     "inconclusive": 26
+    },
+    "rates": {
+     "supported": 0.18,
+     "contradicted": 0.3,
+     "inconclusive": 0.52
+    },
+    "first_date": "2026-01-06",
+    "last_date": "2026-10-29"
+   },
+   "test": {
+    "chi_square": "47/15",
+    "chi_square_float": 3.1333333333333333,
+    "p_value": 0.20873982339007963,
+    "largest_gap_points": "10",
+    "gap_condition_met": true,
+    "p_condition_met": false
+   },
+   "outcome": "passed"
+  }
+ }
+}

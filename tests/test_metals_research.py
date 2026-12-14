@@ -140,7 +140,7 @@ class ContentTests(Inputs):
 
     def test_the_fixed_texts(self):
         self.assertEqual(metals_research.ENGINE, "metals-research-0.3")
-        self.assertEqual(metals_view.VIEW_VERSION, "metals-view-0.5")
+        self.assertEqual(metals_view.VIEW_VERSION, "metals-view-0.6")
         self.assertEqual(metals_research.WRITTEN_BY, WRITTEN_BY)
         self.assertEqual(metals_research.RESEARCH_PROBLEM, "The research notes are not in the shape this version reads")
 

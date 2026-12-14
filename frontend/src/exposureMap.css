@@ -1,0 +1,18 @@
+.ex-map { margin: 16px 0; border-block: 1px solid var(--rule); padding: 6px 0; color: var(--ink-2);
+  overflow-wrap: anywhere; font-size: 15px; }
+.ex-map summary { min-height: 44px; padding: 11px 0; font-weight: 600; color: var(--accent); cursor: pointer; }
+.ex-map p { max-width: 72ch; margin: 6px 0 12px; line-height: 1.5; }
+.ex-map label { display: block; min-width: 0; font-size: 14px; font-weight: 600; }
+.ex-map input, .ex-map select { display: block; box-sizing: border-box; margin-top: 6px; font: inherit;
+  color: var(--ink); border: 1px solid var(--rule-strong); background: var(--paper,white);
+  min-height: 44px; max-width: 100%; padding: 6px; border-radius: 4px; }
+.ex-parties { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 290px), 1fr)); gap: 12px; margin: 16px 0; }
+.ex-party { border: 1px solid var(--rule); padding: 15px; }
+.ex-party h3 { font: 400 21px/1.25 var(--serif); color: var(--ink); margin: 0 0 12px; }
+.ex-party p { font-size: 14px; }
+.ex-branch { border-top: 1px solid var(--rule); padding-top: 8px; }
+.ex-branch b { color: var(--accent); }
+.ex-cap { border-top: 1px solid var(--rule); padding-top: 6px; }
+.ex-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); }
+.ex-result, .ex-aside { padding: 10px; background: var(--accent-soft); color: var(--ink); margin: 12px 0; }
+.ex-result p { margin-bottom: 0; }

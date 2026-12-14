@@ -1,0 +1,39 @@
+{
+ "about": {
+  "id": "eia-weekly:WDISTUS1:2026-10-30",
+  "kind": "release"
+ },
+ "account": {
+  "user_id": "u-1",
+  "username": "owner"
+ },
+ "basis": {
+  "data": {
+   "latest_week_held": "2026-10-23",
+   "newest_retrieved_at": "2026-10-28T06:00:00+00:00",
+   "newest_snapshot_id": "79b4d1789f1589075b11c690f497118d385eda60aae63a15d22777edf32cc5c7",
+   "problem": null,
+   "snapshots_checked": 1,
+   "store": "verified",
+   "week_held": false
+  },
+  "expected_at": "2026-11-04T15:30:00+00:00",
+  "moves": 0,
+  "round": 1,
+  "timing": "before",
+  "trial_sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+  "week_ending": "2026-10-30",
+  "window_close": "2026-11-04T15:30:00+00:00"
+ },
+ "check_by": "2026-11-04",
+ "expectation": "TEST VALUE, not the owner's view: a small draw this week.",
+ "follows": null,
+ "note_id": "277fcfaa3dd0719741534c828a4b2e605d486d9be08e1858534a815e292eea7e",
+ "parent_note_id": null,
+ "question": null,
+ "record_kind": "release_note",
+ "record_version": "release-note-0.1",
+ "saved_at": "2026-11-03T21:00:00+00:00",
+ "sequence": 1,
+ "text": "TEST VALUE, not the owner's view: a note on this round."
+}

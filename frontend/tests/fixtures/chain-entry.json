@@ -1,0 +1,18 @@
+{
+  "view_version": "entry-chains-0.1",
+  "item_id": "eia-todayinenergy:2a2d67884b035117ce49",
+  "chains": [
+    {
+      "id": "refinery-runs",
+      "title": "Simulated: refinery runs and the crack",
+      "state": "available",
+      "approval": "approved",
+      "reading": "current",
+      "recheck": 0,
+      "path": "/events/chains/refinery-runs",
+      "version": 1
+    }
+  ],
+  "refused": [],
+  "problem": null
+}

@@ -2,6 +2,34 @@
    voices (eventChains.css): the source's words as quotes ruled in ink, the owner's words set apart in the stamp
    colour, what is withheld behind a dashed rule. A row's two lines stand side by side and nothing joins them. */
 .cr-page { max-width: 960px; }
+.cr-intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: center; }
+.library-case-header.cr-intro { max-width: none; padding-bottom: 18px; }
+.cr-intro [data-sentence] { margin: 0; max-width: 53ch; text-wrap: pretty; }
+.cr-aside { margin: 6px 0 0; font-size: 13px; color: var(--ink-3); overflow-wrap: anywhere; }
+.cr-route { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); color: var(--ink-2);
+  font: 500 11px/1.4 var(--mono); text-align: center; text-transform: uppercase; letter-spacing: 0.06em; }
+.cr-route div { position: relative; min-width: 0; }
+.cr-route div + div::before { content: ""; position: absolute; top: 36%; left: -14%; width: 28%;
+  border-top: 1px solid var(--rule-strong); }
+.cr-route div + div::after { content: ""; position: absolute; top: calc(36% - 3px); left: calc(14% - 7px);
+  width: 6px; height: 6px; border-top: 1px solid var(--ink-3); border-right: 1px solid var(--ink-3);
+  transform: rotate(45deg); }
+.cr-route svg { display: block; width: 66%; max-width: 96px; margin: 0 auto 5px; stroke: currentColor;
+  fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.5; }
+.cr-route ellipse { fill: var(--paper); }
+.cr-route .cr-copper { stroke: var(--stamp); }
+.cr-overview { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 26px; }
+.cr-overview section { grid-column: span 2; padding-top: 18px; }
+.cr-overview section:nth-child(-n+2) { grid-column: span 3; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.cr-overview h2 { margin: 0 0 6px; font: 400 22px/1.25 var(--serif); }
+.cr-overview .cr-line { text-wrap: pretty; }
+@media (max-width: 760px) {
+  .cr-intro { grid-template-columns: 1fr; gap: 12px; }
+  .cr-route { width: min(100%, 410px); justify-self: center; }
+  .cr-overview { display: block; }
+  .cr-overview section { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .cr-overview section:last-child { padding-bottom: 0; border: 0; }
+}
 .cr-part { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule-strong); }
 .library-case-header + .cr-part { margin-top: 0; padding-top: 22px; border-top: 0; }
 .cr-part h2 { margin: 0 0 10px; font: 400 23px/1.2 var(--serif); }
@@ -14,7 +42,6 @@
 .cr-line { margin: 2px 0; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
 .cr-tag { padding: 1px 6px; border: 1px solid var(--rule-strong); font: 500 10px/1.5 var(--mono);
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
-.cr-crumbs span { min-width: 0; overflow-wrap: anywhere; }
 .cr-row { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--rule-strong); background: var(--paper-raised); }
 .cr-row .ec-sides > div { min-width: 0; }
 .cr-sentence { margin: 10px 0 4px; padding: 6px 12px; border-left: 3px solid var(--ink); font-size: 14px;

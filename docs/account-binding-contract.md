@@ -29,6 +29,7 @@ is not a secret and grants nothing: the session cookie still decides who is aski
 | --- | --- |
 | Every write (`POST`) to `/api/user/*` | **required** |
 | Every write (`POST`) to `/api/admin/*` | **required** |
+| The Desk's one Refresh (`POST /api/desk/refresh`) and the Events page's refresh (`POST /api/inbox/refresh`) | **required** (a missing one is refused by the route, after the Host, Origin, action-header and Content-Type checks and before its body is read: no lock, reservation or request) |
 | Reads (`GET`) of `/api/user/*`, `/api/admin/*` and the operator's routes; operator writes | checked when sent |
 | `POST /api/session/logout` | checked when sent; not required |
 | `GET /api/session`, `POST /api/session/login`, `GET /api/public/credit-terms`, `POST /api/public/registrations` | ignored |
@@ -41,8 +42,8 @@ account and is refused like a mismatch.
 ## 3. Refusals
 
 Both are in the route's contract shape `{contract, code, detail}` and carry nothing else: no account, record or field
-of either account. Both are decided before the route runs, so the request read and wrote nothing (no row, no record
-file, no quote, reservation, send or review).
+of either account. Both are decided before the route reads or writes anything, so the request read and wrote nothing
+(no row, no record file, no quote, reservation, send or review).
 
 | Status | Code | When | Default `detail` |
 | --- | --- | --- | --- |
@@ -52,6 +53,12 @@ file, no quote, reservation, send or review).
 Order: a missing or expired session is refused first (401 `not_signed_in` or `session_expired`, unchanged); then a
 mismatched binding (401 `account_changed`); then the role (403 `forbidden`, unchanged); then a missing required binding
 (428). So a page opened for a user meets an administrator's session as a changed account, not a forbidden page.
+
+The operator writes that require the binding (the Desk's follow-up saves and one Refresh, the Events page's refresh,
+the chain and copper-note saves) refuse a missing one in their route rather than before it: after their own Origin,
+action-header and Content-Type checks (403, 415) and before their body is read. A mismatch is still refused before the
+route (401). For both refreshes either refusal comes before any refresh lock, the usage reservation they share or any
+feed request.
 
 Signing out does not need the binding: ending a session writes nothing to any account. When a page sends it and it no
 longer matches, sign-out is refused and the session stays, so an old tab does not end someone else's session unseen.
@@ -65,9 +72,10 @@ longer matches, sign-out is refused and the session stays, so an old tab does no
   addition.
 - A plain link (the export download) carries no header. An export of another account's analysis is Not Found, as
   before.
-- Operator pages in the Admin build do not send the binding, so operator writes are checked only when a binding is sent.
-  Two administrators in one browser could still act under each other's session on those pages; every Admin screen sends
-  it.
+- The other operator pages in the Admin build do not send the binding, so their writes are checked only when a binding
+  is sent, and two administrators in one browser could still act under each other's session on them. The Desk's
+  follow-up saves and one Refresh, the Events page's refresh and the chain and copper-note saves send it, and their
+  routes require it with accounts; every Admin screen sends it.
 
 ## 5. What a page does (Client and Admin)
 
@@ -86,7 +94,12 @@ longer matches, sign-out is refused and the session stays, so an old tab does no
 and review in another account are refused, with every store row, record file and the fake provider unchanged), walks
 every write route for a mismatched and a missing binding, and checks reads, sign-out, the public routes and
 local-operator mode. `frontend/tests/user-contract.test.ts` and `frontend/tests/admin-format.test.ts` check that the
-helpers send the binding where the table above says, and read both refusals.
+helpers send the binding where the table above says, and read both refusals. `tests/test_desk_refresh.py` checks the
+Desk's one Refresh and the Events page's refresh: a page left open for another administrator, a request naming no
+account and an empty or repeated header are refused with no feed requested and no reservation taken, the right
+account's refresh takes one, and the two share one cooldown and daily budget; `frontend/tests/deskRefresh.test.ts`,
+`frontend/tests/inbox.test.ts` and the browser check's N12 (`npm run test:browser:desk`) check that both pages send the
+binding.
 
 ## 7. Change note
 

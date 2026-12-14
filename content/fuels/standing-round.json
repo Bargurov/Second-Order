@@ -1,0 +1,21 @@
+{
+ "standing_version": "standing-round-0.1",
+ "status": "approved",
+ "series_id": "WDISTUS1",
+ "first_round": 3,
+ "from_week": "2026-12-11",
+ "until_week": "2027-05-07",
+ "rule": {"weekday": "Wednesday", "days_after_week": 5, "time": "10:30", "zone": "America/New_York"},
+ "schedule_source": {"title": "EIA, Weekly Petroleum Status Report: release schedule",
+                     "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php", "read_on": "2026-12-11"},
+ "exceptions": [
+  {"week_ending": "2027-01-15", "scheduled": "2027-01-21T12:00:00-05:00",
+   "reason": "EIA's alternate release, Thursday 12:00 p.m. eastern: Martin Luther King Jr. Day",
+   "recorded_on": "2026-12-11"},
+  {"week_ending": "2027-02-12", "scheduled": "2027-02-18T12:00:00-05:00",
+   "reason": "EIA's alternate release, Thursday 12:00 p.m. eastern: President's Day",
+   "recorded_on": "2026-12-11"}
+ ],
+ "moves": [],
+ "not_held": []
+}

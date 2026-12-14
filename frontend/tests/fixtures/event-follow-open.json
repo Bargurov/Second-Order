@@ -1,0 +1,82 @@
+{
+  "view_version": "event-follow-up-view-0.1",
+  "provider_called": false,
+  "id": "refinery-runs-and-distillate",
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": "829d79b18cb8590a35492552290efa55055419587056ff0edf40a9946b0d97cb"
+  },
+  "event": {
+    "version": 1,
+    "sha256": "46427ef388515c7d9c1d3117b603bbc7a6775e2b933753e97731e80c5685c09a",
+    "title": "U.S. refineries: high run rates and a shift to middle distillates",
+    "latest": 1
+  },
+  "event_problem": null,
+  "records": [
+    {
+      "about": {
+        "id": "refinery-runs-and-distillate",
+        "kind": "manual_event"
+      },
+      "account": {
+        "user_id": "local-operator",
+        "username": "operator"
+      },
+      "basis": {
+        "event": {
+          "id": "refinery-runs-and-distillate",
+          "sha256": "46427ef388515c7d9c1d3117b603bbc7a6775e2b933753e97731e80c5685c09a",
+          "version": 1
+        }
+      },
+      "check_by": null,
+      "expectation": null,
+      "follows": null,
+      "note_id": "829d79b18cb8590a35492552290efa55055419587056ff0edf40a9946b0d97cb",
+      "parent_note_id": null,
+      "question": null,
+      "record_kind": "event_follow_note",
+      "record_version": "event-follow-up-0.1",
+      "request_id": "00000000000000000000000000000001",
+      "saved_at": "2026-11-20T12:00:00+00:00",
+      "sequence": 1,
+      "text": "TEST VALUE: watch whether the distillate draw goes on.",
+      "named": {
+        "version": 1,
+        "sha256": "46427ef388515c7d9c1d3117b603bbc7a6775e2b933753e97731e80c5685c09a"
+      },
+      "on_latest": true
+    }
+  ],
+  "thread": {
+    "id": "refinery-runs-and-distillate",
+    "title": "U.S. refineries: high run rates and a shift to middle distillates",
+    "path": "/events/event/refinery-runs-and-distillate",
+    "state": "open",
+    "latest_note_id": "829d79b18cb8590a35492552290efa55055419587056ff0edf40a9946b0d97cb",
+    "notes": 1,
+    "question": null,
+    "expectation": null,
+    "check_by": null,
+    "due": "undated",
+    "opening_words": "TEST VALUE: watch whether the distillate draw goes on.",
+    "last_saved_at": "2026-11-20T12:00:00+00:00",
+    "closed": null,
+    "basis": {
+      "version": 1,
+      "sha256": "46427ef388515c7d9c1d3117b603bbc7a6775e2b933753e97731e80c5685c09a"
+    },
+    "basis_verifies": true,
+    "event": {
+      "version": 1,
+      "sha256": "46427ef388515c7d9c1d3117b603bbc7a6775e2b933753e97731e80c5685c09a"
+    },
+    "event_problem": null,
+    "since": [],
+    "update": null,
+    "line": null,
+    "marks": []
+  }
+}

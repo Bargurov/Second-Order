@@ -42,7 +42,7 @@ TESTS = Path(__file__).resolve().parent
 ROOT = TESTS.parent
 sys.path[:0] = [str(TESTS), str(ROOT)]  # run as a script: the test helpers and the project from this checkout
 
-from integration_controls import Clock, Controls, serve as serve_controls  # noqa: E402
+from integration_controls import Controls, serve as serve_controls  # noqa: E402
 from market_fakes import FakeRelease, keep_package, release_data, release_zip  # noqa: E402
 from second_order import dossier, h15_release, market_retrieval, pilot_ledger  # noqa: E402
 from second_order.data import NEW_YORK  # noqa: E402
@@ -132,8 +132,10 @@ def fake_board(clock) -> FakeRelease:
 def app(root: Path, clock, fetcher, static: Path | None = ROOT / "frontend" / "dist"):
     """The application over the practice folder only, on the simulated clock, with the fake Board server and offline
     feeds. Every folder the app may write is below root; committed content (the library, the theses, the fuels
-    sources) is only read, as by the browser checks."""
+    sources) is only read, as by the browser checks. The manual events are read from root (empty), never from the
+    committed content/events, whose reports this practice Inbox does not hold."""
     from review_browser_server import offline_feeds
+    from round_world import write_proposed_trial
     from second_order.api import create_app
     root = Path(root)
     return create_app(root / "prepared", static, root / "prepared-drafts", root / "reviews", root / "intake",
@@ -147,7 +149,12 @@ def app(root: Path, clock, fetcher, static: Path | None = ROOT / "frontend" / "d
                       snapshot_sources=root / "bis-sources", snapshot_index=root / "bis-index",
                       thesis_sources_dir=root / "thesis-sources", copper_sources_dir=root / "copper-sources",
                       copper_scenarios_dir=root / "copper-scenarios", metals_sources_dir=root / "metals-sources",
-                      fuels_snapshots=root / "fuels-snapshots", accounts=None, client_static=None)
+                      fuels_snapshots=root / "fuels-snapshots", accounts=None, client_static=None,
+                      contact_reader=lambda: (None, None), follow_ups_dir=root / "follow-ups",
+                      research_notes_dir=root / "research-notes", manual_events_dir=root / "manual-events",
+                      event_follow_ups_dir=root / "event-follow-ups",
+                      round_notes_dir=root / "release-rounds",
+                      round_trial=write_proposed_trial(root / "proposed-trial.json"))
 
 
 def when(moment: datetime) -> str:

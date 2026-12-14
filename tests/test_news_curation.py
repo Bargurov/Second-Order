@@ -59,9 +59,9 @@ def real_desk(test: unittest.TestCase, answers: dict) -> tuple[news_views.Desk, 
 
 class OfficialPublishersTest(unittest.TestCase):
     def test_four_official_feeds_are_connected_with_their_terms_and_others_are_recorded_but_not_requested(self):
-        self.assertEqual(news_registry.REGISTRY_VERSION, "news-registry-0.5")
+        self.assertEqual(news_registry.REGISTRY_VERSION, "news-registry-0.6")
         connected = {publisher.key for publisher in news_registry.connected()}
-        self.assertEqual(connected, {"techcrunch", "prnewswire-business", *OFFICIAL, "doj-antitrust", "boc-press", "sec-press", "ons-publications", "rba-releases", "census-indicators", "voa-news", "globalvoices", "ips-economy"})
+        self.assertEqual(connected, {"techcrunch", "prnewswire-business", *OFFICIAL, "doj-antitrust", "boc-press", "sec-press", "ons-publications", "rba-releases", "census-indicators", "voa-news", "globalvoices", "ips-economy", "usgs-news"})
         for key in OFFICIAL:
             publisher = news_registry.PUBLISHERS[key]
             self.assertEqual((publisher.role, publisher.material, publisher.display, publisher.status),
@@ -111,7 +111,7 @@ class OfficialPublishersTest(unittest.TestCase):
         plain = news_cli.run(Namespace(news_action="refresh", official=False), desk, inbox_fetcher=fetcher)
         self.assertEqual((plain["official"], inbox.requests), ([], []))
         self.assertEqual({row["source"] for row in plain["refreshed"]},
-                         {"techcrunch", "prnewswire-business", *OFFICIAL, "doj-antitrust", "boc-press", "sec-press", "ons-publications", "rba-releases", "census-indicators", "voa-news", "globalvoices", "ips-economy"})
+                         {"techcrunch", "prnewswire-business", *OFFICIAL, "doj-antitrust", "boc-press", "sec-press", "ons-publications", "rba-releases", "census-indicators", "voa-news", "globalvoices", "ips-economy", "usgs-news"})
         outcomes = {row["source"]: row["outcome"] for row in plain["refreshed"]}
         self.assertEqual((outcomes["sec-press"], outcomes["ons-publications"]), ("not_requested", "not_requested"))
         asked = news_cli.run(Namespace(news_action="refresh", official=True), desk, inbox_fetcher=fetcher)

@@ -1,16 +1,18 @@
-// The copper research view (second_order/copper_research_view.py, copper-research-view-0.1): the copper desk's page
+// The copper research view (second_order/copper_research_view.py, copper-research-view-0.2): the copper desk's page
 // lines, the publication comparisons and the owner's research notes, with the one owner save beside them
-// (second_order/copper_research_api.py). The reply is read fail-closed, as the event chains are (eventChains.ts): the
-// reader recomputes what the server guarantees and refuses the whole reply, naming the place and rule and never the
-// value, when a served field breaks one. No row computes a change between its two lines (the owner's clarification of
-// 2026-11-10): a row holds exactly its fields, so one that carries a change is refused, and an arrow is refused in the
-// assistant's text and in the served problems and reasons; the owner's words and source wording are never scanned for
-// one. A save is one POST; a lost reply is settled from the saved notes (`settleNote`), never by sending again.
+// (second_order/copper_research_api.py). A comparison also carries each pinned copy's verification (basis_documents,
+// read as a note's are and shown nowhere on the page; the Desk reads it on the server). The reply is read fail-closed,
+// as the event chains are (eventChains.ts): the reader recomputes what the server guarantees and refuses the whole
+// reply, naming the place and rule and never the value, when a served field breaks one. No row computes a change
+// between its two lines (the owner's clarification of 2026-11-10): a row holds exactly its fields, so one that carries
+// a change is refused, and an arrow is refused in the assistant's text and in the served problems and reasons; the
+// owner's words and source wording are never scanned for one. A save is one POST; a lost reply is settled from the
+// saved notes (`settleNote`), never by sending again.
 import type { Loaded } from "./api.ts";
 import { accountBinding } from "./admin/adminApi.ts";
 import { maskedText, type Account, type Action, type BasisDocument, type DocumentState } from "./eventChains.ts";
 
-export const COPPER_RESEARCH_VIEW_VERSION = "copper-research-view-0.1";
+export const COPPER_RESEARCH_VIEW_VERSION = "copper-research-view-0.2";
 export const RESEARCH_NOTE_HEADER = "X-Second-Order-Research-Note";
 export const DESK_PATH = "/copper";
 export const MAX_NOTE = 2000;
@@ -41,6 +43,7 @@ export type ComparisonView = {
   historical_note: string | null; prepared_by: string; ai_assisted: boolean; state: ComparisonState;
   reasons: string[];
   earlier: Publication; later: Publication; rows: ComparisonRow[]; prices: Prices; documents: ListedDocument[];
+  basis_documents: BasisDocument[];
 };
 export type Subject = About & { title: string; version: number; sha256: string; state: string; reasons: string[] };
 export type Expectation = { text: string; check_by: string | null; state: "not_yet_checked"; status: string };
@@ -148,6 +151,14 @@ function documentOf(value: unknown, where: string): ListedDocument {
   need(isText(found.ref) && isText(found.name) && DOCUMENT_STATES.includes(found.state as string), where,
     "is not a document state");
   return found as unknown as ListedDocument;
+}
+
+/** A pinned document as verified through its pinned acquisition, a note's or a comparison's. */
+function basisDocumentOf(value: unknown, where: string): BasisDocument {
+  const found = rec(value, ["ref", "name", "state", "detail"], where);
+  need(isText(found.ref) && isText(found.name) && isText(found.detail)
+    && DOCUMENT_STATES.includes(found.state as string), where, "is not a document state");
+  return found as unknown as BasisDocument;
 }
 
 function pagesOf(value: unknown): void {
@@ -280,7 +291,8 @@ function derivedState(comparison: ComparisonView): ComparisonState {
 
 function comparisonOf(value: unknown, where: string): ComparisonView {
   const found = rec(value, ["id", "title", "latest_version", "published_on", "sha256", "historical", "historical_note",
-    "prepared_by", "ai_assisted", "state", "reasons", "earlier", "later", "rows", "prices", "documents"], where);
+    "prepared_by", "ai_assisted", "state", "reasons", "earlier", "later", "rows", "prices", "documents",
+    "basis_documents"], where);
   need(isId(found.id) && isText(found.title) && isCount(found.latest_version) && isText(found.published_on)
     && isSha(found.sha256), where, "does not name its comparison");
   const comparison = found as unknown as ComparisonView;
@@ -297,6 +309,11 @@ function comparisonOf(value: unknown, where: string): ComparisonView {
   const documents = list(found.documents, `${where}.documents`)
     .map((item, at) => documentOf(item, `${where}.documents[${at}]`));
   SIDES.forEach((side) => publicationOf(found[side], `${where}.${side}`, documents));
+  // Each pinned copy, checked through its pinned acquisition: the same documents of the latest version, in order.
+  const basis = list(found.basis_documents, `${where}.basis_documents`)
+    .map((item, at) => basisDocumentOf(item, `${where}.basis_documents[${at}]`));
+  need(same(basis.map((item) => item.ref), documents.map((item) => item.ref)), `${where}.basis_documents`,
+    "does not name the comparison's documents in order");
   const rows = list(found.rows, `${where}.rows`);
   need(rows.length > 0, `${where}.rows`, "is empty");
   rows.forEach((row, at) => rowOf(row, `${where}.rows[${at}]`, comparison));
@@ -356,12 +373,8 @@ function noteOf(value: unknown, index: number, previous: string | null, view: Co
 
   const documents = list(found.basis_documents, `${where}.basis_documents`);
   need(documents.length > 0, `${where}.basis_documents`, "is empty");
-  const failing = documents.map((item, at) => {
-    const one = rec(item, ["ref", "name", "state", "detail"], `${where}.basis_documents[${at}]`);
-    need(isText(one.ref) && isText(one.name) && isText(one.detail) && DOCUMENT_STATES.includes(one.state as string),
-      `${where}.basis_documents[${at}]`, "is not a document state");
-    return one.state !== "verified";
-  }).some(Boolean);
+  const failing = documents.map((item, at) => basisDocumentOf(item, `${where}.basis_documents[${at}]`))
+    .some((item) => item.state !== "verified");
   need(found.masked === failing, `${where}.masked`, "does not follow from the basis documents' states");
   need(failing ? isText(found.mask_reason) : found.mask_reason === null, `${where}.mask_reason`,
     "does not follow from the basis documents' states");

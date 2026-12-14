@@ -3,6 +3,7 @@ import {
   dayText, figureText, type BalanceTable, type Condition, type ElementCheck, type Figure, type Passage,
   type Reason, type Risk, type Statement, type ThesisSource, type ThesisView,
 } from "../thesis";
+import { formatUtc, shortHash } from "../format";
 import { comparisonText, editionText, readAsText, withinOneEdition } from "../thesisComparison";
 import { totalNames } from "../thesisTotals";
 
@@ -53,6 +54,51 @@ export const sourceName = (source: ThesisSource, r: Reading) =>
   `${source.publisher} ${editionText(source, r.view.sources)}`;
 /** A served change in percent with its sign ("7.4" -> "+7.4%", "-2.0" -> "-2.0%", "0.0" -> "0.0%"). */
 const signedPct = (pct: string) => (pct.startsWith("-") || /^0\.0+$/.test(pct) ? `${pct}%` : `+${pct}%`);
+
+/** A Sources footer entry's retrieval and file rows. A selection says what was kept and what was not, gives the page's
+ * SHA-256 as received apart from the kept file's, and tells a reader how to find each sentence in the page. */
+export function SourceRetention({ source }: { source: ThesisSource }) {
+  const selection = source.selection;
+  const how = { get: "by one GET of the address below", owner_download: "downloaded by the owner and retained",
+    selection: "by one GET of the address below; kept here only as a selection of its sentences, made on this machine " +
+      "from that page without another request" }[source.origin];
+  const under = new Map<string, number[]>();
+  for (const kept of selection?.paragraphs ?? []) {
+    const key = kept.heading ?? "";
+    under.set(key, [...(under.get(key) ?? []), kept.paragraph]);
+  }
+  return (
+    <>
+      <div><dt>Retrieved</dt><dd>{formatUtc(source.retrieved_at)}, {how}</dd></div>
+      {selection && (
+        <>
+          <div data-selection-kept=""><dt>Kept here</dt><dd>A selection, not the whole page: the publisher's own
+            sentences that this version quotes, each whole and as printed, from paragraphs{" "}
+            {selection.paragraphs.map((kept) => kept.paragraph).join(", ")}. Not kept: the page itself, its charts and
+            their data, notes and source lines, and every sentence the publisher attributes by a link to another
+            publisher.</dd></div>
+          <div data-selection-hashes=""><dt>Two hashes</dt><dd>
+            Page as received (not kept here): SHA-256 <span className="thesis-hash">
+              {shortHash(selection.page_sha256, 16)}</span>, {selection.page_bytes.toLocaleString("en-US")} bytes.
+            Selection kept: SHA-256 <span className="thesis-hash">{shortHash(source.sha256, 16)}</span>, recorded in
+            selection record {selection.record}.</dd></div>
+          <div data-selection-find=""><dt>Finding a sentence</dt><dd>
+            Each figure and passage from this source names its paragraph, numbered as this project's reader counts
+            the page's blocks of text, navigation included. To find it in the original, open the address, go to the
+            section heading below, and search for the quoted words, kept exactly as printed:
+            <ul className="thesis-selection-headings">
+              {[...under].map(([heading, numbers]) => (
+                <li key={heading}>¶ {numbers.join(", ")}: {heading ? <>under “{heading}”</> : "no heading above"}</li>
+              ))}
+            </ul></dd></div>
+        </>
+      )}
+      <div><dt>{selection ? "Selection" : "File"}</dt><dd><a className="library-external" href={source.url}
+        target="_blank" rel="noreferrer">{source.url}</a><span className="thesis-hash">SHA-256{" "}
+        {shortHash(source.sha256, 16)}</span></dd></div>
+    </>
+  );
+}
 
 export function Placeholder({ what }: { what: string }) {
   return <span className="thesis-placeholder">{what} withheld with this part</span>;

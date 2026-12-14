@@ -5,7 +5,6 @@ import type { Loaded } from "./api";
 
 export const LIFECYCLE_VERSION = "lifecycle-freeze-0.1";
 export const LIFECYCLE_HEADER = "X-Second-Order-Lifecycle";
-export const FROZEN_NOT_EVALUATED = "Frozen · Not evaluated";
 export const H15_OBSERVABLES = ["yield:ust2y_cmt_h15", "yield:ust10y_cmt_h15"] as const;
 export type H15Observable = (typeof H15_OBSERVABLES)[number];
 export const OBSERVABLE_LABEL: Record<string, string> = {
@@ -25,9 +24,6 @@ export interface HypothesisRow {
   hypothesis_id: string; headline: string; published_at: string; frozen_at: string; recorded_at: string;
   evidence_class: string; usage: string; engine_provider: string; baseline_snapshot_id: string | null;
   origin: "manual" | "model" | "outside_interface"; evaluations: number; status: string;
-}
-export interface Overview {
-  lifecycle_version: string; store: StoreState; hypotheses: HypothesisRow[]; classification: string;
 }
 
 export interface Coverage {
@@ -180,7 +176,6 @@ export async function getLifecycle<T>(path: string, signal: AbortSignal,
   return { state: "ready", data: body as T };
 }
 
-export const fetchOverview = (signal: AbortSignal) => getLifecycle<Overview>("/api/lifecycle", signal, isOverview);
 export const fetchBaselines = (signal: AbortSignal) =>
   getLifecycle<Baselines>("/api/lifecycle/baselines", signal, isBaselines);
 export const fetchFreezableDrafts = (signal: AbortSignal) =>

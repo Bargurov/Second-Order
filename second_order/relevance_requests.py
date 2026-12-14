@@ -140,7 +140,7 @@ def payload(story_id: str, title: str, reports: list[dict], texts: dict[str, str
 
 
 def request_body(story: dict, texts: dict[str, str]) -> dict:
-    content = payload(story["story_id"], story["title"], story["material"]["reports"], texts)
+    content = payload(story["story_id"], story["analysis_title"], story["material"]["reports"], texts)
     return {"model": MODEL, "max_tokens": MAX_TOKENS, "system": system_prompt(), "thinking": dict(THINKING),
             "output_config": {"effort": EFFORT, "format": {"type": "json_schema", "schema": nr.response_schema()}},
             "messages": [{"role": "user", "content": f"{INSTRUCTION}\n\n"
@@ -169,12 +169,7 @@ def folder(desk, request_id: str) -> Path:
     return desk.newsroom.path.parent / "relevance-requests" / request_id
 
 
-def _read(path: Path) -> dict | None:
-    try:
-        value = json.loads(path.read_bytes().decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    return value if isinstance(value, dict) else None
+_read = market_store.read_object
 
 
 def attempts(folded: dict, story_id: str, material_sha256: str) -> int:

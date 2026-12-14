@@ -122,13 +122,28 @@ try {
   await send("Network.enable");
   await send("Log.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+  // Headline triage on the Events home (/); the entries' rows lie under Older events (dated before its 14 days).
   const open = async () => {
     await send("Page.navigate", { url: base + "/" });
     await waitFor("document.readyState === 'complete' && !!document.querySelector('.triage-bar')");
   };
-  const select = (title) => evaluate(`(() => { const li = [...document.querySelectorAll(".inbox-item")].find((e) =>
-    e.querySelector("h3").textContent === ${JSON.stringify(title)}); const input = li?.querySelector(".inbox-select input");
+  const select = (title) => evaluate(`(() => { const li = [...document.querySelectorAll("li[data-home-item]")].find((e) =>
+    e.querySelector("[data-headline]")?.textContent.trim() === ${JSON.stringify(title)});
+    const input = li?.querySelector("input[data-triage]");
     if (!input || input.disabled || input.checked) return false; input.click(); return true; })()`);
+  /** Every row of the home: the feed's after Show more, and Older events' (opened, then its Show more). */
+  const showRows = async () => {
+    for (let i = 0; i < 5 && await evaluate(`!!document.querySelector("button[data-show-more]")`); i++) {
+      await click("button[data-show-more]");
+      await sleep(60);
+    }
+    if (!(await evaluate(`document.querySelector("#home-older")?.open ?? false`))) await click("#home-older > summary");
+    for (let i = 0; i < 5 && await evaluate(`!!document.querySelector("button[data-older-more]")`); i++) {
+      await click("button[data-older-more]");
+      await sleep(60);
+    }
+    return waitFor(`document.querySelectorAll("li[data-home-item]").length === 12`);
+  };
   const preview = async () => {
     await click(".triage-preview");
     return waitFor(`!!document.querySelector(".triage-plan") && !document.querySelector(".triage-preview").textContent.includes("Resolving")`);
@@ -139,8 +154,9 @@ try {
 
   // 1. A server that still treats 25 words as a hard limit: the simulated reply is recorded as not accepted.
   await open();
-  await click(".inbox-refresh");
-  await waitFor(`document.querySelectorAll(".inbox-item").length === 12`, 15000);
+  await click("button[data-refresh]");
+  await waitFor(`!!document.querySelector("[data-home-count]") && !document.querySelector("button[data-refresh]").disabled`, 15000);
+  await showRows();
   check("two entries are selected and previewed as one planned request",
     await select(JOBS) && await select(CPI) && await preview() &&
     (await text(".triage-plan-requests")).startsWith("Planned requests: 1, with 2 entries"));
@@ -186,6 +202,7 @@ try {
     !(await evaluate(`!!document.querySelector(".triage-recheck")`)));
 
   // 3. Previewing the same entries reuses the result, labelled as accepted on a local re-check.
+  await showRows();
   await select(JOBS);
   await select(CPI);
   await preview();
@@ -203,7 +220,7 @@ try {
   // 4. Only explicit actions wrote, and nothing outside the local server was requested.
   const writes = requests.filter((r) => r.method !== "GET").map((r) => new URL(r.url).pathname
     .replace(/\/api\/triage\/triage-[0-9a-f]{24}\//, "/api/triage/*/"));
-  const allowed = new Set(["/api/inbox/refresh", "/api/triage", "/api/triage/*/simulated", "/api/triage/*/simulated/revalidate"]);
+  const allowed = new Set(["/api/desk/refresh", "/api/triage", "/api/triage/*/simulated", "/api/triage/*/simulated/revalidate"]);
   check("every write was an explicit action: one refresh, previews, one approval and one re-check",
     writes.every((path) => allowed.has(path)) && writes.filter((p) => p.endsWith("/simulated")).length === 1 &&
     writes.filter((p) => p.endsWith("/revalidate")).length === 1, JSON.stringify(writes));

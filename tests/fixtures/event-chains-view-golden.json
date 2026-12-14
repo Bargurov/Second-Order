@@ -1,0 +1,373 @@
+{
+ "chains": [
+  {
+   "approval": {
+    "account": null,
+    "differs": [],
+    "masked": false,
+    "notes": null,
+    "review_id": null,
+    "saved_at": null,
+    "state": "awaiting_review"
+   },
+   "binding": {
+    "approval_id": null,
+    "chain_sha256": "938efc7e01ca63206a1b3828684713b3637dabb12a84ed93f42e2fe5cbba8e01",
+    "parent_reading_id": null,
+    "parent_review_id": null
+   },
+   "documents": [
+    {
+     "name": "Synthetic annual report on Form 10-K, fiscal 2025",
+     "ref": "copper:sec-producer-2025",
+     "state": "verified"
+    },
+    {
+     "name": "Synthetic Mineral Commodity Summaries 2025: copper data release",
+     "ref": "copper:usgs-2025",
+     "state": "verified"
+    },
+    {
+     "name": "Synthetic Mineral Commodity Summaries 2026: copper data release",
+     "ref": "copper:usgs-2026",
+     "state": "verified"
+    },
+    {
+     "name": "the FCX 10-K",
+     "ref": "fcx:10k-2025",
+     "state": "verified"
+    },
+    {
+     "name": "the FCX 10-Q",
+     "ref": "fcx:10q-2026q3",
+     "state": "verified"
+    }
+   ],
+   "event": {
+    "current": {
+     "kind": "Synthetic sales report",
+     "when": "2025"
+    },
+    "passage": "copper:producer-sales-2025",
+    "pinned": {
+     "kind": "Synthetic sales report",
+     "when": "2025"
+    },
+    "state": "same"
+   },
+   "history": {
+    "problem": null,
+    "readings": [],
+    "reviews": [],
+    "state": "valid",
+    "versions": [
+     {
+      "basis_documents": [
+       {
+        "detail": "The retained file matches its acquisition record: attempt, address, retrieval time, size and SHA-256.",
+        "name": "Synthetic annual report on Form 10-K, fiscal 2025",
+        "ref": "copper:sec-producer-2025",
+        "state": "verified"
+       },
+       {
+        "detail": "The retained file matches its acquisition record: attempt, address, retrieval time, size and SHA-256.",
+        "name": "Synthetic Mineral Commodity Summaries 2025: copper data release",
+        "ref": "copper:usgs-2025",
+        "state": "verified"
+       },
+       {
+        "detail": "The retained file matches its acquisition record: attempt, address, retrieval time, size and SHA-256.",
+        "name": "Synthetic Mineral Commodity Summaries 2026: copper data release",
+        "ref": "copper:usgs-2026",
+        "state": "verified"
+       },
+       {
+        "detail": "The retained file matches its acquisition record: address, retrieval time, size and SHA-256.",
+        "name": "the FCX 10-K",
+        "ref": "fcx:10k-2025",
+        "state": "verified"
+       },
+       {
+        "detail": "The retained file matches its acquisition record: address, retrieval time, size and SHA-256.",
+        "name": "the FCX 10-Q",
+        "ref": "fcx:10q-2026q3",
+        "state": "verified"
+       }
+      ],
+      "change": null,
+      "passages": [
+       {
+        "document": {
+         "name": "Synthetic annual report on Form 10-K, fiscal 2025",
+         "ref": "copper:sec-producer-2025",
+         "state": "verified"
+        },
+        "quote": "Synthetic copper sales were 4,120 million pounds in 2025.",
+        "ref": "copper:producer-sales-2025",
+        "state": "verified",
+        "where": "paragraph 3"
+       },
+       {
+        "document": {
+         "name": "the FCX 10-K",
+         "ref": "fcx:10k-2025",
+         "state": "verified"
+        },
+        "quote": "Based on current estimates, PTFI expects approximately 85% of its total production at normal operating rates to be restored in the second half of 2026.",
+        "ref": "fcx:k25-mud-rush-85pct",
+        "state": "verified",
+        "where": "page 25 (printed page 23), Items 1. and 2. Business and Properties > Operations > Indonesia > Grasberg Minerals District Mud Rush Incident"
+       },
+       {
+        "document": {
+         "name": "the FCX 10-Q",
+         "ref": "fcx:10q-2026q3",
+         "state": "verified"
+        },
+        "quote": "PTFI continues to expect to reach 80% of capacity in mid-2027 and approach full capacity by year-end 2027.",
+        "ref": "fcx:q3-p-gbc-capacity-targets",
+        "state": "verified",
+        "where": "page 43 (printed page 43), Part I, Item 2 > Operations > Indonesia > Grasberg Block Cave Ramp-Up"
+       }
+      ],
+      "published_on": "2026-11-09",
+      "sha256": "938efc7e01ca63206a1b3828684713b3637dabb12a84ed93f42e2fe5cbba8e01",
+      "state": "latest",
+      "steps": 5,
+      "target": {
+       "id": "mine-supply-slow",
+       "kind": "reason"
+      },
+      "thesis": {
+       "id": "copper",
+       "sha256": "a1c72166e25ed105f1f7df9233aa05e5d6bdac0fdaaca19f530eeaa639e60b6b",
+       "version": 1
+      },
+      "title": "Synthetic sales, a halted pit and slow mine supply",
+      "version": 1
+     }
+    ]
+   },
+   "id": "synthetic-world-chain",
+   "items": [
+    {
+     "kind": "event",
+     "ref": "copper:producer-sales-2025",
+     "state": "same"
+    },
+    {
+     "kind": "passage",
+     "ref": "copper:producer-sales-2025",
+     "state": "same"
+    },
+    {
+     "kind": "passage",
+     "ref": "fcx:k25-mud-rush-85pct",
+     "state": "same"
+    },
+    {
+     "kind": "passage",
+     "ref": "fcx:q3-p-gbc-capacity-targets",
+     "state": "same"
+    }
+   ],
+   "latest_version": 1,
+   "measured": {
+    "price": {
+     "changes": [],
+     "context": [
+      {
+       "change_pct": "-5.0",
+       "from": 2021,
+       "to": 2022
+      },
+      {
+       "change_pct": "-3.8",
+       "from": 2022,
+       "to": 2023
+      },
+      {
+       "change_pct": "9.2",
+       "from": 2023,
+       "to": 2024
+      },
+      {
+       "change_pct": "13.5",
+       "from": 2024,
+       "to": 2025
+      }
+     ],
+     "event_year": 2025,
+     "last_estimated": true,
+     "last_year": 2025,
+     "problem": null,
+     "series": {
+      "label": "Price, annual average, cents per pound: U.S. producer, cathode (COMEX + premium)",
+      "source": "usgs-csv-2026",
+      "unit": "US cents per pound"
+     },
+     "short_term": "Not measured: no monthly or daily price source is retained",
+     "state": "not_yet_measured",
+     "text": "Not yet measured: the retained series ends at 2025 (estimate)"
+    },
+    "target_note": "The thesis's own measure of this reason. It does not measure this event."
+   },
+   "published_on": "2026-11-09",
+   "reading": null,
+   "reasons": [],
+   "state": "available",
+   "steps": [
+    {
+     "current_quote": null,
+     "current_where": null,
+     "document": {
+      "name": "Synthetic annual report on Form 10-K, fiscal 2025",
+      "ref": "copper:sec-producer-2025",
+      "state": "verified"
+     },
+     "kind": "stated",
+     "label": "The producer reports its copper sales for the year",
+     "pinned_quote": null,
+     "pinned_where": null,
+     "problem": null,
+     "quote": "Synthetic copper sales were 4,120 million pounds in 2025.",
+     "ref": "copper:producer-sales-2025",
+     "state": "verified",
+     "where": "paragraph 3"
+    },
+    {
+     "current_quote": null,
+     "current_where": null,
+     "document": {
+      "name": "the FCX 10-K",
+      "ref": "fcx:10k-2025",
+      "state": "verified"
+     },
+     "kind": "stated",
+     "label": "The company expects most output back in the second half",
+     "pinned_quote": null,
+     "pinned_where": null,
+     "problem": null,
+     "quote": "Based on current estimates, PTFI expects approximately 85% of its total production at normal operating rates to be restored in the second half of 2026.",
+     "ref": "fcx:k25-mud-rush-85pct",
+     "state": "verified",
+     "where": "page 25 (printed page 23), Items 1. and 2. Business and Properties > Operations > Indonesia > Grasberg Minerals District Mud Rush Incident"
+    },
+    {
+     "current_quote": null,
+     "current_where": null,
+     "document": {
+      "name": "the FCX 10-Q",
+      "ref": "fcx:10q-2026q3",
+      "state": "verified"
+     },
+     "kind": "stated",
+     "label": "The company names when the block cave nears capacity",
+     "pinned_quote": null,
+     "pinned_where": null,
+     "problem": null,
+     "quote": "PTFI continues to expect to reach 80% of capacity in mid-2027 and approach full capacity by year-end 2027.",
+     "ref": "fcx:q3-p-gbc-capacity-targets",
+     "state": "verified",
+     "where": "page 43 (printed page 43), Part I, Item 2 > Operations > Indonesia > Grasberg Block Cave Ramp-Up"
+    },
+    {
+     "kind": "not_stated",
+     "text": "No retained source states when the pit's output returned"
+    },
+    {
+     "id": "restart-takes-time",
+     "kind": "mechanism",
+     "text": "When a halted mine restarts in stages, the metal it would have supplied reaches users later than planned."
+    }
+   ],
+   "target": {
+    "change_pct": "0.9",
+    "id": "mine-supply-slow",
+    "kind": "reason",
+    "measure": {
+     "compare": "revision",
+     "latest": {
+      "as_shown": "22,900",
+      "basis": "Synthetic mine output",
+      "id": "usgs26-mine-2024",
+      "measure": "Synthetic world mine production",
+      "period": null,
+      "quote": null,
+      "scenario": null,
+      "source": "usgs-2026",
+      "unit": "kt",
+      "value": "22900",
+      "where": "row 5, column World mine production (kt)",
+      "year": "2024"
+     },
+     "material_change_pct": "2",
+     "previous": {
+      "as_shown": "22,700",
+      "basis": "Synthetic mine output",
+      "id": "usgs25-mine-2024",
+      "measure": "Synthetic world mine production",
+      "period": null,
+      "quote": null,
+      "scenario": null,
+      "source": "usgs-2025",
+      "unit": "kt",
+      "value": "22700",
+      "where": "row 6, column World mine production (kt)",
+      "year": "2024"
+     },
+     "supports_when": "lower"
+    },
+    "state": "available",
+    "statement": {
+     "cites": [
+      "usgs26-mine-2024",
+      "usgs25-mine-2024"
+     ],
+     "figures": [
+      {
+       "as_shown": "22,900",
+       "basis": "Synthetic mine output",
+       "id": "usgs26-mine-2024",
+       "measure": "Synthetic world mine production",
+       "period": null,
+       "quote": null,
+       "scenario": null,
+       "source": "usgs-2026",
+       "unit": "kt",
+       "value": "22900",
+       "where": "row 5, column World mine production (kt)",
+       "year": "2024"
+      },
+      {
+       "as_shown": "22,700",
+       "basis": "Synthetic mine output",
+       "id": "usgs25-mine-2024",
+       "measure": "Synthetic world mine production",
+       "period": null,
+       "quote": null,
+       "scenario": null,
+       "source": "usgs-2025",
+       "unit": "kt",
+       "value": "22700",
+       "where": "row 6, column World mine production (kt)",
+       "year": "2024"
+      }
+     ],
+     "passages": [],
+     "status": "interpretation",
+     "text": "Synthetic reading: the newer release puts world mine production in 2024 at 22,900 kt, against 22,700 kt in the earlier release."
+    },
+    "status": "unchanged",
+    "title": "Synthetic mine supply responds slowly"
+   },
+   "title": "Synthetic sales, a halted pit and slow mine supply"
+  }
+ ],
+ "provider_called": false,
+ "thesis": {
+  "id": "copper",
+  "latest_version": 1
+ },
+ "view_version": "event-chains-view-0.1"
+}

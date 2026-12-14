@@ -59,8 +59,6 @@ SERIES = {
     "RIFSRP_F02_N.B": _yield("RIFSRP_F02_N.B", "DWPC", "NA", "Discount (primary credit) rate", "Discount rate",
                              "The rate charged for primary credit under  amendment to the Board's Regulation A"),
 }
-UNIT_NOTE = ("Percent per year as the data entry states it (UNIT Percent:_Per_Year, UNIT_MULT 1); the Treasury yields are "
-             "quoted on an investment basis. Changes are shown in basis points (1 bp = 0.01 percentage point).")
 
 
 class EvidenceRefused(ValueError):

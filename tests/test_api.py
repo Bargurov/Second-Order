@@ -82,7 +82,18 @@ class ApiTests(unittest.TestCase):
                   # Event chains: the owner's review and reading, each one append-only record.
                   "/api/theses/copper/event-chains/{chain_id}/reviews",
                   "/api/theses/copper/event-chains/{chain_id}/readings",
+                  # Link cards: the owner's decision, one append-only record.
+                  "/api/link-cards/{anchor}/cards/{card_id}/decisions",
                   "/api/theses/copper/research/notes",  # Copper research: the owner's note, one append-only record.
+                  "/api/events/inbox/{item_id}/notes",  # Desk: the owner's note on an Inbox entry, one record.
+                  "/api/desk/follow-ups/closings",  # Desk: the owner's explicit closing of a follow-up, one record.
+                  # The expectation trial: the owner's note on a round and its closing, one round-ledger record each.
+                  "/api/watch/rounds/{round_id}/notes", "/api/watch/rounds/{round_id}/closings",
+                  "/api/analogues/{series_id}/reports",  # One explicit local save of the server's report.
+                  # A manual event's follow-up: the owner's note and closing, one event-ledger record each.
+                  "/api/events/manual/{event_id}/notes", "/api/events/manual/{event_id}/closings",
+                  "/api/desk/refresh",  # Desk: the one explicit refresh of every connected feed (desk-refresh-0.1).
+                  "/api/chains/{chain_id}/reviews", "/api/chains/{chain_id}/readings",  # General chains: one record each.
                   "/api/related-cases/events/{kind}/{event_id}/matches",  # Related Cases: the explicit local check.
                   # The retained BIS snapshot: open (build its index once), preview (writes nothing), import (local).
                   "/api/inbox/snapshots/bis/open", "/api/inbox/snapshots/bis/preview",

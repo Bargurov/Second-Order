@@ -104,3 +104,18 @@
   .intake-preview-head > div:nth-child(2) { border-right: 0; }
   .intake-preview-head > div:nth-child(-n + 2) { border-bottom: 1px solid var(--rule); }
 }
+
+/* The entry a form was filled from, and the question before replacing a form already filled (moved here from the
+   Event Inbox's inbox.css, so the form is styled by its own sheet wherever it opens). */
+.intake-origin { grid-column: 1 / -1; display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--accent);
+  background: var(--accent-soft); font-size: 13px; }
+.intake-origin p { margin: 0; overflow-wrap: anywhere; }
+.intake-origin-head { font-weight: 600; }
+.intake-origin-kind { color: var(--ink-2); }
+.intake-origin-label { font: 500 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.intake-origin-excerpt { padding: 7px 9px; border-left: 3px solid var(--rule-strong); background: var(--paper-raised); }
+.intake-origin .intake-confirm { background: var(--paper-raised); }
+.intake-replace { display: grid; gap: 8px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--stamp);
+  background: var(--contradicted-soft); font-size: 13.5px; }
+.intake-replace p { margin: 0; }
+.intake-replace div { display: flex; flex-wrap: wrap; gap: 10px; }

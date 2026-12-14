@@ -1,0 +1,25 @@
+{
+ "n": 4,
+ "approval_id": "aluminum-open-01",
+ "url": "https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-bauxite-alumina.xlsx",
+ "kind": "xlsx",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "e343ed0dd634e9580cc1ec0726657f160c608449b4fc72483ab31f7531e09973",
+ "bytes": 151898,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/usgs-myb2022-bauxite-alumina-tables/myb1-2022-bauxite-alumina.xlsx",
+ "dispatched_at": "2026-11-16T23:40:03.013990+02:00",
+ "body_completed_at": "2026-11-16T23:40:04.507856+02:00",
+ "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+ "named_headers": {
+  "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "last-modified": "Thu, 21 Aug 2025 13:30:16 GMT",
+  "etag": "\"2515a-63ce016f8aa00\"",
+  "content-length": "151898"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

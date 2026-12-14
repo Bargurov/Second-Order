@@ -2,7 +2,8 @@
 // serving an empty temporary folder with SYNTHETIC feeds (--simulated-feeds context), a counting fake of the Board's
 // server (--simulated-market, never asked here) and the committed bundle of real H.15 downloads, read in place.
 //
-// The journey: an Inbox entry's overview with empty sections -> Back to the Inbox -> Analyze this event fills the form ->
+// The Inbox entries are rows of the Events home (/); their dates lie before its 14-day window, so under Older events.
+// The journey: an Inbox entry's overview with empty sections -> Back to the home -> Analyze this event fills the form ->
 // capturing records the entry version as the capture's origin -> one local mock draft -> My analyses links to the
 // capture's overview, which shows the origin, the draft, no review yet and real committed market values -> Open review
 // -> one explicit review save -> the way back returns to the same overview, now showing the current review -> reload
@@ -147,19 +148,32 @@ try {
     return waitFor(`document.readyState === 'complete' && ${ready}`, 15000);
   };
   const overviewReady = `!!document.querySelector("#overview-source") && !!document.querySelector("#overview-market")`;
-  const entryJs = (title) => `[...document.querySelectorAll(".inbox-item")].find((li) =>
-    li.querySelector("h3").textContent === ${JSON.stringify(title)})`;
+  const entryJs = (title) => `[...document.querySelectorAll("li[data-home-item]")].find((li) =>
+    li.querySelector("[data-headline]")?.textContent.trim() === ${JSON.stringify(title)})`;
+  const homeRows = `document.querySelectorAll("li[data-home-item]").length`;
+  /** Every row of the home: the feed's after Show more, and Older events', opened. */
+  const showAll = async () => {
+    for (let i = 0; i < 10 && await evaluate(`!!document.querySelector("button[data-show-more]")`); i++) {
+      await click("button[data-show-more]");
+      await sleep(80);
+    }
+    await evaluate(`(() => { const d = document.querySelector("#home-older"); if (d && !d.open) d.querySelector("summary")
+      .click(); return true; })()`);
+    await waitFor(`!!document.querySelector("#home-older .home-older-body")`);
+  };
 
   // 1. An Inbox entry's overview: feed metadata, and empty sections that say why.
-  await go("/", "!!document.querySelector('.inbox-refresh')");
-  await click(".inbox-refresh");
-  await waitFor(`document.querySelectorAll(".inbox-item").length === 6`, 15000);
+  await go("/", `!!document.querySelector('article[data-page="home"] #desk-sources')`);
+  await click("button[data-refresh]");
+  await waitFor(`!!document.querySelector("[data-home-count]") && !document.querySelector("button[data-refresh]").disabled`, 15000);
+  await showAll();
+  await waitFor(`${homeRows} === 6`, 15000);
   const feedRequests = lines("simulated-feeds", "requests.jsonl").length;
-  const juneOverview = await evaluate(`${entryJs(JUNE)}?.querySelector("a.inbox-overview")?.getAttribute("href")`);
-  check("every Inbox entry links to its overview", (await evaluate(`[...document.querySelectorAll(".inbox-item")]
-    .every((li) => li.querySelector("a.inbox-overview")?.getAttribute("href").startsWith("/events/inbox/"))`)) &&
-    juneOverview?.startsWith("/events/inbox/fed-monetary%3A"));
-  await click(`a.inbox-overview[href="${juneOverview}"]`);
+  const juneOverview = await evaluate(`${entryJs(JUNE)}?.querySelector("a[data-open-event]")?.getAttribute("href")`);
+  check("every Inbox entry links to its overview", (await evaluate(`${homeRows} === 6 &&
+    [...document.querySelectorAll("li[data-home-item]")].every((li) => li.querySelector("a[data-open-event]")
+      ?.getAttribute("href").startsWith("/events/inbox/"))`)) && juneOverview?.startsWith("/events/inbox/fed-monetary%3A"));
+  await click(`a[data-open-event][href="${juneOverview}"]`);
   await waitFor(overviewReady, 15000);
   check("the entry's overview shows feed metadata as such, and is not a Dossier",
     (await text("#overview-source")).includes("Feed metadata") && (await text("#overview-source")).includes(JUNE) &&
@@ -182,10 +196,11 @@ try {
     (await text("#overview-source .overview-text-held")).startsWith("Held text: the headline as the feed supplies it") &&
     (await text("#overview-source")).includes("when this inbox first saw the entry, not when it was published"));
   await evaluate("history.back()");
-  check("Back returns to the Inbox", await waitFor(`location.pathname === "/" && !!document.querySelector(".inbox-item")`));
+  check("Back returns to the Events home, with Older events open again on the entry", await waitFor(
+    `location.pathname === "/" && document.querySelector("#home-older")?.open === true && !!(${entryJs(JUNE)})`));
 
   // 2. Analyze this event, capture with the origin recorded, one local mock draft.
-  await evaluate(`${entryJs(JUNE)}.querySelector(".inbox-analyze").click()`);
+  await evaluate(`${entryJs(JUNE)}.querySelector("button[data-analyze]").click()`);
   await waitFor(`document.querySelector('.intake-form input[type="url"]')?.value.includes("monetary20250618a")`);
   await setValue('.intake-form input[type="date"]', "2025-06-18");
   await setValue('.intake-form input[type="time"]', "14:00");
@@ -260,7 +275,7 @@ try {
     (await text('#overview-history [data-step="analysis"]')).includes("Local mock draft (no provider contacted): a draft") &&
     (await text('#overview-history [data-step="analysis"]')).includes("usage-derived $0") &&
     (await evaluate(`document.querySelector('#overview-history [data-step="analysis"] [data-state="draft"] a')?.getAttribute("href")`))
-      ?.startsWith(`/?draft=${draftId}&from=`));
+      ?.startsWith(`/events?draft=${draftId}&from=`));
   await evaluate("history.back()");
   check("Back from the overview returns to the review editor it came from",
     await waitFor(`location.search.startsWith("?draft=") && !!document.querySelector(".human-review")`, 15000));
@@ -273,9 +288,11 @@ try {
   check("the entry's history is now processed: one saved event, one draft attempt, one review version",
     (await evaluate(`document.querySelector("#overview-history [data-history]")?.dataset.history`)) === "processed" &&
     (await text("#overview-history .overview-history-state")).includes("1 saved event, 1 recorded draft attempt, 1 review version"));
-  await go("/", "document.querySelectorAll('.inbox-item').length === 6");
-  const september = await evaluate(`${entryJs(SEPTEMBER)}.querySelector("a.inbox-overview").getAttribute("href")`);
-  const energy = await evaluate(`${entryJs(ENERGY)}.querySelector("a.inbox-overview").getAttribute("href")`);
+  await go("/", `!!document.querySelector("[data-home-count]")`);
+  await showAll();
+  await waitFor(`${homeRows} === 6`);
+  const september = await evaluate(`${entryJs(SEPTEMBER)}.querySelector("a[data-open-event]").getAttribute("href")`);
+  const energy = await evaluate(`${entryJs(ENERGY)}.querySelector("a[data-open-event]").getAttribute("href")`);
   await go(september, overviewReady);
   check("an entry with no recorded capture is not linked to one by its similar title",
     (await evaluate(`document.querySelector('#overview-analysis [data-gap]')?.dataset.gap`)) === "none" &&
@@ -289,7 +306,7 @@ try {
   const writes = requests.filter((r) => r.method !== "GET").map((r) => new URL(r.url).pathname
     .replace(/\/api\/intake\/[^/]+\/mock-drafts/, "/api/intake/*/mock-drafts").replace(/\/api\/drafts\/[^/]+\/reviews/, "/api/drafts/*/reviews"));
   check("every write was explicit: one refresh, one capture, one mock draft, one review",
-    JSON.stringify(writes.sort()) === JSON.stringify(["/api/drafts/*/reviews", "/api/inbox/refresh", "/api/intake",
+    JSON.stringify(writes.sort()) === JSON.stringify(["/api/desk/refresh", "/api/drafts/*/reviews", "/api/intake",
                                                        "/api/intake/*/mock-drafts"]), JSON.stringify(writes));
   check("overview reads requested no feed and nothing from the Board",
     lines("simulated-feeds", "requests.jsonl").length === feedRequests && lines("simulated-market", "requests.jsonl").length === 0);

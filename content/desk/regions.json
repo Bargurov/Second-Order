@@ -1,0 +1,97 @@
+{
+  "regions_version": "desk-regions-0.1",
+  "note": "Only the owner sets a scope to approved, and then approved_on holds the owner's date. A proposed scope still attributes its rows and says so. A tag entry needs a taxonomy that was checked; none is recorded yet (the BIS spellings are unchecked).",
+  "scopes": [
+    {
+      "source": "fed-monetary",
+      "region": "us",
+      "scope": "U.S. monetary policy, the whole feed",
+      "status": "proposed",
+      "approved_on": null,
+      "definitions": [
+        {
+          "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+          "quote": "Monetary policy in the United States comprises the Federal Reserve's actions and communications …",
+          "read_on": "2026-11-18"
+        },
+        {
+          "url": "https://www.federalreserve.gov/feeds/feeds.htm",
+          "quote": "Monetary Policy",
+          "read_on": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "source": "bls-cpi",
+      "region": "us",
+      "scope": "U.S. national statistics",
+      "status": "proposed",
+      "approved_on": null,
+      "definitions": [
+        {
+          "url": "https://www.bls.gov/cpi/",
+          "quote": "a measure of the average change over time in the prices paid by urban consumers for a market basket of consumer goods and services",
+          "read_on": "2026-11-18"
+        },
+        {
+          "url": "https://www.bls.gov/cpi/",
+          "quote": "Indexes are available for the U.S. and various geographic areas.",
+          "read_on": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "source": "bls-empsit",
+      "region": "us",
+      "scope": "U.S. national statistics",
+      "status": "proposed",
+      "approved_on": null,
+      "definitions": [
+        {
+          "url": "https://www.bls.gov/news.release/empsit.tn.htm",
+          "quote": "conducted by the U.S. Census Bureau for the U.S. Bureau of Labor Statistics",
+          "read_on": "2026-11-18"
+        },
+        {
+          "url": "https://www.bls.gov/ces/",
+          "quote": "CES National Estimates produces data for the nation.",
+          "read_on": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "source": "census-indicators",
+      "region": "us",
+      "scope": "U.S. national statistics",
+      "status": "proposed",
+      "approved_on": null,
+      "definitions": [
+        {
+          "url": "https://www.census.gov/economic-indicators/",
+          "quote": "The U.S. Census Bureau's economic indicator surveys provide monthly and quarterly data …",
+          "read_on": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "source": "cbs-cpi",
+      "region": "il",
+      "scope": "Israel national statistics",
+      "status": "proposed",
+      "approved_on": null,
+      "definitions": [
+        {
+          "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2026/082/10_26_082e.pdf",
+          "quote": "State of Israel",
+          "read_on": "2026-12-03"
+        },
+        {
+          "url": "https://api.cbs.gov.il/index/data/price?id=120010&format=json&download=false&lang=en&coef=false",
+          "quote": "Consumer Price Index - General",
+          "read_on": "2026-12-03"
+        }
+      ]
+    }
+  ],
+  "tags": []
+}

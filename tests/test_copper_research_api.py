@@ -64,11 +64,25 @@ class Research(Api):
 
 
 class Read(Research):
+    def test_copper_overview_summarizes_the_economic_question_at_each_destination(self):
+        with self.app() as client:
+            pages = self.view(client)["desk"]["pages"]
+        topics = {"thesis": ("grids", "recycling"), "tools": ("mine supply", "costs"),
+                  "fcx": ("price", "cash flow"), "metals": ("production", "reserves"),
+                  "events": ("mine", "output")}
+        self.assertEqual([page["id"] for page in pages], list(topics))
+        for page in pages:
+            with self.subTest(page=page["id"]):
+                summary = page["what"].lower()
+                self.assertLessEqual(len(summary), 160)
+                for topic in topics[page["id"]]:
+                    self.assertIn(topic, summary)
+
     def test_get_serves_the_desk_the_comparison_and_no_notes_and_writes_nothing(self):
         before = tree(self.root / "world")
         with self.app() as client:
             shown = self.view(client)
-        self.assertEqual((shown["view_version"], shown["provider_called"]), ("copper-research-view-0.1", False))
+        self.assertEqual((shown["view_version"], shown["provider_called"]), ("copper-research-view-0.2", False))
         pages = {item["id"]: item for item in shown["desk"]["pages"]}
         self.assertEqual(list(pages), ["thesis", "tools", "fcx", "metals", "events"])
         self.assertEqual([pages[key]["path"] for key in pages],
@@ -120,6 +134,30 @@ class Read(Research):
         self.assertEqual((found["prices"]["covered_to"], found["prices"]["text"]),
                          ("2026-09-30", "Retained prices cover up to 2026-09-30. No retained price covers a later "
                                         "date."))
+
+    def test_a_comparison_serves_each_pinned_copy_verified_through_its_pinned_acquisition(self):
+        """basis_documents: each document of the latest version checked through its pinned acquisition, as a note's
+        basis documents are, so a later acquisition (the engine's superseded) is told apart from a pinned copy that is
+        changed or missing."""
+        quarter = fcx_file(self.folders, "10q-2026q3")
+        with self.app() as client:
+            def states() -> tuple[list, list]:
+                found = self.view(client)["comparisons"][0]
+                return ([(item["ref"], item["state"]) for item in found["documents"]],
+                        [(item["ref"], item["state"]) for item in found["basis_documents"]])
+
+            pinned = [("fcx:10k-2025", "verified"), ("fcx:10q-2026q3", "verified")]
+            self.assertEqual(states(), (pinned, pinned))
+            served = self.view(client)["comparisons"][0]["basis_documents"][1]
+            self.assertEqual((sorted(served), served["name"]), (["detail", "name", "ref", "state"], "the FCX 10-Q"))
+            fakes.replace_fcx_acquisition(self.folders, "10q-2026q3")
+            later = [("fcx:10k-2025", "verified"), ("fcx:10q-2026q3", "superseded")]
+            self.assertEqual(states(), (later, pinned))
+            original = flip_byte(quarter)
+            self.assertEqual(states(), (later, [pinned[0], ("fcx:10q-2026q3", "changed")]))
+            quarter.write_bytes(original)
+            quarter.unlink()
+            self.assertEqual(states(), (later, [pinned[0], ("fcx:10q-2026q3", "missing")]))
 
     def test_a_price_of_another_document_is_never_shown(self):
         """A note's basis pins the two publications; a figure of any other document could not be masked with them."""

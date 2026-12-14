@@ -1,7 +1,5 @@
 """End-to-end offline showcase and command-line checks."""
-from datetime import datetime, timezone
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -88,7 +86,7 @@ class ShowcaseTests(unittest.TestCase):
             self.assertEqual(chosen.returncode, 0, chosen.stderr)
             summaries = json.loads(chosen.stdout)
             self.assertEqual({kind: summary["hypotheses"] for kind, summary in summaries.items()},
-                             {"prospective": 0, "replay": 0})  # Showcases never enter research summaries.
+                             {"prospective": 0, "replay": 0, "daily-h15-research-0.1": 0})  # Showcases never do.
             refused = subprocess.run(command + ["--rules-hash", "not-a-hash"], cwd=ROOT,
                                      text=True, capture_output=True, timeout=20)
             self.assertNotEqual(refused.returncode, 0)

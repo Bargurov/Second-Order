@@ -1,6 +1,8 @@
 import type { DriverItem, EventsView, MechanismFile } from "../fuels";
 import { ACTS_ON_TEXT, DRIVERS_COPY as COPY, SOURCE_COPY } from "../fuelsSituation";
+import { eventListing } from "../fuelsEvent";
 import { leadAndRest } from "../fuelsText";
+import { Link } from "../router";
 import { Explanation, MechanismReview, SourceList, TextList } from "./FuelsBits";
 import { SectionHead } from "./CopperBits";
 
@@ -46,6 +48,14 @@ export function FuelsDrivers({ drivers, events }: { drivers: MechanismFile<Drive
       <aside className="fu-events" data-events={events.state} aria-labelledby="events-title">
         <p className="fu-events-k" id="events-title">{COPY.eventsHead}</p>
         <p className="fu-events-text">{events.text}</p>
+        {events.items.length > 0 && (
+          <ul className="fu-events-list">
+            {eventListing(events).map((line) => (
+              <li key={line.id} data-event-id={line.id}><Link to={line.href}>{line.title}</Link>
+                <span className="fu-events-meta">{line.meta}</span></li>
+            ))}
+          </ul>
+        )}
       </aside>
     </section>
   );

@@ -1,0 +1,25 @@
+{
+ "n": 5,
+ "approval_id": "aluminum-sec-docs-01",
+ "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828025038866/a20250630q2ex991earningsre.htm",
+ "kind": "html",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "65faa296ae563336fbafb251956cfeeb43cc812e8caed7399fb53534416aca8a",
+ "bytes": 246202,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/sec-cenx-8k-2025-08-07/a20250630q2ex991earningsre.htm",
+ "dispatched_at": "2026-11-16T23:38:38.564944+02:00",
+ "body_completed_at": "2026-11-16T23:38:43.080004+02:00",
+ "media_type": "text/html",
+ "named_headers": {
+  "content-type": "text/html",
+  "content-encoding": "gzip",
+  "last-modified": "Thu, 07 Aug 2025 20:09:00 GMT",
+  "content-length": "14585"
+ },
+ "contact_declared": true,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

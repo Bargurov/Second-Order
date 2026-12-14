@@ -232,8 +232,8 @@
     "code": "interests_changed",
     "detail": "Your interests were changed in another tab since this page loaded. Nothing was saved.",
     "interests": {
-      "vocabulary_version": "news-interests-0.2",
-      "rule": "An entry concerns an interest when its source's topic is that interest, or when one of the interest's terms appears in its title or excerpt as whole words, ignoring case.",
+      "vocabulary_version": "news-interests-0.3",
+      "rule": "An entry concerns an interest when its source's topic is that interest, or when one of the interest's terms appears in its title or excerpt as whole words, ignoring case. A context term counts only beside one of the interest's terms in the same entry, or when the entry holds context terms of its pair together, one from each group.",
       "vocabulary": [
         {
           "interest": "monetary-policy",
@@ -249,7 +249,9 @@
             "FOMC",
             "Federal Open Market Committee",
             "discount rate"
-          ]
+          ],
+          "context_terms": [],
+          "context_pair": []
         },
         {
           "interest": "employment",
@@ -266,7 +268,9 @@
             "labor market",
             "labor force",
             "wages"
-          ]
+          ],
+          "context_terms": [],
+          "context_pair": []
         },
         {
           "interest": "inflation",
@@ -280,7 +284,9 @@
             "consumer prices",
             "CPI",
             "price index"
-          ]
+          ],
+          "context_terms": [],
+          "context_pair": []
         },
         {
           "interest": "energy",
@@ -300,7 +306,9 @@
             "LNG",
             "renewable",
             "power generation"
-          ]
+          ],
+          "context_terms": [],
+          "context_pair": []
         },
         {
           "interest": "trade",
@@ -316,7 +324,9 @@
             "imports",
             "WTO",
             "World Trade Organization"
-          ]
+          ],
+          "context_terms": [],
+          "context_pair": []
         },
         {
           "interest": "markets",
@@ -336,7 +346,9 @@
             "Dow Jones",
             "recession",
             "GDP"
-          ]
+          ],
+          "context_terms": [],
+          "context_pair": []
         },
         {
           "interest": "technology",
@@ -355,7 +367,9 @@
             "cybersecurity",
             "startup",
             "startups"
-          ]
+          ],
+          "context_terms": [],
+          "context_pair": []
         },
         {
           "interest": "companies",
@@ -372,6 +386,43 @@
             "layoffs",
             "dividend",
             "revenue"
+          ],
+          "context_terms": [],
+          "context_pair": []
+        },
+        {
+          "interest": "metals",
+          "label": "Metals",
+          "sources": [],
+          "terms": [
+            "copper",
+            "smelter",
+            "smelters",
+            "TC/RC",
+            "TC/RCs",
+            "cathode",
+            "cathodes",
+            "ore grade",
+            "ore grades",
+            "mine output",
+            "LME",
+            "London Metal Exchange"
+          ],
+          "context_terms": [
+            "concentrate",
+            "concentrates",
+            "treatment charge",
+            "treatment charges"
+          ],
+          "context_pair": [
+            [
+              "treatment charge",
+              "treatment charges"
+            ],
+            [
+              "concentrate",
+              "concentrates"
+            ]
           ]
         }
       ],

@@ -1,13 +1,16 @@
 import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from "react";
-import { mayLeave } from "./leave";
+import { leaving, mayLeave } from "./leave";
 
 // Two routes do not need a router library: real paths, history API, server fallback to index.html.
 const NAVIGATE = "second-order:navigate";
 const ask = (question: string) => window.confirm(question);
 
-/** Go to `to`, unless a page with unsaved work is told to stay. Returns whether the app went. */
+/** Go to `to`, unless a page with unsaved work is told to stay; a page's note of its place hears the address first.
+ * Returns whether the app went. */
 export function navigate(to: string, options: { replace?: boolean } = {}): boolean {
-  if (!mayLeave(new URL(to, window.location.href).pathname, ask)) return false;
+  const address = new URL(to, window.location.href);
+  if (!mayLeave(address.pathname, ask)) return false;
+  leaving(address);
   if (options.replace) window.history.replaceState(null, "", to);
   else window.history.pushState(null, "", to);
   window.dispatchEvent(new Event(NAVIGATE));

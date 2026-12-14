@@ -1,0 +1,30 @@
+{
+  "state": "ready",
+  "problem": null,
+  "items": [
+    {
+      "id": "eia-weekly:WDISTUS1:2026-10-30",
+      "round": 1,
+      "title": "EIA weekly: distillate stocks, week ending Fri 30 Oct",
+      "week_ending": "2026-10-30",
+      "first_scheduled": "2026-11-04T15:30:00+00:00",
+      "expected_at": "2026-11-04T15:30:00+00:00",
+      "state": "closed",
+      "postponed": false,
+      "missed": false,
+      "path": "/events/watch/eia-weekly%3AWDISTUS1%3A2026-10-30"
+    },
+    {
+      "id": "eia-weekly:WDISTUS1:2026-11-06",
+      "round": 2,
+      "title": "EIA weekly: distillate stocks, week ending Fri 6 Nov",
+      "week_ending": "2026-11-06",
+      "first_scheduled": "2026-11-11T15:30:00+00:00",
+      "expected_at": "2026-11-11T15:30:00+00:00",
+      "state": "figure_held",
+      "postponed": false,
+      "missed": true,
+      "path": "/events/watch/eia-weekly%3AWDISTUS1%3A2026-11-06"
+    }
+  ]
+}

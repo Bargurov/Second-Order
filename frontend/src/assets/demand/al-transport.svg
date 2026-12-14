@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350">
+<defs>
+<pattern id="m" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#ebe5d6"/><line x1="0" y1="1" x2="4" y2="1" stroke="#45423b" stroke-width="1"/></pattern>
+<pattern id="d" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.7" fill="#8a8476"/><circle cx="5" cy="5" r="0.7" fill="#8a8476"/></pattern>
+</defs>
+<rect x="20" y="304" width="600" height="34" fill="url(#d)"/>
+<line x1="20" y1="304" x2="620" y2="304" stroke="#1c1b18" stroke-width="1.4"/>
+<path d="M74,266 L74,230 Q76,214 96,210 L176,202 L238,152 Q246,146 258,146 L376,146 Q390,146 400,156 L446,202 L478,208 Q494,212 494,228 L494,266 Z" fill="url(#m)" stroke="#1c1b18" stroke-width="1.6" data-part="body"/>
+<polygon points="200,200 248,160 306,160 306,200" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.2"/>
+<polygon points="318,160 374,160 416,200 318,200" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.2"/>
+<line x1="198" y1="200" x2="198" y2="262" stroke="#1c1b18" stroke-width="1.1"/>
+<line x1="312" y1="160" x2="312" y2="262" stroke="#1c1b18" stroke-width="1.1"/>
+<line x1="424" y1="204" x2="424" y2="262" stroke="#1c1b18" stroke-width="1.1"/>
+<line x1="198" y1="262" x2="424" y2="262" stroke="#1c1b18" stroke-width="1.1"/>
+<rect x="282" y="214" width="16" height="4" fill="#1c1b18"/><rect x="394" y="214" width="16" height="4" fill="#1c1b18"/>
+<rect x="96" y="266" width="376" height="12" fill="url(#m)" stroke="#1c1b18" stroke-width="1.3" data-part="chassis"/>
+<rect x="452" y="222" width="34" height="18" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"/>
+<line x1="456" y1="227" x2="482" y2="227" stroke="#1c1b18" stroke-width="0.8"/><line x1="456" y1="231" x2="482" y2="231" stroke="#1c1b18" stroke-width="0.8"/><line x1="456" y1="235" x2="482" y2="235" stroke="#1c1b18" stroke-width="0.8"/>
+<circle cx="158" cy="274" r="30" fill="#45423b" stroke="#1c1b18" stroke-width="1.4"/>
+<circle cx="158" cy="274" r="13" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"/>
+<circle cx="412" cy="274" r="30" fill="#45423b" stroke="#1c1b18" stroke-width="1.4"/>
+<circle cx="412" cy="274" r="13" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"/>
+<circle cx="560" cy="104" r="66" fill="#fbf9f3" stroke="#8a8476" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M560,50 Q567,54 567,66 L567,148 Q560,160 553,148 L553,66 Q553,54 560,50 Z" fill="url(#m)" stroke="#1c1b18" stroke-width="1.3" data-part="fuselage"/>
+<polygon points="553,92 500,120 500,128 553,112" fill="url(#m)" stroke="#1c1b18" stroke-width="1.3" data-part="wings"/>
+<polygon points="567,92 620,120 620,128 567,112" fill="url(#m)" stroke="#1c1b18" stroke-width="1.3" data-part="wings"/>
+<polygon points="553,138 536,150 536,155 553,150" fill="url(#m)" stroke="#1c1b18" stroke-width="1.1" data-part="wings"/>
+<polygon points="567,138 584,150 584,155 567,150" fill="url(#m)" stroke="#1c1b18" stroke-width="1.1" data-part="wings"/>
+</svg>

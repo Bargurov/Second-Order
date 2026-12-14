@@ -1,5 +1,96 @@
 # Broader financial reporting: what access each examined source allows (checked 2026-10-25 and 2026-10-26)
 
+## 2026-12-06 metals sources (news-registry-0.6, news-interests-0.3)
+
+The owner asked (2026-12-06, Part B) for metals coverage in the news: ICSG's publications, the IEA's news and
+commentaries and USGS news releases, each as one registry entry with what its own terms allow; a deterministic
+`metals` interest; and a GDELT query proposed, not run. Each publisher's own terms page, its news listing and, where
+relevant, robots.txt were read on 2026-12-06. No feed was requested, no account or form was used and nothing was
+bought. Licensed commercial press (Bloomberg, Reuters, AP) is unchanged: still `needs_agreement`, no feed.
+Revised 2026-12-07 at the owner's review: the USGS feed's rights are read entry by entry (below), a treatment charge
+with a concentrate is metals on its own, and ICSG's notice is linked at https://icsg.org/copyright/ (the same notice,
+read again there that day).
+
+| Publisher (registry key) | Channel | Status | May store and show | May go to a model | Basis (read 2026-12-06) |
+| --- | --- | --- | --- | --- | --- |
+| U.S. Geological Survey (`usgs-news`) | RSS, `https://www.usgs.gov/news/national-news-release/feed`, linked as "Subscribe (RSS feed)" from [national news releases](https://www.usgs.gov/news/news-releases/national-news-releases) | `connected`; tested on SYNTHETIC feeds only, never requested (`live_verified` null) | Entry by entry (event-inbox-parser-0.3). Credited to the USGS alone, no rights notice: headline, link and the feed's excerpt, credited "Credit: U.S. Geological Survey". Any other (another creator, the USGS with another or an office, no creator, or a rights notice): headline and link only, credited to whom it names; its excerpt is never kept or shown. No complete response kept (`keep_raw` false); no images | Only an entry credited to the USGS alone: its headline and excerpt. Any other entry: nothing | "USGS-authored or produced data and information are considered to be in the U.S. Public Domain"; third-party images need their holders' permission ([copyrights and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)). robots.txt disallows only admin, search and account paths; no crawl delay |
+| International Energy Agency, news and commentaries (`iea-news`) | None documented: [news](https://www.iea.org/news) lists news, commentaries and press releases with no RSS or Atom feed, only e-mail newsletters and podcasts | `not_connected`: no machine-readable channel; reading the pages would be scraping | Nothing (not connected). If a documented channel appears: IEA-authored headline and text with credit | Its own text, if connected: CC BY 4.0 allows it with credit and changes indicated; logos, photos, joint and third-party material excluded | IEA material "licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence", with the exclusions named; other uses to Rights@iea.org; nothing on feeds or automated access; the AI-agent terms cover the IEA's own agents ([terms](https://www.iea.org/terms)) |
+| International Copper Study Group (`icsg`) | None: [press releases](https://icsg.org/press-releases/) has no RSS or Atom feed; "Subscribe to Press Release" leads to its contact page | `needs_agreement`: ICSG's prior permission, and a channel | Nothing in the news. Reasonable extracts for comment or review only, acknowledged (the copper thesis shows its October forecast's direction as a checked link) | No | "No part of this site may be reproduced by any means without the prior permission of the International Copper Study Group"; "Reasonable extracts are permitted for the purpose of comment or review" ([copyright](https://icsg.org/copyright/)) |
+
+**USGS item rights (event-inbox-parser-0.3, 2026-12-07).** The USGS's terms put its own work in the public domain, not
+"non-USGS" material on its pages, so each feed entry is read before anything of it is kept (`feed_credits.rights`):
+
+| Kind (`rights.basis`) | When | Kept and shown | Material for a model |
+| --- | --- | --- | --- |
+| `own` | Every creator it credits (dc:creator, author, media:credit) names the USGS and nothing else ("U.S. Geological Survey", "USGS", "United States Geological Survey", "US Geological Survey", or these together), and it carries no rights notice | Headline, link, excerpt; "Credit: U.S. Geological Survey" | Headline and excerpt |
+| `external` | It credits only others (a person's name the feed does not tie to the USGS counts as another), or carries a rights notice and credits no one | Headline and link; "By <creator>; listed by U.S. Geological Survey" | Nothing |
+| `shared` | It credits the USGS with another creator, credits an office or partner named with the USGS ("USGS and NOAA", "USGS Volcano Science Center"), or credits the USGS and carries a rights notice | Headline and link, credited the same way | Nothing |
+| `unclear` | It credits no one and carries no notice | Headline and link; "Listed by U.S. Geological Survey; creator not stated" | Nothing |
+
+A rights notice is a dc:rights, Atom rights or media:copyright element, or a mark in the title or excerpt ("©", "(c)
+2026", "copyright", "all rights reserved", "used with permission", "courtesy of"); only the element's text, or the mark
+alone, is kept as `rights.notice`, never the words around it. A rights element is no notice only when its whole
+wording, word for word (ignoring case), is a plain statement of public domain written in letters, spaces and full stops
+alone, with no address beside it: "Public domain", "In the public domain", "This work is in the public domain", "U.S.
+public domain", "In the U.S. public domain" (2026-12-07). Any other wording is a notice, so a negation ("This material
+is not in the public domain"), an exception ("Public domain, except third-party material"), a sign ("Public domain ©",
+"Public domain (c)"), an address (a media:copyright that gives only a `url`, kept as "rights stated at <address>", or
+a `url` beside "Public domain") or an empty element ("a rights element with no wording") makes a USGS-credited entry
+`shared`: headline and link only, never material. "Public domain." on its own keeps the entry `own`.
+Each entry keeps `rights: {basis, credited, notice}`. Reading a record or archive recomputes the basis from the
+credits and notice it holds and refuses it as malformed when they disagree (an `own` entry needs every credit to name
+the USGS alone and no notice), or when an excerpt sits beside any basis but `own`; a story's material lists such an
+entry as not used, with the reason.
+
+Example of what is kept, from the SYNTHETIC test feed (`tests/test_news_metals.py`): an `own` entry keeps
+`"excerpt": "OWN-EXCERPT Synthetic estimate of world mine output.", "rights": {"basis": "own", "credited": ["U.S.
+Geological Survey"], "notice": null}`; an `external` one keeps `"excerpt": null, "rights": {"basis": "external",
+"credited": ["Jane Doe, University of Somewhere"], "notice": "© 2026 University of Somewhere. All rights reserved."}`,
+and its excerpt's text is in no byte written.
+
+The conservative default: the real feed was never requested, so which credits it carries is not known. If it states
+no creator, every entry is `unclear` and the USGS feed shows headlines and links only, used for nothing, until the
+owner decides otherwise on what its first explicit refresh shows (that refresh's acquisition record names
+event-inbox-parser-0.3).
+
+The USGS feed spans every earth science, so it has no registry interest: each entry's interests come from its words,
+and a minerals release that names none of the metals terms (for example "USGS Projects World Production Capacity for 8
+Critical Minerals", 12 Nov 2026) is not marked `metals`. Connecting it adds one official feed to the Desk's publisher
+feeds (15 to 16). Its first request is the operator's next explicit `news refresh`; nothing is scheduled.
+
+**The `metals` interest (news-interests-0.3).** Whole words, ignoring case, in an entry's title or excerpt. Terms:
+copper, smelter, smelters, TC/RC, TC/RCs, cathode, cathodes, ore grade, ore grades, mine output, LME, London Metal
+Exchange. Context terms, counted only beside a term in the same entry: concentrate, concentrates, treatment charge,
+treatment charges; or (2026-12-07) as a pair, a treatment charge (or charges) together with a concentrate (or
+concentrates), with no other term. So "Treatment charges slump as smelters compete for concentrate" and "Treatment
+charges collapse as zinc concentrate shipments rise" are metals, while "Investors concentrate on the Fed's minutes",
+"Hospitals raise treatment charges" and "Orange juice concentrate prices jump" are not, nor is a headline holding two
+words of one group ("Juice makers concentrate on frozen concentrates"); "Copperfield" and "concentrated" are other
+words. The interests screen says it under Metals. Adding "critical minerals" (the USGS headline above) is a separate
+decision, not made here.
+
+**GDELT: the proposed metals query (documented, not run).** For the GDELT DOC 2.0 API the application already uses
+(`news_index`, registry entry `gdelt-index`), one explicit operator request per lookup, never scheduled:
+
+    query = (copper OR smelter OR smelters OR "copper concentrate" OR "treatment charges" OR cathode
+             OR "ore grade" OR "mine output" OR "London Metal Exchange") sourcelang:english
+    mode=artlist  format=json  maxrecords=50  sort=datedesc  startdatetime/enddatetime = the last 24 hours
+
+- What would be kept and shown: each article's address, title as GDELT indexed it, domain and the time GDELT saw it,
+  as a headline and link credited to its domain and "Indexed by the GDELT Project (https://www.gdeltproject.org/)". An
+  article is shown only when its title passes the `metals` interest rule above, so the query can stay broad.
+- Never: its text (GDELT holds none), a summary, a brief, or anything of it sent to a model; the publishers' own terms
+  are theirs, not GDELT's.
+- Why these words: TC/RC would reach the index as two two-letter fragments that match unrelated text, so it is left
+  out and "treatment charges" stands in; "concentrate" alone is too common, so "copper concentrate"; "LME" alone also
+  names other things, so the exchange's full name. "copper" alone also finds copper theft and wiring, which the
+  interest rule does not exclude either. The syntax follows GDELT's DOC 2.0 notes (read 2026-12-06,
+  https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/): an OR block in parentheses with capitalised OR, not
+  nested; quoted exact phrases; `sourcelang:`; at most 250 records.
+- Limits as `news_index`: at most one request every five seconds, a 429 recorded as rate-limited (never "no
+  coverage") with its cooldown. Not built into a command in this increment: the query is recorded here for the owner's
+  decision.
+
 ## 2026-10-26 newsroom update (news-registry-0.5)
 
 56 newsrooms and news publishers were examined on 2026-10-26 against their own feed catalogues, robots.txt and terms,

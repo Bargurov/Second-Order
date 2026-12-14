@@ -1,0 +1,21 @@
+{
+ "about": {
+  "id": "eia-weekly:WDISTUS1:2026-10-30",
+  "kind": "release"
+ },
+ "account": {
+  "user_id": "u-1",
+  "username": "owner"
+ },
+ "closes": {
+  "ledger": "rounds",
+  "note_id": "277fcfaa3dd0719741534c828a4b2e605d486d9be08e1858534a815e292eea7e"
+ },
+ "note_id": "cc509b8b4985c7bc57329d65bef5221e948366813dfe15c5897b557d797b9d64",
+ "parent_note_id": "277fcfaa3dd0719741534c828a4b2e605d486d9be08e1858534a815e292eea7e",
+ "record_kind": "closing",
+ "record_version": "release-note-0.1",
+ "saved_at": "2026-11-05T12:00:00+00:00",
+ "sequence": 2,
+ "text": "TEST VALUE, not the owner's view: the round is done."
+}

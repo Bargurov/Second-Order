@@ -95,6 +95,19 @@ class RecordTests(Folder):
                 self.assertEqual([row["outcome"] for row in records(inbox, "eia-todayinenergy")], ["accepted"])
                 self.assertEqual([row["outcome"] for row in records(inbox, "wto-news")], ["accepted"])
 
+    def test_a_reader_with_a_contact_requests_bls_and_the_records_never_hold_the_contact(self):
+        test_contact = "TEST VALUE contact (test@example.org)"
+        network = Network(standard())
+        fetcher = event_inbox.FeedFetcher.from_environment(lambda: (test_contact, "windows_user"))
+        fetcher.transport = httpx.MockTransport(network)
+        event_inbox.refresh(self.inbox, fetcher, clock())
+        self.assertIn(CPI, network.urls())
+        (record,) = records(self.inbox, "bls-cpi")
+        self.assertIs(record["request"]["contact_sent"], True)
+        for path in self.inbox.rglob("*"):
+            if path.is_file():
+                self.assertNotIn(test_contact, path.read_text(encoding="utf-8", errors="replace"))
+
     def test_a_source_that_was_not_requested_has_no_record(self):
         network = Network(standard())
         event_inbox.refresh(self.inbox, network.fetcher(contact=None), clock())

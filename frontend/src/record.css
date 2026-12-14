@@ -1,0 +1,30 @@
+/* The Call record (/events/record), built on the round page's styles: the counters in one labelled group, each round as
+   a row of three cells, the notes, and the pilot apart after a rule. Every line wraps; at 375 px the cells stack. */
+.rc-page { padding-bottom: 40px; }
+.rc-counts { margin-top: 22px; padding: 14px 16px; border: 1px solid var(--ink); min-width: 0; }
+.rc-counts h2 { margin: 0 0 8px; }
+.rc-counters { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
+.rc-counters > li { display: flex; flex-direction: column; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.rc-count { font: 400 clamp(28px, 4vw, 40px)/1.1 var(--serif); }
+.rc-count-name, .rc-aim { font: 400 12px/1.5 var(--mono); color: var(--ink-2); }
+.rc-section { min-width: 0; margin-top: 30px; }
+.rc-section h2 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--ink);
+  font: 400 23px/1.2 var(--serif); }
+.rc-rows { margin: 0; padding: 0; list-style: none; }
+.rc-row { min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.rc-row-title { margin: 0 0 8px; font: 500 14px/1.5 var(--mono); }
+.rc-stage { color: var(--ink-2); font-weight: 400; }
+.rc-row-title a { display: inline-flex; align-items: center; min-height: 44px; }
+.rc-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 22px; }
+.rc-cell { min-width: 0; }
+.rc-cell-label { margin: 0 0 4px; font: 500 10.5px/1.7 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-2); }
+.rc-line { margin: 6px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.rc-rule { margin: 36px 0 0; border: 0; border-top: 1px solid var(--rule-strong); }
+.rc-showcase { margin-top: 18px; }
+@media (max-width: 800px) {
+  .rc-cells { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .rc-counts { padding: 12px; }
+}

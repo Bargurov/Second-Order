@@ -7,7 +7,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import socket
 import stat
 import tempfile
 import unittest

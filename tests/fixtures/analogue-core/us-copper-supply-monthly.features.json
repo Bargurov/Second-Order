@@ -1,0 +1,196 @@
+{
+  "schema": "analogue-features-1.0",
+  "definition_id": "synthetic-us-copper-supply-monthly",
+  "version": "1.0",
+  "synthetic": true,
+  "calendar": {
+    "kind": "monthly",
+    "week_ending": null,
+    "seasonal": true
+  },
+  "series": [
+    {
+      "id": "refined",
+      "adapter": "synthetic",
+      "source_id": "USGS-MIS-like refined (synthetic)",
+      "label": "refined copper output",
+      "unit": "kt",
+      "span": 1,
+      "frequency": "monthly",
+      "aggregate": null,
+      "availability": {
+        "kind": "lag_days",
+        "days": 270,
+        "basis": "USGS Mineral Industry Surveys, copper: issues lag 8 to 9 months (Jul-Sep 2025 issue dated May 2026; Metals historical data track, 2026-12-13); not a fixed schedule"
+      },
+      "use_scope": "open",
+      "revisions": "monthly figures are revised in later issues; only the latest vintage is held"
+    },
+    {
+      "id": "imports",
+      "adapter": "synthetic",
+      "source_id": "USGS-MIS-like imports (synthetic)",
+      "label": "refined copper imports",
+      "unit": "kt",
+      "span": 1,
+      "frequency": "monthly",
+      "aggregate": null,
+      "availability": {
+        "kind": "lag_days",
+        "days": 270,
+        "basis": "USGS Mineral Industry Surveys, copper: issues lag 8 to 9 months (Jul-Sep 2025 issue dated May 2026; Metals historical data track, 2026-12-13); not a fixed schedule"
+      },
+      "use_scope": "open",
+      "revisions": "monthly figures are revised in later issues; only the latest vintage is held"
+    },
+    {
+      "id": "exports",
+      "adapter": "synthetic",
+      "source_id": "USGS-MIS-like exports (synthetic)",
+      "label": "refined copper exports",
+      "unit": "kt",
+      "span": 1,
+      "frequency": "monthly",
+      "aggregate": null,
+      "availability": {
+        "kind": "lag_days",
+        "days": 270,
+        "basis": "USGS Mineral Industry Surveys, copper: issues lag 8 to 9 months (Jul-Sep 2025 issue dated May 2026; Metals historical data track, 2026-12-13); not a fixed schedule"
+      },
+      "use_scope": "open",
+      "revisions": "monthly figures are revised in later issues; only the latest vintage is held"
+    },
+    {
+      "id": "stocks",
+      "adapter": "synthetic",
+      "source_id": "USGS-MIS-like stocks (synthetic)",
+      "label": "refined copper stocks, end of month",
+      "unit": "kt",
+      "span": 0,
+      "frequency": "monthly",
+      "aggregate": null,
+      "availability": {
+        "kind": "lag_days",
+        "days": 270,
+        "basis": "USGS Mineral Industry Surveys, copper: issues lag 8 to 9 months (Jul-Sep 2025 issue dated May 2026; Metals historical data track, 2026-12-13); not a fixed schedule"
+      },
+      "use_scope": "open",
+      "revisions": "monthly figures are revised in later issues; only the latest vintage is held"
+    },
+    {
+      "id": "mine",
+      "adapter": "synthetic",
+      "source_id": "USGS-MIS-like mine (synthetic)",
+      "label": "mine output, copper content",
+      "unit": "kt",
+      "span": 1,
+      "frequency": "monthly",
+      "aggregate": null,
+      "availability": {
+        "kind": "lag_days",
+        "days": 270,
+        "basis": "USGS Mineral Industry Surveys, copper: issues lag 8 to 9 months (Jul-Sep 2025 issue dated May 2026; Metals historical data track, 2026-12-13); not a fixed schedule"
+      },
+      "use_scope": "open",
+      "revisions": "monthly figures are revised in later issues; only the latest vintage is held"
+    }
+  ],
+  "derived": [
+    {
+      "id": "supply",
+      "op": "signed_sum",
+      "unit": "kt",
+      "words": "refined supply (output + imports - exports)",
+      "terms": [
+        {
+          "series": "refined",
+          "sign": 1
+        },
+        {
+          "series": "imports",
+          "sign": 1
+        },
+        {
+          "series": "exports",
+          "sign": -1
+        }
+      ]
+    }
+  ],
+  "norm": {
+    "kind": "same_season_trailing_mean",
+    "years": 5
+  },
+  "features": [
+    {
+      "id": "S",
+      "words": "stock gap to the five-year same-month average",
+      "op": "norm_gap_pct",
+      "of": {
+        "series": "stocks"
+      },
+      "k": null,
+      "unit": "pp"
+    },
+    {
+      "id": "S3",
+      "words": "3-month change in the stock gap",
+      "op": "change",
+      "of": {
+        "feature": "S"
+      },
+      "k": 3,
+      "unit": "pp"
+    },
+    {
+      "id": "supply3",
+      "words": "3-month average refined supply",
+      "op": "mean",
+      "of": {
+        "series": "supply"
+      },
+      "k": 3,
+      "unit": "kt"
+    },
+    {
+      "id": "G",
+      "words": "12-month growth of 3-month average refined supply",
+      "op": "pct_change",
+      "of": {
+        "feature": "supply3"
+      },
+      "k": 12,
+      "unit": "pp"
+    },
+    {
+      "id": "mine12",
+      "words": "12-month growth of mine output",
+      "op": "pct_change",
+      "of": {
+        "series": "mine"
+      },
+      "k": 12,
+      "unit": "pp"
+    }
+  ],
+  "display": [],
+  "outcomes": {
+    "features": [
+      "S"
+    ],
+    "series": [
+      "stocks"
+    ]
+  },
+  "breaks": [
+    {
+      "period": "0033-01-01",
+      "series": [
+        "stocks"
+      ],
+      "kind": "coverage",
+      "source": "synthetic: the stock survey adds sites",
+      "note": "stock levels before and after are not comparable; never spliced"
+    }
+  ]
+}

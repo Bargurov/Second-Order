@@ -20,7 +20,7 @@ export function NotFoundPage({ index, what }: { index: Loaded<DossierIndex>; wha
         </>
       )}
       <p>
-        <Link to="/">Back to the Tracker</Link>
+        <Link to="/">Back to Events</Link>
       </p>
     </section>
   );

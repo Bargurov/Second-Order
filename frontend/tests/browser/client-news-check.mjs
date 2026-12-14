@@ -362,6 +362,12 @@ try {
     await exists("[data-no-interests]") && await evaluate(`document.querySelector(".client-interests").open`) &&
     (await evaluate(`document.querySelector(".client-news").dataset.scope`)) === "all" &&
     mock.requests.some((item) => item.path === "/api/user/news" && item.query === "?scope=all"));
+  const contextLines = await evaluate(`[...document.querySelectorAll(".client-interest")].map((row) =>
+    [row.querySelector("input").value, row.querySelector("[data-context-rule]")?.textContent ?? null])`);
+  check("the interests screen says when Metals' context terms count (beside a term, or as its pair), and only there",
+    JSON.stringify(contextLines.filter(([, line]) => line !== null)) === JSON.stringify([["metals",
+      "Also “concentrate”, “concentrates”, “treatment charge”, “treatment charges” beside one of these; or "
+      + "“treatment charge” or “treatment charges” with “concentrate” or “concentrates”."]]), JSON.stringify(contextLines));
   const all = fixture("news-contract-news-all").news;
   check("every entry the server listed is shown, in its order", (await count(".client-news-entry")) === all.entries.length &&
     JSON.stringify(await evaluate(`[...document.querySelectorAll(".client-news-entry")].map((e) => e.dataset.entry)`)) ===

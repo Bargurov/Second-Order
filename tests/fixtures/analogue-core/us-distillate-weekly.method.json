@@ -1,0 +1,104 @@
+{
+  "schema": "analogue-method-1.0",
+  "method_id": "synthetic-us-distillate-weekly",
+  "method_version": "1.0",
+  "status": "draft",
+  "frozen_on": null,
+  "tier": "descriptive",
+  "engine": "analogue-core-1",
+  "domain": "fuels",
+  "title": "SYNTHETIC U.S. distillate-like weekly stocks: level gap, 4-week change, 13-week momentum",
+  "synthetic": true,
+  "state_definition": {
+    "id": "synthetic-us-distillate-weekly",
+    "version": "1.0",
+    "sha256": "416497ed38bd4754b27079b80fa8ba8f2f1579cb97f94c2e543e4e5ca7a47622"
+  },
+  "breaks_file": null,
+  "features": [
+    {
+      "id": "A",
+      "words": "level gap to the five-year average",
+      "unit": "pp",
+      "band_step": "0.25"
+    },
+    {
+      "id": "C4",
+      "words": "4-week change in the gap",
+      "unit": "pp",
+      "band_step": "0.25"
+    },
+    {
+      "id": "C13",
+      "words": "13-week momentum in the gap",
+      "unit": "pp",
+      "band_step": "0.25"
+    }
+  ],
+  "primary": "A",
+  "match": {
+    "season_window": 42,
+    "eligibility": "available",
+    "run_gap": 4,
+    "separation": 26,
+    "pool_minimum": 10,
+    "set_minimum": 5,
+    "set_pool_minimum": 10,
+    "coverage_scope": "target",
+    "sensitivity": [
+      "0.75",
+      "1.25"
+    ],
+    "pool_from": null,
+    "regimes": [],
+    "cross_check": {
+      "distance_cap": "0.75",
+      "distance_k": 8,
+      "path_feature": "A",
+      "path_periods": 13,
+      "path_cap": "3.00"
+    }
+  },
+  "followed": {
+    "horizons": [
+      4,
+      8,
+      13,
+      26
+    ],
+    "features": [
+      "A"
+    ],
+    "series": [
+      "stocks"
+    ],
+    "path_before": 13,
+    "path_after": 26,
+    "outcome_window": {
+      "first": 1,
+      "last": 26
+    },
+    "summarised_horizons": [
+      4,
+      8,
+      13,
+      26
+    ],
+    "season_benchmark": true
+  },
+  "bands": null,
+  "calibration": null,
+  "not_compared": [
+    "prices and crack spreads",
+    "demand (product supplied)",
+    "refinery runs",
+    "imports and exports",
+    "weather",
+    "the futures curve",
+    "policy"
+  ],
+  "words": {
+    "norm": "five-year average",
+    "unit": "kb"
+  }
+}

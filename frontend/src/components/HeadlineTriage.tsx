@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Loaded } from "../api";
 import { officialLink, utcStamp, type InboxItem } from "../inbox";
+import type { TriageReturn } from "../inboxList";
 import {
   approveRequest, attemptLabel, currentEntry, feedDateNote, fetchRequests, fetchSelection, groupedSections, scopeNote,
   listedLabel, MAX_SELECTION, previewTriage, recheckLabel, recheckOutcome, recheckResponse, sameEntries, sendOutcome,
@@ -18,21 +19,28 @@ type Message = { text: string; tone: "done" | "error"; reread?: boolean };
  * come along only as comparison context, and the one request (or none) the missing work needs, with its exact bytes and
  * a planning estimate. A response needs its own explicit approval. Nothing is refreshed, fetched, scheduled or sent in
  * the background, and a failed or uncertain entry is requested again only when the operator ticks it.
+ *
+ * ``onViewChange`` reports the results shown (their entries, mode and re-request ticks), so the inbox can note them on
+ * the way to Analyze an event; ``restore`` brings them back on the way home with one read of the saved records
+ * (fetchSelection), never a preview or a request, and focuses the result row the reader left from.
  */
-export function HeadlineTriage({ current, selected, onSelect, onClear, onAnalyze, busy }: {
+export function HeadlineTriage({ current, selected, onSelect, onClear, onAnalyze, onViewChange, restore = null }: {
   current: InboxItem[];
   selected: string[];
   onSelect: (ids: string[]) => void;
   onClear: () => void;
   onAnalyze: (item: InboxItem) => void;
-  busy: boolean;
+  onViewChange?: (shown: Omit<TriageReturn, "focus"> | null) => void;
+  restore?: TriageReturn | null;
 }) {
-  const [mode, setMode] = useState<Mode>("simulated");
-  const [reprocess, setReprocess] = useState<string[]>([]);
+  const [mode, setMode] = useState<Mode>(restore?.mode ?? "simulated");
+  const [reprocess, setReprocess] = useState<string[]>(restore?.reprocess ?? []);
   const [view, setView] = useState<SelectionView | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState<Message | null>(null);
   const [requests, setRequests] = useState<Loaded<RequestsListing>>({ state: "loading" });
+  const focusEntry = useRef<string | null>(restore?.focus ?? null);  // The result row to focus once restored.
+  const panelRef = useRef<HTMLDivElement | null>(null);
 
   const loadRequests = useCallback(async (signal?: AbortSignal) => {
     const loaded = await fetchRequests(signal).catch(() => null);
@@ -43,6 +51,34 @@ export function HeadlineTriage({ current, selected, onSelect, onClear, onAnalyze
     void loadRequests(controller.signal);
     return () => controller.abort();
   }, [loadRequests]);
+
+  // The results open before Analyze an event, read again from the saved records: a read, nothing planned or sent.
+  useEffect(() => {
+    if (!restore) return;
+    const controller = new AbortController();
+    setPhase("reading");
+    fetchSelection(restore.ids, restore.mode, restore.reprocess, controller.signal).then((loaded) => {
+      setPhase("idle");
+      if (loaded.state === "ready") setView(loaded.data);
+      else setMessage({ tone: "error", text: "The triage results could not be read again: " +
+        (loaded.state === "loading" ? "they did not load" : loaded.message) });
+    }, () => {});
+    return () => controller.abort();
+  }, []);  // Once, on the way back: `restore` is the note read when the inbox opened.
+  useEffect(() => {
+    onViewChange?.(view ? { ids: view.items.map((row) => row.input.id), mode: view.mode, reprocess: view.plan.reprocess }
+      : null);
+    const id = focusEntry.current;
+    if (!view || id === null) return;
+    focusEntry.current = null;
+    const row = [...(panelRef.current?.querySelectorAll<HTMLElement>(".triage-results .triage-row") ?? [])]
+      .find((element) => element.dataset.entry === id);
+    const button = row?.querySelector<HTMLElement>(".triage-analyze");
+    if (row && button) {
+      row.scrollIntoView({ block: "center" });
+      button.focus({ preventScroll: true });
+    }
+  }, [view]);
 
   const paidEnabled = requests.state === "ready" && requests.data.modes.paid.enabled;
   const working = phase !== "idle";
@@ -116,9 +152,9 @@ export function HeadlineTriage({ current, selected, onSelect, onClear, onAnalyze
   };
 
   return (
-    <div className="triage" aria-labelledby="triage-title">
+    <div className="triage" aria-labelledby="triage-title" ref={panelRef}>
       <div className="triage-bar">
-        <h3 id="triage-title">Headline triage</h3>
+        <h3 id="triage-title" tabIndex={-1}>Headline triage</h3>
         <span className="triage-count">{selected.length} of {MAX_SELECTION} selected</span>
         <fieldset className="triage-mode-choice" disabled={working}>
           <legend>Response</legend>
@@ -150,7 +186,7 @@ export function HeadlineTriage({ current, selected, onSelect, onClear, onAnalyze
       )}
       {view && (
         <TriagePanel view={view} current={current} selected={selected} mode={mode} reprocess={chosen} phase={phase}
-          busy={busy} onApprove={approve} onAnalyze={onAnalyze} onClose={() => setView(null)}
+          onApprove={approve} onAnalyze={onAnalyze} onClose={() => setView(null)}
           onReprocess={(ids, on) => setReprocess((now) => on ? [...new Set([...now, ...ids])] : now.filter((id) => !ids.includes(id)))} />
       )}
       <SavedRequests requests={requests} working={working} onRecheck={recheck} onShow={(row) => {
@@ -163,7 +199,7 @@ export function HeadlineTriage({ current, selected, onSelect, onClear, onAnalyze
   );
 }
 
-function TriagePanel({ view, current, selected, mode, reprocess, phase, busy, onApprove, onAnalyze, onClose,
+function TriagePanel({ view, current, selected, mode, reprocess, phase, onApprove, onAnalyze, onClose,
                        onReprocess }: {
   view: SelectionView;
   current: InboxItem[];
@@ -171,7 +207,6 @@ function TriagePanel({ view, current, selected, mode, reprocess, phase, busy, on
   mode: Mode;
   reprocess: string[];
   phase: Phase;
-  busy: boolean;
   onApprove: () => void;
   onAnalyze: (item: InboxItem) => void;
   onClose: () => void;
@@ -322,7 +357,7 @@ function TriagePanel({ view, current, selected, mode, reprocess, phase, busy, on
         </>
       )}
 
-      <TriageResults view={view} current={current} busy={busy} reprocess={reprocess} onAnalyze={onAnalyze}
+      <TriageResults view={view} current={current} reprocess={reprocess} onAnalyze={onAnalyze}
         onReprocess={onReprocess} />
     </section>
   );
@@ -347,10 +382,9 @@ function InputRow({ item, context }: { item: TriageInput; context: boolean }) {
   );
 }
 
-function TriageResults({ view, current, busy, reprocess, onAnalyze, onReprocess }: {
+function TriageResults({ view, current, reprocess, onAnalyze, onReprocess }: {
   view: SelectionView;
   current: InboxItem[];
-  busy: boolean;
   reprocess: string[];
   onAnalyze: (item: InboxItem) => void;
   onReprocess: (ids: string[], on: boolean) => void;
@@ -360,7 +394,7 @@ function TriageResults({ view, current, busy, reprocess, onAnalyze, onReprocess 
   const groups = sections.filter((section) => section.kind === "group").length;
   const withResults = view.items.filter((row) => row.result).length;
   const row = (entry: TriageRow) => (
-    <ResultRow key={entry.input.id} row={entry} mode={view.mode} current={current} busy={busy}
+    <ResultRow key={entry.input.id} row={entry} mode={view.mode} current={current}
       ticked={reprocess.includes(entry.input.id)} onAnalyze={onAnalyze} onReprocess={onReprocess} />
   );
   return (
@@ -412,11 +446,10 @@ function TriageResults({ view, current, busy, reprocess, onAnalyze, onReprocess 
   );
 }
 
-function ResultRow({ row, mode, current, busy, ticked, onAnalyze, onReprocess }: {
+function ResultRow({ row, mode, current, ticked, onAnalyze, onReprocess }: {
   row: TriageRow;
   mode: Mode;
   current: InboxItem[];
-  busy: boolean;
   ticked: boolean;
   onAnalyze: (item: InboxItem) => void;
   onReprocess: (ids: string[], on: boolean) => void;
@@ -479,7 +512,7 @@ function ResultRow({ row, mode, current, busy, ticked, onAnalyze, onReprocess }:
           : "no usable link"}
       </p>
       {!now && <p className="triage-row-gone">No longer held in the inbox or its archive, so it cannot be analyzed from here.</p>}
-      <button type="button" className="button triage-analyze" disabled={busy || !now}
+      <button type="button" className="button triage-analyze" disabled={!now}
         onClick={() => now && onAnalyze(now)}>Analyze this event</button>
     </li>
   );

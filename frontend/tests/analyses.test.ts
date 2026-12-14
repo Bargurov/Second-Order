@@ -145,7 +145,7 @@ test("the browsing state round-trips through the address; unknown values are no 
 
 test("the review link reuses the Tracker's deep link and carries only a way back to this page", () => {
   const href = reviewHref(entry(), { ...NONE, review: "none" });
-  assert.equal(href, `/?draft=${id("a")}&from=${encodeURIComponent("/analyses?review=none")}`);
+  assert.equal(href, `/events/analyze?draft=${id("a")}&from=${encodeURIComponent("/analyses?review=none")}`);
   assert.equal(returnPath(href.slice(1)), "/analyses?review=none");
   assert.equal(returnPath("?draft=x&from=%2Fanalyses"), "/analyses");
   for (const hostile of ["//evil.example/analyses", "https://evil.example", "/analysesX", "/analyses#top", "/", ""]) {

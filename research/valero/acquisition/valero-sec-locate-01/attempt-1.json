@@ -1,0 +1,9 @@
+{
+ "approval_id": "valero-sec-locate-01",
+ "n": 1,
+ "url": "https://data.sec.gov/submissions/CIK0001035002.json",
+ "kind": "json",
+ "state": "about_to_send",
+ "recorded_at": "2026-11-16T21:37:10.215988+02:00",
+ "user_agent": "SecondOrder/0.1 (local research tool; contact from SECOND_ORDER_FEED_CONTACT, user level)"
+}

@@ -10,7 +10,7 @@ import unittest
 
 from second_order import (brief_claims, brief_contract, brief_drafting, brief_stages, brief_wire, econ_context,
                           econ_framework, news_explanations, news_views, newsroom_store as ns, output_schema,
-                          story_briefs, story_economics)
+                          story_economics)
 from second_order.accounts import AccountsRefused
 from second_order.model_draft import DraftRefused
 from account_fakes import every_file

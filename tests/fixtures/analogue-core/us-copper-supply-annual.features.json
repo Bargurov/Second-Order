@@ -1,0 +1,143 @@
+{
+  "schema": "analogue-features-1.0",
+  "definition_id": "synthetic-us-copper-supply-annual",
+  "version": "1.0",
+  "synthetic": true,
+  "calendar": {
+    "kind": "annual",
+    "week_ending": null,
+    "seasonal": false
+  },
+  "series": [
+    {
+      "id": "refined",
+      "adapter": "synthetic",
+      "source_id": "MCS-like refined (synthetic)",
+      "label": "refined copper output",
+      "unit": "kt",
+      "span": 1,
+      "frequency": "annual",
+      "aggregate": null,
+      "availability": {
+        "kind": "annual_publication",
+        "month": 1,
+        "day": 31,
+        "basis": "USGS Mineral Commodity Summaries: late January, with the last year estimated"
+      },
+      "use_scope": "open",
+      "revisions": "the latest year is an estimate (e) and is revised in the next edition"
+    },
+    {
+      "id": "imports",
+      "adapter": "synthetic",
+      "source_id": "MCS-like imports (synthetic)",
+      "label": "refined copper imports",
+      "unit": "kt",
+      "span": 1,
+      "frequency": "annual",
+      "aggregate": null,
+      "availability": {
+        "kind": "annual_publication",
+        "month": 1,
+        "day": 31,
+        "basis": "USGS Mineral Commodity Summaries: late January, with the last year estimated"
+      },
+      "use_scope": "open",
+      "revisions": "the latest year is an estimate (e) and is revised in the next edition"
+    },
+    {
+      "id": "exports",
+      "adapter": "synthetic",
+      "source_id": "MCS-like exports (synthetic)",
+      "label": "refined copper exports",
+      "unit": "kt",
+      "span": 1,
+      "frequency": "annual",
+      "aggregate": null,
+      "availability": {
+        "kind": "annual_publication",
+        "month": 1,
+        "day": 31,
+        "basis": "USGS Mineral Commodity Summaries: late January, with the last year estimated"
+      },
+      "use_scope": "open",
+      "revisions": "the latest year is an estimate (e) and is revised in the next edition"
+    },
+    {
+      "id": "stocks",
+      "adapter": "synthetic",
+      "source_id": "MCS-like stocks (synthetic)",
+      "label": "refined copper stocks, end of year",
+      "unit": "kt",
+      "span": 0,
+      "frequency": "annual",
+      "aggregate": null,
+      "availability": {
+        "kind": "annual_publication",
+        "month": 1,
+        "day": 31,
+        "basis": "USGS Mineral Commodity Summaries: late January, with the last year estimated"
+      },
+      "use_scope": "open",
+      "revisions": "the latest year is an estimate (e) and is revised in the next edition"
+    }
+  ],
+  "derived": [
+    {
+      "id": "supply",
+      "op": "signed_sum",
+      "unit": "kt",
+      "words": "refined supply (output + imports - exports)",
+      "terms": [
+        {
+          "series": "refined",
+          "sign": 1
+        },
+        {
+          "series": "imports",
+          "sign": 1
+        },
+        {
+          "series": "exports",
+          "sign": -1
+        }
+      ]
+    }
+  ],
+  "norm": {
+    "kind": "trailing_mean",
+    "periods": 5
+  },
+  "features": [
+    {
+      "id": "S",
+      "words": "stock gap to the trailing five-year mean",
+      "op": "norm_gap_pct",
+      "of": {
+        "series": "stocks"
+      },
+      "k": null,
+      "unit": "pp"
+    },
+    {
+      "id": "G",
+      "words": "1-year growth of refined supply",
+      "op": "pct_change",
+      "of": {
+        "series": "supply"
+      },
+      "k": 1,
+      "unit": "pp"
+    }
+  ],
+  "display": [],
+  "outcomes": {
+    "features": [
+      "S"
+    ],
+    "series": [
+      "stocks"
+    ]
+  },
+  "breaks": []
+}

@@ -43,7 +43,7 @@ import json
 import sqlite3
 from typing import Callable
 
-from . import market_store
+from . import h15_research, market_store
 from .anchors import DataPending, DataUnavailable
 from .assessment_records import (DOSSIER_VERSION, PreparationFailed, dossier_path, dossier_state, prepare_dossier,
                                  recorded_assessments)
@@ -148,7 +148,8 @@ def leg_readiness(hypothesis: Hypothesis, leg, baseline: Snapshot, outcome: Snap
     except DataUnavailable as exc:
         return {**entry, "state": "missing_values", "detail": f"This leg will be unavailable: {exc}."}
     entry.update(event_anchor=_day(series, anchor.event_index), score_anchor=_day(series, anchor.score_index))
-    if hypothesis.usage == "research" and series.timestamp_basis != "observed":
+    if (hypothesis.usage == "research" and series.timestamp_basis != "observed"
+            and not h15_research.exempt(hypothesis, leg.observable_id, series)):
         return {**entry, "state": "missing_values",
                 "detail": "This leg will be unavailable: research requires verified observation timestamps."}
     if target >= len(series.observations):

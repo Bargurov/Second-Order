@@ -1,0 +1,221 @@
+{
+  "view_version": "fuels-round-view-0.4",
+  "provider_called": false,
+  "synthetic": true,
+  "round_id": "eia-weekly:WDISTUS1:2026-10-30",
+  "trial": {
+    "state": "ready",
+    "problem": null,
+    "status": "approved",
+    "sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+    "schedule_source": {
+      "title": "SYNTHETIC: EIA schedule",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "read_on": "2026-11-01"
+    }
+  },
+  "schedule_file": "trial",
+  "in_file": true,
+  "round": {
+    "round": 1,
+    "series_id": "WDISTUS1",
+    "week_ending": "2026-10-30",
+    "scheduled": "2026-11-04T10:30:00-05:00",
+    "scheduled_utc": "2026-11-04T15:30:00+00:00",
+    "moves": [],
+    "window_close": "2026-11-04T15:30:00+00:00",
+    "expected_at": "2026-11-04T15:30:00+00:00",
+    "not_held": null,
+    "note": null
+  },
+  "state": "withheld",
+  "postponed": false,
+  "missed": false,
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": "29db033f5041c2bbd6718f3578f3925e036698492776fb7b22b322a942e69dc8"
+  },
+  "thread": {
+    "state": "open",
+    "latest_note_id": "29db033f5041c2bbd6718f3578f3925e036698492776fb7b22b322a942e69dc8",
+    "records": [
+      {
+        "about": {
+          "id": "eia-weekly:WDISTUS1:2026-10-30",
+          "kind": "release"
+        },
+        "account": {
+          "user_id": "u-1",
+          "username": "owner"
+        },
+        "basis": {
+          "data": {
+            "latest_week_held": null,
+            "newest_retrieved_at": null,
+            "newest_snapshot_id": null,
+            "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+            "snapshots_checked": 0,
+            "store": "missing",
+            "week_held": false
+          },
+          "evidence_sha256": "9bf522b237d00f44ee1812c9aa73f7d3317d71d8b7e544c8327a0aa82a225c5b",
+          "expected_at": "2026-11-04T15:30:00+00:00",
+          "moves": 0,
+          "round": 1,
+          "shown": {
+            "change": null,
+            "change_problem": null,
+            "previous": null,
+            "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+            "range": null,
+            "retrieved_at": null,
+            "snapshot_id": null,
+            "state": "none",
+            "value": null,
+            "week": null
+          },
+          "snapshot_ids": [],
+          "timing": "before",
+          "trial_sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+          "week_ending": "2026-10-30",
+          "window_close": "2026-11-04T15:30:00+00:00"
+        },
+        "check_by": "2026-11-04",
+        "expectation": "TEST VALUE, not the owner's view: a small draw this week.",
+        "follows": null,
+        "note_id": "29db033f5041c2bbd6718f3578f3925e036698492776fb7b22b322a942e69dc8",
+        "parent_note_id": null,
+        "question": null,
+        "record_kind": "release_note",
+        "record_version": "release-note-0.2",
+        "saved_at": "2026-11-03T21:00:00+00:00",
+        "sequence": 1,
+        "text": "TEST VALUE, not the owner's view: a note on this round.",
+        "held_before_saved": false
+      }
+    ]
+  },
+  "expectation_of_record": {
+    "note_id": "29db033f5041c2bbd6718f3578f3925e036698492776fb7b22b322a942e69dc8",
+    "expectation": "TEST VALUE, not the owner's view: a small draw this week.",
+    "saved_at": "2026-11-03T21:00:00+00:00",
+    "lead_seconds": 66600,
+    "basis": {
+      "data": {
+        "latest_week_held": null,
+        "newest_retrieved_at": null,
+        "newest_snapshot_id": null,
+        "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+        "snapshots_checked": 0,
+        "store": "missing",
+        "week_held": false
+      },
+      "evidence_sha256": "9bf522b237d00f44ee1812c9aa73f7d3317d71d8b7e544c8327a0aa82a225c5b",
+      "expected_at": "2026-11-04T15:30:00+00:00",
+      "moves": 0,
+      "round": 1,
+      "shown": {
+        "change": null,
+        "change_problem": null,
+        "previous": null,
+        "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+        "range": null,
+        "retrieved_at": null,
+        "snapshot_id": null,
+        "state": "none",
+        "value": null,
+        "week": null
+      },
+      "snapshot_ids": [],
+      "timing": "before",
+      "trial_sha256": "b47e6f9c47954c1e8fec0973060c633ebb3ad7d45f9e59b2294d57460e6ff1d1",
+      "week_ending": "2026-10-30",
+      "window_close": "2026-11-04T15:30:00+00:00"
+    },
+    "held_before_saved": false,
+    "held_when_saved": {
+      "set": {
+        "state": "matches",
+        "problem": null
+      },
+      "shown": {
+        "change": null,
+        "change_problem": null,
+        "previous": null,
+        "problem": "No weekly snapshot on this machine. Run: python -m second_order fuels refresh",
+        "range": null,
+        "retrieved_at": null,
+        "snapshot_id": null,
+        "state": "none",
+        "value": null,
+        "week": null
+      },
+      "shown_from": "record",
+      "snapshots": [],
+      "loaded_after": {
+        "state": "computed",
+        "problem": null,
+        "weeks": [],
+        "change_from_later": null
+      }
+    },
+    "early_release": null
+  },
+  "later_expectations": [],
+  "figure": {
+    "state": "withheld",
+    "problem": "The source-terms record changed after this snapshot; refresh to apply it",
+    "first_held": {
+      "snapshot_id": "fdcb1877b22d7640ecb68347ef3314575955b5d366728d0f420b77fc1ce0c823",
+      "retrieved_at": "2026-11-05T06:00:00+00:00",
+      "state": "terms_changed",
+      "problem": "The source-terms record changed after this snapshot; refresh to apply it",
+      "value_state": "withheld",
+      "value": null,
+      "source": null
+    },
+    "first_value": null,
+    "previous": null,
+    "change": null,
+    "change_problem": null,
+    "range": null,
+    "revisions": [],
+    "newest_without_week": null,
+    "first_null": null
+  },
+  "held_now": {
+    "store": "verified",
+    "problem": null,
+    "snapshots_checked": 1,
+    "newest_snapshot_id": "fdcb1877b22d7640ecb68347ef3314575955b5d366728d0f420b77fc1ce0c823",
+    "newest_retrieved_at": "2026-11-05T06:00:00+00:00",
+    "latest_week_held": "2026-10-30",
+    "week_held": true
+  },
+  "before_entry": {
+    "shown": {
+      "state": "withheld",
+      "problem": "The source-terms record changed after this snapshot; refresh to apply it",
+      "snapshot_id": "fdcb1877b22d7640ecb68347ef3314575955b5d366728d0f420b77fc1ce0c823",
+      "retrieved_at": "2026-11-05T06:00:00+00:00",
+      "week": null,
+      "value": null,
+      "previous": null,
+      "change": null,
+      "change_problem": null,
+      "range": null
+    },
+    "snapshot_ids": [
+      "fdcb1877b22d7640ecb68347ef3314575955b5d366728d0f420b77fc1ce0c823"
+    ],
+    "sha256": "494b98d0adb568ae97766351a22d6c4054b1eab125fdcc08b01b042e7f01087c"
+  },
+  "publication": null,
+  "verdict_terms": {
+    "words": [],
+    "against": null
+  },
+  "verdict_of_record": null,
+  "later_verdicts": []
+}

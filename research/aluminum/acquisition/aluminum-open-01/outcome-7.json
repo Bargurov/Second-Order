@@ -1,0 +1,25 @@
+{
+ "n": 7,
+ "approval_id": "aluminum-open-01",
+ "url": "https://www.eia.gov/consumption/manufacturing/data/2018/pdf/Table11_1.pdf",
+ "kind": "pdf",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "253b84ca220e8bcdc4c41df01c237adcdd854e4b391f94b050f12317325202a5",
+ "bytes": 670169,
+ "hash_kind": "complete_response",
+ "retained": "data/sector-sources/aluminum/eia-mecs2018-table-11-1/Table11_1.pdf",
+ "dispatched_at": "2026-11-16T23:40:21.169028+02:00",
+ "body_completed_at": "2026-11-16T23:40:26.587455+02:00",
+ "media_type": "application/pdf",
+ "named_headers": {
+  "content-type": "application/pdf",
+  "last-modified": "Wed, 17 Feb 2021 19:11:19 GMT",
+  "etag": "\"80a5eaab605d71:0\"",
+  "content-length": "670169"
+ },
+ "contact_declared": false,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "analogue-method-1.0",
+  "method_id": "synthetic-us-copper-supply-annual",
+  "method_version": "1.0",
+  "status": "draft",
+  "frozen_on": null,
+  "tier": "descriptive",
+  "engine": "analogue-core-1",
+  "domain": "metals",
+  "title": "SYNTHETIC U.S. refined copper, annual (the shape of a yearbook's five-year table)",
+  "synthetic": true,
+  "state_definition": {
+    "id": "synthetic-us-copper-supply-annual",
+    "version": "1.0",
+    "sha256": "34081e7db313bd66ccb1b5b09a6cdd06b95eaa17b603a612a7e23814b1e5a895"
+  },
+  "breaks_file": null,
+  "features": [
+    {
+      "id": "S",
+      "words": "stock gap to the trailing five-year mean",
+      "unit": "pp",
+      "band_step": "0.25"
+    },
+    {
+      "id": "G",
+      "words": "1-year growth of refined supply",
+      "unit": "pp",
+      "band_step": "0.25"
+    }
+  ],
+  "primary": "S",
+  "match": {
+    "season_window": null,
+    "eligibility": "available",
+    "run_gap": 1,
+    "separation": 3,
+    "pool_minimum": 10,
+    "set_minimum": 5,
+    "set_pool_minimum": 10,
+    "coverage_scope": "target",
+    "sensitivity": [
+      "0.75",
+      "1.25"
+    ],
+    "pool_from": null,
+    "regimes": [],
+    "cross_check": {
+      "distance_cap": "0.75",
+      "distance_k": 8,
+      "path_feature": "S",
+      "path_periods": 3,
+      "path_cap": "8.00"
+    }
+  },
+  "followed": {
+    "horizons": [
+      1,
+      2,
+      3
+    ],
+    "features": [
+      "S"
+    ],
+    "series": [
+      "stocks"
+    ],
+    "path_before": 3,
+    "path_after": 3,
+    "outcome_window": {
+      "first": 1,
+      "last": 3
+    },
+    "summarised_horizons": [
+      1,
+      2,
+      3
+    ],
+    "season_benchmark": false
+  },
+  "bands": null,
+  "calibration": null,
+  "not_compared": [
+    "prices",
+    "exchange stocks",
+    "scrap supply",
+    "demand by end use",
+    "policy and tariffs"
+  ],
+  "words": {
+    "norm": "trailing five-year mean",
+    "unit": "kt"
+  }
+}

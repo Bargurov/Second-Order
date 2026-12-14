@@ -2,7 +2,7 @@
   "contract": "user-api-0.5",
   "news": {
     "view_version": "user-news-view-0.1",
-    "vocabulary_version": "news-interests-0.2",
+    "vocabulary_version": "news-interests-0.3",
     "scope": "interests",
     "interests": [
       "monetary-policy",

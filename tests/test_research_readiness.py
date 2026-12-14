@@ -29,10 +29,10 @@ from second_order.evaluation import evaluate
 from second_order.freeze_origins import Folders, LifecycleRefused, manual_draft
 from second_order.lifecycle import scoring_window
 from second_order.package_snapshots import import_package
-from second_order.registry import binding, registry_ids
-from second_order.data import NEW_YORK
+from second_order.registry import binding, registry_ids, resolve
+from second_order.data import DAILY_DATE_CONVENTION, NEW_YORK, Series
 from second_order.h15_release import earliest_release
-from second_order.research_readiness import (CONCEPT_ACTION, DAILY_GATE, NO_PROVIDER_GATE, UPGRADE_ACTION,
+from second_order.research_readiness import (CONCEPT_ACTION, DAILY_GATE, H15_RULE, NO_PROVIDER_GATE, UPGRADE_ACTION,
                                              inclusion_status, parse_published, report)
 from second_order.schema import Hypothesis
 from second_order.store import SCHEMA_1_SQL, SCHEMA_2_SQL, append_only_triggers, freeze, open_store
@@ -322,18 +322,31 @@ class OutcomeAndResearchTests(Readiness):
         self.assertEqual(research["inclusion_status"], "research intake has not started.")
         self.assertTrue(result["answer"]["research"].startswith("Not possible now. INCLUSION.md: research intake has "
                                                                 "not started."))
-        self.assertIn("The 4 connected observables are dated, not timed", result["answer"]["research"])
+        self.assertIn("The 2 connected observables are dated, not timed", result["answer"]["research"])
+        self.assertIn("The Board's 2 H.15 yields are measured for research only under daily-h15-research-0.1",
+                      result["answer"]["research"])
+        self.assertIn("a research-usage leg on a dated-only observable is recorded as unavailable, except in a "
+                      "prospective research hypothesis whose every leg is one of the Board's two H.15 yields, which "
+                      "daily-h15-research-0.1 measures", result["answer"]["research"])
         self.assertIn("The 8 registry concepts have no provider", result["answer"]["research"])
-        for observable_id in H15 + FRED_IDS:
-            row = self.row(result, observable_id)
-            self.assertEqual((row["registry"]["anchor_policy"], row["research"]["reasons"]),
-                             ("daily_ny_date", [DAILY_GATE]))
+        for observable_ids, reason in ((FRED_IDS, DAILY_GATE), (H15, H15_RULE)):
+            for observable_id in observable_ids:
+                row = self.row(result, observable_id)
+                self.assertEqual((row["registry"]["anchor_policy"], row["research"]["reasons"]),
+                                 ("daily_ny_date", [reason]))
         self.assertEqual(self.provider(result, "board-h15")["status"], "freeze_ready")  # Freezable, yet not research.
         # What the report says about research use is what the code does:
         hypothesis = cmt_hypothesis(ny(2025, 6, 10, 9), ny(2025, 6, 10, 9, 5), usage="research")
         leg = evaluate(hypothesis, {"yield:ust10y_cmt": daily_series()}, ny(2025, 7, 1, 12))["legs"][0]
         self.assertEqual((leg["verdict"], leg["reason"]), ("unavailable", "Research requires verified observation "
                                                                           "timestamps"))
+        board = Hypothesis.model_validate({**hypothesis.model_dump(mode="json"), "legs": [
+            {**leg, "observable_id": leg["observable_id"] + "_h15"} for leg in hypothesis.model_dump(mode="json")["legs"]]})
+        board_series = {item.observable_id: Series(item.observable_id, daily_series().observations,
+                                                   resolve(item.observable_id).source, "raw",
+                                                   timestamp_basis=DAILY_DATE_CONVENTION) for item in board.legs}
+        legs = evaluate(board, board_series, ny(2025, 7, 1, 12))["legs"]
+        self.assertEqual({leg["research_rule"] for leg in legs}, {"daily-h15-research-0.1"})
         draft = {key: value for key, value in hypothesis.model_dump(mode="json").items()
                  if key not in ("frozen_at", "replay_as_of", "supersedes")}
         connection = open_store()

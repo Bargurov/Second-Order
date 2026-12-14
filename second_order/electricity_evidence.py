@@ -19,7 +19,6 @@ statements are read from its bytes; they describe the page at its retrieval, not
 
 The extract's ID covers its content and source hashes; retrieval times and server headers are kept apart, as provenance.
 """
-from decimal import Decimal
 import csv
 import hashlib
 import html
@@ -277,8 +276,3 @@ def load(root: Path, months: list[str], codes: tuple[str, ...]) -> dict:
 def verify_extract(record: dict) -> bool:
     content = {key: value for key, value in record.items() if key not in ("extract_id", "provenance")}
     return record.get("extract_version") == EXTRACT_VERSION and record.get("extract_id") == digest(content)
-
-
-def as_decimal(text: str | None) -> Decimal | None:
-    """A CSV value as an exact decimal; None for a missing row or "Not Available"."""
-    return None if text is None or text == NOT_AVAILABLE else Decimal(text)

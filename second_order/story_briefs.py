@@ -42,7 +42,7 @@ from datetime import datetime
 import json
 import re
 
-from . import brief_claims, newsroom_store as ns
+from . import brief_claims, feed_credits, newsroom_store as ns
 from .accounts import AccountsRefused
 from .news_stories import checked_reason
 
@@ -133,6 +133,48 @@ INDEXED_REASON = ("Listed from the GDELT index of news coverage: its headline an
                   "and nothing of it is used for summaries or analysis.")
 
 
+def _title_words(title: str) -> str:
+    return " ".join(re.findall(r"[^\W_]+", title.casefold()))
+
+
+def display_only_titles(reports) -> frozenset[str]:
+    """The words of every headline that may only be displayed: those of the reports given (the desk's whole pool) that
+    are not material a model may use."""
+    return frozenset(_title_words(report["title"]) for report in reports if report["material"] != "permitted")
+
+
+def analysis_title(story_id: str, title: str, reports: list[dict],
+                   shown_only: frozenset[str] = frozenset()) -> tuple[str, str]:
+    """(the story's name in anything prepared for a model, its basis). The reader always sees the story's own headline
+    (``title``); a model gets it too ("story") unless its words (letters and digits, ignoring case) are a display-only
+    report's headline, one of the story's ``reports`` or any other the desk holds (``shown_only``, from
+    ``display_only_titles``: a founder detached from the story still names it, and an editors' headline may copy
+    another story's report): then the earliest permitted report's headline ("permitted_report"), or, with none, a
+    neutral identifier ("neutral"). The same words from a permitted report of the story may go, whoever wrote them
+    first."""
+    permitted = sorted((report for report in reports if report["material"] == "permitted"),
+                       key=lambda report: (report["at"], report["entry_id"]))
+    words = _title_words(title)
+    shown_only = shown_only | display_only_titles(reports)
+    if words not in shown_only or any(_title_words(report["title"]) == words for report in permitted):
+        return title, "story"
+    if permitted:
+        return permitted[0]["title"], "permitted_report"
+    return f"News story {story_id}", "neutral"
+
+
+def _not_used_reason(report: dict) -> str:
+    """Why a report that is not material is left out: the GDELT index, an entry that is not its publisher's own work
+    (feed_credits item rights), or its publisher's terms."""
+    if report.get("indexed"):
+        return INDEXED_REASON
+    rights = report.get("item_rights")
+    if rights is not None and rights["basis"] != "own":
+        return (f"Its feed does not credit it to {report['publisher']} alone ({feed_credits.NOT_OWN[rights['basis']]}), "
+                "so only its headline and link are kept and it is not used for summaries or analysis.")
+    return "Its publisher's terms grant no use for summaries or analysis, so it is listed and linked but not used."
+
+
 def material(story_id: str, reports: list[dict], texts: dict[str, dict] | None = None) -> dict:
     """What a brief or a deeper analysis of this story may be prepared from, and what it leaves out and why. ``texts``
     holds each report's publication text state (news_texts.text_state); a retained text is named by its SHA-256, so
@@ -140,9 +182,7 @@ def material(story_id: str, reports: list[dict], texts: dict[str, dict] | None =
     used = sorted((report for report in reports if report["material"] == "permitted"),
                   key=lambda report: (report["at"], report["entry_id"]))
     left = [{"entry_id": report["entry_id"], "publisher": report["publisher"], "title": report["title"],
-             "link": report["link"], "reason": INDEXED_REASON if report.get("indexed") else (
-                 "Its publisher's terms grant no use for summaries or analysis, so it is listed and linked but not "
-                 "used.")}
+             "link": report["link"], "reason": _not_used_reason(report)}
             for report in sorted(reports, key=lambda row: (row["at"], row["entry_id"]))
             if report["material"] != "permitted"]
     rows = [{"entry_id": report["entry_id"], "version_sha256": report["version_sha256"],

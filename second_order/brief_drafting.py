@@ -149,8 +149,9 @@ def material_text(story: dict, material: dict, texts_folder: Path | None = None,
     """The request's material: each report's headline and feed excerpt, plus its retained publication text
     (news_texts) where there is one, at most DRAFT_TEXT_CHARS of it, saying when it was cut; then the context bundle
     and, unless left out, the framework notes (only those applying to the classified ``change`` when it is given). A
-    feed excerpt may hold evidence absent from the extracted text."""
-    lines = [f"Story: {story['title']}", material["statement"], ""]
+    feed excerpt may hold evidence absent from the extracted text. The story is named by its analysis title, never by
+    a display-only report's headline (story_briefs.analysis_title)."""
+    lines = [f"Story: {story['analysis_title']}", material["statement"], ""]
     for row in material["reports"]:
         lines += [f"Report ID: {row['entry_id']}", f"Publisher: {row['publisher']} ({row['role']})",
                   f"Published (as the feed states it): {row['published'] or 'not stated'}", f"Headline: {row['title']}"]

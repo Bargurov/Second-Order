@@ -205,6 +205,37 @@ the landing, register or sign-in page opens the News home.
 
 ## 8. Changes to earlier payloads
 
+- news-interests-0.3 (2026-12-06) adds `metals` after `companies`, with no official source: its terms (copper,
+  smelter, TC/RC, cathode, ore grade, mine output, LME, their plurals and "London Metal Exchange") and its context terms
+  (concentrate, treatment charge and their plurals), which count only beside one of its terms in the same entry, or as
+  its pair together, one from each group: a treatment charge with a concentrate ("Treatment charges collapse as zinc
+  concentrate shipments rise"). "Investors concentrate on the Fed" or hospital treatment charges are not metals. Every
+  vocabulary row now carries `context_terms` and `context_pair` (a list of two groups of its own context terms, or
+  empty; both empty for the other interests, whose terms are unchanged); the rule says so, and the interests screen
+  says it briefly under Metals. Saved selections stay valid.
+- news-registry-0.6 (2026-12-06, revised 2026-12-07) connects `usgs-news` with its rights read entry by entry
+  (event-inbox-parser-0.3): each kept entry carries `rights: {basis: own | external | shared | unclear, credited,
+  notice}`. A report from it carries `item_rights` (the same three fields), and only an `own` entry keeps the
+  publisher's `display` (`headline_excerpt`) and `material` (`permitted`); any other is `display: "headline"`,
+  `material: "none"`, `excerpt: null`, credited "By <creator>; listed by U.S. Geological Survey" (or "Listed by U.S.
+  Geological Survey; creator not stated"), and a story's material lists it as not used with that reason. Reports from
+  every other source are unchanged and carry no `item_rights`. A rights element counts as no notice only when its whole
+  wording is a plain statement of public domain, in letters, spaces and full stops alone, with no address beside it (so
+  "Public domain ©", a media:copyright giving only a `url`, or an empty element is a notice); reading a record or
+  archive refuses rights whose basis its credits and notice do not give.
+- A story's analysis title (2026-12-07): the reader still sees the story's headline (`title`, the editors' or the
+  first report's) on every page. What is prepared for a model names the story by `story_briefs.analysis_title`
+  instead: the headline itself, unless its words (letters and digits, ignoring case) are a display-only report's
+  headline (a report whose `material` is not `permitted`, so also the GDELT index's and licensed press) and no
+  permitted report of the story holds them; then the earliest permitted report's headline, or "News story <story ID>"
+  when it has none. Every display-only headline the desk holds counts, not only the story's own reports
+  (`story_briefs.display_only_titles` over the whole pool): a founding report detached into a story of its own still
+  gives the story it left its reader's headline, and an editors' headline may copy another story's report, so neither
+  reaches a model. It is used for the "Story:" line
+  of both brief stages, the Go deeper source (its saved headline and its text's "Story:" line), the relevance
+  request and its assisted packet, the assisted brief packet's `title`, and the `story_title` of a context item drawn
+  from another story. For a story whose headline is a permitted report's (every story so far), nothing it sends
+  changes. A Go deeper analysis of such a story is saved under the analysis title, since that headline is sent.
 - The interests vocabulary is news-interests-0.2: `markets`, `technology` and `companies` follow the five earlier
   interests, whose terms are unchanged; the new ones have no official source and are found by their terms (and, for
   stories, by their publisher's topic). Saved selections are unchanged.

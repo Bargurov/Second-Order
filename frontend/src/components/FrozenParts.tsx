@@ -5,6 +5,7 @@ import {
   type BaselineSummary, type EffectiveHypothesis, type Freshness, type Origin, type Scoring,
 } from "../lifecycle";
 import { Link } from "../router";
+import { DRAFT_BASE } from "../routes";
 
 /** A table that may be wider than a phone: it scrolls sideways inside its own area, never the page. The area is named
  * and can take the keyboard's focus, so its hidden columns can be reached and every value read and copied whole. */
@@ -67,7 +68,7 @@ function OriginNote({ origin }: { origin: Origin }) {
       ? (origin.corrections.summary !== null ? 1 : 0) + Object.values(origin.corrections.legs)
         .reduce((sum, fields) => sum + Object.keys(fields).length, 0) : 0;
     return (
-      <p className="freeze-origin">{ORIGIN_LABEL.model}: <Link to={`/?draft=${origin.draft_id}`}>draft
+      <p className="freeze-origin">{ORIGIN_LABEL.model}: <Link to={`${DRAFT_BASE}?draft=${origin.draft_id}`}>draft
         {" "}{origin.draft_id?.slice(0, 12)}</Link> from {origin.model} under {origin.prompt_version}; review version
         {" "}{origin.review?.sequence} ({origin.review?.status?.replace("_", " ")}, saved {origin.review?.saved_at
           ? formatUtc(origin.review.saved_at) : "?"}) against view <code>{origin.draft_view_sha256?.slice(0, 12)}</code>;

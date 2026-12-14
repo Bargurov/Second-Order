@@ -1,0 +1,233 @@
+{
+  "version": "cbs-cpi-releases-0.1",
+  "releases": {
+    "1999-12": {
+      "number": "012/2000",
+      "printed_date": "2000-01-14",
+      "printed_time": "13:30",
+      "url": "https://web.archive.org/web/20010430104023/http://www.cbs.gov.il:80/hodaot2000/10_00_12.htm",
+      "read_on": "2026-12-13",
+      "evidence": "release header",
+      "printed": {
+        "120010": {
+          "value": "106.6",
+          "base": "Average 1998",
+          "percent": "0.0",
+          "percent_year": "1.3"
+        },
+        "140690": {
+          "percent": "1.9"
+        }
+      }
+    },
+    "2005-06": {
+      "number": "151/2005",
+      "printed_date": "2005-07-15",
+      "printed_time": null,
+      "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2005/151/10_05_151b.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "release header",
+      "printed": {
+        "120010": {
+          "value": "101.1",
+          "base": "Average 2002",
+          "percent": "0.1",
+          "percent_year": "0.3"
+        },
+        "140690": {
+          "percent": "-4.4"
+        }
+      }
+    },
+    "2008-07": {
+      "number": "159/2008",
+      "printed_date": "2008-08-15",
+      "printed_time": "14:00",
+      "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2008/159/10_08_159b.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "release header",
+      "printed": {
+        "120010": {
+          "value": "106.1",
+          "base": "Average 2006",
+          "percent": "1.1",
+          "percent_year": "4.8"
+        },
+        "110045": {
+          "value": "105.0",
+          "percent": "1.0",
+          "percent_year": "3.8"
+        },
+        "140690": {
+          "percent": "3.8"
+        }
+      }
+    },
+    "2010-01": {
+      "number": "029/2010",
+      "printed_date": "2010-02-15",
+      "printed_time": "18:30",
+      "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2010/029/10_10_029b.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "release header",
+      "printed": {
+        "120010": {
+          "value": "104.5",
+          "base": "Average 2008",
+          "percent": "-0.7",
+          "percent_year": "3.8"
+        },
+        "110045": {
+          "value": "104.9",
+          "percent": "-0.7",
+          "percent_year": "2.9"
+        },
+        "140690": {
+          "percent": "-1.1"
+        }
+      }
+    },
+    "2015-01": {
+      "number": "037/2015",
+      "printed_date": "2015-02-15",
+      "printed_time": "18:30",
+      "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2015/037/10_15_037b.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "release header",
+      "printed": {
+        "120010": {
+          "value": "99.2",
+          "base": "Average 2014",
+          "percent": "-0.9",
+          "percent_year": "-0.5"
+        },
+        "110045": {
+          "value": "99.8",
+          "percent": "-0.6",
+          "percent_year": "0.1"
+        },
+        "140690": {
+          "percent": "-8.8"
+        }
+      }
+    },
+    "2020-03": {
+      "number": "107/2020",
+      "printed_date": "2020-04-14",
+      "printed_time": "14:00",
+      "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2020/107/10_20_107b.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "release header",
+      "printed": {}
+    },
+    "2020-04": {
+      "number": null,
+      "printed_date": null,
+      "printed_time": null,
+      "url": "https://www.cbs.gov.il/he/publications/Madad/DocLib/2020/price04a/a4_1_e.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "price statistics monthly",
+      "printed": {
+        "120010": {
+          "value": "100.4",
+          "base": "Average 2018",
+          "percent": "-0.3",
+          "percent_year": "-0.6"
+        },
+        "110045": {
+          "value": "101.4",
+          "percent": "0.3",
+          "percent_year": "0.3"
+        },
+        "140690": {
+          "value": "77.3",
+          "percent": "-16.5",
+          "percent_year": "-21.8"
+        }
+      }
+    },
+    "2022-09": {
+      "number": null,
+      "printed_date": null,
+      "printed_time": null,
+      "url": "https://www.cbs.gov.il/he/publications/Madad/DocLib/2022/price09a/a4_1_e.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "price statistics monthly",
+      "printed": {
+        "120010": {
+          "value": "107.0",
+          "base": "Average 2020",
+          "percent": "0.2",
+          "percent_year": "4.6"
+        },
+        "110045": {
+          "value": "106.6",
+          "percent": "0.2",
+          "percent_year": "4.4"
+        },
+        "140690": {
+          "value": "118.4",
+          "percent": "-2.6",
+          "percent_year": "3.1"
+        }
+      }
+    },
+    "2023-08": {
+      "number": "305/2023",
+      "printed_date": "2023-09-15",
+      "printed_time": "14:00",
+      "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2023/305/10_23_305b.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "release header",
+      "printed": {}
+    },
+    "2023-09": {
+      "number": "334/2023",
+      "printed_date": "2023-10-15",
+      "printed_time": "18:30",
+      "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2023/334/10_23_334b.pdf",
+      "read_on": "2026-12-13",
+      "evidence": "release header",
+      "printed": {
+        "120010": {
+          "percent": "-0.1"
+        }
+      }
+    },
+    "2026-07": {
+      "number": "257/2026",
+      "printed_date": "2026-08-14",
+      "printed_time": "14:00",
+      "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2026/257/10_26_257e.pdf",
+      "read_on": "2026-12-12",
+      "evidence": "release header",
+      "printed": {}
+    },
+    "2026-10": {
+      "number": "362/2026",
+      "printed_date": "2026-11-15",
+      "printed_time": "18:30",
+      "url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2026/362/10_26_362e.pdf",
+      "read_on": "2026-12-12",
+      "evidence": "release header",
+      "printed": {
+        "120010": {
+          "value": "105.2",
+          "base": "Average 2024",
+          "percent": "-0.1",
+          "percent_year": "1.1"
+        },
+        "110045": {
+          "value": "105.2",
+          "percent": "-0.1",
+          "percent_year": "1.0"
+        },
+        "140690": {
+          "value": "106.0",
+          "percent": "0.3",
+          "percent_year": "8.3"
+        }
+      }
+    }
+  }
+}

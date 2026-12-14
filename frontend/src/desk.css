@@ -1,0 +1,257 @@
+/* The Desk (/), news first: Latest and My tracking side by side above 960 pixels and one column below, the sources and
+   data status in a closed fold at the foot. The shared rules below also serve the chain pages and the event page's
+   follow-up block. A state is always a word (a due label, a family's state, a member's tag, a type); colour only
+   repeats it. The owner's words are set apart in the stamp colour under the personal mark. Every line wraps, so
+   nothing scrolls sideways at 375 pixels. */
+.desk-page { max-width: 960px; min-width: 0; }
+.desk-header .lede { margin: 0; max-width: 62ch; }
+.desk-loading { padding: 40px 0; color: var(--ink-3); }
+.desk-area { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule-strong); min-width: 0; }
+.desk-area-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 16px; }
+.desk-area h2 { margin: 0 0 8px; font: 400 23px/1.2 var(--serif); }
+.desk-area h3 { margin: 0 0 4px; font: 600 15px/1.3 var(--sans); overflow-wrap: anywhere; }
+.desk-note { margin: 0 0 12px; max-width: 72ch; font-size: 13.5px; color: var(--ink-2); }
+
+.desk-list { margin: 0; padding: 0; list-style: none; }
+.desk-list > li { min-width: 0; padding: 12px 0; border-top: 1px solid var(--rule); }
+.desk-list > li:first-child { padding-top: 4px; border-top: 0; }
+.desk-sources { margin-bottom: 12px; }
+.desk-sources > li { padding: 6px 0; }
+.desk-events, .desk-waiting, .desk-families { margin-bottom: 8px; }
+
+.desk-title { margin: 2px 0; font-weight: 600; overflow-wrap: anywhere; }
+.desk-label { margin: 2px 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.desk-line { margin: 4px 0; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.desk-meta { margin: 2px 0; font-size: 13px; color: var(--ink-3); overflow-wrap: anywhere; }
+.desk-meta code { font-size: 12px; overflow-wrap: anywhere; }
+.desk-empty { color: var(--ink-3); font-size: 14px; max-width: 72ch; }
+
+/* A row's state in words: a due label, a member's tag. Overdue repeats its word in the stamp colour. */
+.desk-due, .desk-tag { display: inline-block; max-width: 100%; padding: 1px 6px; border: 1px solid var(--rule-strong);
+  font: 500 11px/1.5 var(--mono); letter-spacing: 0.06em; color: var(--ink-2); overflow-wrap: anywhere; }
+.desk-due { margin: 0 0 4px; text-transform: uppercase; }
+.desk-due[data-due-label="overdue"] { border-color: var(--stamp); color: var(--stamp); }
+.desk-tag { font-weight: 500; letter-spacing: 0.02em; }
+.desk-marks { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 4px 0; padding: 0; list-style: none; }
+.desk-marks > li { padding: 1px 6px; border: 1px dashed var(--stamp); font-size: 12px; color: var(--ink-2);
+  overflow-wrap: anywhere; }
+
+/* The owner's words. */
+.desk-own { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.desk-owner { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--stamp); background: var(--paper-raised); }
+.desk-mark { margin: 0 0 4px; font: 500 11px/1.45 var(--mono); letter-spacing: 0.04em; color: var(--stamp); }
+.desk-words { margin: 2px 0; }
+
+/* Actions: buttons and links that look like them, a command to copy, never run from here. */
+.desk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.desk-button { display: inline-block; padding: 8px 14px; border: 1px solid var(--ink); border-radius: 2px;
+  background: var(--paper-raised); color: var(--ink); font: 500 13px/1.3 var(--sans); text-decoration: none;
+  cursor: pointer; }
+.desk-button:hover { background: var(--ink); color: var(--paper); }
+.desk-button:disabled { opacity: 0.55; cursor: default; }
+.desk-button:disabled:hover { background: var(--paper-raised); color: var(--ink); }
+.desk-button.is-quiet { border-color: var(--rule-strong); background: transparent; color: var(--ink-2); }
+.desk-command { display: inline-block; max-width: 100%; padding: 2px 6px; background: var(--paper-sunk);
+  white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
+/* What a reader or a save says about itself. */
+.desk-problem { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--stamp); font-size: 14px;
+  overflow-wrap: anywhere; }
+.desk-withheld { margin: 6px 0; padding: 4px 8px; border-left: 3px dashed var(--stamp); font-size: 13px;
+  color: var(--ink-2); overflow-wrap: anywhere; }
+.desk-message { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--ink); font-size: 14px;
+  overflow-wrap: anywhere; }
+.desk-message.is-error { border-left-color: var(--stamp); }
+.desk-message p { margin: 0 0 4px; }
+.desk-message ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* Closing a follow-up. */
+.desk-close { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--rule-strong); }
+.desk-field { display: block; font-size: 13px; }
+.desk-field textarea { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 15px; }
+.desk-confirm { margin: 8px 0 0; }
+.desk-confirm > p:first-child { margin: 0; font-size: 14px; font-weight: 600; }
+
+/* Disclosures: the members of a family, the closed follow-ups. */
+.desk-details { margin: 8px 0 0; }
+.desk-details > summary { min-height: 32px; padding: 6px 0; font-size: 14px; cursor: pointer; }
+.desk-details > .desk-list { padding-left: 12px; border-left: 1px solid var(--rule); }
+
+@media (max-width: 640px) {
+  .desk-area h2 { font-size: 21px; }
+  .desk-button { min-height: 44px; padding: 10px 14px; }
+}
+
+/* ---------- The news-first page ---------- */
+
+.desk-page.desk-home { max-width: none; }
+.desk-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px;
+  padding: 22px 0 18px; }
+.desk-top-title { flex: 1 1 420px; min-width: 0; }
+.desk-top h1 { margin: 0 0 4px; font: 400 clamp(32px, 4vw, 40px)/1.1 var(--serif); letter-spacing: -0.01em; }
+.desk-top .lede { margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; }
+.desk-top-refresh { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; min-width: 0; }
+.desk-top-refresh .desk-meta { margin: 0; font-size: 12.5px; text-align: right; }
+.desk-message a, .desk-withheld a { white-space: nowrap; }
+
+/* Two columns: the news about two thirds, My tracking beside it; they wrap into one column below 961 pixels. */
+.desk-columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px 40px; }
+.desk-col { min-width: 0; padding-top: 14px; border-top: 1px solid var(--rule-strong); }
+.desk-latest { flex: 999 1 560px; }
+.desk-tracking { flex: 1 1 300px; }
+.desk-col h2 { margin: 0; font: 400 25px/1.2 var(--serif); }
+.desk-col-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.desk-col-head .desk-meta { margin: 0; }
+.desk-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+@media (min-width: 961px) {
+  .desk-columns { flex-wrap: nowrap; }
+}
+
+/* The filter: a four-part type switch with counts, then the topic and the publisher. */
+.desk-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0 10px; }
+.desk-types { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--rule-strong);
+  border-radius: 2px; }
+.desk-types button { padding: 8px 12px; border: 0; border-left: 1px solid var(--rule-strong);
+  background: var(--paper-raised); color: var(--ink); font: 500 12.5px/1.1 var(--sans); cursor: pointer; }
+.desk-types button:first-child { border-left: 0; }
+.desk-types button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.desk-types button:disabled { color: var(--ink-3); cursor: default; }
+.desk-select { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; font-size: 12.5px;
+  color: var(--ink-2); }
+.desk-select select { min-width: 0; max-width: min(100%, 260px); padding: 6px 8px; border: 1px solid var(--rule-strong);
+  border-radius: 2px; background: var(--paper-raised); color: var(--ink); font: 13px var(--sans); }
+.desk-select.is-chosen select { border-color: var(--ink); }
+
+/* Fault lines above the list, in the withheld style; the count of the sources listed only when chosen below it. */
+.desk-faults { margin: 0 0 10px; }
+.desk-faults .desk-withheld { margin: 0 0 6px; }
+.desk-news-hidden { margin: 8px 0 0; }
+
+/* One item: type, publisher and kind, the date on the right; the headline to the publisher's page; the publisher's own
+   excerpt; marks; Details and the actions that have a page behind them. */
+.desk-news { margin: 0; padding: 0; list-style: none; }
+.desk-news > li { min-width: 0; padding: 12px 0; border-top: 1px solid var(--rule); }
+.desk-news-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.desk-news-source { margin: 0; min-width: 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.desk-type { display: inline-block; margin-right: 2px; padding: 0 6px; border: 1px solid var(--rule-strong);
+  font: 500 10.5px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.desk-news-date { margin: 0 0 0 auto; font: 500 12.5px/1.4 var(--mono); color: var(--ink-2); white-space: nowrap; }
+.desk-news-title { margin: 4px 0 2px; font: 500 19px/1.3 var(--serif); overflow-wrap: anywhere; }
+.desk-news-title a { color: var(--ink); text-decoration: none; }
+.desk-news-title a:hover { text-decoration: underline; }
+.desk-out { font-size: 13px; color: var(--accent); }
+.desk-news-summary { margin: 2px 0 0; max-width: 70ch; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.desk-news-credit { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.desk-news-marks { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 0; font-size: 12.5px;
+  color: var(--ink-3); overflow-wrap: anywhere; }
+.desk-news-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 4px 16px; margin-top: 6px; }
+.desk-news-details { flex: 1 1 240px; min-width: 0; }
+.desk-news-details > summary { width: fit-content; font-size: 12.5px; color: var(--ink-3); cursor: pointer; }
+.desk-news-details[open] { padding: 8px 12px; border: 1px solid var(--rule); background: var(--paper-raised); }
+.desk-news-details p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.desk-news-details code { font-size: 12px; overflow-wrap: anywhere; }
+.desk-news-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 16px;
+  margin: 0 0 0 auto; font-size: 13px; }
+.desk-following { display: inline-block; padding: 0 6px; border: 1px solid var(--accent); background: var(--accent-soft);
+  color: var(--accent); font-size: 12px; }
+
+/* Show more, the link to Events, and the older items in their fold. */
+.desk-news-more { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px;
+  padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; }
+.desk-fold > summary { padding: 8px 0; font-size: 13.5px; color: var(--ink-2); cursor: pointer; overflow-wrap: anywhere; }
+.desk-older { margin-top: 12px; }
+.desk-older-list { margin: 4px 0 0; padding: 0 0 0 12px; list-style: none; border-left: 1px solid var(--rule); }
+.desk-older-list > li { display: flex; flex-wrap: wrap; gap: 2px 12px; min-width: 0; padding: 6px 0; font-size: 13.5px; }
+.desk-older-date { min-width: 54px; font: 500 12px/1.6 var(--mono); color: var(--ink-2); }
+.desk-older-list a { flex: 1 1 300px; min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
+.desk-older-meta { font-size: 12.5px; color: var(--ink-3); }
+
+/* My tracking: two labelled groups of short rows, the review count, and two folds. */
+.desk-tracking h2 { margin: 0 0 10px; }
+.desk-group-name { margin: 0 0 4px; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3); }
+.desk-track-empty { margin: 0 0 16px; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.desk-track-next { color: var(--ink-3); }
+.desk-track-rows { margin: 0 0 12px; padding: 0; list-style: none; }
+.desk-track-rows > li { min-width: 0; padding: 8px 0; border-top: 1px solid var(--rule); }
+.desk-track-title { margin: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.desk-track-title a { color: var(--ink); }
+.desk-track-line { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.desk-track-kind { margin: 0 0 2px; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); overflow-wrap: anywhere; }
+.desk-track-state { color: var(--ink); }
+.desk-awaiting { margin: 0 0 10px; font-size: 13.5px; }
+/* A manual event updated after its closing: its Reopen, a link to the event page's note form. */
+.desk-track-reopen { margin: 2px 0 0; font-size: 13px; }
+/* A manual event's Close…: a plain block that names the version its closing was opened on (data-event-close). */
+.desk-close-set { min-width: 0; }
+.desk-tracking > .desk-details { margin: 0; border-top: 1px solid var(--rule); }
+.desk-tracking > .desk-details > summary { padding: 8px 0; font-size: 13.5px; color: var(--ink-2); }
+
+/* Sources and data status: one closed fold across the page; inside, the feeds' requests beside the families. */
+.desk-sources-fold { margin-top: 30px; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+.desk-sources-fold > summary { padding: 12px 0; font-size: 14.5px; cursor: pointer; overflow-wrap: anywhere; }
+.desk-fold-title { font-weight: 600; }
+.desk-fold-sub { font-size: 13px; color: var(--ink-3); }
+.desk-sources-body { display: flex; flex-wrap: wrap; gap: 18px 40px; padding: 4px 0 16px; }
+.desk-requests { flex: 1 1 380px; min-width: 0; }
+.desk-sources-body > .desk-area { flex: 2 1 520px; margin: 0; padding: 0; border-top: 0; }
+.desk-sources-fold .desk-sources-body h2 { margin: 0 0 6px; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-3); }
+.desk-refresh-lines { margin-top: 12px; }
+.desk-refresh-lines h3 { margin: 0 0 4px; font: 600 13.5px/1.3 var(--sans); }
+.desk-refresh-lines ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* A phone: one column; the Refresh across the width; the switch in four equal parts and the selects side by side;
+   every control at least 44 pixels high. */
+@media (max-width: 640px) {
+  .desk-top h1 { font-size: 32px; }
+  .desk-top .lede { font-size: 15.5px; }
+  .desk-top-refresh { flex: 1 1 100%; align-items: stretch; }
+  .desk-top-refresh .desk-meta { text-align: left; }
+  .desk-col h2 { font-size: 23px; }
+  .desk-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .desk-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-column: 1 / -1; }
+  .desk-types button { min-height: 44px; padding: 6px 2px; font-size: 12px; }
+  .desk-select { display: block; font-size: 12px; }
+  .desk-select select { display: block; width: 100%; max-width: 100%; min-height: 44px; margin-top: 2px;
+    font-size: 14px; }
+  .desk-news-title { font-size: 17.5px; }
+  .desk-news-summary { font-size: 13.5px; }
+  .desk-news-actions { margin-left: 0; justify-content: flex-start; gap: 0 18px; font-size: 13.5px; }
+  /* On the Desk home only (the event page's follow-up block keeps its own): a standalone control is at least 44 pixels
+     high; a link inside running text (a fault line, the awaiting line, a message) gets its tap room from padding, which
+     leaves the line's height, and so the text around it, as it is. */
+  .desk-home .desk-news-actions a, .desk-home .desk-news-more a, .desk-home .desk-link {
+    display: inline-flex; align-items: center; min-height: 44px; }
+  .desk-home .desk-awaiting a, .desk-home .desk-faults a, .desk-home .desk-message a { padding: 15px 0; }
+  .desk-track-reopen a { display: inline-flex; align-items: center; min-height: 44px; }
+  .desk-news-more .desk-button { width: 100%; }
+  .desk-fold > summary, .desk-details > summary, .desk-news-details > summary, .desk-sources-fold > summary {
+    min-height: 44px; padding-top: 11px; padding-bottom: 11px; }
+}
+
+/* The follow-up block of an event page: the version on screen, the records, the form and the separate closing. */
+.fu-block { min-width: 0; }
+.fu-screen, .fu-earlier { margin: 8px 0; padding: 6px 10px; border-left: 1px solid var(--rule-strong); }
+.fu-facts { min-width: 0; }
+.fu-records { margin-top: 8px; }
+.fu-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.fu-compare > div { min-width: 0; }
+.fu-form h3, .fu-close h3 { margin: 0 0 4px; font: 600 15px/1.3 var(--sans); }
+.fu-form .desk-field { margin-top: 8px; }
+.fu-form input[type="date"] { display: block; max-width: 100%; margin-top: 4px; font: inherit; }
+.fu-close { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--rule-strong); }
+
+@media (max-width: 640px) {
+  .fu-compare { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A CBS release row's licence credit (spec 2.2): right-to-left Hebrew on the row's face, with its two links. */
+.home-release-credit { margin: 4px 0 6px; font: 12.5px/1.6 Heebo, "Segoe UI", sans-serif; color: var(--ink-2); }
+.home-release-credit a { white-space: nowrap; }
+.home-row-figures { margin: 2px 0 0; font-size: 14px; }
+.home-row-changed { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }

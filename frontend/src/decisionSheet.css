@@ -1,0 +1,39 @@
+/* The copper decision sheet (/theses/copper/decision): read only. Two readings side by side, stacked under 600px; the
+   watch list a table, a stacked list under 600px. Long lines wrap; nothing scrolls sideways at 375px. */
+.ds-page { min-width: 0; overflow-wrap: anywhere; }
+.ds-header .ds-facts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; color: var(--ink-2); }
+.ds-newer { margin: 10px 0 0; padding: 6px 12px; border-left: 3px solid var(--inconclusive); background: var(--inconclusive-soft); }
+.ds-refused { margin: 10px 0 0; padding: 6px 12px; border-left: 3px solid var(--stamp); background: var(--contradicted-soft); }
+.ds-section { margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); min-width: 0; }
+.ds-section h2 { margin: 0 0 10px; font: 400 24px/1.2 var(--serif); }
+.ds-section h3 { margin: 16px 0 6px; font: 400 18px/1.3 var(--serif); }
+.ds-section h4 { margin: 12px 0 4px; font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); }
+.ds-lead { font-size: 1.1em; }
+.ds-note { margin: 4px 0; color: var(--ink-3); }
+.ds-list { margin: 4px 0; padding-left: 20px; }
+.ds-withheld { color: var(--stamp); font-style: italic; }
+.ds-quote { margin: 8px 0; padding: 4px 12px; border-left: 3px solid var(--rule-strong); color: var(--ink-2); }
+.ds-readings { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-readings > .ds-reading.thesis-card { margin: 0; }  /* Beats .thesis-card + .thesis-card: the columns share a top. */
+.ds-mark { margin: 0 0 4px; font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.ds-together { margin-top: 14px; padding: 8px 14px; border: 1px solid var(--rule-strong); background: var(--paper-raised); }
+.ds-together h3 { margin-top: 0; }
+.ds-method { margin: 8px 0; }
+.ds-method summary { cursor: pointer; min-height: 32px; }
+.ds-loss { margin: 6px 0; }
+.ds-loss div { margin: 0 0 6px; }
+.ds-loss dt { font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.ds-loss dd { margin: 0; }
+.ds-watch { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ds-watch th, .ds-watch td { padding: 8px 10px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ds-watch th { background: var(--paper-sunk); font: 500 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+@media (max-width: 600px) {
+  .ds-readings { grid-template-columns: minmax(0, 1fr); }
+  .ds-watch, .ds-watch tbody, .ds-watch tr, .ds-watch td { display: block; width: 100%; }
+  .ds-watch thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ds-watch tr { margin: 0 0 12px; border: 1px solid var(--rule-strong); }
+  .ds-watch td { border: 0; border-bottom: 1px solid var(--rule); }
+  .ds-watch td::before { content: attr(data-label); display: block; font: 500 11px/1.4 var(--mono);
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+}

@@ -1,0 +1,37 @@
+{
+  "view_version": "chains-index-0.1",
+  "groups": [
+    {
+      "domain": "fuels",
+      "chains": [
+        {
+          "id": "refinery-runs",
+          "title": "Simulated: refinery runs and the crack",
+          "event_title": "Simulated: refineries run at high rates",
+          "state": "available",
+          "approval": "approved",
+          "reading": "current",
+          "recheck": 0,
+          "path": "/events/chains/refinery-runs"
+        }
+      ]
+    }
+  ],
+  "refused": [],
+  "general": {
+    "state": "ready",
+    "problem": null
+  },
+  "copper": {
+    "state": "ready",
+    "problem": null,
+    "chains": [
+      {
+        "id": "synthetic-world-chain",
+        "title": "Synthetic sales, a halted pit and slow mine supply",
+        "state": "available",
+        "path": "/theses/copper/events"
+      }
+    ]
+  }
+}

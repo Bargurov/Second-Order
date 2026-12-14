@@ -23,6 +23,7 @@ from pathlib import Path
 
 from . import bis_snapshot
 from .fuels_sources import FuelsRefused
+from .phrase_rule import REFUSED_PHRASES, refused_phrase  # noqa: F401  (re-exported: tests use them from here)
 
 NOTE_VERSION = "fuels-note-0.1"  # headline, lede and three columns
 ANALYSIS_VERSION = "fuels-note-0.2"  # headline, summary lede and an analysis in place of the columns
@@ -68,19 +69,6 @@ _NO_PLACEHOLDER = re.compile(r"(?!)")
 _MECHANISM = re.compile(r"(transmission|drivers):([a-z][a-z0-9_]{0,40})")
 _YEAR = re.compile(r"\b(19|20)\d{2}\b")
 _SNAPSHOT_ID = re.compile(r"[0-9a-f]{64}")
-REFUSED_PHRASES = ("caused", "causes", "drove", "driven by", "due to", "because of", "as a result of", "led to",
-                   "triggered", "will rise", "will fall", "will increase", "will decrease", "forecast", "expect",
-                   "expects", "expected")
-_PHRASE = re.compile(r"(?<!\w)(?:" + "|".join(r"\s+".join(map(re.escape, p.split())) for p in REFUSED_PHRASES)
-                     + r")(?!\w)", re.IGNORECASE)
-
-
-def refused_phrase(text: str) -> bool:
-    """Whether the text holds a refused causal or forecast phrase: any case, word-bounded, any whitespace (a line break
-    or a non-breaking space too) inside a phrase. The one rule for the notes' prose and the mechanism files."""
-    return bool(_PHRASE.search(text))
-
-
 def _bad(where: str, rule: str) -> FuelsRefused:
     return FuelsRefused(500, f"{where}: {rule}")
 
@@ -111,6 +99,12 @@ def _prose(value: object, limit: int, where: str, placeholders: re.Pattern = _PL
     _check("{" not in rest and "}" not in rest, where, "braces may only form a listed placeholder")
     _check(not re.search(r"\d", _YEAR.sub("", rest)), where, "numbers belong to code: no digits except years")
     return value
+
+
+def check_analysis_prose(value: object, limit: int, where: str) -> str:
+    """Prose that may hold the analysis placeholders: non-empty, within the limit, no causal or forecast phrase, braces
+    only as a listed placeholder, no digit but a year. Raises FuelsRefused(500, "<where>: <rule>")."""
+    return _prose(value, limit, where, _ANALYSIS_PLACEHOLDER)
 
 
 def _check_analysis(analysis: object, sources: int, label: str) -> None:

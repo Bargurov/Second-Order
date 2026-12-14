@@ -98,7 +98,7 @@ def assemble(story: dict, material: dict, user_id: str, texts_folder: Path | Non
     # report) where a publication's text goes once the room left for it is known.
     lines: list = [f"Material for a deeper analysis of a news story, assembled by Second Order ({DEEPER_VERSION}; "
                    f"reference {reference(user_id, story['story_id'], material['material_sha256'])}).",
-                   f"Story: {story['title']}", what,
+                   f"Story: {story['analysis_title']}", what,  # Never a display-only report's headline.
                    "The shared brief of this story is not included: an analysis reads the reports themselves.",
                    EVIDENCE_LINE]
     if left:
@@ -162,13 +162,14 @@ def _form(story: dict, user_id: str, texts_folder: Path | None = None) -> tuple[
                     key=lambda row: (row["published_utc"], row["entry_id"]))
     earliest = stated[0]
     text, evidence = assemble(story, material, user_id, texts_folder)
-    return {"headline": story["title"][:MAX_HEADLINE], "source_url": earliest["link"],
+    return {"headline": story["analysis_title"][:MAX_HEADLINE], "source_url": earliest["link"],
             "published_at": earliest["published_utc"], "source_text": text}, evidence
 
 
 def source_form(story: dict, user_id: str, texts_folder: Path | None = None) -> dict:
-    """The source form a deeper analysis saves: the story's headline, the earliest report with a stated time (its
-    address and that time) and the material's text."""
+    """The source form a deeper analysis saves: the story's analysis title (its headline, unless that came from a
+    display-only report: story_briefs.analysis_title), the earliest report with a stated time (its address and that
+    time) and the material's text."""
     return _form(story, user_id, texts_folder)[0]
 
 

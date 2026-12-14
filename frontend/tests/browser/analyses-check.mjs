@@ -188,16 +188,20 @@ try {
   };
 
   // 1. Before anything is analyzed: an honest empty library, reachable from the navigation.
-  await open("/");
+  await open("/events");
   check("navigation: My analyses is listed in the site navigation",
-    await waitFor(`!!document.querySelector('.site-nav a[href="/analyses"]')`) &&
-    (await text('.site-nav a[href="/analyses"]')) === "My analyses");
-  await click('.site-nav a[href="/analyses"]');
+    await waitFor(`!!document.querySelector('.site-subnav a[href="/analyses"]')`) &&
+    (await text('.site-subnav a[href="/analyses"]')) === "My analyses");
+  await click('.site-subnav a[href="/analyses"]');
   await waitFor(listedReady);
   check("empty: the address is /analyses and the page says no analyses exist yet",
     (await evaluate("location.pathname")) === "/analyses" &&
     (await text(".analyses-empty")).includes("No analyses yet") &&
-    (await evaluate(`document.querySelector('.site-nav a[href="/analyses"]').getAttribute("aria-current")`)) === "page");
+    (await evaluate(`document.querySelector('.site-subnav a[href="/analyses"]').getAttribute("aria-current")`)) === "page");
+  check("empty: the way to start one and to the drafts leads to the Analyze an event page", await evaluate(`(() => {
+    const links = [...document.querySelectorAll(".analyses-empty a, .analyses-not-listed a")];
+    return links.length >= 2 && links.every((a) => a.getAttribute("href") === "/events/analyze") &&
+      !document.querySelector(".analyses-empty, .analyses-not-listed")?.textContent.includes("Events page"); })()`));
   check("empty: the two prepared pilot drafts are not listed, only counted as elsewhere",
     (await text(".analyses-not-listed")).includes("2 prepared pilot drafts are listed under Drafts for review") &&
     !(await evaluate("document.body.innerText")).includes("Synthetic committee signals a slower tightening pace"));

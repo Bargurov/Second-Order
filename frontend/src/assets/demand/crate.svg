@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160">
+<defs>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#6e695e" stroke-width="0.8"/></pattern>
+<pattern id="w" width="8" height="3" patternUnits="userSpaceOnUse"><line x1="0" y1="1.5" x2="5" y2="1.5" stroke="#b8ad95" stroke-width="0.7"/></pattern>
+</defs>
+<line x1="24" y1="138" x2="296" y2="138" stroke="#1c1b18" stroke-width="1.2"/>
+<polygon points="102,60 132,40 244,40 214,60" fill="#ebe5d6" stroke="#1c1b18" stroke-width="1.3"/>
+<polygon points="214,60 244,40 244,118 214,138" fill="url(#h)" stroke="#1c1b18" stroke-width="1.3"/>
+<rect x="102" y="60" width="112" height="78" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.3"/>
+<rect x="102" y="60" width="112" height="78" fill="url(#w)"/>
+<line x1="102" y1="86" x2="214" y2="86" stroke="#1c1b18" stroke-width="1"/>
+<line x1="102" y1="112" x2="214" y2="112" stroke="#1c1b18" stroke-width="1"/>
+<line x1="106" y1="134" x2="210" y2="64" stroke="#1c1b18" stroke-width="2.2"/>
+<line x1="106" y1="134" x2="210" y2="64" stroke="#fbf9f3" stroke-width="0.8"/>
+<line x1="132" y1="40" x2="102" y2="60" stroke="#1c1b18" stroke-width="1.3"/>
+<circle cx="108" cy="66" r="1.4" fill="#1c1b18"/><circle cx="208" cy="66" r="1.4" fill="#1c1b18"/>
+<circle cx="108" cy="132" r="1.4" fill="#1c1b18"/><circle cx="208" cy="132" r="1.4" fill="#1c1b18"/>
+<path d="M132,40 C118,30 98,26 80,30" fill="none" stroke="#1c1b18" stroke-width="0.9"/>
+<g transform="rotate(-14 66 34)">
+<rect x="48" y="24" width="36" height="22" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"/>
+<circle cx="78" cy="35" r="2" fill="none" stroke="#1c1b18" stroke-width="0.9"/>
+</g>
+</svg>

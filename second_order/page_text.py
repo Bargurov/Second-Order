@@ -28,7 +28,6 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 HIDDEN = {"script", "style", "noscript", "template", "svg", "button", "form", "iframe", "select", "nav"}
 BLOCKS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "div", "ul", "ol", "dd", "dt", "section",
           "article", "figure", "header", "footer", "pre", "tr"}
-HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 SPACE = re.compile(r"\s+")
 CHARSET = re.compile(rb"<meta[^>]+charset\s*=\s*[\"']?([A-Za-z0-9_-]{1,40})", re.IGNORECASE)
 

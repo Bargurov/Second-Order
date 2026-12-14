@@ -29,7 +29,8 @@ export const LEG_LABELS: { verdict: LegVerdict; meaning: string }[] = [
   { verdict: "unavailable",
     meaning: `The data cannot support a score: for example a missing observation inside a required window, fewer ` +
              `than ${DOCUMENTED_RULES.min_windows} usable reference windows, or a calendar that does not cover the ` +
-             "horizon. Research cases also require verified observation timestamps." },
+             "horizon. Research cases also require verified observation timestamps, except prospective research on " +
+             "the Board's two H.15 yields under rule daily-h15-research-0.1." },
   { verdict: "excluded",
     meaning: "The headline already reports this measured move and the scoring anchor coincides with the event " +
              "anchor, so a score would only restate the headline." },

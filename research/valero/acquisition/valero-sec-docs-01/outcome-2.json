@@ -1,0 +1,24 @@
+{
+ "n": 2,
+ "approval_id": "valero-sec-docs-01",
+ "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm",
+ "kind": "html",
+ "outcome": "complete",
+ "http_status": 200,
+ "sha256": "de4b9f679f705d2d0f5c332294b1226107e5a59d7ba15fa56e19d5b41414ac8e",
+ "bytes": 2436679,
+ "hash_kind": "complete_response",
+ "retained": "data/company-sources/valero/sec-10q-2026q3/vlo-20260930.htm",
+ "dispatched_at": "2026-11-16T21:38:27.972396+02:00",
+ "body_completed_at": "2026-11-16T21:38:30.316145+02:00",
+ "media_type": "text/html",
+ "named_headers": {
+  "content-type": "text/html",
+  "content-encoding": "gzip",
+  "last-modified": "Wed, 28 Oct 2026 10:02:29 GMT"
+ },
+ "contact_declared": true,
+ "network_error": null,
+ "truncated": false,
+ "max_body_bytes": 33554432
+}

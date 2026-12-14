@@ -1,0 +1,50 @@
+{
+  "view_version": "call-record-view-0.1",
+  "provider_called": false,
+  "read_at": "2026-11-26T12:00:00+00:00",
+  "aim": {
+    "calls": 8,
+    "by": "2027-01-31"
+  },
+  "counts": {
+    "state": "not_known",
+    "problem": "The EIA round counts are not known: The saved round notes are inconsistent: record 2 does not follow the one before it",
+    "with_verdict": null,
+    "waiting_for_verdict": null,
+    "waiting_for_figure": null,
+    "open": null,
+    "missed": null
+  },
+  "rounds": {
+    "state": "unreadable",
+    "problem": "The saved round notes are inconsistent: record 2 does not follow the one before it",
+    "items": []
+  },
+  "notes": {
+    "state": "ready",
+    "problem": null,
+    "sources": [
+      {
+        "source": "follow_ups",
+        "state": "ready",
+        "problem": null
+      },
+      {
+        "source": "copper",
+        "state": "unreadable",
+        "problem": "The saved notes are inconsistent: an unexpected file stands where note 1 would"
+      },
+      {
+        "source": "event_follow_ups",
+        "state": "ready",
+        "problem": null
+      }
+    ],
+    "items": []
+  },
+  "showcase": {
+    "state": "unreadable",
+    "problem": "The FOMC pilot could not be read on this machine (DefinitionRefused).",
+    "pilot": null
+  }
+}

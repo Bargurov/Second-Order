@@ -9,3 +9,5 @@ pandas_market_calendars==5.4.0
 tzdata>=2025.1
 # The EIA key's store (Windows Credential Manager); only `fuels key` and `fuels refresh` import it.
 keyring>=25.6,<26
+# EIA's history files (.xls); only `fuels refresh --history-file` imports it.
+xlrd==2.0.2

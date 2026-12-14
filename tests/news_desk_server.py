@@ -42,6 +42,7 @@ from news_desk_fakes import (GAZETTE, MAKER, MINE, UNRELATED, BriefModel, Feeds,
                              publish_wire, survey_items, trade_feeds, wire_item)
 from review_browser_server import simulated_sender, synthetic_accounts, synthetic_usage_policy  # noqa: E402
 from second_order import event_inbox, news_feeds, newsroom_store  # noqa: E402
+from round_world import write_proposed_trial  # noqa: E402
 from second_order.api import create_app  # noqa: E402
 
 DRAFTING_KEY = "sk-ant-dummy-simulated-drafting-key-0000"  # A dummy credential; no real key is ever read.
@@ -144,7 +145,12 @@ def main() -> None:
                      args.root / "reviews", args.root / "intake", args.root / "tracker-attempts", paid=paid,
                      inbox=args.root / "event-inbox", feeds=refuse, links=args.root / "event-links",
                      store=args.root / "store" / "research.db", accounts=accounts,
-                     client_static=args.static_root / "dist-client", desk=desk)
+                     client_static=args.static_root / "dist-client", desk=desk,
+                     contact_reader=lambda: (None, None), follow_ups_dir=args.root / "follow-ups",
+                     research_notes_dir=args.root / "research-notes", manual_events_dir=args.root / "manual-events",
+                     event_follow_ups_dir=args.root / "event-follow-ups",
+                     round_notes_dir=args.root / "release-rounds",
+                     round_trial=write_proposed_trial(args.root / "proposed-trial.json"))
     uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
 
 

@@ -13,7 +13,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import socket
 import sqlite3
 import subprocess
 import sys
@@ -24,7 +23,7 @@ from unittest.mock import patch
 from fred_fixtures import FakeFred
 from market_fakes import keep_package, release_data, release_rows, release_zip
 from second_order import market_package, market_retrieval
-from second_order.data import DAILY_DATE_CONVENTION, NEW_YORK
+from second_order.data import DAILY_DATE_CONVENTION, NEW_YORK, Series
 from second_order.dossier import prepare
 from second_order.drafts import freeze_draft
 from second_order.evaluation import evaluate
@@ -228,7 +227,8 @@ class ImportTests(Packages):
         self.assertEqual(series.source, "board-h15:RIFLGFCY02_N.B")
         # A date-only value is ordered at the end of its New York date, a placeholder rather than an observed time.
         self.assertTrue(all(point.at.astimezone(NEW_YORK).time() == time(23, 59, 59) for point in series.observations))
-        # With an outcome covering every horizon, the research gate (unchanged) still refuses date-only observations.
+        # With an outcome covering every horizon, a prospective research hypothesis on both H.15 yields is measured
+        # under daily-h15-research-0.1; the same legs on FRED still meet the research timestamp gate.
         outcome_id = self.run_package(self.keep(date(2025, 6, 20), OUTCOME_REQUEST))["snapshot_id"]
         connection = connect_read_only(self.db)
         try:
@@ -236,10 +236,15 @@ class ImportTests(Packages):
         finally:
             connection.close()
         research = h15_hypothesis(usage="research")
-        result = evaluate(research, {leg.observable_id: pinned_series(leg.observable_id, H15_IDS_SERIES[leg.observable_id],
-                                                                     loaded, outcome, date(2025, 6, 3))
-                                     for leg in research.legs}, AS_OF)
-        self.assertEqual({leg["verdict"] for leg in result["legs"]}, {"unavailable"})
+        pinned = {leg.observable_id: pinned_series(leg.observable_id, H15_IDS_SERIES[leg.observable_id], loaded,
+                                                   outcome, date(2025, 6, 3)) for leg in research.legs}
+        result = evaluate(research, pinned, AS_OF)
+        self.assertTrue({leg["verdict"] for leg in result["legs"]} <= {"supported", "contradicted", "inconclusive"})
+        self.assertEqual({leg["research_rule"] for leg in result["legs"]}, {"daily-h15-research-0.1"})
+        fred = cmt_hypothesis(PUBLISHED, FROZEN, usage="research")
+        result = evaluate(fred, {leg.observable_id: Series(leg.observable_id, pinned[H15_IDS[leg.observable_id]].observations,
+                                                           "fred:test", "raw", timestamp_basis=DAILY_DATE_CONVENTION)
+                                 for leg in fred.legs}, AS_OF)
         self.assertEqual({leg["reason"] for leg in result["legs"]}, {"Research requires verified observation timestamps"})
 
     def test_a_repeated_import_reuses_the_snapshot_and_writes_nothing(self):

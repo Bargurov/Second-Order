@@ -5,6 +5,7 @@ import type { Loaded } from "./api";
 import type { AnalysisEntry } from "./analyses.ts";
 import type { EventDefinition, EventView } from "./eventContext.ts";
 import type { InboxItem } from "./inbox";
+import { DRAFT_BASE } from "./routes.ts";
 
 export const OVERVIEW_VERSION = "event-overview-0.1";
 export type OverviewKind = "inbox" | "capture";
@@ -170,7 +171,7 @@ export const researchHref = (captureId: string) => `/events/capture/${encodeURIC
 
 /** The existing review screen for a draft, with the way back to this overview. */
 export const reviewFromOverview = (draftId: string, kind: OverviewKind, id: string) =>
-  `/?draft=${draftId}&from=${encodeURIComponent(overviewHref(kind, id))}`;
+  `${DRAFT_BASE}?draft=${draftId}&from=${encodeURIComponent(overviewHref(kind, id))}`;
 
 /** One overview, as the server read it. A refusal keeps the server's own explanation. */
 export async function fetchOverview(kind: OverviewKind, id: string, signal?: AbortSignal): Promise<Loaded<EventOverview>> {
@@ -244,8 +245,8 @@ export function triageProvenance(mode: TriageMode): string {
 }
 
 const ANALYSIS_GAP: Record<string, string> = {
-  none: "No analysis is recorded for this saved event. Open it from Saved events in Analyze an event on the Tracker " +
-    "to preview its request; nothing is sent without your approval there.",
+  none: "No analysis is recorded for this saved event. Open it from Saved events on the Analyze an event page to " +
+    "preview its request; nothing is sent without your approval there.",
   incomplete: "An attempt was started but did not finish; it is kept as recorded and is never sent again.",
   awaiting_publication: "The response is recorded but not yet published for review. Analyze an event can publish it " +
     "from the recorded files; nothing is sent or generated again.",

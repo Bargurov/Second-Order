@@ -2,14 +2,16 @@
 // folder with --bis-snapshot synthetic (a SYNTHETIC snapshot; see tests/bis_snapshot_fakes.py), or, as an explicit
 // opt-in, SECOND_ORDER_BIS_SNAPSHOT_SOURCES=<the retained BIS folder> (served read-only; the index and every import stay
 // in the temporary folder). It checks, in the page:
-// - discovery from the Event inbox; the snapshot's verified source (SHA-256 against its acquisition record), labelled a
-//   retained snapshot, not a live feed, local and free; nothing parsed until the explicit open;
+// - discovery from the Events home (/), whose Older events links to the snapshot even before any refresh; the
+//   snapshot's verified source (SHA-256 against its acquisition record), labelled a retained snapshot, not a live feed,
+//   local and free; nothing parsed until the explicit open;
 // - opening builds the index once; a reload and a server restart reuse it without rebuilding;
 // - browsing: semiconductor records first, counts matching the server's, search and filters, inspection of a record
 //   (address, listing timestamp apart from the release dateline and the CMS times, plain-text paragraphs, no markup);
 // - selecting, previewing (new records) and importing them; previewing again shows them reused and offers nothing to
 //   import; a direct repeat import writes nothing;
-// - the imported records in the Event inbox, apart from the feeds and without triage, and their event overview;
+// - the imported records on the Events home (/), under Older events with the link to the snapshot, apart from the feeds
+//   and without triage, and their event overview;
 // - only the explicit actions write, only below the temporary folder; nothing outside the local server is requested;
 //   narrow screens; no page errors.
 //
@@ -131,12 +133,16 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   const posts = () => requests.filter((row) => row.method !== "GET").map((row) => new URL(row.url).pathname);
 
-  // 1. Discovery, and the snapshot before it is opened.
+  // 1. Discovery, and the snapshot before it is opened. This server's feeds have never been refreshed and it holds no
+  // import yet: the Events home says so, and its Older events still carries the link to the snapshot (Ruling 11).
   await navigate("/");
-  await waitFor(`!!document.querySelector(".inbox-snapshot-link a")`);
-  check("the Event inbox links to the retained snapshot and says it is not a live feed",
-    (await text(".inbox-snapshot-link")).includes("not a live feed"));
-  await click(".inbox-snapshot-link a");
+  await waitFor(`!!document.querySelector('[data-empty="never-refreshed"]') && !!document.querySelector("#home-older > summary")`);
+  await evaluate(`(() => { const d = document.querySelector("#home-older"); if (d && !d.open) d.querySelector("summary")
+    .click(); return true; })()`);
+  await waitFor(`!!document.querySelector("#home-older .inbox-snapshot-link a")`);
+  check("the Events home, never refreshed, links to the retained snapshot from Older events and says it is not a live feed",
+    (await text("#home-older .inbox-snapshot-link")).includes("not a live feed"));
+  await click("#home-older .inbox-snapshot-link a");
   await waitFor(`location.pathname === "/inbox/bis-snapshot" && !!document.querySelector(".snapshot-head h1")`);
   const unopened = await (await fetch(`${base}/api/inbox/snapshots/bis`)).json();
   await waitFor(`!!document.querySelector(".snapshot-open button")`);
@@ -262,19 +268,29 @@ try {
     repeat.status === 200 && repeat.body.counts.reused === 2 && repeat.body.written === false &&
     JSON.stringify(tree(served)) === JSON.stringify(afterImport));
 
-  // 7. The Event inbox and the event overview.
+  // 7. The Events home and the event overview: the imported records are rows under Older events.
   await navigate("/");
-  await waitFor(`document.querySelectorAll(".inbox-imported-items .inbox-item").length === 2`);
-  const importedSection = await text(".inbox-imported");
-  check("the Event inbox lists the imported records apart from the feeds, labelled, without triage",
+  await waitFor(`!!document.querySelector('#home-older > summary')`);
+  await evaluate(`(() => { const d = document.querySelector("#home-older"); if (d && !d.open) d.querySelector("summary")
+    .click(); return true; })()`);
+  await waitFor(`document.querySelectorAll('#home-older li[data-home-item][data-record="imported"]').length === 2`);
+  check("Older events links to the retained snapshot and says it is not a live feed",
+    (await text("#home-older .inbox-snapshot-link")).includes("not a live feed") &&
+    (await evaluate(`document.querySelector("#home-older .inbox-snapshot-link a")?.getAttribute("href")`)) === "/inbox/bis-snapshot");
+  const importedSection = await text("#home-older");
+  check("the Events home lists the imported records under Older events, apart from the feeds, labelled, without triage",
     importedSection.includes("Imported from a retained snapshot (2)") &&
     importedSection.includes("Imported from a retained BIS snapshot, not a live feed") &&
     importedSection.includes("Not offered for headline triage") &&
-    (await evaluate(`document.querySelectorAll(".inbox-imported-items .inbox-select").length`)) === 0 &&
-    (await evaluate(`document.querySelectorAll(".inbox-items:not(.inbox-imported-items) .is-imported").length`)) === 0);
-  check("an imported entry shows its listing timestamp as listing metadata",
-    importedSection.includes("Listing timestamp") && importedSection.includes("not the release's dateline"));
-  await click(".inbox-imported-items .inbox-overview");
+    (await evaluate(`document.querySelectorAll('li[data-record="imported"] input[data-triage]').length`)) === 0 &&
+    (await evaluate(`document.querySelectorAll('li[data-record="imported"]:not(#home-older li)').length`)) === 0,
+    importedSection.slice(0, 400));
+  const listed = await evaluate(`[...document.querySelectorAll('#home-older li[data-record="imported"]')].map((li) =>
+    [li.querySelector("[data-published]").textContent, li.querySelector('[data-detail="stamp"]')?.textContent ?? ""])`);
+  check("an imported entry shows its listing date as listing metadata, not the release's dateline",
+    listed.every(([published, stamp]) => /^Listed \d{1,2} [A-Z][a-z]{2} \d{4}$/.test(published) &&
+      stamp.includes("not the release's dateline")), JSON.stringify(listed));
+  await click('#home-older li[data-record="imported"] a[data-open-event]');
   await waitFor(`location.pathname.startsWith("/events/inbox/bis-snapshot") && !!document.querySelector("#overview-source")`);
   await waitFor(`(document.querySelector("#overview-source")?.textContent ?? "").includes("Listing timestamp")`);
   const overview = await text("main");

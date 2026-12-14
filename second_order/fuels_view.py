@@ -1,4 +1,4 @@
-"""The whole fuels view (fuels-view-0.5): one read that joins the committed source record, the verified snapshots, the
+"""The whole fuels view (fuels-view-0.7): one read that joins the committed source record, the verified snapshots, the
 exact barrel and the committed notes. Reads never fetch; this module imports no importer and no network client.
 0.3: the prices come from EIA (fuels-sources-0.2, fuels-snapshot-0.2); the reply carries EIA's credit instead of FRED's
 notice, each series its data vendor where EIA names one, and each snapshot its retrieval date and provider. A snapshot
@@ -10,17 +10,26 @@ keeps its price, its own date and its history, now with how far behind it is ("b
 verified price. Whatever is computed from a series that is behind is withheld instead (the barrel, its crack history
 and Situation Now, when it is Brent, gasoline or diesel; nothing on the page is computed from WTI or Henry Hub), and
 so is a note bound to a snapshot whose barrel input was behind.
+0.6: the events part lists the manual events (fuels-event-0.2) while a report and a measurement verify.
+0.7: a rounds part beside events, for the line in the weekly section: the expectation trial's rounds' short lines
+(fuels_round_view.rounds_group, read from the trial file and the round ledger at the server's clock; empty without their
+folders). A trial file or round ledger that cannot be read gives the part one sentence; nothing else on the page reads
+them or changes with them.
 
 Rules (SPEC): a snapshot set that is not verified withholds every value; a refused series, or one whose committed
 terms changed after the snapshot, is withheld; a missing input withholds every output that depends on it. A history is
 never padded: it holds only the observations the snapshot covers, and a gap stays a gap. Prices from different dates
 are never combined: the barrel uses one date all three inputs share, and none of them may be behind."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from . import fuels_crack, fuels_mechanisms, fuels_notes, fuels_situation, fuels_snapshots, fuels_sources
 
-VIEW_VERSION = "fuels-view-0.5"
+if TYPE_CHECKING:  # fuels_round_view imports this module, so the rounds part imports it when it is read.
+    from .fuels_round_view import RoundFolders
+
+VIEW_VERSION = "fuels-view-0.7"
 HISTORY_DAYS = 365
 BEHIND_DAYS = 10  # one EIA weekly cycle plus the usual publication lag, as Situation Now's staleness rule
 PINK_PROBLEM = "Its source and terms for personal use are not yet read and recorded"
@@ -32,11 +41,12 @@ LABELS = {"kinds": {"published": "Published by the source", "missing": "Not avai
           "series_states": {"verified": "Verified snapshot", "missing": "No verified snapshot",
                             "refused": "Refused at retrieval", "terms_changed": "Source terms changed"}}
 TERMS_CHANGED = "The source-terms record changed after this snapshot; refresh to apply it"
+ROUNDS_NOT_READ = "The rounds could not be read on this machine ({error})."
 PROVIDER = "eia"
 OLD_PROVIDER = ("This snapshot came from FRED, which this page no longer reads; it is kept as it was, and a refresh "
                 "from EIA shows prices")
 UNIT_TEXT = "US dollars per barrel of crude"
-EVENTS = {"state": "not_connected", "schema": "fuels-event-0.1",
+EVENTS = {"state": "not_connected", "schema": "fuels-event-0.2", "items": [],
           "text": "No verified current events are connected to this page yet. The drivers above are general possible "
                   "explanations, not statements about current events."}
 _BARREL_ROLES = ("brent", "gasoline", "diesel")
@@ -52,6 +62,22 @@ COVERAGE = [
      "series_id": None, "state": "missing", "problem": PINK_PROBLEM},
     {"id": "helium", "label": "Helium", "cadence": "yearly", "source": "USGS Mineral Commodity Summaries",
      "series_id": None, "state": "missing", "problem": HELIUM_PROBLEM}]
+_EVENT_KEYS = ("id", "title", "path", "version", "update", "cites", "cited_by_version")
+CONNECTED_TEXT = ("Manual events that cite what this page shows are listed here, each at its latest version. The drivers "
+                  "above are general possible explanations, not statements about current events.")
+
+UNREADABLE_TEXT = "The manual events could not be read."
+
+
+def events_part(events: list[dict] | None) -> dict:
+    """The events part (fuels-event-0.2): every manual event of the fuels domain that verifies, as manual_event_view's
+    summaries give it (the latest version, its update, its cites and the cites of each version). With none, the part
+    says no event is connected."""
+    items = [{key: event[key] for key in _EVENT_KEYS}
+             for event in events or [] if event.get("domain") == "fuels" and event.get("verifies")]
+    if not items:
+        return {**EVENTS, "items": []}
+    return {"state": "connected", "schema": EVENTS["schema"], "text": CONNECTED_TEXT, "items": items}
 
 
 def _state_of(loaded: dict, record: dict, entry: dict | None, provider: str | None) -> tuple[str, str | None]:
@@ -209,6 +235,17 @@ def _bound(loaded: dict, sources: dict, bound: dict | None) -> tuple[dict | None
     return barrel, fuels_situation.situation(usable, {}, retrieved_on)
 
 
+def figures_for(content: Path, snapshots: Path | None, snapshot_id: str) -> tuple[dict, dict] | None:
+    """The barrel and Situation Now of one snapshot, computed as the page computes them; None when the snapshot set
+    does not verify or the id is not in it."""
+    sources, _ = fuels_sources.load_sources(content)
+    loaded = fuels_snapshots.load_all(snapshots)
+    if loaded["state"] != "verified":
+        return None
+    found = next((s for s in loaded["snapshots"] if s["snapshot_id"] == snapshot_id), None)
+    return None if found is None else _bound(loaded, sources, found)
+
+
 def _notes(content: Path, loaded: dict, sources: dict, latest: dict | None, latest_barrel: dict,
            titles: dict[str, str]) -> tuple:
     by_id = {s["snapshot_id"]: s for s in loaded["snapshots"]}
@@ -238,17 +275,35 @@ def _situation(inputs: dict, rows: dict, latest: dict | None, late: bool) -> dic
 
 def _made_up(snapshot: dict | None) -> bool:
     """Whether a snapshot came from a test fake: tests/fuels_fakes.py answers as API version "SYNTHETIC-…" (EIA's
-    versions are numbers), and its FRED-era fake titled every series "SYNTHETIC …"."""
+    versions are numbers), its FRED-era fake titled every series "SYNTHETIC …", and the synthetic history files
+    (tests/fuels_history_fakes.py) give their source as "SYNTHETIC …" (EIA's says U.S. Energy Information
+    Administration)."""
     def marked(entry: dict) -> bool:
         metadata = entry.get("metadata") or {}
-        return any(str(metadata.get(key) or "").startswith("SYNTHETIC") for key in ("api_version", "title"))
+        return any(str(metadata.get(key) or "").startswith("SYNTHETIC")
+                   for key in ("api_version", "title", "file_source"))
     return snapshot is not None and any(marked(entry) for entry in snapshot["series"].values())
 
 
-def view(content: Path, snapshots: Path | None, synthetic: bool = False) -> dict:
+def _rounds(rounds: "RoundFolders | None", now: datetime | None) -> dict:
+    """The rounds part (fuels_round_view.rounds_group); empty without the trial's folders, and any exception from it is
+    one fixed sentence naming the type only."""
+    if rounds is None:
+        return {"state": "ready", "problem": None, "items": []}
+    from .fuels_round_view import rounds_group  # fuels_round_view imports this module.
+    try:
+        return rounds_group(rounds, now)
+    except Exception as exc:  # noqa: BLE001 - the part says so; the rest of the fuels view renders
+        return {"state": "unreadable", "problem": ROUNDS_NOT_READ.format(error=type(exc).__name__), "items": []}
+
+
+def view(content: Path, snapshots: Path | None, synthetic: bool = False, events: list[dict] | None = None,
+         rounds: "RoundFolders | None" = None, now: datetime | None = None) -> dict:
     """The whole reply. It carries ``"synthetic": true`` when the review server says its world is SYNTHETIC
     (``synthetic``) or the shown snapshot came from the test fake, so the page marks every price as test data wherever
-    it is served. Otherwise the key is absent."""
+    it is served. Otherwise the key is absent. ``events`` are the manual events' summaries for the events part;
+    ``rounds`` are the expectation trial's folders, read at ``now`` (the server's clock, given with them) for the
+    rounds part."""
     sources, sha = fuels_sources.load_sources(content)
     loaded = fuels_snapshots.load_all(snapshots)
     latest = loaded["snapshots"][-1] if loaded["state"] == "verified" and loaded["snapshots"] else None
@@ -289,4 +344,5 @@ def view(content: Path, snapshots: Path | None, synthetic: bool = False) -> dict
             "snapshots": log, "series": [rows[role] for role in fuels_sources.ROLES], "barrel": barrel,
             "crack_history": history, "note": note, "notes": note_rows, "coverage": _coverage(rows),
             "example": EXAMPLE, "labels": LABELS, "situation": _situation(inputs, rows, latest, late),
-            "drivers": _mechanism(drivers), "transmission": _mechanism(transmission), "events": dict(EVENTS)}
+            "drivers": _mechanism(drivers), "transmission": _mechanism(transmission), "events": events_part(events),
+            "rounds": _rounds(rounds, now)}

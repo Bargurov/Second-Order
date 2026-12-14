@@ -1,4 +1,4 @@
-// The metals comparison (/api/metals, metals-view-0.5, second_order/metals_view.py): the USGS Mineral Commodity
+// The metals comparison (/api/metals, metals-view-0.6, second_order/metals_view.py): the USGS Mineral Commodity
 // Summaries 2026 data-release CSV and the IEA Critical Minerals Dataset 2026 workbook, each verified by the server
 // against its acquisition record. The reply is read fail-closed: a part is available only over a verified source, a
 // withheld part holds frames only, and every share, rank, concentration and years-of-reserves figure is recomputed
@@ -8,11 +8,12 @@
 import type { Loaded } from "./api";
 import { div, halfEven, int, lessThan, mul, ofPlain, sum, type Rat } from "./copperNumbers.ts";
 import { isRec, need, Refusal } from "./copperTools.ts";
+import { demandRefusal, type DemandPart } from "./metalsDemand.ts";
 import {
   checkResearch, checkRisk, checkUses, type ResearchPart, type RiskPart, type UsesPart,
 } from "./metalsStage2.ts";
 
-export const METALS_VIEW_VERSION = "metals-view-0.5";
+export const METALS_VIEW_VERSION = "metals-view-0.6";
 /** 0.3: each net import reliance row carries its commodity (metals_usgs._reliance). */
 export const USGS_ENGINE = "metals-usgs-0.3";
 export const IEA_ENGINE = "metals-iea-0.1";
@@ -93,7 +94,7 @@ export interface MetalsView {
   sources: { id: string; state: string; [key: string]: unknown }[];
   usgs: Part & { chapters: Chapter[] | { id: string; chapter: string; name: string }[] };
   iea: Part & { minerals: Mineral[] | { id: string; name: string; chapter: string }[] };
-  risk: RiskPart; uses: UsesPart; research: ResearchPart;
+  risk: RiskPart; uses: UsesPart; demand: DemandPart; research: ResearchPart;
 }
 
 export const rec = (value: unknown, where: string): Record<string, unknown> => {
@@ -395,6 +396,8 @@ export function metalsRefusal(body: unknown): string | null {
     checkPart(view, "iea", 1);
     checkRisk(view);
     checkUses(view);
+    const demand = demandRefusal(view.demand);
+    if (demand !== null) return demand;
     checkResearch(view);
     return null;
   } catch (error) {

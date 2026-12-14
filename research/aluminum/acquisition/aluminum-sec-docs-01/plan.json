@@ -1,0 +1,233 @@
+{
+ "approval_id": "aluminum-sec-docs-01",
+ "approved_on": "2026-11-16",
+ "owner_approval": "The owner approved on 2026-11-16, in chat, after the review of the aluminium scope (be1a81b): to proceed to acquiring the sources already approved (decision D2, the core set: S1, S2, S3 as the two selected Minerals Yearbook workbooks only, S5 six Century Aluminum filings, S6 Alcoa's FY2025 10-K and Q3 2026 10-Q, S7 the DOE bandwidth study, S8 EIA context documents, S9 the JRC report, S15 the Crown, Ball and Ford 10-Ks for 2025), each file with an acquisition record and verification, reusing an existing source when possible; no page build, no change to the W rule in code, no change to the live server, no access to keys, no merge or push. Optional sources (S4, S11, S12, S16, S17), additional prices and data copied from IAI are not part of this package.",
+ "scope": "Step 2 of 2 for the SEC sources: one GET of each document named by the folder indexes of step 1: each 10-K's and the 10-Q's primary document, and each 8-K's cover document and exhibit 99.1. The covers are retained to verify each exhibit's designation. No other exhibit is requested.",
+ "access_rules": {
+  "sec": "https://www.sec.gov/os/accessing-edgar-data: automated access must declare a contact in the User-Agent and stay below ten requests per second. The contact is read at request time from the user-level SECOND_ORDER_FEED_CONTACT and is written nowhere."
+ },
+ "declare_contact": true,
+ "request_headers": {
+  "Accept": "text/html",
+  "Accept-Encoding": "gzip, deflate"
+ },
+ "limits": {
+  "connect_timeout_s": 15,
+  "read_timeout_s": 60,
+  "request_network_deadline_s": 180,
+  "pause_s": 4,
+  "error_excerpt_bytes": 400
+ },
+ "resources": [
+  {
+   "n": 1,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000110465922073515/tm2219060d1_8k.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-8k-2022-06-22/tm2219060d1_8k.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century 8-K of 2022-06-22, cover document",
+   "source": "cenx-8k-2022-06-22",
+   "role": "cover",
+   "located_by": "EDGAR folder index 0001104659-22-073515-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 2,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000110465922073515/tm2219060d1_ex99-1.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-8k-2022-06-22/tm2219060d1_ex99-1.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century 8-K of 2022-06-22, exhibit 99.1 (Hawesville idling release)",
+   "source": "cenx-8k-2022-06-22",
+   "role": "exhibit",
+   "located_by": "EDGAR folder index 0001104659-22-073515-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 3,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000094915725000024/cenx-20241231.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-10k-2024/cenx-20241231.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century Form 10-K for 2024, primary document",
+   "source": "cenx-10k-2024",
+   "role": "primary",
+   "located_by": "EDGAR folder index 0000949157-25-000024-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 4,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828025038866/cenx-20250807.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-8k-2025-08-07/cenx-20250807.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century 8-K of 2025-08-07, cover document",
+   "source": "cenx-8k-2025-08-07",
+   "role": "cover",
+   "located_by": "EDGAR folder index 0001628280-25-038866-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 5,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828025038866/a20250630q2ex991earningsre.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-8k-2025-08-07/a20250630q2ex991earningsre.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century 8-K of 2025-08-07, exhibit 99.1 (Q2 2025 results)",
+   "source": "cenx-8k-2025-08-07",
+   "role": "exhibit",
+   "located_by": "EDGAR folder index 0001628280-25-038866-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 6,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000110465926009212/tm264772d1_8k.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-8k-2026-02-02/tm264772d1_8k.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century 8-K of 2026-02-02, cover document",
+   "source": "cenx-8k-2026-02-02",
+   "role": "cover",
+   "located_by": "EDGAR folder index 0001104659-26-009212-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 7,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000110465926009212/tm264772d1_ex99-1.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-8k-2026-02-02/tm264772d1_ex99-1.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century 8-K of 2026-02-02, exhibit 99.1 (Hawesville sale)",
+   "source": "cenx-8k-2026-02-02",
+   "role": "exhibit",
+   "located_by": "EDGAR folder index 0001104659-26-009212-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 8,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-10k-2025/cenx-20251231.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century Form 10-K for 2025, primary document",
+   "source": "cenx-10k-2025",
+   "role": "primary",
+   "located_by": "EDGAR folder index 0001628280-26-013788-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 9,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071024/cenx-20261105.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-8k-2026-11-05/cenx-20261105.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century 8-K of 2026-11-05, cover document",
+   "source": "cenx-8k-2026-11-05",
+   "role": "cover",
+   "located_by": "EDGAR folder index 0001628280-26-071024-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 10,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071024/a20260930q3ex991earningsre.htm",
+   "target": "data/sector-sources/aluminum/sec-cenx-8k-2026-11-05/a20260930q3ex991earningsre.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Century 8-K of 2026-11-05, exhibit 99.1 (Q3 2026 results)",
+   "source": "cenx-8k-2026-11-05",
+   "role": "exhibit",
+   "located_by": "EDGAR folder index 0001628280-26-071024-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 11,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526077167/aa-20251231.htm",
+   "target": "data/sector-sources/aluminum/sec-aa-10k-2025/aa-20251231.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Alcoa Form 10-K for 2025, primary document",
+   "source": "aa-10k-2025",
+   "role": "primary",
+   "located_by": "EDGAR folder index 0001193125-26-077167-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 12,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+   "target": "data/sector-sources/aluminum/sec-aa-10q-2026q3/aa-20260930.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Alcoa Form 10-Q for Q3 2026, primary document",
+   "source": "aa-10q-2026q3",
+   "role": "primary",
+   "located_by": "EDGAR folder index 0001193125-26-437885-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 13,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/1219601/000162828026012904/cck-20251231.htm",
+   "target": "data/sector-sources/aluminum/sec-cck-10k-2025/cck-20251231.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Crown Holdings Form 10-K for 2025, primary document",
+   "source": "cck-10k-2025",
+   "role": "primary",
+   "located_by": "EDGAR folder index 0001628280-26-012904-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 14,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/9389/000110465926017410/ball-20251231x10k.htm",
+   "target": "data/sector-sources/aluminum/sec-ball-10k-2025/ball-20251231x10k.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Ball Corporation Form 10-K for 2025, primary document",
+   "source": "ball-10k-2025",
+   "role": "primary",
+   "located_by": "EDGAR folder index 0001104659-26-017410-index.json (aluminum-sec-index-01 or -02)"
+  },
+  {
+   "n": 15,
+   "kind": "html",
+   "url": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
+   "target": "data/sector-sources/aluminum/sec-f-10k-2025/f-20251231.htm",
+   "max_body_bytes": 33554432,
+   "accepted_media_types": [
+    "text/html"
+   ],
+   "listed_as": "Ford Motor Company Form 10-K for 2025, primary document",
+   "source": "f-10k-2025",
+   "role": "primary",
+   "located_by": "EDGAR folder index 0000037996-26-000015-index.json (aluminum-sec-index-01 or -02)"
+  }
+ ]
+}

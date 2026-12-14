@@ -203,9 +203,6 @@ try {
       !document.querySelector("[data-register]") &&
       [...document.querySelectorAll("[data-panel]")].filter((p) => p.dataset.panel !== "overview")
         .every((p) => p.hidden && p.childElementCount === 0)`));
-  check("the summary carries the AI authorship stamp",
-    await evaluate(`document.querySelector(".co-summary .co-stamp")?.textContent === "AI-drafted, not reviewed by the owner"`));
-
   const figureCheck = (list) => list.filter((item) => {
     const record = records[item.id];
     if (!record || item.state !== "available") return true;
@@ -220,6 +217,11 @@ try {
     await load(`/companies/fcx${hash}`);
     await evaluate(`document.querySelectorAll("article[data-company] details").forEach((d) => { d.open = true; }); true`);
     await sleep(150);
+    const provenance = await evaluate(`[...document.querySelectorAll("article[data-company] .co-stamp")].map(e => e.textContent)`);
+    const text = await evaluate(`document.querySelector("article[data-company]").textContent`);
+    check(`${hash || "#overview"}: one dated credit in Method only, no draft notices`,
+      same(provenance, hash === "#method" ? ["Drafted by AI · Approved for display by the owner on 14 Dec 2026"] : []) &&
+      !/not reviewed|awaiting .*review|AI draft|AI reading|AI-drafted/i.test(text), q(provenance));
     const list = await evaluate(figures);
     seen += list.length;
     wrong.push(...figureCheck(list).map((item) => `${hash || "#overview"} ${item.id} ${item.text}`));
@@ -239,7 +241,7 @@ try {
   check("a click on a figure opens its detail with source, date kind, page and the quote, focus inside",
     await waitFor(`!!document.querySelector('aside[data-detail="r3-cu-sales-q3-2026"]')`, 5000) &&
     await evaluate(`(() => { const a = document.querySelector("aside.co-detail"); const t = a.textContent;
-      return t.includes("Freeport Reports Third-Quarter") && t.includes("(dateline)") && t.includes("Page") &&
+      return t.includes("Freeport Reports Third-Quarter") && t.includes("27 Oct 2026 (date)") && t.includes("Page") &&
         t.includes(${q(quote)}) && a.contains(document.activeElement); })()`));
   await press("Escape");
   check("Escape closes the detail and returns focus to the figure",
@@ -296,12 +298,26 @@ try {
   const note = (view) => `(() => { const n = document.querySelector('[data-view="${view}"] tr[data-note="Operating cash flows"]');
     return n ? n.textContent : ""; })()`;
   const quarterNote = await evaluate(note("quarter"));
+  check("the comparison separates the copper gap, reported earnings and the later revenue check",
+    await evaluate(`(() => {
+      const c = document.querySelector(".co-comparison");
+      return c.querySelectorAll("[data-figure]").length === 10 &&
+        c.querySelectorAll("[data-passage]").length === 2 && c.textContent.includes("Both quarters match") &&
+        ["−65", "+83", "+148"].every(value => c.querySelector(".co-comparison-analysis").textContent.includes(value));
+    })()`));
+  await evaluate(`document.querySelector('.co-comparison [data-figure="r3-cu-sales-q3-2026"]').click(); true`);
+  check("comparison sales open the reported row and column", await waitFor(`(() => {
+    const t = document.querySelector("aside.co-detail")?.textContent;
+    return t?.includes("Sales, excluding purchases") && t.includes("Three Months Ended September 30, 2026");
+  })()`, 3000));
+  await press("Escape");
   check("the quarter table keeps both 2025 operating cash flow figures beside the row, and says neither is explained",
     quarterNote.includes("Neither document explains the difference") && quarterNote.includes("1,664") &&
     quarterNote.includes("1,689") && !/restat|correct/i.test(quarterNote), quarterNote);
   await evaluate(`document.querySelector("#co-view-quarter").focus(); true`);
   await press("ArrowRight");
   const nineNote = await evaluate(note("nine-months"));
+  check("the quarterly comparison stays out of nine months", await evaluate(`!document.querySelector(".co-comparison")`));
   check("ArrowRight switches to nine months, in the address, with the nine-month note (4,917 and 4,942)",
     (await evaluate(`location.hash`)) === "#numbers:nine-months" && nineNote.includes("4,917") && nineNote.includes("4,942"),
     nineNote);
@@ -340,11 +356,16 @@ try {
 
   await load("/companies/fcx#method");
   const method = await evaluate(`[...document.querySelectorAll("[data-source]")].map((s) => [s.dataset.source, s.dataset.state,
-    s.querySelector(".co-source-meta").textContent])`);
+    s.querySelector(".co-source-meta").textContent, s.querySelector(".co-source-details dd")?.textContent ?? ""])`);
+  // The SEC copies of the two releases are dated by the Date of Report on the Form 8-K cover and the release's
+  // dateline: the line says "(date)" and the source's details say which dates those are.
+  const dated = (id) => method.find(([source]) => source === id) ?? [];
   check("the sources show four verified documents, each date with its kind, and no filing date claimed",
     method.length === 4 && method.every(([, state]) => state === "verified") &&
-    method.find(([id]) => id === "10q-2026q3")[2].includes("6 Nov 2026 (signature date)") &&
-    method.find(([id]) => id === "news-2026-11-04")[2].includes("4 Nov 2026 (dateline)") &&
+    dated("10q-2026q3")[2]?.includes("6 Nov 2026 (signature date)") &&
+    dated("release-2026q3")[2]?.includes("27 Oct 2026 (date)") && dated("news-2026-11-04")[2]?.includes("4 Nov 2026 (date)") &&
+    ["release-2026q3", "news-2026-11-04"].every((id) => dated(id)[3]?.startsWith("Date of Report on the Form 8-K cover") &&
+      dated(id)[3].includes("the release's dateline")) &&
     method.every(([, , meta]) => !/filed|filing date/i.test(meta)), q(method));
   check("the refused request for the Bagdad detail page is listed as a request, not a source",
     await evaluate(`document.querySelector("[data-requests]")?.textContent.includes("HTTP 403") ?? false`));
@@ -380,8 +401,8 @@ try {
       tileSize: size(".co-tile-value") }; })()`);
   check("on a phone the reading order is the short summary, then the key figures, then what changed",
     order.summary < order.figures && order.figures < order.changes, q(order));
-  check("the visible summary is three sentences with the AI stamp, and the fuller summary is a closed fold",
-    order.lines === 3 && order.more === false && order.stamp === "AI-drafted, not reviewed by the owner", q(order));
+  check("the visible summary is three sentences without review notices, and the fuller summary is a closed fold",
+    order.lines === 3 && order.more === false && !order.stamp, q(order));
   check("text was not made smaller to fit: summary 16.5px, what changed 15px, figures 24px on a phone",
     order.summarySize === 16.5 && order.changeSize === 15 && order.tileSize === 24, q(order));
   const phoneSideways = [];
@@ -402,10 +423,11 @@ try {
   await size(1280, 900);
 
   await load("/library", `!!document.querySelector('[data-company-card="fcx"] a[href="/companies/fcx"]')`);
-  check("the library lists FCX under Company research, beside the theses",
+  check("the library lists FCX and Valero with one scope note and no draft notices",
     await evaluate(`(() => { const s = document.querySelector("[data-companies]");
       return s.querySelector("h2").textContent === "Company research" &&
-        s.querySelectorAll("[data-company-card]").length === 1 && !!document.querySelector("#theses"); })()`));
+        s.querySelectorAll(".library-selection").length === 1 && !/draft|not reviewed/i.test(s.textContent) &&
+        s.querySelectorAll("[data-company-card]").length === 2 && !!document.querySelector("#theses"); })()`));
   await evaluate(`document.querySelector('[data-company-card="fcx"] a').click(); true`);
   check("the library card opens the company page", await waitFor(`location.pathname === "/companies/fcx" && ${ready}`, 10000));
   await load("/theses/copper", `!!document.querySelector('[data-tools="company"] a[href="/companies/fcx"]')`);
@@ -475,6 +497,13 @@ try {
   check("(missing) all six key figures read Withheld, and the status says three of four",
     await evaluate(`[...document.querySelectorAll(".co-tile .co-tile-value .co-fig")].every((b) => b.dataset.state === "withheld") &&
       document.querySelector("[data-read]").textContent.includes("3 of 4")`));
+  await load("/companies/fcx#numbers");
+  check("(missing) no sales gap or company explanation without the release, only the filing remains",
+    await evaluate(`(() => {
+      const c = document.querySelector(".co-comparison");
+      return !c.querySelector(".co-comparison-analysis") && c.textContent.includes("Comparison unavailable") &&
+        c.querySelectorAll("[data-figure]").length === 2 && c.querySelectorAll('[data-figure^="q3-revenues"]').length === 2;
+    })()`));
   await load("/companies/fcx#numbers:year");
   check("(missing) the year view, from the 10-K, still shows its figures",
     await evaluate(`document.querySelector('[data-view="year"] .co-fig[data-figure="k25-revenues-fy2025"]')?.dataset.state === "available"`));

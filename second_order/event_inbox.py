@@ -17,8 +17,10 @@ Reading (`inbox_view`) only reads the local cache: no network, no writes, no rep
 explicit action, started by the operator; it requests each source once, sequentially, with no retry. Each source's
 record is written atomically and keeps its last successful result, so a failed source keeps its earlier items and
 never touches another source. A record that cannot be read is reported and left exactly as it is; it is neither
-repaired nor refreshed over. A successful retrieval is also added to the source's local archive (see inbox_archive),
-so entries that leave the feed stay available as retained history and changed entries keep their earlier versions.
+repaired nor refreshed over. A successful retrieval is first added to the source's local archive (see inbox_archive),
+so entries that leave the feed stay available as retained history and changed entries keep their earlier versions; the
+record moves to it only once the archive is written, and a retrieval whose archive the system cannot read or write is
+a failed refresh that changes nothing.
 Each accepted response's complete body is kept privately as this client received it, after undoing any content
 encoding (see inbox_raw; the WTO feed's full-article content element stays in it, unread); nothing reads that copy to
 build the inbox, and items and their fingerprints are unchanged by it. Every request a refresh makes, accepted or not, leaves one write-once acquisition record (see
@@ -58,7 +60,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from . import feed_credits, html_markup, inbox_acquisitions, inbox_archive, inbox_imports, inbox_raw
+from . import feed_contact, feed_credits, html_markup, inbox_acquisitions, inbox_archive, inbox_imports, inbox_raw
 
 INBOX_VERSION = "event-inbox-0.1"
 VIEW_VERSION = "event-inbox-view-0.1"
@@ -73,7 +75,7 @@ DEADLINE_SECONDS = 30  # The whole response, however slowly it trickles in.
 MAX_TITLE = 300
 MAX_EXCERPT = 1200
 MAX_SKIPPED = 20  # How many skipped entries are described individually in a source's record.
-CONTACT_ENV = "SECOND_ORDER_FEED_CONTACT"
+CONTACT_ENV = feed_contact.CONTACT_ENV
 USER_AGENT = "SecondOrder/0.1 (local research tool; feeds fetched only on an explicit manual refresh)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"  # RSS 1.0 (the Bank of Canada's feed).
@@ -95,7 +97,6 @@ US_ZONE_NAMES = {"EST": ("America/New_York", "Eastern"), "EDT": ("America/New_Yo
 LATIN_1 = codecs.lookup("iso-8859-1").name
 C1_CONTROLS = re.compile("[\x80-\x9f]")  # Bytes 0x80 to 0x9F, decoded as ISO-8859-1.
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-SOURCE_STATES = ("never_refreshed", "ok", "failed", "not_requested", "unreadable")
 
 
 @dataclass(frozen=True)
@@ -120,6 +121,7 @@ class Source:
     excluded_credits: tuple[str, ...] = ()  # feed_credits: creators whose entries are other publishers' work.
     excluded_markers: tuple[str, ...] = ()  # feed_credits: marks of another publisher's work in an entry's text.
     credit_creator: bool = False  # feed_credits: keep each entry's creator, as the publisher's licence asks.
+    own_credits: tuple[str, ...] = ()  # feed_credits item rights: the names crediting the publisher's own work.
 
 
 SOURCES = {source.key: source for source in (
@@ -153,12 +155,6 @@ ALLOWED_URLS = frozenset(source.feed_url for source in SOURCES.values())
 # Every offset the intake form accepts (-12:00 to +14:00 in 15-minute steps); a suggestion uses only these.
 ACCEPTED_OFFSETS = frozenset(f"{'-' if minutes < 0 else '+'}{abs(minutes) // 60:02d}:{abs(minutes) % 60:02d}"
                              for minutes in range(-12 * 60, 14 * 60 + 1, 15))
-
-
-class InboxRefused(ValueError):
-    def __init__(self, status: int, message: str):
-        super().__init__(message)
-        self.status = status
 
 
 class FetchFailed(Exception):
@@ -210,8 +206,9 @@ class FeedFetcher:
         self.allowed = allowed
 
     @classmethod
-    def from_environment(cls) -> "FeedFetcher":
-        contact = os.environ.get(CONTACT_ENV, "").strip() or None
+    def from_environment(cls, reader: Callable[[], tuple[str | None, str | None]] = feed_contact.operator_contact
+                         ) -> "FeedFetcher":
+        contact, _origin = reader()
         return cls(contact)
 
     def user_agent(self) -> str:
@@ -445,7 +442,10 @@ def decoded(data: bytes, source: Source) -> tuple[str, str]:
 
 
 def parser_version(source: Source) -> str:
-    """The parser version a source's entries are read by: 0.2 only where the source uses feed_credits' rules."""
+    """The parser version a source's entries are read by: 0.2 only where the source uses feed_credits' rules, 0.3 where
+    it reads each entry's rights (feed_credits item rights)."""
+    if source.own_credits:
+        return feed_credits.RIGHTS_VERSION
     return feed_credits.VERSION if feed_credits.uses_credits(source) else PARSER_VERSION
 
 
@@ -509,7 +509,12 @@ def parse_feed(data: bytes, source: Source) -> dict:
             title, title_cut = plain_text(title_raw, title_html, MAX_TITLE, "the title")
             if not title:
                 raise FeedRejected("no title")
-            excerpt, excerpt_cut = plain_text(excerpt_raw, excerpt_html, MAX_EXCERPT, "the excerpt")                 if source.excerpts else ("", False)
+            # Item rights (feed_credits): only the publisher's own entry keeps its excerpt; any other's is never kept.
+            item_rights = feed_credits.rights(entry, kind, source, title_raw, excerpt_raw) if source.own_credits \
+                else None
+            keep_excerpt = source.excerpts and (item_rights is None or item_rights["basis"] == "own")
+            excerpt, excerpt_cut = plain_text(excerpt_raw, excerpt_html, MAX_EXCERPT, "the excerpt") \
+                if keep_excerpt else ("", False)
             if len(identity) > 500:
                 raise FeedRejected("an identifier longer than 500 characters")
             creator = feed_credits.creator(entry, kind) if (source.excluded_credits or source.credit_creator) else None
@@ -527,7 +532,8 @@ def parse_feed(data: bytes, source: Source) -> dict:
                       "identity": identity, "position": position, "title": title, "title_truncated": title_cut,
                       "link": link, "excerpt": excerpt or None, "excerpt_truncated": excerpt_cut,
                       "excerpt_repeats_title": excerpt == title, "feed_timestamp": timestamp,
-                      **({"creator": creator} if source.credit_creator else {})})
+                      **({"creator": creator} if source.credit_creator else {}),
+                      **({"rights": item_rights} if source.own_credits else {})})
     return {"format": kind, "listed": len(entries), "items": items[:RETAIN], "not_retained": max(0, len(items) - RETAIN),
             "duplicates": duplicates, "skipped": skipped[:MAX_SKIPPED], "skipped_count": len(skipped)}
 
@@ -582,13 +588,16 @@ def _record_problem(record: object, key: str, source: Source) -> str | None:
                 or success["retrieved_at"] is None or not _moment_or_none(success["retrieved_at"]) or \
                 len(success["items"]) > RETAIN or success["format"] not in ("rss", "atom", "rss1"):
             return "The local record's last successful result is malformed"
-        fields = ITEM_FIELDS | ({"creator"} if source.credit_creator else set())
+        fields = ITEM_FIELDS | ({"creator"} if source.credit_creator else set()) | \
+            ({"rights"} if source.own_credits else set())
         for item in success["items"]:
             if not isinstance(item, dict) or set(item) != fields or not all(isinstance(item[field], str) for field in (
                     "id", "identity", "title", "link")) or type(item["position"]) is not int or \
                     item["first_seen_at"] is None or not _moment_or_none(item["first_seen_at"]) or \
                     not (item["excerpt"] is None or isinstance(item["excerpt"], str)) or \
-                    not (item.get("creator") is None or isinstance(item["creator"], str)):
+                    not (item.get("creator") is None or isinstance(item["creator"], str)) or \
+                    ("rights" in item and not feed_credits.rights_valid(item["rights"], item["excerpt"],
+                                                                        source.own_credits)):
                 return "The local record holds a malformed item"
             stamp_record = item["feed_timestamp"]
             if not isinstance(stamp_record, dict) or set(stamp_record) != TIMESTAMP_FIELDS or \
@@ -609,7 +618,8 @@ def _record_problem(record: object, key: str, source: Source) -> str | None:
 
 
 def _write_record(inbox: Path, key: str, record: dict) -> None:
-    """Atomically replaces one source's record: the old record stays intact until the new one is complete."""
+    """Atomically replaces one source's record: the old record stays intact until the new one is complete. A replace
+    refused while a reader holds the record open is retried (inbox_archive.replace_retrying)."""
     inbox.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(record, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     handle, temporary = tempfile.mkstemp(prefix=f".{key}-", suffix=".tmp", dir=inbox)
@@ -618,7 +628,7 @@ def _write_record(inbox: Path, key: str, record: dict) -> None:
             file.write(data)
             file.flush()
             os.fsync(file.fileno())
-        os.replace(temporary, _record_path(inbox, key))
+        inbox_archive.replace_retrying(temporary, _record_path(inbox, key))
     finally:
         if os.path.exists(temporary):
             os.remove(temporary)
@@ -626,7 +636,11 @@ def _write_record(inbox: Path, key: str, record: dict) -> None:
 
 def refresh_source(source: Source, fetcher: FeedFetcher, inbox: Path, clock: Callable[[], datetime] = now) -> dict:
     """One explicit attempt for one source; returns what happened. Its previous good result is kept on any failure.
-    A request that was made, accepted or not, leaves one acquisition record (inbox_acquisitions)."""
+    A successful retrieval is archived before the record changes (inbox_archive), and the record moves to it only once
+    the archive is written (or does not verify, and is left as it is): an archive the system cannot read, or still
+    cannot write after the retries, fails the attempt and changes nothing. A record write that fails after that leaves
+    the archive ahead of the record, holding a version that was retrieved but never shown. A request that was made,
+    accepted or not, leaves one acquisition record (inbox_acquisitions)."""
     state, record, problem = read_record(inbox, source.key, source)
     if state == "unreadable":
         return {"source": source.key, "outcome": "skipped_unreadable", "acquisition": None,
@@ -639,7 +653,7 @@ def refresh_source(source: Source, fetcher: FeedFetcher, inbox: Path, clock: Cal
         attempt.update(outcome="not_requested", finished_at=started,
                        detail=(f"Not requested: the {source.publisher} robot policy reserves the right to block "
                                "automated requests that carry no contact for their owner, so this source is "
-                               f"requested only with yours. Set {CONTACT_ENV} and restart the server."))
+                               f"requested only with yours. Set {CONTACT_ENV}."))
     else:
         try:
             fetched = fetcher.fetch(source.feed_url)
@@ -662,17 +676,20 @@ def refresh_source(source: Source, fetcher: FeedFetcher, inbox: Path, clock: Cal
             attempt.update(finished_at=stamp(clock()), detail=f"{exc}.{hint}", http_status=exc.status)
         except FeedRejected as exc:
             attempt.update(finished_at=stamp(clock()), detail=f"The response was not accepted: {exc}")
+    accepted, notes, found, kept = attempt["outcome"] == "ok", [], None, None
+    if accepted:  # Archived first: a version is shown, and can be bound to, only once the archive holds it.
+        note, found, unchanged = _archive(inbox, source, previous, success["items"], success["retrieved_at"])
+        notes.append(note)
+        if unchanged:  # Recorded as a response that was not accepted; nothing is kept.
+            accepted, success = False, previous
+            attempt.update(outcome="failed", detail=unchanged)
     _write_record(inbox, source.key, {"inbox_version": INBOX_VERSION, "source": source.key,
                                       "feed_url": source.feed_url, "last_success": success, "last_attempt": attempt})
     if attempt["outcome"] == "not_requested":  # No request was made, so there is nothing to record about one.
         return {"source": source.key, "outcome": "not_requested", "detail": attempt["detail"], "acquisition": None}
-    accepted, notes, found, kept = attempt["outcome"] == "ok", [], None, None
-    if accepted:  # Only a successful retrieval is archived and kept, after its record is in place.
-        note, found = _archive(inbox, source, previous, success["items"], success["retrieved_at"])
+    if accepted and source.keep_raw:  # Only an accepted retrieval is kept, after its record is in place.
+        kept, note = _keep_raw(inbox, source, fetched.body)
         notes.append(note)
-        if source.keep_raw:
-            kept, note = _keep_raw(inbox, source, fetched.body)
-            notes.append(note)
     notes = [note for note in notes if note]
     acquisition, note = _acquisition(inbox, source, fetcher, attempt, fetched, failure, parsed if accepted else None,
                                      success["items"] if accepted else [], found, kept, notes)
@@ -680,7 +697,9 @@ def refresh_source(source: Source, fetcher: FeedFetcher, inbox: Path, clock: Cal
     return {"source": source.key, "outcome": attempt["outcome"], "detail": detail, "acquisition": acquisition}
 
 
-def _is_official(link: str, source: Source) -> bool:
+def is_official(link: str, source: Source) -> bool:
+    """Whether ``link`` is an https address on the source's own host (official_link): what an archive keeps of an
+    entry, and what the Events home offers Analyze for."""
     try:
         official_link(link, source)
         return True
@@ -698,23 +717,30 @@ def _keep_raw(inbox: Path, source: Source, body: bytes) -> tuple[str | None, str
 
 
 def _archive(inbox: Path, source: Source, previous: dict | None, items: list[dict],
-             retrieved_at: str) -> tuple[str | None, dict]:
-    """Add one successful retrieval to the source's archive (see inbox_archive): a note if that could not be done, and
-    how its entries compare with what was held before (inbox_acquisitions.changes)."""
-    state, archive, problem = inbox_archive.read_archive(inbox, source.key, source.feed_url,
-                                                         lambda link: _is_official(link, source),
-                                                         creator=source.credit_creator)
-    found = inbox_acquisitions.changes(archive, previous, items)
-    if state == "unreadable":
-        return (f"The entries were refreshed, but the local archive of earlier entries cannot be read ({problem}); it "
-                "was left unchanged and nothing was added to it."), found
+             retrieved_at: str) -> tuple[str | None, dict | None, str | None]:
+    """Add one successful retrieval to the source's archive (see inbox_archive) before its record changes. Returns a
+    note when the archive does not verify (it is left as it is, and the entries are still refreshed), how its entries
+    compare with what was held before (inbox_acquisitions.changes), and, when the system could not read the archive or
+    still could not write it after inbox_archive's retries, the fixed sentence of a refresh that changes nothing."""
+    failing = "read"
     try:
+        state, archive, problem = inbox_archive.read_archive(inbox, source.key, source.feed_url,
+                                                             lambda link: is_official(link, source),
+                                                             creator=source.credit_creator,
+                                                             own_credits=source.own_credits, raise_os_errors=True)
+        found = inbox_acquisitions.changes(archive, previous, items)
+        if state == "unreadable":
+            return (f"The entries were refreshed, but the local archive of earlier entries cannot be read ({problem}); "
+                    "it was left unchanged and nothing was added to it."), found, None
+        failing = "written"
         inbox_archive.write_archive(inbox, source.key, inbox_archive.updated_archive(
             archive, source.key, source.feed_url, previous, items, retrieved_at))
     except OSError as exc:
-        return (f"The entries were refreshed, but the local archive could not be written ({type(exc).__name__}); the "
-                "earlier archive, if any, is unchanged."), found
-    return None, found
+        held = ("the entries shown are from the last successful refresh" if previous is not None
+                else "nothing is held for this source yet")
+        return None, None, (f"The publisher answered, but the local archive could not be {failing} "
+                            f"({type(exc).__name__}), so nothing was changed: {held}. Refresh again.")
+    return None, found, None
 
 
 def _acquisition(inbox: Path, source: Source, fetcher: FeedFetcher, attempt: dict, fetched: Fetched | None,
@@ -757,7 +783,7 @@ def inbox_view(inbox: Path) -> dict:
         shown = ("never_refreshed" if state == "missing" else "unreadable" if state == "unreadable"
                  else {"ok": "ok", "failed": "failed", "not_requested": "not_requested"}[attempt["outcome"]])
         archive_state, archive, archive_problem = inbox_archive.read_archive(
-            inbox, source.key, source.feed_url, lambda link, source=source: _is_official(link, source))
+            inbox, source.key, source.feed_url, lambda link, source=source: is_official(link, source))
         current = (success or {}).get("items", [])
         kept = inbox_archive.retained_items(archive, {item["id"] for item in current})
         sources.append({

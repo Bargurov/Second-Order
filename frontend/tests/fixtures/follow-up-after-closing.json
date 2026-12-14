@@ -1,0 +1,29 @@
+{
+  "view_version": "follow-up-settle-0.1",
+  "ledger": {
+    "state": "valid",
+    "problem": null,
+    "latest": "775623458575eba2fbeb4ab19b46548cccaad6a38602fec386b440ca65f78338"
+  },
+  "record": {
+    "about": {
+      "id": "eia-todayinenergy:2a2d67884b035117ce49",
+      "kind": "event"
+    },
+    "account": {
+      "user_id": "local-operator",
+      "username": "operator"
+    },
+    "closes": {
+      "ledger": "follow-ups",
+      "note_id": "03cba8be28800f7f46c15c318b771d3e0ca539073da21ea8f9c00cd63a0c60cf"
+    },
+    "note_id": "775623458575eba2fbeb4ab19b46548cccaad6a38602fec386b440ca65f78338",
+    "parent_note_id": "03cba8be28800f7f46c15c318b771d3e0ca539073da21ea8f9c00cd63a0c60cf",
+    "record_kind": "closing",
+    "record_version": "follow-up-0.1",
+    "saved_at": "2026-11-11T15:00:00+00:00",
+    "sequence": 2,
+    "text": "TEST VALUE, not the owner's view: nothing is left to check."
+  }
+}

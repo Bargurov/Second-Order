@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350">
+<defs>
+<pattern id="g" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#dcc07a"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#84661b" stroke-width="1.4"></line></pattern>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#6e695e" stroke-width="0.8"></line></pattern>
+</defs>
+<line x1="24" y1="332" x2="616" y2="332" stroke="#1c1b18" stroke-width="1.4"></line>
+<path d="M56,288 L56,256 Q68,236 112,232 L196,184 Q212,176 236,176 L412,176 Q436,176 456,192 L516,236 Q576,240 596,256 L604,288 Z" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.6" stroke-linejoin="round"></path>
+<path d="M212,192 L244,184 L336,184 L336,232 L184,232 Z" fill="#ebe5d6" stroke="#1c1b18" stroke-width="1.2"></path>
+<path d="M352,184 L408,184 Q428,184 444,200 L472,232 L352,232 Z" fill="#ebe5d6" stroke="#1c1b18" stroke-width="1.2"></path>
+<line x1="344" y1="184" x2="344" y2="252" stroke="#1c1b18" stroke-width="1"></line>
+<line x1="72" y1="252" x2="590" y2="252" stroke="#1c1b18" stroke-width="0.9"></line>
+<rect x="262" y="261" width="140" height="22" fill="url(#h)" stroke="#1c1b18" stroke-width="1.3" data-part="battery"></rect>
+<line x1="282" y1="261" x2="282" y2="283" stroke="#1c1b18" stroke-width="0.6"></line>
+<line x1="302" y1="261" x2="302" y2="283" stroke="#1c1b18" stroke-width="0.6"></line>
+<line x1="322" y1="261" x2="322" y2="283" stroke="#1c1b18" stroke-width="0.6"></line>
+<line x1="342" y1="261" x2="342" y2="283" stroke="#1c1b18" stroke-width="0.6"></line>
+<line x1="362" y1="261" x2="362" y2="283" stroke="#1c1b18" stroke-width="0.6"></line>
+<line x1="382" y1="261" x2="382" y2="283" stroke="#1c1b18" stroke-width="0.6"></line>
+<circle cx="152" cy="292" r="40" fill="#45423b" stroke="#1c1b18" stroke-width="1.4"></circle>
+<circle cx="152" cy="292" r="16" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"></circle>
+<circle cx="508" cy="292" r="40" fill="#45423b" stroke="#1c1b18" stroke-width="1.4"></circle>
+<circle cx="508" cy="292" r="16" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"></circle>
+<line x1="199" y1="276" x2="166" y2="288" stroke="#1c1b18" stroke-width="2.2"></line>
+<line x1="461" y1="276" x2="494" y2="288" stroke="#1c1b18" stroke-width="2.2"></line>
+<circle cx="214" cy="270" r="16" fill="#ebe5d6" stroke="#1c1b18" stroke-width="1.3"></circle>
+<circle cx="224" cy="270" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="219" cy="278.66" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="209" cy="278.66" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="204" cy="270" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="209" cy="261.34" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="219" cy="261.34" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="214" cy="270" r="4.6" fill="#1c1b18"></circle>
+<circle cx="446" cy="270" r="16" fill="#ebe5d6" stroke="#1c1b18" stroke-width="1.3"></circle>
+<circle cx="456" cy="270" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="451" cy="278.66" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="441" cy="278.66" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="436" cy="270" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="441" cy="261.34" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="451" cy="261.34" r="3.4" fill="url(#g)" stroke="#84661b" stroke-width="0.8" data-part="motor-windings"></circle>
+<circle cx="446" cy="270" r="4.6" fill="#1c1b18"></circle>
+<path d="M262,272 L230,272" fill="none" stroke="#84661b" stroke-width="6" data-part="cable-core"></path>
+<path d="M262,272 L230,272" fill="none" stroke="#dcc07a" stroke-width="3.4" data-part="cable-core"></path>
+<path d="M402,272 L430,272" fill="none" stroke="#84661b" stroke-width="6" data-part="cable-core"></path>
+<path d="M402,272 L430,272" fill="none" stroke="#dcc07a" stroke-width="3.4" data-part="cable-core"></path>
+<path d="M251,266 L243,272 L251,278 Z" fill="#1c1b18"></path>
+<path d="M411,266 L419,272 L411,278 Z" fill="#1c1b18"></path>
+<line x1="214" y1="134" x2="214" y2="253" stroke="#1c1b18" stroke-width="1" stroke-dasharray="4 3"></line>
+<line x1="424" y1="134" x2="410" y2="268" stroke="#1c1b18" stroke-width="1" stroke-dasharray="4 3"></line>
+<circle cx="214" cy="78" r="56" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.6"></circle>
+<circle cx="214" cy="78" r="46" fill="#ebe5d6" stroke="#1c1b18" stroke-width="1.3"></circle>
+<circle cx="214" cy="78" r="24" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.1"></circle>
+<circle cx="249" cy="78" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="240.81" cy="100.5" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="220.08" cy="112.47" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="196.5" cy="108.31" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="181.11" cy="89.97" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="181.11" cy="66.03" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="196.5" cy="47.69" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="220.08" cy="43.53" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="240.81" cy="55.5" r="6.5" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="motor-windings"></circle>
+<circle cx="214" cy="78" r="18" fill="#45423b" stroke="#1c1b18" stroke-width="1.2"></circle>
+<circle cx="214" cy="78" r="5" fill="#fbf9f3" stroke="#1c1b18" stroke-width="0.8"></circle>
+<circle cx="424" cy="78" r="56" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.6"></circle>
+<circle cx="424" cy="78" r="46" fill="#45423b" stroke="#1c1b18" stroke-width="1.3"></circle>
+<circle cx="424" cy="78" r="36" fill="#ebe5d6" stroke="#1c1b18" stroke-width="1"></circle>
+<circle cx="424" cy="78" r="27" fill="#dcc07a" stroke="#84661b" stroke-width="1.2" data-part="cable-core"></circle>
+<circle cx="424" cy="78" r="8" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="cable-core"></circle>
+<circle cx="441" cy="78" r="8" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="cable-core"></circle>
+<circle cx="432.5" cy="92.72" r="8" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="cable-core"></circle>
+<circle cx="415.5" cy="92.72" r="8" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="cable-core"></circle>
+<circle cx="407" cy="78" r="8" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="cable-core"></circle>
+<circle cx="415.5" cy="63.28" r="8" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="cable-core"></circle>
+<circle cx="432.5" cy="63.28" r="8" fill="url(#g)" stroke="#84661b" stroke-width="1" data-part="cable-core"></circle>
+</svg>

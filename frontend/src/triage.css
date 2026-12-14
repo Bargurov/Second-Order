@@ -58,10 +58,7 @@
 .triage-attempt { margin: 0; font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
 .triage-attempt span { font: 500 10.5px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
 .triage-attempt.is-incomplete strong, .triage-attempt.is-invalid strong { color: var(--stamp); }
-.triage-mode { display: grid; gap: 6px; margin: 0; padding: 9px 12px; border: 1px solid var(--rule); }
-.triage-mode legend { padding: 0 5px; font-size: 13px; font-weight: 600; }
-.triage-mode label { display: flex; align-items: flex-start; gap: 7px; font-size: 13.5px; }
-.triage-mode-note, .triage-blocked { margin: 0; color: var(--ink-3); font-size: 12.5px; }
+.triage-blocked { margin: 0; color: var(--ink-3); font-size: 12.5px; }
 .triage-confirm { display: flex; align-items: flex-start; gap: 7px; padding: 10px 12px; border: 1px solid var(--ink);
   background: #fff; font-size: 13.5px; }
 .triage-confirm input { margin-top: 3px; }

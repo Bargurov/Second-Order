@@ -63,15 +63,46 @@ def report_time(published: dict, first_seen: str) -> tuple[str, str]:
     return first_seen, "first_seen"
 
 
+LATER_THAN_SEEN = "The feed states a later time than this machine first saw the entry."
+LATER_DATE_THAN_SEEN = "The feed states a later date than this machine first saw the entry."
+
+
+def placed_time(published: dict, first_seen: str) -> dict:
+    """A report's time as the Desk places it, one rule for every page that shows it: report_time from the first
+    sighting, except that a stated time later than the sighting is not believed (the sighting places it), and a stated
+    date later than the sighting, which report_time already does not believe, is said too. {"at", "at_basis", "note",
+    "stated_later", "stated_day"}: the note names a later stated time or date before the feed's own note, and
+    stated_day is the stated instant's UTC day, or the stated date, only when either is later than the sighting."""
+    at, basis = report_time(published, first_seen)
+    note, stated_later, day = published.get("note"), False, None
+    if basis == "published" and datetime.fromisoformat(at) > datetime.fromisoformat(first_seen):
+        at, basis, note, stated_later = first_seen, "first_seen", LATER_THAN_SEEN, True
+        day = published["utc"][:10]  # The stated instant's UTC calendar day, as the server read it.
+    elif basis == "first_seen" and stated_day(published) is not None:
+        # report_time placed it by the sighting although a date is stated: the date is later than the sighting.
+        note, stated_later = " ".join(part for part in (LATER_DATE_THAN_SEEN, note) if part), True
+        day = stated_day(published)
+    return {"at": at, "at_basis": basis, "note": note, "stated_later": stated_later, "stated_day": day}
+
+
 def attribution(publisher: Publisher, item: dict) -> str:
     """The credit a report carries: its publisher's, preceded by the entry's creator where the publisher's licence asks
-    for the creator to be credited (event_inbox.Source.credit_creator)."""
+    for the creator to be credited (event_inbox.Source.credit_creator). An entry whose rights are read one by one and
+    are not the publisher's own (feed_credits item rights) is credited to whom it names, as listed by the publisher."""
+    rights = item.get("rights")
+    if rights is not None and rights["basis"] != "own":
+        return (f"By {', '.join(rights['credited'])}; listed by {publisher.name}" if rights["credited"] else
+                f"Listed by {publisher.name}; creator not stated")
     creator = item.get("creator")
     return f"By {creator} for {publisher.attribution}" if creator else publisher.attribution
 
 
 def _report(item: dict, listing: str, publisher: Publisher, source: event_inbox.Source) -> dict:
-    shown_excerpt = item["excerpt"] if publisher.display == "headline_excerpt" and item["excerpt"] and \
+    # Item rights (feed_credits): an entry that is not the publisher's own is its headline and link, never material.
+    rights = item.get("rights")
+    own = rights is None or rights["basis"] == "own"
+    display, material = (publisher.display, publisher.material) if own else ("headline", "none")
+    shown_excerpt = item["excerpt"] if display == "headline_excerpt" and item["excerpt"] and \
         not item["excerpt_repeats_title"] else None
     published = user_news.published(item["feed_timestamp"], source)
     first_seen = item["first_seen_at"]
@@ -85,8 +116,9 @@ def _report(item: dict, listing: str, publisher: Publisher, source: event_inbox.
             "published": published, "first_seen_at": first_seen, "last_seen_at": last_seen, "listing": listing,
             "stale": bool(item.get("stale")),
             "at": at, "at_basis": basis,
-            "topics": topics(publisher, item["title"], shown_excerpt), "display": publisher.display,
-            "material": publisher.material, "synthetic": publisher.synthetic}
+            "topics": topics(publisher, item["title"], shown_excerpt), "display": display,
+            "material": material, "synthetic": publisher.synthetic,
+            **({"item_rights": dict(rights)} if rights is not None else {})}
 
 
 def _index_report(row: dict) -> dict:
@@ -112,17 +144,24 @@ def _index_report(row: dict) -> dict:
 
 def pool(inbox: Path, feeds: Path, publishers: dict[str, Publisher] | None = None, index: Path | None = None) -> dict:
     """{reports: {entry_id: report}, sources: [what each source holds and how fresh it is]}. Reads only. ``index``
-    adds the articles the operator attached from the GDELT index (news_index)."""
+    adds the articles the operator attached from the GDELT index (news_index). The two cache reads are made here;
+    ``assemble`` builds the pool from views a caller already holds."""
     publishers = publishers or PUBLISHERS
-    official = event_inbox.inbox_view(inbox)
     third = [publisher for publisher in publishers.values() if publisher.feed is not None]
-    others = news_feeds.feed_view(feeds, third)
+    found = assemble(event_inbox.inbox_view(inbox), news_feeds.feed_view(feeds, third), publishers)
+    return _with_index(found, publishers, index)
+
+
+def assemble(official: dict, others: dict, publishers: dict[str, Publisher]) -> dict:
+    """{reports, sources} from the Event Inbox view and the publisher feeds' view, as ``pool`` gives them without the
+    GDELT index. Reads nothing: the views are the caller's."""
+    feeds = {p.key: p.feed for p in publishers.values() if p.feed is not None}
     reports: dict[str, dict] = {}
-    for view, sources in ((official, event_inbox.SOURCES), (others, {p.key: p.feed for p in third})):
+    for view, sources_of in ((official, event_inbox.SOURCES), (others, feeds)):
         for listing, rows in (("current", view["items"]), ("retained", view["retained"])):
             for item in rows:
                 if item["source"] in publishers and item["id"] not in reports:
-                    reports[item["id"]] = _report(item, listing, publishers[item["source"]], sources[item["source"]])
+                    reports[item["id"]] = _report(item, listing, publishers[item["source"]], sources_of[item["source"]])
     rows = []
     for source in official["sources"] + others["sources"]:
         publisher = publishers.get(source["key"])
@@ -139,6 +178,12 @@ def pool(inbox: Path, feeds: Path, publishers: dict[str, Publisher] | None = Non
                      "display": publisher.display, "material": publisher.material,
                      "attribution": publisher.attribution, "terms_url": publisher.terms_url,
                      "status": publisher.status, "synthetic": publisher.synthetic})
+    return {"reports": reports, "sources": rows}
+
+
+def _with_index(found: dict, publishers: dict[str, Publisher], index: Path | None) -> dict:
+    """``found`` with the articles the operator attached from the GDELT index, and that source's row."""
+    reports, rows = found["reports"], found["sources"]
     if index is not None and "gdelt-index" in publishers:
         from . import news_index
         held = news_index.entries(index)

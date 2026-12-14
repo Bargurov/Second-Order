@@ -1,0 +1,80 @@
+/* A manual event's page (/events/event/<id>): the header, what changed, the blocks in order (sourced claims, measured, not
+   measured, possible explanations, the reports) beside In Fuels, Before and after, Chain and Versions. The home's rules
+   (home.css) give each report's checkbox, credit, "Also reported by" and actions. A state is always a word; colour only
+   repeats it. Every line wraps. On a phone (at most 640 pixels) it is one column, the measurements are stacked cards, and
+   every target is at least 44 pixels high, so nothing scrolls sideways at 390 pixels. */
+.me-page { max-width: 1180px; }
+.me-head { margin: 0 0 16px; }
+.me-tag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; font-size: 12.5px; color: var(--ink-3); }
+.me-review { padding: 0 6px; border: 1px dotted var(--rule-strong); border-radius: 2px; color: var(--ink-2); }
+.me-head h1 { margin: 6px 0 8px; font: 500 clamp(24px, 3.4vw, 34px)/1.2 var(--serif); overflow-wrap: anywhere; }
+.me-times { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 13px; color: var(--ink-2); }
+.me-layout { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; }
+.me-main { flex: 999 1 600px; min-width: 0; }
+.me-aside { flex: 1 1 260px; min-width: 0; }
+.me-aside section { margin: 0 0 20px; padding: 0 0 4px; border-top: 1px solid var(--rule); }
+.me-aside h2 { margin: 10px 0 6px; font: 500 17px/1.3 var(--serif); }
+.me-block, .me-update { margin: 0 0 28px; min-width: 0; }
+.me-block h2 { margin: 4px 0 10px; font: 500 22px/1.3 var(--serif); }
+.me-kicker { margin: 0; font: 500 10.5px/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+  overflow-wrap: anywhere; }
+.me-letters { display: inline-block; margin-right: 8px; padding: 0 5px; border: 1px solid var(--rule-strong); color: var(--ink); }
+.me-update { padding: 10px 12px; border: 1px solid var(--rule-strong); border-left: 3px solid var(--accent);
+  background: var(--paper-raised); }
+.me-updated { margin: 0; font: 500 15px/1.4 var(--sans); }
+.me-changes { margin: 4px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.me-change-what { margin: 0; color: var(--ink); }
+.me-findings { margin: 2px 0 6px; padding-left: 16px; font-size: 13.5px; }
+.me-findings .me-ids { display: inline; }
+.me-hint { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.me-hint p { margin: 2px 0; }
+.me-note { margin: 6px 0 0; max-width: 70ch; font-size: 13px; color: var(--ink-3); overflow-wrap: anywhere; }
+.me-claim { margin: 0 0 14px; padding: 0 0 0 12px; border-left: 2px solid var(--rule-strong); }
+.me-claim blockquote { margin: 0; font: 400 16px/1.5 var(--serif); overflow-wrap: anywhere; }
+.me-explain { margin: 0; font: 500 16px/1.45 var(--serif); overflow-wrap: anywhere; }
+.me-meta { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.me-label { font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+.me-cannot { margin: 0; font-weight: 600; color: var(--stamp); overflow-wrap: anywhere; }
+.me-gap { margin: 0 0 8px; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.me-name { font-weight: 500; }
+.me-ids { display: block; font: 400 11.5px/1.5 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.me-empty { margin: 0; font-size: 14px; color: var(--ink-3); }
+
+.me-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.me-table th { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--rule-strong); text-align: left;
+  font: 500 10.5px/1.3 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+.me-table td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; }
+.me-table [data-cannot-verify] { font-weight: 600; color: var(--stamp); }
+.me-table tr[data-crack] td { color: var(--ink-2); }
+
+.me-members { margin-top: 0; }
+.me-links { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.me-links li { margin: 0 0 6px; overflow-wrap: anywhere; }
+.me-slot { padding: 8px 10px; border: 1px dashed var(--rule-strong); font-size: 14px; }
+.me-slot p { margin: 2px 0; overflow-wrap: anywhere; }
+
+/* Your follow-up, after the reports: the thread's state, the owner's records under the personal mark, and what may be
+   written (the note form, Close…) or why nothing may, in the Desk's follow-up styles (desk.css). */
+.me-follow { padding-top: 12px; border-top: 1px solid var(--rule-strong); scroll-margin-top: 16px; }
+.me-follow-state { margin: 0 0 6px; font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; }
+.me-follow-records { margin: 4px 0 8px; }
+.me-follow-form h3 { margin: 0 0 4px; font: 600 15px/1.3 var(--sans); }
+.me-follow-form .desk-field { margin-top: 8px; }
+.me-follow-form input[type="date"] { display: block; max-width: 100%; margin-top: 4px; font: inherit; }
+.me-follow-link { margin: 4px 0 0; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .me-layout { display: block; }
+  .me-table, .me-table tbody, .me-table tr, .me-table td { display: block; width: 100%; }
+  .me-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .me-table tr { margin: 0 0 10px; padding: 6px 0; border: 1px solid var(--rule); background: var(--paper-raised); }
+  .me-table td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; padding: 4px 10px; border: 0; }
+  .me-table td[data-label]::before { content: attr(data-label); font: 500 10.5px/1.6 var(--mono); letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink-3); }
+  .me-table td[colspan] { display: block; }
+  .me-table td[data-cell="in-fuels"] a, .me-links a, .me-aside a[data-chain], .analyze-back-row a {
+    display: inline-flex; align-items: center; min-height: 44px; }
+  .me-aside { margin-top: 12px; }
+  .me-follow-link a { display: inline-flex; align-items: center; min-height: 44px; }
+  .me-follow-form input[type="date"] { min-height: 44px; }
+}

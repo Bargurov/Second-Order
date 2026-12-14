@@ -77,6 +77,10 @@ event_links). Capturing an event may name the Inbox entry version that filled it
 capturing and recorded beside the capture, never in its request. The overview's GET routes, and the processing index
 the Inbox list reads, write, fetch and approve nothing.
 
+The link-card review (see link_card_review_api and link_card_reviews) adds one GET route that reads a report's committed
+cards and the review ledger, and one write: the owner's decision on a card's current revision, appended to the ledger.
+Only the signed-in account the local owner file names may save one; a server without accounts refuses every save.
+
 A draft is served with the fingerprint of its exact bytes in the X-Draft-View-SHA256 header; a review
 save must name it, so a review is bound to the view the page actually loaded.
 
@@ -88,6 +92,8 @@ The administrator's routes (see admin_api and admin_views) manage accounts, cred
 ownership and attempts under review. A server built in code without an accounts store is in local-operator mode: every
 request is the local operator with the admin role, exactly as before accounts existed; the user routes then answer 503.
 """
+from dataclasses import replace
+from datetime import datetime, timezone
 import json
 import re
 import threading
@@ -96,16 +102,25 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from . import analogues_api, analogues_view
+from .analogues_method import METHOD_FILE as ANALOGUES_METHOD_FILE
 from . import (accounts as acc, admin_api, analysis_library, auth, library_api, lifecycle_api, news_admin_api, news_api,
                news_feeds, news_index, news_texts, news_views, newsroom_store, onboarding_api, publication_import, stories_api, story_deeper,
                usage, user_api, user_research, assessment_api, bis_snapshot, case_enrichments, case_library,
                crosssource_api, crosssource_insights, draft_catalog, electricity_api, inbox_imports, snapshot_api,
                policy_research, rate_context, rate_context_api, research_analysis, research_analysis_api, research_api,
-               electricity_evidence, electricity_insights, event_history, event_inbox, event_links, event_overview,
+               electricity_evidence, electricity_insights, event_history, event_inbox, event_links, feed_contact, event_overview,
                g17_api, g17_evidence, g17_insights, insight_api, insights, lifecycle, market_context,
                market_retrieval, market_store, related_api, related_cases, related_matches, triage_api, triage_flow,
                thesis_api, thesis_schema, thesis_sources, copper_inputs, copper_scenarios, copper_tools_api,
-               event_chain_api, event_chain_evidence, copper_research_api, metals_api, metals_view, fuels_api, fuels_sources, company_research_api, company_research_view)
+               event_chain_api, event_chain_evidence, copper_research_api, decision_sheet_api, metals_api, metals_view, fuels_api, fuels_sources, company_registry, company_research_api, company_research_view,
+               desk_api, desk_freshness, desk_refresh, desk_view, follow_ups, pilot_ledger, chain_api, chain_pin,
+               chain_records, chain_schema, manual_event_api, manual_event_view, manual_events, fuels_round_api,
+               event_follow_api, event_follow_ups, event_follow_view, fuels_round_notes, fuels_round_view, fuels_trial, aluminum_api, aluminum_view,
+               link_cards, link_card_review_api, link_card_reviews, record_api, record_view)
+from . import data_hub_api, data_hub_sources, data_hub_uses
+from . import israel_api, israel_sources, israel_analogues_api
+from . import issuer_engine_api, mechanism_graph, mechanism_graph_api, physical_balance_api
 from .model_draft import strict_json
 from .event_context import confirm as confirm_context
 from .analysis_flow import (ATTEMPTS_DIR, FLOW_VERSION, MAX_FORM_BYTES, FlowRefused, attempt_state,
@@ -192,16 +207,34 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
                copper_scenarios_dir: Path = copper_scenarios.SCENARIOS_DIR, copper_clock=copper_scenarios.now,
                metals_dir: Path = metals_view.METALS_DIR, metals_sources_dir: Path | None = None,
                fuels_content: Path = fuels_sources.CONTENT_DIR, fuels_snapshots: Path | None = None,
-               fuels_synthetic: bool = False,
+               fuels_synthetic: bool = False, fuels_weekly: Path | None = None,
                company_research_dir: Path = company_research_view.RESEARCH_DIR,
                company_sources_dir: Path = company_research_view.SOURCES_DIR,
+               valero_research_dir: Path = company_registry.COMPANIES["valero"].research,
+               valero_sources_dir: Path = company_registry.COMPANIES["valero"].sources,
+               aluminum_research_dir: Path = aluminum_view.RESEARCH_DIR,
+               aluminum_data_dir: Path = aluminum_view.DATA_ROOT,
+               aluminum_copper_thesis: Path = aluminum_view.COPPER_THESIS,
                event_chain_records: Path = event_chain_api.RECORDS_DIR,
+               chains_content: Path = chain_schema.CHAINS_DIR, chain_records_dir: Path = chain_records.RECORDS_DIR,
+               manual_events_dir: Path = manual_events.EVENTS_DIR,
                research_notes_dir: Path = copper_research_api.NOTES_DIR, accounts: Path | None = None,
                client_static: Path | None = CLIENT_STATIC_DIR, accounts_clock=acc.now,
                session_hours: int = acc.SESSION_HOURS,
                publication_imports: Path | None = None,
                publication_fetcher: publication_import.PublicationFetcher | None = None,
-               request_ticks=None, desk: news_views.Desk | None = None) -> FastAPI:
+               request_ticks=None, desk: news_views.Desk | None = None,
+               contact_reader=feed_contact.operator_contact,
+               follow_ups_dir: Path = follow_ups.FOLLOW_UPS_DIR,
+               round_trial: Path = fuels_trial.TRIAL_PATH, round_notes_dir: Path = fuels_round_notes.ROUNDS_DIR,
+               round_standing: Path | None = None,
+               event_follow_ups_dir: Path = event_follow_ups.EVENT_FOLLOW_UPS_DIR,
+               desk_clock=lambda: datetime.now(timezone.utc), cbs_dir: Path | None = None,
+               boi_dir: Path | None = None, israel_content: Path = israel_sources.CONTENT_DIR,
+               link_cards_dir: Path = link_cards.LINK_CARDS_DIR, link_card_records: Path = link_card_reviews.RECORDS_DIR,
+               link_card_transmission=None, link_card_clock=link_card_reviews.now,
+               analogues_method: Path = ANALOGUES_METHOD_FILE, analogues_records: Path | None = None,
+               analogues_clock=lambda: datetime.now(timezone.utc)) -> FastAPI:
     """``drafts`` is the folder prepare-drafts owns; ``published`` (default: tracker-drafts beside it) is the
     Tracker's own draft folder. Reads merge both; see draft_catalog. ``paid`` is None unless the server was
     explicitly started with paid sending enabled; without it every paid action is refused. ``inbox`` is the Event
@@ -249,11 +282,23 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
     ``metals_sources_dir`` (default: ``thesis_sources_dir``; see metals_api).
     ``fuels_content`` holds the fuels page's committed source-terms record and notes, and ``fuels_snapshots`` its
     retrieved price snapshots; by default no snapshot is read, so only an explicit folder (as ``serve`` passes) shows
-    prices (see fuels_api). ``fuels_synthetic`` is for the review server's SYNTHETIC world only (``serve`` never sets
+    prices (see fuels_api); ``fuels_weekly`` is the weekly supply snapshot folder, read the same way (default: none, and the
+    weekly route then says it is missing). ``fuels_synthetic`` is for the review server's SYNTHETIC world only (``serve`` never sets
     it): the reply then says so and the page marks its prices as test data. company_research_dir holds the committed FCX
     research package and company_sources_dir its retained documents, verified on every read (see
     company_research_api). ``research_notes_dir`` holds the owner's research notes, the only files the copper
-    research routes write (see copper_research_api)."""
+    research routes write (see copper_research_api). ``manual_events_dir`` holds the committed manual events, read
+    against ``inbox`` and the fuels snapshots on every read and never written (see manual_event_api). ``round_trial``
+    is the expectation trial file and ``round_notes_dir`` its round ledger, the only folder the round routes write (see
+    fuels_round_api). ``event_follow_ups_dir`` is the manual events' follow-up ledger, the only folder the event
+    follow-up routes write (see event_follow_api).
+    The Israel read uses held rates under boi_dir and the source notes under israel_content.
+    ``cbs_dir`` is the CBS CPI folder the Events home reads, never
+    writes (``serve`` passes data/cbs); without it nothing about CBS is shown (see desk_releases). ``link_cards_dir``
+    holds the committed link cards, one folder per report anchor (see link_cards), and ``link_card_records`` the owner
+    file and the review ledger beside them, the only files the link-card review routes write (see
+    link_card_review_api); ``link_card_transmission`` (default: the committed fuels transmission file's ids) is what the
+    cards may name for background."""
     research_analyses = research_analyses or intake.parent / research_analysis.RESEARCH_DIR.name
     rate_context_dir = rate_context_dir or intake.parent / rate_context.RATE_DIR.name
     store_of_accounts = acc.Accounts.open(accounts) if accounts is not None else None
@@ -332,7 +377,10 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
     published = published or draft_catalog.tracker_dir(drafts)
     overview_folders = event_overview.folders_for(inbox, intake, attempts, drafts, published, reviews, triage, links,
                                                   market, context, store, research_analyses)
-    refreshing = threading.Lock()  # One inbox refresh at a time; a second is refused, never queued.
+    # One inbox refresh and one publisher refresh at a time; a second is refused, never queued. The Desk's refresh
+    # (desk_refresh) holds both, so it never runs beside either route's, nor either beside it.
+    refreshing = threading.Lock()
+    news_refreshing = threading.Lock()
     folders = lifecycle.Folders(store=store, market=market, intake=intake, attempts=attempts, drafts=drafts,
                                 published=published, reviews=reviews) if store is not None else None
     # The one statement of what this server offers. Offering a mode is not an approval.
@@ -499,7 +547,13 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
 
     @app.post("/api/inbox/refresh")
     async def post_inbox_refresh(request: Request) -> Response:
+        """The Events page's refresh: each Event Inbox feed once. With accounts it must name the account its page was
+        opened for, as the Desk's Refresh does (docs/account-binding-contract.md): a request naming none is refused
+        here (428) and one naming another account before any route runs (401), both before the lock, the shared usage
+        reservation or any feed request. A server without accounts needs no binding."""
         check_local_write(request, INBOX_HEADER, "Inbox refreshes")
+        if store_of_accounts is not None and auth.bound_account(request.headers.getlist(auth.ACCOUNT_HEADER)) is None:
+            raise auth.ContractError(428, "account_binding_required")
         body = await limited_body(request, 64, "refresh request")
         try:  # No options: the feeds are fixed in event_inbox, so no address can come from a request.
             options = json.loads(body.decode("utf-8"))
@@ -518,7 +572,7 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
                 except acc.AccountsRefused as exc:
                     raise HTTPException(409, str(exc)) from None
             try:
-                fetcher = feeds or event_inbox.FeedFetcher.from_environment()
+                fetcher = feeds or event_inbox.FeedFetcher.from_environment(contact_reader)
             except ValueError as exc:
                 if refresh is not None:  # Nothing was requested.
                     await run_in_threadpool(usage.release, store_of_accounts, refresh, "the refresh did not start",
@@ -530,6 +584,14 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
         return JSONResponse(result)
 
     triage_api.add_routes(app, inbox, triage, triage_senders, check_local_write, limited_body)
+    # The manual events' reads, added before /api/events/{kind}/{event_id}, which would otherwise answer
+    # /api/events/manual/<id>.
+    event_folders = manual_events.Folders(events=manual_events_dir, inbox=inbox, fuels_content=fuels_content,
+                                          fuels_snapshots=fuels_snapshots, fuels_weekly=fuels_weekly)
+    manual_event_api.add_routes(app, event_folders)
+    event_follow = event_follow_view.EventFollowFolders(event_follow_ups_dir, event_folders)
+    event_follow_api.add_routes(app, event_follow, check_local_write, limited_body, desk_clock,
+                                store_of_accounts is not None)
 
     def market_read(read):
         """Market-context reads: saved events and verified retrievals only, never the Board."""
@@ -637,11 +699,13 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
                                    intake.parent / news_feeds.FEEDS_DIR.name, deeper,
                                    texts=intake.parent / news_texts.TEXTS_DIR.name,
                                    index=intake.parent / news_index.INDEX_DIR.name)
+    if contact_reader is not feed_contact.operator_contact:  # One injected reader for every feed request.
+        desk = replace(desk, contact_reader=contact_reader)
     news_api.add_routes(app, user_context, check_local_write, limited_body, news_api.News(
         news_folders, publication_fetcher, lambda: news_views.story_index(desk)) if user_context else None)
     stories_api.add_routes(app, user_context, check_local_write, limited_body, desk if user_context else None)
     news_admin_api.add_routes(app, store_of_accounts, desk, check_local_write, limited_body, accounts_clock,
-                              feeds)
+                              feeds, refreshing=news_refreshing)
     admin_api.add_routes(app, store_of_accounts, research_folders, check_local_write, limited_body, accounts_clock)
     onboarding_api.add_routes(app, store_of_accounts, check_local_write, limited_body, accounts_clock)
     research_api.add_routes(app, research, {"bis-semis-sources-01": snapshot_sources,
@@ -656,13 +720,61 @@ def create_app(prepared: Path = PREPARED_DIR, static: Path | None = STATIC_DIR, 
         company_sources_dir, event_chain_records)
     event_chain_api.add_routes(app, copper_folders, check_local_write, limited_body, copper_clock,
                                store_of_accounts is not None)
+    # The general chains; a save writes only the chain records folder.
+    chain_folders = chain_pin.ChainFolders(
+        content=chains_content, fuels_content=fuels_content, snapshots=fuels_snapshots, metals=metals_dir, inbox=inbox,
+        records=chain_records_dir, copper=copper_folders)
+    chain_api.add_routes(app, chain_folders, check_local_write, limited_body, copper_clock,
+                         store_of_accounts is not None)
     # The copper desk, the publication comparisons and the owner's notes; a save writes only the notes folder.
     copper_research_api.add_routes(app, copper_folders, research_notes_dir, check_local_write, limited_body,
                                    copper_clock, store_of_accounts is not None)
+    decision_sheet_api.add_routes(app, copper_folders, copper_clock)
+    # The follow-up routes; a save writes only the follow-ups folder. The Desk's one refresh requests the inbox feeds
+    # (the fetcher the Inbox route uses, built at the refresh) and, with accounts, the News desk's publisher feeds.
+    desk_refresher = desk_refresh.Refresher(
+        inbox=inbox, inbox_fetcher=lambda: feeds or event_inbox.FeedFetcher.from_environment(contact_reader),
+        news=desk if store_of_accounts is not None else None, inbox_lock=refreshing, news_lock=news_refreshing,
+        accounts=store_of_accounts, clock=accounts_clock)
+    rounds = fuels_round_view.RoundFolders(trial=round_trial, ledger=round_notes_dir, weekly=fuels_weekly,
+                                           content=fuels_content, standing=round_standing)
+    desk_api.add_routes(app, desk_view.DeskFolders(
+        inbox=inbox, follow_ups=follow_ups_dir, copper_notes=research_notes_dir, copper=copper_folders,
+        lifecycle=folders, fuels_content=fuels_content, fuels_snapshots=fuels_snapshots,
+        pilot=pilot_ledger.DEFINITION, rules=desk_freshness.RULES_PATH,
+        news=desk if store_of_accounts is not None else None, chains=chain_folders, events=event_folders,
+        rounds=rounds, event_follow=event_follow, cbs=cbs_dir),
+        check_local_write, limited_body, desk_clock, store_of_accounts is not None, contact_reader, desk_refresher)
+    # The expectation trial's rounds; a save writes only the round ledger.
+    fuels_round_api.add_routes(app, rounds, check_local_write, limited_body, desk_clock, store_of_accounts is not None)
+    record_api.add_routes(app, record_view.RecordFolders(
+        rounds=rounds, follow_ups=follow_ups_dir, inbox=inbox, copper=copper_folders, copper_notes=research_notes_dir,
+        event_follow=event_follow, pilot=pilot_ledger.DEFINITION, store=store), desk_clock)
+    # The Israel overview and Data Hub read local records under the default administrator-only API rule.
+    israel_api.add_routes(app, cbs_root=cbs_dir, boi_root=boi_dir, fuels_content=fuels_content,
+                          fuels_snapshots=fuels_snapshots, content=israel_content, clock=desk_clock,
+                          synthetic=fuels_synthetic)
+    data_hub_api.add_routes(app, data_hub_sources.Folders(fuels_content, fuels_snapshots, fuels_weekly, market, store, cbs_dir),
+                            data_hub_uses.UseFolders(manual_events_dir, round_trial, round_standing,
+                                                     round_notes_dir, store), clock=desk_clock)
     metals_api.add_routes(app, metals_dir, metals_sources_dir or thesis_sources_dir, theses,
                          company_research_dir, company_sources_dir)
-    fuels_api.add_routes(app, fuels_content, fuels_snapshots, fuels_synthetic)
-    company_research_api.add_routes(app, company_research_dir, company_sources_dir, check_local_write, limited_body)
+    aluminum_api.add_routes(app, aluminum_research_dir, aluminum_data_dir, aluminum_copper_thesis)
+    israel_analogues_api.add_routes(app, cbs_root=cbs_dir)
+    physical_balance_api.add_routes(app, fuels_content=fuels_content, fuels_weekly=fuels_weekly, synthetic=fuels_synthetic)
+    issuer_engine_api.add_routes(app, company_sources=valero_sources_dir, fcx_sources=company_sources_dir,
+                                 company_research=valero_research_dir, fcx_research=company_research_dir)
+    mechanism_graph_api.add_routes(app, mechanism_graph.MECHANISM_DIR, link_cards_dir, link_card_records, link_card_transmission)
+    fuels_api.add_routes(app, fuels_content, fuels_snapshots, fuels_synthetic, fuels_weekly,
+                         lambda: manual_event_view.summaries(event_folders)["events"], rounds, desk_clock)
+    # Admin only. Only serve or a caller supplying a records folder enables explicit saves.
+    analogues_api.add_routes(app, analogues_view.AnaloguesFolders(fuels_weekly, analogues_method, analogues_records),
+                             check_local_write, limited_body, analogues_clock, accounts_enabled=accounts is not None)
+    company_research_api.add_routes(app, company_research_dir, company_sources_dir, check_local_write, limited_body,
+                                    valero_research_dir, valero_sources_dir)
+    # The owner's review of the link cards; a save writes only the review ledger, for the owner alone.
+    link_card_review_api.add_routes(app, link_cards_dir, link_card_records, link_card_transmission, check_local_write,
+                                    limited_body, link_card_clock, store_of_accounts is not None)
 
     library_api.add_routes(app, library, context, enrichment_sources, related)
 

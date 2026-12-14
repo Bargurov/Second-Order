@@ -14,7 +14,10 @@
 // under a cent beside the offsetting label (shown with its direction and <0.01, with the key), diesel a year behind (its price
 // kept and marked, the barrel, crack and Situation Now withheld, the page not refused) and WTI a year behind (marked in
 // its coverage entry, the barrel computed). SECOND_ORDER_FUELS_SCREENS=<folder> also saves viewport screenshots of the
-// page top, the hero and the Stage 2 sections (not a check).
+// page top, the hero and the Stage 2 sections (not a check). The page clock is pinned to 7 Nov 2026, 12:00 UTC, one day
+// after the world's retrieval, so the freshness line (0.5.62) reads current and shows no notice; the later snapshots
+// (6 Nov 2026, 16:00 UTC, then 20 to 25 Nov 2026, in the clock's future) read current too, so the page has no notice
+// and no copy button anywhere in this check (fuels-freshness-check covers the notice).
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -85,6 +88,17 @@ const EIA = "Source: U.S. Energy Information Administration";
 const VENDOR = "Data: Refinitiv, an LSEG business, as EIA states.";
 const MINUS = "\u2212";
 const SERIES_IDS = ["RBRTE", "RWTC", "EER_EPMRU_PF4_Y35NY_DPG", "EER_EPD2DXL0_PF4_Y35NY_DPG", "RNGWHHD"];
+// The page clock: Date with no argument and Date.now() give this instant; every other form of Date passes through.
+const PINNED = "2026-11-07T12:00:00.000Z";
+const PIN_CLOCK = `(() => {
+  const fixed = ${Date.parse(PINNED)};
+  const RealDate = Date;
+  class PinnedDate extends RealDate {
+    constructor(...args) { if (args.length === 0) super(fixed); else super(...args); }
+    static now() { return fixed; }
+  }
+  globalThis.Date = PinnedDate;
+})();`;
 
 async function startServer(port) {
   const server = spawn(python, [join(repo, "tests/review_browser_server.py"), "--root", served, "--port", String(port),
@@ -155,6 +169,7 @@ try {
     return false;
   };
   await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable"); await send("Log.enable");
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: PIN_CLOCK });  // before the first navigation
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
   const q = JSON.stringify;
@@ -208,19 +223,19 @@ try {
   const beforeLoads = tree(served);
 
   // 1. The top bar.
-  await navigate("/library");
-  await waitFor(`!!document.querySelector('.site-nav a[href="/fuels"]')`);
-  const nav = await evaluate(`[...document.querySelectorAll(".site-nav a")].map((a) => a.textContent.trim())`);
-  check("the top bar has a Fuels link between Market context and Library",
-    nav.indexOf("Fuels") > 0 && nav[nav.indexOf("Fuels") - 1] === "Market context" && nav[nav.indexOf("Fuels") + 1] === "Library",
+  await navigate("/sectors");
+  await waitFor(`!!document.querySelector('.site-subnav a[href="/fuels"]')`);
+  const nav = await evaluate(`[...document.querySelectorAll(".site-subnav a")].map((a) => a.textContent.trim())`);
+  check("the Sectors row of the top bar has a Fuels link between Metals and Companies",
+    nav.indexOf("Fuels") > 0 && nav[nav.indexOf("Fuels") - 1] === "Metals" && nav[nav.indexOf("Fuels") + 1] === "Companies",
     nav.join());
-  await evaluate(`document.querySelector('.site-nav a[href="/fuels"]').click()`);
+  await evaluate(`document.querySelector('.site-subnav a[href="/fuels"]').click()`);
   const opened = await waitFor(pageReady);
   await sleep(250);
   await keepText();
   check("clicking it opens /fuels with aria-current page",
     opened && await evaluate(`location.pathname`) === "/fuels" &&
-    await evaluate(`document.querySelector('.site-nav a[href="/fuels"]').getAttribute("aria-current")`) === "page");
+    await evaluate(`document.querySelector('.site-subnav a[href="/fuels"]').getAttribute("aria-current")`) === "page");
 
   // 2. The hero on the positive snapshot.
   const hero = await text("#barrel");
@@ -228,9 +243,16 @@ try {
   check("the hero text names $112.00, $32.00 and $80.00", ["$112.00", "$32.00", "$80.00"].every((v) => hero.includes(v)), hero.slice(0, 300));
   check("the barrel's aria-label names the same three amounts", ["$112.00", "$32.00", "$80.00"].every((v) => aria?.includes(v)), String(aria));
   check("the stamp reads Observed 3 Nov 2026", (await text("#barrel .stamp")).includes("Observed 3 Nov 2026"), await text("#barrel .stamp"));
-  check("the hero says EIA gives no publication date, and when the prices were retrieved",
-    (await text("#barrel .fu-dates")).includes("publication date not given by EIA · retrieved 6 Nov 2026"),
-    await text("#barrel .fu-dates"));
+  check("the hero says EIA gives no publication date, and names the retrieval only in the freshness line",
+    (await text("#barrel .fu-dates")).trim() === "publication date not given by EIA", await text("#barrel .fu-dates"));
+  const fresh = await evaluate(`(() => { const p = document.querySelector("figure.fu-barrel-card p.fu-freshness");
+    return { clock: new Date().toISOString(), text: p?.textContent ?? "", state: p?.dataset.freshness ?? "",
+      times: [...(p?.querySelectorAll("time") ?? [])].map((t) => t.getAttribute("datetime")),
+      notice: document.querySelectorAll(".fu-stale").length }; })()`);
+  check("the freshness line in the barrel card gives the prices' date and the retrieval day, current a day later",
+    fresh.clock === PINNED && fresh.text.replace(/\s+/g, " ").trim() === "Prices as of 3 Nov 2026 · retrieved 6 Nov 2026" &&
+    fresh.state === "current" && same(fresh.times, ["2026-11-03", "2026-11-06T14:00:00.000Z"]) && fresh.notice === 0,
+    JSON.stringify(fresh));
   const meta = await text(".fu-note-meta");
   check("the note's meta line and AI-drafted are shown", /Written/.test(meta) && /covers data through/.test(meta) &&
     (await text(".fu-review")).includes("AI-drafted"), `${meta} | ${await text(".fu-review")}`);
@@ -310,8 +332,8 @@ try {
   const major = Number(/Chrome\/(\d+)/.exec(chromeVersion)?.[1] ?? 0);
   console.log(`NOTE  browser ${chromeVersion}`);
   const sectionLinks = await evaluate(`[...document.querySelectorAll("nav.fu-sections a")].map((a) => [a.getAttribute("href"), a.textContent.trim()])`);
-  check("the section nav holds six links in order",
-    same(sectionLinks, [["#barrel", "Barrel"], ["#prices", "Prices"], ["#situation", "Situation"], ["#drivers", "Drivers"],
+  check("the section nav holds seven links in order",
+    same(sectionLinks, [["#barrel", "Barrel"], ["#prices", "Prices"], ["#weekly", "Weekly"], ["#situation", "Situation"], ["#drivers", "Drivers"],
       ["#transmission", "Transmission"], ["#method", "Method"]]), JSON.stringify(sectionLinks));
   const mark = await evaluate(`({ banner: document.querySelector('article.fu-page [data-synthetic="banner"]')?.textContent ?? "",
     stamp: document.querySelector('nav.fu-sections [data-synthetic="stamp"]')?.textContent ?? "",

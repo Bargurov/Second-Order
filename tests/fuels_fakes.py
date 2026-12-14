@@ -135,16 +135,18 @@ class FakeEia:
     """MockTransport handler: synthetic EIA API v2 replies, paged by offset and length, recording each request's
     parameters without the key. Options bend one series' replies into the shapes the importer must refuse."""
 
-    def __init__(self, data, *, page_cap=5000, status=None, raise_for=None, warn=None, truncate=None, overlap=None,
+    def __init__(self, data, *, sources=None, page_cap=5000, status=None, raise_for=None, warn=None, truncate=None, overlap=None,
                  total=None, rows=None, extra=None, numbers=False, total_as_number=False, api_version=SYNTHETIC_API,
-                 frequency="daily", key_in_params=True, raw=None):
+                 frequency="daily", key_in_params=True, raw=None, raise_as=httpx.ConnectError):
         self.data, self.page_cap = data, page_cap
         self.status, self.raise_for, self.warn = status or {}, raise_for, warn or set()
+        self.raise_as = raise_as  # the httpx error `raise_for` raises: a refused connection, or a read that times out
         self.truncate, self.overlap, self.total = truncate or set(), overlap or set(), total or {}
         self.rows, self.extra, self.numbers, self.total_as_number = rows or {}, extra or {}, numbers, total_as_number
         self.api_version, self.frequency, self.key_in_params = api_version, frequency, key_in_params
         self.raw = raw or {}  # series -> a 200 reply's raw text ({KEY} becomes the key)
         self.sources, _ = fuels_sources.load_sources()
+        self.extra_sources = (sources or {}).get("series", [])  # records looked up before the price record
         self.calls, self.keys, self.urls = [], [], []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
@@ -158,15 +160,17 @@ class FakeEia:
         series = params["facets[series][]"]
         self.calls.append((route, series, params))
         if self.raise_for == series:
-            raise httpx.ConnectError(f"connection failed for {request.url}", request=request)
+            raise self.raise_as(f"request failed for {request.url}", request=request)
         if series in self.raw:
             return httpx.Response(200, text=self.raw[series].replace("{KEY}", key or ""))
         if series in self.status:
             code, body = self.status[series]
             return httpx.Response(code, text=json.dumps(body).replace("{KEY}", key or ""))
-        record = next(r for r in self.sources["series"] if r["series_id"] == series)
+        record = next((r for r in [*self.extra_sources, *self.sources["series"]] if r["series_id"] == series), None)
         start, end = date.fromisoformat(params["start"]), date.fromisoformat(params["end"])
         offset, length = int(params["offset"]), min(int(params["length"]), 5000, self.page_cap)
+        if record is None:  # an unknown series answers total 0
+            record = {"eia_description": "", "eia_units": "", "label": series}
         window = [(d, raw) for d, raw in self.data.get(series, []) if start <= d <= end]
         total = self.total.get(series, len(window))
         if series in self.overlap and offset > 0:
@@ -207,12 +211,12 @@ def write_snapshot(folder: Path, variant: str = "positive", retrieved: datetime 
 
 
 def write_world(root: Path) -> dict:
-    """root/fuels-content (the committed sources, drivers and transmission files and one SYNTHETIC note bound to the
+    """root/fuels-content (the committed sources, drivers, transmission and weekly-sources files and one SYNTHETIC note bound to the
     positive snapshot) and root/fuels-snapshots (the positive snapshot). Returns both paths and the snapshot id."""
     from second_order import fuels_notes
     content, snapshots = Path(root) / "fuels-content", Path(root) / "fuels-snapshots"
     (content / "notes").mkdir(parents=True)
-    for name in (fuels_sources.SOURCES_FILE, "drivers.json", "transmission.json"):
+    for name in (fuels_sources.SOURCES_FILE, "drivers.json", "transmission.json", "weekly-sources.json"):
         shutil.copyfile(fuels_sources.CONTENT_DIR / name, content / name)
     snapshot_id = write_snapshot(snapshots)
     note = {"note_version": fuels_notes.NOTE_VERSION, "number": 1, "written_on": "2026-11-06",

@@ -1,5 +1,5 @@
 // Current news, interests, publication import, research checks and limits: the user-api-0.4 routes of
-// docs/news-usage-contract.md (interests news-interests-0.2 since user-api-0.5). Owned by the logic conversation, like src/contracts/user.ts; the Client imports it and
+// docs/news-usage-contract.md (interests news-interests-0.3). Owned by the logic conversation, like src/contracts/user.ts; the Client imports it and
 // never edits it. The news, search, import and quality payloads are the data owner's (user_news, publication_import,
 // research_quality); the envelopes, interests, request keys and limits are this contract's.
 //
@@ -15,14 +15,15 @@ import {
 
 export const NEWS_VIEW_VERSION = "user-news-view-0.1";
 export const NEWS_SEARCH_VERSION = "user-news-search-0.1";
-export const INTERESTS_VERSION = "news-interests-0.2";
+export const INTERESTS_VERSION = "news-interests-0.3";
 export const IMPORT_VERSION = "publication-import-0.1";
 export const QUALITY_VERSION = "research-quality-0.3";
 
 export const NEWS_SOURCES = ["fed-monetary", "bls-empsit", "bls-cpi", "eia-todayinenergy", "wto-news"] as const;
-/** news-interests-0.2: the five official feeds' topics, then three for the publisher feeds (docs/news-stories-contract.md). */
+/** news-interests-0.3: the five official feeds' topics, then three for the publisher feeds (docs/news-stories-contract.md)
+ * and metals, whose context terms count only beside one of its terms, or as its pair together (one from each group). */
 export const INTERESTS = ["monetary-policy", "employment", "inflation", "energy", "trade", "markets", "technology",
-  "companies"] as const;
+  "companies", "metals"] as const;
 export const SOURCE_STATES = ["never_refreshed", "ok", "failed", "not_requested", "unreadable"] as const;
 export const ATTEMPT_OUTCOMES = ["ok", "failed", "not_requested"] as const;
 export const PUBLISHED_STATES = ["stated", "date_only", "unstated"] as const;
@@ -75,7 +76,8 @@ export interface NewsView {
   view_version: typeof NEWS_VIEW_VERSION; vocabulary_version: typeof INTERESTS_VERSION; scope: Scope;
   interests: Interest[]; sources: NewsSource[]; entries: NewsEntry[]; notes: string[]; statement: string;
 }
-export interface InterestTerms { interest: Interest; label: string; sources: NewsSourceKey[]; terms: string[] }
+export interface InterestTerms { interest: Interest; label: string; sources: NewsSourceKey[]; terms: string[];
+  context_terms: string[]; context_pair: string[][] }
 export interface Interests {
   vocabulary_version: typeof INTERESTS_VERSION; rule: string; vocabulary: InterestTerms[]; selected: Interest[];
   version: number | null; saved_at: string | null;
@@ -211,6 +213,11 @@ function viewProblem(view: unknown): string | null {
   return null;
 }
 
+/** No pair, or two groups or more of the row's own context terms, none empty. */
+const contextPair = (pair: unknown, context: string[]): boolean => Array.isArray(pair) &&
+  (pair.length === 0 || (pair.length >= 2 && pair.every((group) => texts(group) && group.length > 0 &&
+    group.every((term: string) => context.includes(term)))));
+
 function interestsProblem(interests: unknown): string | null {
   if (!record(interests) || interests.vocabulary_version !== INTERESTS_VERSION || !text(interests.rule) ||
       !Array.isArray(interests.vocabulary) || !interestList(interests.selected) ||
@@ -219,7 +226,9 @@ function interestsProblem(interests: unknown): string | null {
   if ((interests.version === null) !== (interests.saved_at === null)) return "The interests' version and time disagree.";
   const vocabulary = interests.vocabulary;
   if (!vocabulary.every((row) => record(row) && oneOf(INTERESTS, row.interest) && text(row.label) &&
-      Array.isArray(row.sources) && row.sources.every((source) => oneOf(NEWS_SOURCES, source)) && texts(row.terms)) ||
+      Array.isArray(row.sources) && row.sources.every((source) => oneOf(NEWS_SOURCES, source)) && texts(row.terms) &&
+      texts(row.context_terms) && (row.context_terms.length === 0 || row.terms.length > 0) &&
+      contextPair(row.context_pair, row.context_terms)) ||
       !distinct(vocabulary.map((row) => (row as InterestTerms).interest))) return "The interest vocabulary is not readable.";
   const order = vocabulary.map((row) => (row as InterestTerms).interest);
   const selected = interests.selected as Interest[];

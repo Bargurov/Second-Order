@@ -14,7 +14,6 @@ a date or a similarity. Reading verifies the record against the capture it names
 entry version among what the inbox holds now; a record that does not verify is reported, never repaired or dropped.
 """
 from datetime import datetime
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -38,23 +37,32 @@ class LinkRefused(ValueError):
         self.status = status
 
 
-def _versions(inbox: Path, item_id: str) -> tuple[dict | None, str | None, list[dict]]:
-    """(the entry as the inbox view shows it now or None, "current"/"retained"/None, its archived versions)."""
+def held_versions(inbox: Path, item_id: str) -> tuple[dict | None, str | None, list[dict], dict]:
+    """(the entry as the inbox view shows it now or None, "current"/"retained"/"imported"/None, its archived versions,
+    the state of what numbers them: {"state", "problem"}). The state is the source archive's ("ok", "missing" or
+    "unreadable", with inbox_archive's fixed problem sentence, never the file's text), "imported" for an imported
+    snapshot record (its versions are its entry files) and "missing" for an ID of no known source. Reads only."""
     view = event_inbox.inbox_view(inbox)
     location = next(((item, "current") for item in view["items"] if item["id"] == item_id), None) or \
         next(((item, "retained") for item in view["retained"] if item["id"] == item_id), None) or \
         next(((item, "imported") for item in view["imported"] if item["id"] == item_id), (None, None))
     source = item_id.split(":", 1)[0]
-    versions = []
+    versions, numbered = [], {"state": "missing", "problem": None}
     if source in event_inbox.SOURCES:
-        state, archive, _ = inbox_archive.read_archive(
+        state, archive, problem = inbox_archive.read_archive(
             inbox, source, event_inbox.SOURCES[source].feed_url,
-            lambda link, source=source: event_inbox._is_official(link, event_inbox.SOURCES[source]))
+            lambda link, source=source: event_inbox.is_official(link, event_inbox.SOURCES[source]))
+        numbered = {"state": state, "problem": problem}
         if state == "ok":
             versions = next((entry["versions"] for entry in archive["entries"] if entry["id"] == item_id), [])
     elif source in inbox_imports.SOURCES:  # An imported snapshot record: its versions are its entry files.
-        versions = inbox_imports.versions(inbox, item_id)
-    return location[0], location[1], versions
+        versions, numbered = inbox_imports.versions(inbox, item_id), {"state": "imported", "problem": None}
+    return location[0], location[1], versions, numbered
+
+
+def _versions(inbox: Path, item_id: str) -> tuple[dict | None, str | None, list[dict]]:
+    """(the entry as the inbox view shows it now or None, "current"/"retained"/None, its archived versions)."""
+    return held_versions(inbox, item_id)[:3]
 
 
 def check_origin(origin: object, inbox: Path) -> dict:
@@ -169,7 +177,3 @@ def unreadable_links(links: Path) -> list[str]:
         except (OSError, ValueError):
             bad.append(path.name)
     return bad
-
-
-def sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()

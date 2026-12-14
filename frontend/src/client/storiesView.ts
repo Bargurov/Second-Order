@@ -29,10 +29,10 @@ export function evidenceLine(summary: Pick<EconomicsSummary, "instrument_label" 
   return summary.classification_note ? { recorded: false, text: summary.classification_note } : null;
 }
 
-/** The interests' labels (news-interests-0.2, user_news.INTERESTS); tests/stories-view.test.ts holds them equal. */
+/** The interests' labels (news-interests-0.3, user_news.INTERESTS); tests/stories-view.test.ts holds them equal. */
 export const INTEREST_LABEL: Record<Interest, string> = {
   "monetary-policy": "Monetary policy", employment: "Employment", inflation: "Inflation", energy: "Energy",
-  trade: "Trade", markets: "Markets", technology: "Technology", companies: "Companies",
+  trade: "Trade", markets: "Markets", technology: "Technology", companies: "Companies", metals: "Metals",
 };
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;

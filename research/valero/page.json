@@ -1,0 +1,5050 @@
+{
+ "page_version": "company-page-0.4",
+ "company": {
+  "name": "Valero Energy",
+  "short": "VLO",
+  "kicker": "Company research · petroleum refiner"
+ },
+ "question": "What changed in Valero's refining margin, operating income and cash flow in 2026, and what did the company say were the drivers of those changes?",
+ "figures_to": "2026-09-30",
+ "review": {
+  "author": "Claude (AI-drafted)",
+  "state": "awaiting the owner's review"
+ },
+ "summary": [
+  {
+   "kind": "observation",
+   "text": "Valero refines crude oil into gasoline, diesel and other products at refineries in the United States, Canada and the United Kingdom.",
+   "passages": [
+    "k25-p-refineries-15"
+   ]
+  },
+  {
+   "kind": "observation",
+   "text": "In the third quarter of 2026 its refining margin per barrel was {{r3-refining-margin-per-bbl-q3-2026}}, against {{r3-refining-margin-per-bbl-q3-2025}} a year earlier, while throughput fell to {{r3-throughput-total-q3-2026}} from {{r3-throughput-total-q3-2025}}."
+  },
+  {
+   "kind": "observation",
+   "text": "Net cash provided by operating activities for the first nine months of 2026 was {{q3-cf-operating-9m-2026}}, against {{q3-cf-operating-9m-2025}}."
+  }
+ ],
+ "summary_more": [
+  {
+   "kind": "company_reason",
+   "text": "The company names higher distillate and gasoline margins for the rise in its refining margin in the quarter: approximately {{q3-driver-ref-distillate-margin-chg-q3-2026}} and {{q3-driver-ref-gasoline-margin-chg-q3-2026}}.",
+   "passages": [
+    "q3-p-refining-q3-distillate",
+    "q3-p-refining-q3-gasoline"
+   ]
+  },
+  {
+   "kind": "observation",
+   "text": "Refining was {{c-refining-share-segment-oi-q3-2026}} of the three segments' operating income in the quarter."
+  },
+  {
+   "kind": "observation",
+   "text": "Benicia's full idling was completed in April 2026. West Coast throughput was {{r3-stat-throughput-wc-q3-2026}} in the quarter, against {{r3-stat-throughput-wc-q3-2025}}.",
+   "passages": [
+    "q3-p-benicia-idling-completed"
+   ]
+  },
+  {
+   "kind": "observation",
+   "text": "Over the nine months, cash went to buybacks of {{q3-cf-buybacks-9m-2026|size}} and dividends of {{q3-cf-dividends-9m-2026|size}}, and {{q3-mda-public-debt-repaid-9m-2026}} of public debt was repaid.",
+   "passages": [
+    "q3-p-overview-uses-of-cash"
+   ]
+  },
+  {
+   "kind": "observation",
+   "text": "Total debt was {{r3-debt-total-2026-09-30}} at the end of September 2026, and cash and cash equivalents {{r3-bs-cash-2026-09-30}}."
+  },
+  {
+   "kind": "reading",
+   "text": "The third quarter of 2026 is far from Valero's refining margin per barrel in the two years before: {{r25-margin-per-bbl-fy2025}} for 2025 and {{r25-margin-per-bbl-fy2024}} for 2024. Nothing on this page carries it forward."
+  }
+ ],
+ "tiles": [
+  {
+   "id": "throughput",
+   "label": "Refining throughput",
+   "value": "r3-throughput-total-q3-2026",
+   "compare": "r3-throughput-total-q3-2025",
+   "compare_label": "A year earlier"
+  },
+  {
+   "id": "margin-per-barrel",
+   "label": "Refining margin per barrel",
+   "value": "r3-refining-margin-per-bbl-q3-2026",
+   "compare": "r3-refining-margin-per-bbl-q3-2025",
+   "compare_label": "A year earlier",
+   "note_label": "How the company defines it",
+   "note": {
+    "kind": "note",
+    "text": "The company's refining margin, before operating costs and depreciation, divided by the barrels of throughput in the period.",
+    "passages": [
+     "r3-p-refining-margin-definition",
+     "r3-p-per-barrel-note"
+    ]
+   }
+  },
+  {
+   "id": "capital-investments",
+   "label": "Capital investments attributable to Valero",
+   "value": "r3-capital-investments-attributable-9m-2026",
+   "note_label": "Valero's share",
+   "note": {
+    "kind": "note",
+    "text": "They leave out the other member's share of DGD's capital investments and the capital expenditures of other variable interest entities.",
+    "passages": [
+     "r3-p-capital-investments-attributable-exclusions"
+    ]
+   }
+  },
+  {
+   "id": "debt",
+   "label": "Total debt",
+   "value": "r3-debt-total-2026-09-30",
+   "compare": "r3-bs-cash-2026-09-30",
+   "compare_label": "Cash and cash equivalents at the same date",
+   "note_label": "Leases and the company's ratio",
+   "note": {
+    "kind": "note",
+    "text": "Finance lease obligations of {{r3-lease-total-2026-09-30}} are not in total debt. The company's debt to capitalization ratio, net of cash, is under Numbers."
+   }
+  }
+ ],
+ "answers": {
+  "items": [
+   {
+    "id": "income",
+    "title": "Refining operating income",
+    "answer": {
+     "kind": "observation",
+     "text": "Up {{q3-mda-ref-operating-income-chg-q3-2026}} in the third quarter and {{q3-mda-ref-operating-income-chg-9m-2026}} over nine months."
+    },
+    "table": {
+     "columns": [
+      "2026",
+      "2025",
+      "Change"
+     ],
+     "rows": [
+      {
+       "label": "The third quarter",
+       "ids": [
+        "q3-mda-ref-operating-income-q3-2026",
+        "q3-mda-ref-operating-income-q3-2025",
+        "q3-mda-ref-operating-income-chg-q3-2026"
+       ]
+      },
+      {
+       "label": "The first nine months",
+       "ids": [
+        "q3-mda-ref-operating-income-9m-2026",
+        "q3-mda-ref-operating-income-9m-2025",
+        "q3-mda-ref-operating-income-chg-9m-2026"
+       ]
+      }
+     ]
+    },
+    "lines": [
+     {
+      "kind": "company_reason",
+      "text": "The company explains its adjusted measure, which rose about {{q3-driver-ref-adj-op-income-increase-chg-q3-2026}} in the quarter and {{q3-driver-ref-adj-op-income-increase-chg-9m-2026}} over nine months, and names the rise in the refining margin for it.",
+      "passages": [
+       "q3-p-overview-q3-refining",
+       "q3-p-overview-9m-refining"
+      ]
+     }
+    ],
+    "more": "Bridge A, line by line",
+    "detail": {
+     "title": "Refining operating income: Bridge A, line by line",
+     "teaser": "The quarter and nine months · GAAP and adjusted · each change and its effect",
+     "parts": [
+      {
+       "kind": "observation",
+       "text": "The company prints two measures. Refining operating income under GAAP rose {{q3-mda-ref-operating-income-chg-q3-2026}} in the quarter. The company's explanation refers to adjusted refining operating income, which leaves out the items in the lower block of each table, and which rose {{q3-mda-ref-adj-operating-income-chg-q3-2026}}, about {{q3-driver-ref-adj-op-income-increase-chg-q3-2026}}."
+      },
+      {
+       "kind": "note",
+       "text": "Effect on operating income: a line the income is built from keeps the sign of its change; a cost that rises takes away from income, and a cost that falls adds to it. The effect column is this page's arithmetic on the change. A change marked computed is this page's arithmetic on two printed figures; every other change is printed by the company."
+      },
+      {
+       "heading": "The third quarter of 2026, July to September, against the third quarter of 2025"
+      },
+      {
+       "table": {
+        "columns": [
+         "Q3 2026",
+         "Q3 2025",
+         "Change in the line",
+         "Effect on operating income"
+        ],
+        "rows": [
+         {
+          "label": "Refining margin",
+          "ids": [
+           "r3-refining-margin-q3-2026",
+           "r3-refining-margin-q3-2025",
+           "q3-mda-ref-margin-chg-q3-2026",
+           "q3-mda-ref-margin-chg-q3-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Adjusted operating expenses, excluding depreciation and amortization",
+          "ids": [
+           "r3-adj-opex-q3-2026",
+           "r3-adj-opex-q3-2025",
+           "q3-mda-ref-adj-operating-expenses-chg-q3-2026",
+           "c-bridge-a-effect-adj-opex-q3-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Depreciation and amortization",
+          "ids": [
+           "r3-rec-refining-da-q3-2026",
+           "r3-rec-refining-da-q3-2025",
+           "q3-mda-ref-da-chg-q3-2026",
+           "c-bridge-a-effect-da-q3-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Adjusted refining operating income, the measure the company explains",
+          "ids": [
+           "r3-adjusted-refining-oi-q3-2026",
+           "r3-adjusted-refining-oi-q3-2025",
+           "q3-mda-ref-adj-operating-income-chg-q3-2026",
+           "q3-mda-ref-adj-operating-income-chg-q3-2026"
+          ],
+          "role": "subtotal"
+         },
+         {
+          "label": "Items the adjusted measure leaves out",
+          "ids": [
+           null,
+           null,
+           null,
+           null
+          ],
+          "role": "group"
+         },
+         {
+          "label": "LIFO liquidation adjustment",
+          "ids": [
+           "r3-rec-adj-refining-lifo-q3-2026",
+           "r3-rec-adj-refining-lifo-q3-2025",
+           null,
+           null
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Employee retention and separation costs",
+          "ids": [
+           "r3-rec-adj-refining-retention-q3-2026",
+           "r3-rec-adj-refining-retention-q3-2025",
+           "c-bridge-a-change-retention-q3-2026",
+           "c-bridge-a-effect-retention-q3-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Asset impairment loss",
+          "ids": [
+           "r3-rec-adj-refining-impairment-q3-2026",
+           "r3-rec-adj-refining-impairment-q3-2025",
+           null,
+           null
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Other operating expenses",
+          "ids": [
+           "r3-rec-adj-refining-other-opex-q3-2026",
+           "r3-rec-adj-refining-other-opex-q3-2025",
+           "c-bridge-a-change-other-opex-q3-2026",
+           "c-bridge-a-effect-other-opex-q3-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Refining operating income, GAAP",
+          "ids": [
+           "r3-rec-refining-oi-q3-2026",
+           "r3-rec-refining-oi-q3-2025",
+           "q3-mda-ref-operating-income-chg-q3-2026",
+           "q3-mda-ref-operating-income-chg-q3-2026"
+          ],
+          "role": "subtotal"
+         }
+        ]
+       }
+      },
+      {
+       "kind": "company_reason",
+       "text": "The company names the rise in the refining margin, about {{q3-driver-ref-margin-increase-chg-q3-2026}}, for the rise in adjusted refining operating income, and within the margin higher gasoline and distillate margins, less lower throughput.",
+       "passages": [
+        "q3-p-overview-q3-refining"
+       ]
+      },
+      {
+       "heading": "The first nine months of 2026, January to September, against the same months of 2025"
+      },
+      {
+       "table": {
+        "columns": [
+         "9M 2026",
+         "9M 2025",
+         "Change in the line",
+         "Effect on operating income"
+        ],
+        "rows": [
+         {
+          "label": "Refining margin",
+          "ids": [
+           "r3-refining-margin-9m-2026",
+           "r3-refining-margin-9m-2025",
+           "q3-mda-ref-margin-chg-9m-2026",
+           "q3-mda-ref-margin-chg-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Adjusted operating expenses, excluding depreciation and amortization",
+          "ids": [
+           "r3-adj-opex-9m-2026",
+           "r3-adj-opex-9m-2025",
+           "q3-mda-ref-adj-operating-expenses-chg-9m-2026",
+           "c-bridge-a-effect-adj-opex-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Depreciation and amortization",
+          "ids": [
+           "r3-rec-refining-da-9m-2026",
+           "r3-rec-refining-da-9m-2025",
+           "q3-mda-ref-da-chg-9m-2026",
+           "c-bridge-a-effect-da-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Adjusted refining operating income, the measure the company explains",
+          "ids": [
+           "r3-adjusted-refining-oi-9m-2026",
+           "r3-adjusted-refining-oi-9m-2025",
+           "q3-mda-ref-adj-operating-income-chg-9m-2026",
+           "q3-mda-ref-adj-operating-income-chg-9m-2026"
+          ],
+          "role": "subtotal"
+         },
+         {
+          "label": "Items the adjusted measure leaves out",
+          "ids": [
+           null,
+           null,
+           null,
+           null
+          ],
+          "role": "group"
+         },
+         {
+          "label": "LIFO liquidation adjustment",
+          "ids": [
+           "r3-rec-adj-refining-lifo-9m-2026",
+           "r3-rec-adj-refining-lifo-9m-2025",
+           "c-bridge-a-change-lifo-9m-2026",
+           "c-bridge-a-effect-lifo-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Employee retention and separation costs",
+          "ids": [
+           "r3-rec-adj-refining-retention-9m-2026",
+           "r3-rec-adj-refining-retention-9m-2025",
+           "c-bridge-a-change-retention-9m-2026",
+           "c-bridge-a-effect-retention-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Asset impairment loss",
+          "ids": [
+           "r3-rec-adj-refining-impairment-9m-2026",
+           "r3-rec-adj-refining-impairment-9m-2025",
+           "q3-mda-ref-impairment-chg-9m-2026",
+           "c-bridge-a-effect-impairment-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Other operating expenses",
+          "ids": [
+           "r3-rec-adj-refining-other-opex-9m-2026",
+           "r3-rec-adj-refining-other-opex-9m-2025",
+           "c-bridge-a-change-other-opex-9m-2026",
+           "c-bridge-a-effect-other-opex-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Refining operating income, GAAP",
+          "ids": [
+           "r3-rec-refining-oi-9m-2026",
+           "r3-rec-refining-oi-9m-2025",
+           "q3-mda-ref-operating-income-chg-9m-2026",
+           "q3-mda-ref-operating-income-chg-9m-2026"
+          ],
+          "role": "subtotal"
+         }
+        ]
+       }
+      },
+      {
+       "kind": "company_reason",
+       "text": "Over nine months the company again names the rise in the refining margin, about {{q3-driver-ref-margin-increase-chg-9m-2026}}: higher gasoline and distillate margins, less lower margins on other products.",
+       "passages": [
+        "q3-p-overview-9m-refining"
+       ]
+      },
+      {
+       "heading": "Per barrel, and Benicia"
+      },
+      {
+       "kind": "observation",
+       "text": "Adjusted operating expenses per barrel were {{r3-adj-opex-per-bbl-q3-2026}} in the third quarter of 2026 against {{r3-adj-opex-per-bbl-q3-2025}}, and {{r3-adj-opex-per-bbl-9m-2026}} over nine months against {{r3-adj-opex-per-bbl-9m-2025}}. Depreciation and amortization per barrel was {{r3-da-per-bbl-q3-2026}} against {{r3-da-per-bbl-q3-2025}}, and {{r3-da-per-bbl-9m-2026}} against {{r3-da-per-bbl-9m-2025}}."
+      },
+      {
+       "kind": "observation",
+       "text": "Incremental depreciation for Benicia was about {{r3-note-benicia-incremental-depreciation-q3-2025}} in the third quarter of 2025, and about {{r3-note-benicia-incremental-depreciation-9m-2026}} over the nine months of 2026 against about {{r3-note-benicia-incremental-depreciation-9m-2025}} a year earlier.",
+       "passages": [
+        "r3-p-benicia-incremental-depreciation",
+        "r3-p-benicia-incremental-depreciation-2025"
+       ]
+      },
+      {
+       "kind": "reading",
+       "text": "Fewer barrels carry the same fixed operating costs and depreciation, which raises costs per barrel. The documents do not split costs into fixed and variable, so this gives a direction, not a size."
+      }
+     ]
+    }
+   },
+   {
+    "id": "cash",
+    "title": "Net cash from operating activities",
+    "answer": {
+     "kind": "observation",
+     "text": "{{r3-ocf-q3-2026}} in the third quarter against {{r3-ocf-q3-2025}}; {{q3-cf-operating-9m-2026}} over nine months against {{q3-cf-operating-9m-2025}}."
+    },
+    "table": {
+     "columns": [
+      "2026",
+      "2025",
+      "Change"
+     ],
+     "rows": [
+      {
+       "label": "The third quarter",
+       "ids": [
+        "r3-ocf-q3-2026",
+        "r3-ocf-q3-2025",
+        "c-ocf-change-q3-2026"
+       ]
+      },
+      {
+       "label": "The first nine months",
+       "ids": [
+        "q3-cf-operating-9m-2026",
+        "q3-cf-operating-9m-2025",
+        "c-ocf-change-9m-2026"
+       ]
+      }
+     ]
+    },
+    "lines": [
+     {
+      "kind": "computed",
+      "text": "Over nine months net income rose {{c-bridge-c-change-net-income-9m-2026|size}}; the non-cash and other lines ({{c-bridge-c-change-noncash-9m-2026|signed}}) and a lower contribution of the change in working capital to cash ({{c-bridge-c-change-working-capital-9m-2026|signed}}) took back part of it."
+     }
+    ],
+    "more": "The quarter, and Bridge C for both years",
+    "detail": {
+     "title": "Net cash from operating activities: the quarter, and Bridge C",
+     "teaser": "The release's quarter · nine months, both years · two groupings",
+     "parts": [
+      {
+       "heading": "The third quarter of 2026 against the third quarter of 2025, from the release"
+      },
+      {
+       "table": {
+        "columns": [
+         "Q3 2026",
+         "Q3 2025",
+         "Change"
+        ],
+        "rows": [
+         {
+          "label": "Net cash provided by operating activities",
+          "ids": [
+           "r3-ocf-q3-2026",
+           "r3-ocf-q3-2025",
+           "c-ocf-change-q3-2026"
+          ],
+          "role": "subtotal"
+         },
+         {
+          "label": "Of which: changes in current assets and current liabilities",
+          "ids": [
+           "r3-ocf-working-capital-q3-2026",
+           "r3-ocf-working-capital-q3-2025",
+           "c-ocf-change-working-capital-q3-2026"
+          ],
+          "role": "line"
+         }
+        ]
+       }
+      },
+      {
+       "kind": "note",
+       "text": "From the release's reconciliation to adjusted net cash. The release prints no path from net income to cash for the quarter, and the 10-Q prints cash flows for nine months only; a full quarterly statement of cash flows is not among the retained documents."
+      },
+      {
+       "heading": "The first nine months of 2026 against the same months of 2025: Bridge C, from the 10-Q's statement of cash flows"
+      },
+      {
+       "bars": {
+        "panels": [
+         {
+          "title": "How the rise in net cash from operating activities is made up",
+          "rows": [
+           {
+            "label": "Net income, higher",
+            "record": "c-bridge-c-change-net-income-9m-2026",
+            "role": "part"
+           },
+           {
+            "label": "Non-cash items and other operating lines, lower",
+            "record": "c-bridge-c-change-noncash-9m-2026",
+            "role": "part"
+           },
+           {
+            "label": "Contribution of the change in working capital to cash, lower",
+            "record": "c-bridge-c-change-working-capital-9m-2026",
+            "role": "part"
+           },
+           {
+            "label": "Net cash provided by operating activities, higher",
+            "record": "c-ocf-change-9m-2026",
+            "role": "total"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "table": {
+        "columns": [
+         "9M 2026",
+         "9M 2025",
+         "Change, its effect on cash"
+        ],
+        "rows": [
+         {
+          "label": "Net income, consolidated, as the statement of cash flows starts",
+          "ids": [
+           "q3-cf-net-income-9m-2026",
+           "q3-cf-net-income-9m-2025",
+           "c-bridge-c-change-net-income-9m-2026"
+          ],
+          "role": "subtotal"
+         },
+         {
+          "label": "Depreciation and amortization",
+          "ids": [
+           "q3-cf-da-9m-2026",
+           "q3-cf-da-9m-2025",
+           "c-bridge-c-change-da-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Asset impairment loss",
+          "ids": [
+           "q3-cf-impairment-9m-2026",
+           "q3-cf-impairment-9m-2025",
+           "c-bridge-c-change-impairment-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Deferred income tax",
+          "ids": [
+           "q3-cf-deferred-tax-9m-2026",
+           "q3-cf-deferred-tax-9m-2025",
+           "c-bridge-c-change-deferred-tax-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Changes in deferred charges and other assets",
+          "ids": [
+           "q3-cf-deferred-charges-9m-2026",
+           "q3-cf-deferred-charges-9m-2025",
+           "c-bridge-c-change-deferred-charges-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Changes in long-term liabilities",
+          "ids": [
+           "q3-cf-long-term-liabilities-9m-2026",
+           "q3-cf-long-term-liabilities-9m-2025",
+           "c-bridge-c-change-long-term-liabilities-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Other operating activities, net",
+          "ids": [
+           "q3-cf-other-operating-9m-2026",
+           "q3-cf-other-operating-9m-2025",
+           "c-bridge-c-change-other-operating-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Non-cash items and other operating lines, the bridge's grouping",
+          "ids": [
+           "c-bridge-c-noncash-9m-2026",
+           "c-bridge-c-noncash-9m-2025",
+           "c-bridge-c-change-noncash-9m-2026"
+          ],
+          "role": "subtotal"
+         },
+         {
+          "label": "Changes in current assets and current liabilities (working capital)",
+          "ids": [
+           "q3-cf-working-capital-9m-2026",
+           "q3-cf-working-capital-9m-2025",
+           "c-bridge-c-change-working-capital-9m-2026"
+          ],
+          "role": "line"
+         },
+         {
+          "label": "Net cash provided by operating activities, as printed",
+          "ids": [
+           "q3-cf-operating-9m-2026",
+           "q3-cf-operating-9m-2025",
+           "c-ocf-change-9m-2026"
+          ],
+          "role": "subtotal"
+         }
+        ]
+       }
+      },
+      {
+       "boxes": [
+        {
+         "title": "The company's grouping, in the 10-Q's text, rounded as printed",
+         "parts": [
+          {
+           "table": {
+            "columns": [
+             "9M 2026",
+             "9M 2025"
+            ],
+            "rows": [
+             {
+              "label": "Net income",
+              "ids": [
+               "q3-mda-ocf-net-income-9m-2026",
+               "q3-cf-net-income-9m-2025"
+              ],
+              "note": {
+               "kind": "note",
+               "text": "The 10-Q's text rounds the 2025 figure; this cell is the statement of cash flows' own figure, and the company's words are in the quote below."
+              }
+             },
+             {
+              "label": "Noncash charges to income",
+              "ids": [
+               "q3-mda-ocf-noncash-9m-2026",
+               "q3-mda-ocf-noncash-9m-2025"
+              ]
+             },
+             {
+              "label": "Change in working capital",
+              "ids": [
+               "q3-mda-ocf-working-capital-9m-2026",
+               "q3-mda-ocf-working-capital-9m-2025"
+              ]
+             }
+            ]
+           }
+          },
+          {
+           "kind": "observation",
+           "text": "Within its noncash charges for 2026, the 10-Q's text names depreciation and amortization of {{q3-mda-ocf-da-9m-2026}} and a deferred income tax benefit of {{q3-mda-ocf-deferred-tax-9m-2026}}."
+          },
+          {
+           "passages": [
+            "q3-p-operating-cash-flow-2026",
+            "q3-p-operating-cash-flow-2025"
+           ]
+          }
+         ]
+        },
+        {
+         "title": "The grouping in Bridge C, this page's",
+         "parts": [
+          {
+           "kind": "note",
+           "text": "Non-cash items and other operating lines: every line of the statement between net income and net cash from operating activities, except current assets and current liabilities."
+          },
+          {
+           "table": {
+            "columns": [
+             "9M 2026",
+             "9M 2025"
+            ],
+            "rows": [
+             {
+              "label": "Non-cash items and other operating lines",
+              "ids": [
+               "c-bridge-c-noncash-9m-2026",
+               "c-bridge-c-noncash-9m-2025"
+              ]
+             }
+            ]
+           }
+          },
+          {
+           "kind": "note",
+           "text": "The company's {{q3-mda-ocf-noncash-9m-2026}} for 2026 is not the bridge's {{c-bridge-c-noncash-9m-2026}}, and the 10-Q does not list the lines its noncash charges cover. For 2025 its {{q3-mda-ocf-noncash-9m-2025}} and the bridge's {{c-bridge-c-noncash-9m-2025}} agree after rounding. The two groupings stay apart; neither replaces the other."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "company_reason",
+       "text": "The company names higher refined product prices for the rise in receivables, and higher crude oil and other feedstock prices for the rise in accounts payable, from December 2025 to September 2026.",
+       "passages": [
+        "q3-p-wc-receivables-2026",
+        "q3-p-wc-payables-2026"
+       ]
+      },
+      {
+       "heading": "Uses of cash"
+      },
+      {
+       "kind": "observation",
+       "text": "Over the nine months, buybacks were {{q3-cf-buybacks-9m-2026|size}} and dividends {{q3-cf-dividends-9m-2026|size}}."
+      },
+      {
+       "kind": "observation",
+       "text": "The company's payout ratio for the quarter was {{r3-text-payout-ratio-q3-2026}} of its adjusted net cash provided by operating activities, which was {{r3-adjusted-ocf-q3-2026}}.",
+       "passages": [
+        "r3-p-payout-ratio"
+       ]
+      },
+      {
+       "kind": "note",
+       "text": "The release does not define the payout ratio further.",
+       "passages": [
+        "r3-p-payout-ratio"
+       ]
+      },
+      {
+       "kind": "observation",
+       "text": "In the quarter the company repaid {{r3-text-repaid-debentures-q3-2026}} of debentures and {{r3-text-repaid-senior-notes-q3-2026}} of senior notes.",
+       "passages": [
+        "r3-p-highlight-debt-repaid"
+       ]
+      },
+      {
+       "kind": "observation",
+       "text": "A further {{q3-authorization-new-2026-10-27}} of share purchases was authorized after the quarter, in October 2026.",
+       "passages": [
+        "q3-p-buyback-new-authorization"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "margin",
+    "title": "Refining margin",
+    "answer": {
+     "kind": "observation",
+     "text": "{{r3-refining-margin-per-bbl-q3-2026}} in the third quarter against {{r3-refining-margin-per-bbl-q3-2025}}; {{r3-refining-margin-per-bbl-9m-2026}} over nine months against {{r3-refining-margin-per-bbl-9m-2025}}."
+    },
+    "table": {
+     "columns": [
+      "2026",
+      "2025",
+      "Change"
+     ],
+     "rows": [
+      {
+       "label": "The third quarter",
+       "ids": [
+        "q3-mda-ref-margin-q3-2026",
+        "q3-mda-ref-margin-q3-2025",
+        "q3-mda-ref-margin-chg-q3-2026"
+       ]
+      },
+      {
+       "label": "The first nine months",
+       "ids": [
+        "q3-mda-ref-margin-9m-2026",
+        "q3-mda-ref-margin-9m-2025",
+        "q3-mda-ref-margin-chg-9m-2026"
+       ]
+      }
+     ]
+    },
+    "lines": [
+     {
+      "kind": "company_reason",
+      "text": "Higher distillate and gasoline margins: about {{q3-driver-ref-distillate-margin-chg-q3-2026}} and {{q3-driver-ref-gasoline-margin-chg-q3-2026}} in the quarter, {{q3-driver-ref-distillate-margin-chg-9m-2026}} and {{q3-driver-ref-gasoline-margin-chg-9m-2026}} over nine months. Lower throughput took away about {{q3-driver-ref-throughput-impact-chg-q3-2026}} in the quarter; lower margins on other products about {{q3-driver-ref-other-products-margin-chg-9m-2026}} over nine months.",
+      "passages": [
+       "q3-p-refining-q3-distillate",
+       "q3-p-refining-q3-gasoline",
+       "q3-p-refining-q3-throughput",
+       "q3-p-refining-9m-distillate",
+       "q3-p-refining-9m-gasoline",
+       "q3-p-refining-9m-other-products"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "In the quarter, {{c-margin-drivers-unexplained-q3-2026|signed}} of the change is left after the three drivers, and the company names nothing else.",
+      "go": "questions"
+     }
+    ],
+    "more": "The drivers, both periods",
+    "detail": {
+     "title": "Refining margin: the drivers the company quantified",
+     "teaser": "The quarter and nine months · what is left in the quarter",
+     "parts": [
+      {
+       "kind": "note",
+       "text": "The company prints each driver as an approximate amount. The bars add them on one scale for both periods; what is left between their sum and the change is arithmetic against approximate figures."
+      },
+      {
+       "bars": {
+        "panels": [
+         {
+          "title": "The third quarter of 2026 against the third quarter of 2025",
+          "lead": {
+           "kind": "observation",
+           "text": "Refining margin {{q3-mda-ref-margin-q3-2026}} against {{q3-mda-ref-margin-q3-2025}}; per barrel {{r3-refining-margin-per-bbl-q3-2026}} against {{r3-refining-margin-per-bbl-q3-2025}}."
+          },
+          "rows": [
+           {
+            "label": "Distillate margins, higher",
+            "record": "q3-driver-ref-distillate-margin-chg-q3-2026",
+            "role": "driver"
+           },
+           {
+            "label": "Gasoline margins, higher",
+            "record": "q3-driver-ref-gasoline-margin-chg-q3-2026",
+            "role": "driver"
+           },
+           {
+            "label": "Throughput, lower",
+            "record": "q3-driver-ref-throughput-impact-chg-q3-2026",
+            "role": "driver"
+           },
+           {
+            "label": "Left over, an open question",
+            "record": "c-margin-drivers-unexplained-q3-2026",
+            "role": "open"
+           },
+           {
+            "label": "Change in the margin",
+            "record": "q3-mda-ref-margin-chg-q3-2026",
+            "role": "total"
+           }
+          ]
+         },
+         {
+          "title": "The first nine months of 2026 against the same months of 2025",
+          "lead": {
+           "kind": "observation",
+           "text": "Refining margin {{q3-mda-ref-margin-9m-2026}} against {{q3-mda-ref-margin-9m-2025}}; per barrel {{r3-refining-margin-per-bbl-9m-2026}} against {{r3-refining-margin-per-bbl-9m-2025}}."
+          },
+          "rows": [
+           {
+            "label": "Distillate margins, higher",
+            "record": "q3-driver-ref-distillate-margin-chg-9m-2026",
+            "role": "driver"
+           },
+           {
+            "label": "Gasoline margins, higher",
+            "record": "q3-driver-ref-gasoline-margin-chg-9m-2026",
+            "role": "driver"
+           },
+           {
+            "label": "Margins on other products, lower",
+            "record": "q3-driver-ref-other-products-margin-chg-9m-2026",
+            "role": "driver"
+           },
+           {
+            "label": "Left over, within rounding",
+            "record": "c-margin-drivers-unexplained-9m-2026",
+            "role": "rounding"
+           },
+           {
+            "label": "Change in the margin",
+            "record": "q3-mda-ref-margin-chg-9m-2026",
+            "role": "total"
+           }
+          ],
+          "note": {
+           "kind": "note",
+           "text": "What is left over nine months, {{c-margin-drivers-unexplained-9m-2026|signed}}, lies within the rounding of the company's approximate figures: under the record's stated rounding assumption, its range includes zero."
+          }
+         }
+        ]
+       }
+      },
+      {
+       "passages": [
+        "q3-p-refining-q3-distillate",
+        "q3-p-refining-q3-gasoline",
+        "q3-p-refining-q3-throughput",
+        "q3-p-refining-9m-distillate",
+        "q3-p-refining-9m-gasoline",
+        "q3-p-refining-9m-other-products"
+       ]
+      },
+      {
+       "heading": "Throughput"
+      },
+      {
+       "kind": "company_reason",
+       "text": "Throughput was {{r3-throughput-total-q3-2026}} in the third quarter of 2026 against {{r3-throughput-total-q3-2025}}, and {{r3-throughput-total-9m-2026}} over nine months against {{r3-throughput-total-9m-2025}}. The West Coast ran {{r3-stat-throughput-wc-q3-2026}} in the quarter, against {{r3-stat-throughput-wc-q3-2025}}, after Benicia was idled.",
+       "passages": [
+        "q3-p-refining-q3-throughput-benicia",
+        "q3-p-benicia-idling-completed"
+       ]
+      },
+      {
+       "kind": "observation",
+       "text": "Full idling of Benicia's processing units was completed in April 2026. From the second quarter of 2026 its decommissioning is reported in Corporate and Other.",
+       "passages": [
+        "q3-p-benicia-idling-completed",
+        "r3-p-region-benicia-corporate"
+       ]
+      },
+      {
+       "kind": "observation",
+       "text": "A fire shut Port Arthur in March 2026. It resumed at reduced rates in April and returned to normal throughput rates during the second quarter.",
+       "passages": [
+        "q3-p-port-arthur-fire",
+        "q3-p-port-arthur-restart"
+       ]
+      },
+      {
+       "kind": "reading",
+       "text": "Lost barrels lose their margin dollars, and the company's throughput driver counts them in the margin. Costs per barrel are a separate step, in Bridge A, under refining operating income."
+      },
+      {
+       "open": {
+        "kind": "note",
+        "text": "What makes up the {{c-margin-drivers-unexplained-q3-2026|signed}} left in the third quarter, between the margin's change of {{q3-mda-ref-margin-chg-q3-2026|signed}} and the three drivers the 10-Q quantifies. The company names nothing else. The computation and its limitation are under Differences recorded.",
+        "passages": [
+         "q3-p-refining-q3-distillate",
+         "q3-p-refining-q3-gasoline",
+         "q3-p-refining-q3-throughput"
+        ],
+        "go": "questions"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "pointer": {
+   "id": "market",
+   "kind": "note",
+   "text": "The company's market references for the quarter are in Numbers, under Market references.",
+   "caption": "Valero's published market reference. Not Valero's margin and not this project's crack.",
+   "detail": [
+    {
+     "kind": "note",
+     "text": "They are the company's own market indicators: crude prices and differentials, regional product margins against crude, the renewable fuel cost and natural gas. They are not Valero's results, and the Overview shows none of their values."
+    }
+   ]
+  }
+ },
+ "reading_guide": [
+  {
+   "kind": "note",
+   "text": "In Numbers, quarter, nine-month and annual figures sit in separate views. What changed sets the quarter and the nine months side by side, each row against the same months of 2025; a change is only shown between periods of the same length."
+  },
+  {
+   "kind": "note",
+   "text": "Consolidated figures include all of Diamond Green Diesel (DGD), a joint venture of which Valero holds {{q3-dgd-ownership-share}}. Figures attributable to Valero's stockholders, and the company's adjusted measures, leave out the other member's share, and they are labelled."
+  },
+  {
+   "kind": "note",
+   "text": "Refining is one segment. Its regions are the company's own allocation."
+  },
+  {
+   "kind": "note",
+   "text": "Valero's market references are the company's market indicators, not its results. They sit in their own table, with their caption."
+  }
+ ],
+ "business": [
+  {
+   "id": "segments",
+   "title": "Three segments",
+   "open": "yes",
+   "blocks": [
+    {
+     "kind": "observation",
+     "text": "Valero reports three segments: Refining, Renewable Diesel and Ethanol. Corporate and Other sits beside them.",
+     "passages": [
+      "q3-p-segments"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "Operating income in the third quarter of 2026: Refining {{r3-seg-op-income-ref-q3-2026}}, Renewable Diesel {{r3-seg-op-income-rd-q3-2026}}, Ethanol {{r3-seg-op-income-eth-q3-2026}}, and Corporate and Other {{r3-seg-op-income-corp-q3-2026|signed}}."
+    },
+    {
+     "kind": "observation",
+     "text": "Renewable Diesel is Diamond Green Diesel (DGD), a joint venture with a subsidiary of Darling Ingredients that Valero consolidates.",
+     "passages": [
+      "q3-p-dgd-description",
+      "r3-p-dgd-membership"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "Ethanol has {{k25-ethanol-count-2025-12-31}} plants in the Mid-Continent region of the United States.",
+     "passages": [
+      "k25-p-ethanol-plants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "refineries",
+   "title": "Refineries and their capacity",
+   "teaser": "The 10-K's table, with each refinery's region, country and state",
+   "refineries": [
+    {
+     "name": "Benicia",
+     "region": "U.S. West Coast",
+     "country": "United States",
+     "record": "k25-capacity-benicia-2025-12-31",
+     "state": "Idled; full idling completed in April 2026",
+     "passages": [
+      "q3-p-benicia-idling-completed"
+     ]
+    },
+    {
+     "name": "Wilmington",
+     "region": "U.S. West Coast",
+     "country": "United States",
+     "record": "k25-capacity-wilmington-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Meraux",
+     "region": "U.S. Gulf Coast",
+     "country": "United States",
+     "record": "k25-capacity-meraux-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "St. Charles",
+     "region": "U.S. Gulf Coast",
+     "country": "United States",
+     "record": "k25-capacity-st_charles-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Ardmore",
+     "region": "U.S. Mid-Continent",
+     "country": "United States",
+     "record": "k25-capacity-ardmore-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Memphis",
+     "region": "U.S. Mid-Continent",
+     "country": "United States",
+     "record": "k25-capacity-memphis-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Corpus Christi (East and West)",
+     "region": "U.S. Gulf Coast",
+     "country": "United States",
+     "record": "k25-capacity-corpus_christi-2025-12-31",
+     "state": "Operating",
+     "passages": [
+      "k25-p-corpus-christi-note"
+     ]
+    },
+    {
+     "name": "Houston",
+     "region": "U.S. Gulf Coast",
+     "country": "United States",
+     "record": "k25-capacity-houston-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "McKee",
+     "region": "U.S. Mid-Continent",
+     "country": "United States",
+     "record": "k25-capacity-mckee-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Port Arthur",
+     "region": "U.S. Gulf Coast",
+     "country": "United States",
+     "record": "k25-capacity-port_arthur-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Texas City",
+     "region": "U.S. Gulf Coast",
+     "country": "United States",
+     "record": "k25-capacity-texas_city-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Three Rivers",
+     "region": "U.S. Gulf Coast",
+     "country": "United States",
+     "record": "k25-capacity-three_rivers-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Quebec City",
+     "region": "North Atlantic",
+     "country": "Canada",
+     "record": "k25-capacity-quebec_city-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "Pembroke",
+     "region": "North Atlantic",
+     "country": "United Kingdom",
+     "record": "k25-capacity-pembroke-2025-12-31",
+     "state": "Operating"
+    },
+    {
+     "name": "LYB Houston site",
+     "region": "U.S. Gulf Coast",
+     "country": "United States",
+     "record": null,
+     "state": "To be acquired (agreement of October 2026)",
+     "passages": [
+      "nr-p-agreement-parties"
+     ]
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "note",
+     "text": "North Atlantic: Pembroke (United Kingdom) and Quebec City (Canada)."
+    },
+    {
+     "kind": "observation",
+     "text": "The 10-K's capacities add to {{k25-capacity-total-2025-12-31}}. Corpus Christi is one row for two refineries, East and West, which gives the {{k25-refineries-count-2025-12-31}} refineries of its text.",
+     "passages": [
+      "k25-p-corpus-christi-note",
+      "k25-p-refineries-15"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "Region membership is the release's own.",
+     "passages": [
+      "r3-p-region-membership-gulf-coast",
+      "r3-p-region-membership-other"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "Capacity sits here and throughput in Numbers. This page computes no ratio between them."
+    },
+    {
+     "kind": "observation",
+     "text": "The third-quarter release of October 2026 says {{r3-text-refinery-count-2026-10-22}} refineries and {{r3-text-refining-capacity-2026-10-22}}; the 10-K says {{k25-refineries-count-2025-12-31}} and {{k25-capacity-combined-text-2025-12-31}}. The release does not explain the change."
+    },
+    {
+     "kind": "observation",
+     "text": "The release's region note still names Benicia under the West Coast.",
+     "passages": [
+      "r3-p-region-membership-other"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dgd",
+   "title": "Valero's share of DGD",
+   "teaser": "Why adjusted operating cash flow and capital investments leave out the partner's share",
+   "blocks": [
+    {
+     "kind": "observation",
+     "text": "Valero holds {{q3-dgd-ownership-share}} of DGD as a joint venture member and consolidates DGD's financial statements.",
+     "passages": [
+      "r3-p-dgd-membership"
+     ]
+    },
+    {
+     "kind": "company_reason",
+     "text": "The company's adjusted operating cash flow leaves out the change in current assets and current liabilities, and the part of DGD's operating cash flow attributable to the other member.",
+     "passages": [
+      "r3-p-adjusted-ocf-working-capital",
+      "r3-p-adjusted-ocf-dgd-share"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "In the third quarter of 2026: net cash provided by operating activities {{r3-ocf-q3-2026}}; without the change in current assets and current liabilities, {{r3-ocf-working-capital-q3-2026|signed}}, and without the other member's share of DGD, {{r3-ocf-dgd-partner-q3-2026}}, the adjusted measure is {{r3-adjusted-ocf-q3-2026}}."
+    },
+    {
+     "kind": "company_reason",
+     "text": "Capital investments attributable to Valero likewise leave out the other member's share of DGD's capital investments.",
+     "passages": [
+      "q3-p-capital-investments-dgd-half",
+      "r3-p-capital-investments-attributable-exclusions"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "In the first nine months of 2026: capital investments {{r3-capital-investments-9m-2026}}, the other member's share {{r3-capinv-dgd-partner-9m-2026|signed}} and other variable interest entities {{r3-capex-other-vie-adj-9m-2026|signed}}, leaving {{r3-capital-investments-attributable-9m-2026}} attributable to Valero."
+    }
+   ]
+  },
+  {
+   "id": "benicia",
+   "title": "Benicia",
+   "teaser": "The idling and what it cost",
+   "blocks": [
+    {
+     "kind": "observation",
+     "text": "In March 2025 Valero approved a plan to idle the processing units and cease refining at Benicia by the end of April 2026. Full idling was completed in April 2026.",
+     "passages": [
+      "q3-p-benicia-plan",
+      "q3-p-benicia-idling-completed"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "Benicia and Wilmington were written down by {{r3-rec-refining-impairment-9m-2025}} in the first nine months of 2025.",
+     "passages": [
+      "r3-p-benicia-impairment"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "Benicia's retention and separation costs were {{r3-rec-adj-refining-retention-q3-2025}} in the third quarter of 2025.",
+     "passages": [
+      "r3-p-benicia-retention"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "Its incremental depreciation was about {{q3-benicia-incr-depr-9m-2026}} in the first nine months of 2026, with no split by quarter.",
+     "passages": [
+      "q3-p-benicia-depreciation-9m"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "From the second quarter of 2026 its decommissioning is reported in Corporate and Other.",
+     "passages": [
+      "r3-p-region-benicia-corporate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "title": "Other events of 2026",
+   "teaser": "St. Charles and Port Arthur",
+   "blocks": [
+    {
+     "kind": "observation",
+     "text": "The St. Charles FCC unit optimization project was completed in the third quarter, on schedule and within budget.",
+     "passages": [
+      "r3-p-highlight-st-charles"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "Repair costs from the March 2026 Port Arthur incident were {{r3-note-portarthur-repair-q3-2026}} in the quarter and {{r3-note-portarthur-repair-9m-2026}} over nine months, in other operating expenses.",
+     "passages": [
+      "r3-p-port-arthur-repair-costs"
+     ]
+    },
+    {
+     "kind": "estimate",
+     "text": "The company's 2026 capital outlook includes {{q3-outlook-capital-investments-port-arthur-2026}} for the incident.",
+     "passages": [
+      "q3-p-capital-investments-outlook-2026"
+     ]
+    }
+   ]
+  }
+ ],
+ "numbers": {
+  "views": [
+   {
+    "id": "q",
+    "label": "Quarter",
+    "main": {
+     "title": "Refining operations",
+     "columns": [
+      "Q3 2026",
+      "Q3 2025"
+     ],
+     "rows": [
+      {
+       "label": "Sweet crude oil",
+       "ids": [
+        "r3-throughput-sweet-q3-2026",
+        "r3-throughput-sweet-q3-2025"
+       ]
+      },
+      {
+       "label": "Medium/light sour crude oil",
+       "ids": [
+        "r3-throughput-medium-light-sour-q3-2026",
+        "r3-throughput-medium-light-sour-q3-2025"
+       ]
+      },
+      {
+       "label": "Heavy sour crude oil",
+       "ids": [
+        "r3-throughput-heavy-sour-q3-2026",
+        "r3-throughput-heavy-sour-q3-2025"
+       ]
+      },
+      {
+       "label": "Residuals",
+       "ids": [
+        "r3-throughput-residuals-q3-2026",
+        "r3-throughput-residuals-q3-2025"
+       ]
+      },
+      {
+       "label": "Other feedstocks",
+       "ids": [
+        "r3-throughput-other-feedstocks-q3-2026",
+        "r3-throughput-other-feedstocks-q3-2025"
+       ]
+      },
+      {
+       "label": "Total feedstocks",
+       "ids": [
+        "r3-throughput-feedstocks-total-q3-2026",
+        "r3-throughput-feedstocks-total-q3-2025"
+       ]
+      },
+      {
+       "label": "Blendstocks and other",
+       "ids": [
+        "r3-throughput-blendstocks-q3-2026",
+        "r3-throughput-blendstocks-q3-2025"
+       ]
+      },
+      {
+       "label": "Total throughput",
+       "ids": [
+        "r3-throughput-total-q3-2026",
+        "r3-throughput-total-q3-2025"
+       ]
+      },
+      {
+       "label": "Yield: gasolines and blendstocks",
+       "ids": [
+        "r3-yield-gasolines-q3-2026",
+        "r3-yield-gasolines-q3-2025"
+       ]
+      },
+      {
+       "label": "Yield: distillates",
+       "ids": [
+        "r3-yield-distillates-q3-2026",
+        "r3-yield-distillates-q3-2025"
+       ]
+      },
+      {
+       "label": "Yield: other products",
+       "ids": [
+        "r3-yield-other-products-q3-2026",
+        "r3-yield-other-products-q3-2025"
+       ]
+      },
+      {
+       "label": "Total yields",
+       "ids": [
+        "r3-yield-total-q3-2026",
+        "r3-yield-total-q3-2025"
+       ]
+      },
+      {
+       "label": "Refining margin",
+       "ids": [
+        "r3-refining-margin-q3-2026",
+        "r3-refining-margin-q3-2025"
+       ]
+      },
+      {
+       "label": "Refining margin per barrel",
+       "ids": [
+        "r3-refining-margin-per-bbl-q3-2026",
+        "r3-refining-margin-per-bbl-q3-2025"
+       ]
+      },
+      {
+       "label": "Adjusted operating expenses per barrel, excluding depreciation and amortization",
+       "ids": [
+        "r3-adj-opex-per-bbl-q3-2026",
+        "r3-adj-opex-per-bbl-q3-2025"
+       ]
+      },
+      {
+       "label": "Depreciation and amortization per barrel",
+       "ids": [
+        "r3-da-per-bbl-q3-2026",
+        "r3-da-per-bbl-q3-2025"
+       ]
+      },
+      {
+       "label": "Adjusted refining operating income per barrel",
+       "ids": [
+        "r3-adjusted-refining-oi-per-bbl-q3-2026",
+        "r3-adjusted-refining-oi-per-bbl-q3-2025"
+       ]
+      },
+      {
+       "label": "Heavy sour crude, share of feedstocks (computed)",
+       "ids": [
+        "c-heavy-sour-share-q3-2026",
+        "c-heavy-sour-share-q3-2025"
+       ]
+      },
+      {
+       "label": "Other products, share of yields (computed)",
+       "ids": [
+        "c-yield-share-oth-q3-2026",
+        "c-yield-share-oth-q3-2025"
+       ]
+      }
+     ]
+    },
+    "more": [
+     {
+      "title": "Segments and the group",
+      "columns": [
+       "Q3 2026",
+       "Q3 2025"
+      ],
+      "rows": [
+       {
+        "label": "Revenues",
+        "ids": [
+         "r3-revenues-q3-2026",
+         "r3-revenues-q3-2025"
+        ]
+       },
+       {
+        "label": "Refining operating income",
+        "ids": [
+         "r3-seg-op-income-ref-q3-2026",
+         "r3-seg-op-income-ref-q3-2025"
+        ]
+       },
+       {
+        "label": "Renewable Diesel operating income",
+        "ids": [
+         "r3-seg-op-income-rd-q3-2026",
+         "r3-seg-op-income-rd-q3-2025"
+        ]
+       },
+       {
+        "label": "Ethanol operating income",
+        "ids": [
+         "r3-seg-op-income-eth-q3-2026",
+         "r3-seg-op-income-eth-q3-2025"
+        ]
+       },
+       {
+        "label": "Corporate and Other",
+        "ids": [
+         "r3-seg-op-income-corp-q3-2026",
+         "r3-seg-op-income-corp-q3-2025"
+        ]
+       },
+       {
+        "label": "Operating income",
+        "ids": [
+         "r3-operating-income-q3-2026",
+         "r3-operating-income-q3-2025"
+        ]
+       },
+       {
+        "label": "General and administrative expenses, excluding depreciation and amortization",
+        "ids": [
+         "r3-ga-q3-2026",
+         "r3-ga-q3-2025"
+        ]
+       },
+       {
+        "label": "Income tax expense",
+        "ids": [
+         "r3-income-tax-q3-2026",
+         "r3-income-tax-q3-2025"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders",
+        "ids": [
+         "r3-net-income-att-q3-2026",
+         "r3-net-income-att-q3-2025"
+        ]
+       },
+       {
+        "label": "Earnings per common share, assuming dilution",
+        "ids": [
+         "r3-eps-diluted-q3-2026",
+         "r3-eps-diluted-q3-2025"
+        ]
+       },
+       {
+        "label": "Refining's share of the three segments' operating income (computed)",
+        "ids": [
+         "c-refining-share-segment-oi-q3-2026",
+         "c-refining-share-segment-oi-q3-2025"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Cash and capital",
+      "columns": [
+       "Q3 2026",
+       "Q3 2025"
+      ],
+      "rows": [
+       {
+        "label": "Net cash provided by operating activities",
+        "ids": [
+         "r3-ocf-q3-2026",
+         "r3-ocf-q3-2025"
+        ]
+       },
+       {
+        "label": "Excluded: changes in current assets and current liabilities",
+        "ids": [
+         "r3-ocf-working-capital-q3-2026",
+         "r3-ocf-working-capital-q3-2025"
+        ]
+       },
+       {
+        "label": "Excluded: DGD's adjusted operating cash flow attributable to the other member",
+        "ids": [
+         "r3-ocf-dgd-partner-q3-2026",
+         "r3-ocf-dgd-partner-q3-2025"
+        ]
+       },
+       {
+        "label": "Adjusted net cash provided by operating activities",
+        "ids": [
+         "r3-adjusted-ocf-q3-2026",
+         "r3-adjusted-ocf-q3-2025"
+        ]
+       },
+       {
+        "label": "Capital expenditures, excluding variable interest entities",
+        "ids": [
+         "r3-capex-ex-vie-q3-2026",
+         "r3-capex-ex-vie-q3-2025"
+        ]
+       },
+       {
+        "label": "Capital expenditures of variable interest entities: DGD",
+        "ids": [
+         "r3-capex-dgd-q3-2026",
+         "r3-capex-dgd-q3-2025"
+        ]
+       },
+       {
+        "label": "Capital expenditures of variable interest entities: other",
+        "ids": [
+         "r3-capex-other-vie-q3-2026",
+         "r3-capex-other-vie-q3-2025"
+        ]
+       },
+       {
+        "label": "Deferred turnaround and catalyst cost expenditures, excluding variable interest entities",
+        "ids": [
+         "r3-turnaround-ex-vie-q3-2026",
+         "r3-turnaround-ex-vie-q3-2025"
+        ]
+       },
+       {
+        "label": "Deferred turnaround and catalyst cost expenditures of DGD",
+        "ids": [
+         "r3-turnaround-dgd-q3-2026",
+         "r3-turnaround-dgd-q3-2025"
+        ]
+       },
+       {
+        "label": "Investments in nonconsolidated joint ventures",
+        "ids": [
+         "r3-investments-jv-q3-2026",
+         "r3-investments-jv-q3-2025"
+        ]
+       },
+       {
+        "label": "Capital investments",
+        "ids": [
+         "r3-capital-investments-q3-2026",
+         "r3-capital-investments-q3-2025"
+        ]
+       },
+       {
+        "label": "Adjustment: DGD's capital investments attributable to the other member",
+        "ids": [
+         "r3-capinv-dgd-partner-q3-2026",
+         "r3-capinv-dgd-partner-q3-2025"
+        ]
+       },
+       {
+        "label": "Adjustment: capital expenditures of other variable interest entities",
+        "ids": [
+         "r3-capex-other-vie-adj-q3-2026",
+         "r3-capex-other-vie-adj-q3-2025"
+        ]
+       },
+       {
+        "label": "Capital investments attributable to Valero",
+        "ids": [
+         "r3-capital-investments-attributable-q3-2026",
+         "r3-capital-investments-attributable-q3-2025"
+        ]
+       },
+       {
+        "label": "Capital investments for sustaining the business",
+        "ids": [
+         "r3-text-sustaining-capital-q3-2026",
+         null
+        ]
+       },
+       {
+        "label": "Dividends per common share",
+        "ids": [
+         "r3-dividends-per-share-q3-2026",
+         "r3-dividends-per-share-q3-2025"
+        ]
+       },
+       {
+        "label": "Payout ratio, of adjusted net cash provided by operating activities",
+        "ids": [
+         "r3-text-payout-ratio-q3-2026",
+         null
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Bridge A: from the refining margin to refining operating income",
+      "columns": [
+       "Q3 2026",
+       "Q3 2025"
+      ],
+      "rows": [
+       {
+        "label": "Refining margin",
+        "ids": [
+         "r3-refining-margin-q3-2026",
+         "r3-refining-margin-q3-2025"
+        ]
+       },
+       {
+        "label": "Less: adjusted operating expenses, excluding depreciation and amortization",
+        "ids": [
+         "r3-adj-opex-q3-2026",
+         "r3-adj-opex-q3-2025"
+        ]
+       },
+       {
+        "label": "Less: depreciation and amortization",
+        "ids": [
+         "r3-rec-refining-da-q3-2026",
+         "r3-rec-refining-da-q3-2025"
+        ]
+       },
+       {
+        "label": "Adjusted refining operating income, computed from the lines above",
+        "ids": [
+         "c-bridge-a-adj-oi-q3-2026",
+         "c-bridge-a-adj-oi-q3-2025"
+        ]
+       },
+       {
+        "label": "Adjusted refining operating income, as printed",
+        "ids": [
+         "r3-adjusted-refining-oi-q3-2026",
+         "r3-adjusted-refining-oi-q3-2025"
+        ]
+       },
+       {
+        "label": "Less: LIFO liquidation adjustment",
+        "ids": [
+         "r3-rec-adj-refining-lifo-q3-2026",
+         "r3-rec-adj-refining-lifo-q3-2025"
+        ]
+       },
+       {
+        "label": "Less: employee retention and separation costs",
+        "ids": [
+         "r3-rec-adj-refining-retention-q3-2026",
+         "r3-rec-adj-refining-retention-q3-2025"
+        ]
+       },
+       {
+        "label": "Less: asset impairment loss",
+        "ids": [
+         "r3-rec-adj-refining-impairment-q3-2026",
+         "r3-rec-adj-refining-impairment-q3-2025"
+        ]
+       },
+       {
+        "label": "Less: other operating expenses",
+        "ids": [
+         "r3-rec-adj-refining-other-opex-q3-2026",
+         "r3-rec-adj-refining-other-opex-q3-2025"
+        ]
+       },
+       {
+        "label": "Refining operating income, computed from the lines above",
+        "ids": [
+         "c-bridge-a-oi-q3-2026",
+         "c-bridge-a-oi-q3-2025"
+        ]
+       },
+       {
+        "label": "Refining operating income, as printed",
+        "ids": [
+         "r3-rec-refining-oi-q3-2026",
+         "r3-rec-refining-oi-q3-2025"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Bridge B: from the segment to the group",
+      "columns": [
+       "Q3 2026",
+       "Q3 2025"
+      ],
+      "rows": [
+       {
+        "label": "Refining",
+        "ids": [
+         "r3-seg-op-income-ref-q3-2026",
+         "r3-seg-op-income-ref-q3-2025"
+        ]
+       },
+       {
+        "label": "Renewable Diesel",
+        "ids": [
+         "r3-seg-op-income-rd-q3-2026",
+         "r3-seg-op-income-rd-q3-2025"
+        ]
+       },
+       {
+        "label": "Ethanol",
+        "ids": [
+         "r3-seg-op-income-eth-q3-2026",
+         "r3-seg-op-income-eth-q3-2025"
+        ]
+       },
+       {
+        "label": "Corporate and Other",
+        "ids": [
+         "r3-seg-op-income-corp-q3-2026",
+         "r3-seg-op-income-corp-q3-2025"
+        ]
+       },
+       {
+        "label": "Operating income, computed from the lines above",
+        "ids": [
+         "c-bridge-b-oi-q3-2026",
+         "c-bridge-b-oi-q3-2025"
+        ]
+       },
+       {
+        "label": "Operating income, as printed",
+        "ids": [
+         "r3-operating-income-q3-2026",
+         "r3-operating-income-q3-2025"
+        ]
+       },
+       {
+        "label": "Other income, net",
+        "ids": [
+         "r3-other-income-q3-2026",
+         "r3-other-income-q3-2025"
+        ]
+       },
+       {
+        "label": "Interest and debt expense, net of capitalized interest",
+        "ids": [
+         "r3-interest-expense-q3-2026",
+         "r3-interest-expense-q3-2025"
+        ]
+       },
+       {
+        "label": "Income before income tax, computed from the lines above",
+        "ids": [
+         "c-bridge-b-pretax-q3-2026",
+         "c-bridge-b-pretax-q3-2025"
+        ]
+       },
+       {
+        "label": "Income before income tax, as printed",
+        "ids": [
+         "r3-pretax-income-q3-2026",
+         "r3-pretax-income-q3-2025"
+        ]
+       },
+       {
+        "label": "Less: income tax expense",
+        "ids": [
+         "r3-income-tax-q3-2026",
+         "r3-income-tax-q3-2025"
+        ]
+       },
+       {
+        "label": "Net income, computed from the lines above",
+        "ids": [
+         "c-bridge-b-net-q3-2026",
+         "c-bridge-b-net-q3-2025"
+        ]
+       },
+       {
+        "label": "Net income, as printed",
+        "ids": [
+         "r3-net-income-q3-2026",
+         "r3-net-income-q3-2025"
+        ]
+       },
+       {
+        "label": "Less: net income attributable to noncontrolling interests",
+        "ids": [
+         "r3-net-income-nci-q3-2026",
+         "r3-net-income-nci-q3-2025"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders, computed from the lines above",
+        "ids": [
+         "c-bridge-b-att-q3-2026",
+         "c-bridge-b-att-q3-2025"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders, as printed",
+        "ids": [
+         "r3-net-income-att-q3-2026",
+         "r3-net-income-att-q3-2025"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "9m",
+    "label": "Nine months",
+    "main": {
+     "title": "Refining operations",
+     "columns": [
+      "9M 2026",
+      "9M 2025"
+     ],
+     "rows": [
+      {
+       "label": "Sweet crude oil",
+       "ids": [
+        "r3-throughput-sweet-9m-2026",
+        "r3-throughput-sweet-9m-2025"
+       ]
+      },
+      {
+       "label": "Medium/light sour crude oil",
+       "ids": [
+        "r3-throughput-medium-light-sour-9m-2026",
+        "r3-throughput-medium-light-sour-9m-2025"
+       ]
+      },
+      {
+       "label": "Heavy sour crude oil",
+       "ids": [
+        "r3-throughput-heavy-sour-9m-2026",
+        "r3-throughput-heavy-sour-9m-2025"
+       ]
+      },
+      {
+       "label": "Residuals",
+       "ids": [
+        "r3-throughput-residuals-9m-2026",
+        "r3-throughput-residuals-9m-2025"
+       ]
+      },
+      {
+       "label": "Other feedstocks",
+       "ids": [
+        "r3-throughput-other-feedstocks-9m-2026",
+        "r3-throughput-other-feedstocks-9m-2025"
+       ]
+      },
+      {
+       "label": "Total feedstocks",
+       "ids": [
+        "r3-throughput-feedstocks-total-9m-2026",
+        "r3-throughput-feedstocks-total-9m-2025"
+       ]
+      },
+      {
+       "label": "Blendstocks and other",
+       "ids": [
+        "r3-throughput-blendstocks-9m-2026",
+        "r3-throughput-blendstocks-9m-2025"
+       ]
+      },
+      {
+       "label": "Total throughput",
+       "ids": [
+        "r3-throughput-total-9m-2026",
+        "r3-throughput-total-9m-2025"
+       ]
+      },
+      {
+       "label": "Yield: gasolines and blendstocks",
+       "ids": [
+        "r3-yield-gasolines-9m-2026",
+        "r3-yield-gasolines-9m-2025"
+       ]
+      },
+      {
+       "label": "Yield: distillates",
+       "ids": [
+        "r3-yield-distillates-9m-2026",
+        "r3-yield-distillates-9m-2025"
+       ]
+      },
+      {
+       "label": "Yield: other products",
+       "ids": [
+        "r3-yield-other-products-9m-2026",
+        "r3-yield-other-products-9m-2025"
+       ]
+      },
+      {
+       "label": "Total yields",
+       "ids": [
+        "r3-yield-total-9m-2026",
+        "r3-yield-total-9m-2025"
+       ]
+      },
+      {
+       "label": "Refining margin",
+       "ids": [
+        "r3-refining-margin-9m-2026",
+        "r3-refining-margin-9m-2025"
+       ]
+      },
+      {
+       "label": "Refining margin per barrel",
+       "ids": [
+        "r3-refining-margin-per-bbl-9m-2026",
+        "r3-refining-margin-per-bbl-9m-2025"
+       ]
+      },
+      {
+       "label": "Adjusted operating expenses per barrel, excluding depreciation and amortization",
+       "ids": [
+        "r3-adj-opex-per-bbl-9m-2026",
+        "r3-adj-opex-per-bbl-9m-2025"
+       ]
+      },
+      {
+       "label": "Depreciation and amortization per barrel",
+       "ids": [
+        "r3-da-per-bbl-9m-2026",
+        "r3-da-per-bbl-9m-2025"
+       ],
+       "note": {
+        "kind": "note",
+        "text": "For the first nine months of 2025 the release prints {{r3-da-per-bbl-9m-2025}}; this project's formula on the printed inputs gives {{c-da-per-bbl-9m-2025}}. The documents do not explain the difference."
+       }
+      },
+      {
+       "label": "Adjusted refining operating income per barrel",
+       "ids": [
+        "r3-adjusted-refining-oi-per-bbl-9m-2026",
+        "r3-adjusted-refining-oi-per-bbl-9m-2025"
+       ]
+      },
+      {
+       "label": "Heavy sour crude, share of feedstocks (computed)",
+       "ids": [
+        "c-heavy-sour-share-9m-2026",
+        "c-heavy-sour-share-9m-2025"
+       ]
+      },
+      {
+       "label": "Other products, share of yields (computed)",
+       "ids": [
+        "c-yield-share-oth-9m-2026",
+        "c-yield-share-oth-9m-2025"
+       ]
+      }
+     ]
+    },
+    "more": [
+     {
+      "title": "Segments and the group",
+      "columns": [
+       "9M 2026",
+       "9M 2025"
+      ],
+      "rows": [
+       {
+        "label": "Revenues",
+        "ids": [
+         "r3-revenues-9m-2026",
+         "r3-revenues-9m-2025"
+        ]
+       },
+       {
+        "label": "Refining operating income",
+        "ids": [
+         "r3-seg-op-income-ref-9m-2026",
+         "r3-seg-op-income-ref-9m-2025"
+        ]
+       },
+       {
+        "label": "Renewable Diesel operating income",
+        "ids": [
+         "r3-seg-op-income-rd-9m-2026",
+         "r3-seg-op-income-rd-9m-2025"
+        ]
+       },
+       {
+        "label": "Ethanol operating income",
+        "ids": [
+         "r3-seg-op-income-eth-9m-2026",
+         "r3-seg-op-income-eth-9m-2025"
+        ]
+       },
+       {
+        "label": "Corporate and Other",
+        "ids": [
+         "r3-seg-op-income-corp-9m-2026",
+         "r3-seg-op-income-corp-9m-2025"
+        ]
+       },
+       {
+        "label": "Operating income",
+        "ids": [
+         "r3-operating-income-9m-2026",
+         "r3-operating-income-9m-2025"
+        ]
+       },
+       {
+        "label": "General and administrative expenses, excluding depreciation and amortization",
+        "ids": [
+         "r3-ga-9m-2026",
+         "r3-ga-9m-2025"
+        ]
+       },
+       {
+        "label": "Income tax expense",
+        "ids": [
+         "r3-income-tax-9m-2026",
+         "r3-income-tax-9m-2025"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders",
+        "ids": [
+         "r3-net-income-att-9m-2026",
+         "r3-net-income-att-9m-2025"
+        ]
+       },
+       {
+        "label": "Earnings per common share, assuming dilution",
+        "ids": [
+         "r3-eps-diluted-9m-2026",
+         "r3-eps-diluted-9m-2025"
+        ]
+       },
+       {
+        "label": "Refining's share of the three segments' operating income (computed)",
+        "ids": [
+         "c-refining-share-segment-oi-9m-2026",
+         "c-refining-share-segment-oi-9m-2025"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Cash and capital",
+      "columns": [
+       "9M 2026",
+       "9M 2025"
+      ],
+      "rows": [
+       {
+        "label": "Net cash provided by operating activities",
+        "ids": [
+         "q3-cf-operating-9m-2026",
+         "q3-cf-operating-9m-2025"
+        ]
+       },
+       {
+        "label": "Excluded: changes in current assets and current liabilities",
+        "ids": [
+         "r3-ocf-working-capital-9m-2026",
+         "r3-ocf-working-capital-9m-2025"
+        ]
+       },
+       {
+        "label": "Excluded: DGD's adjusted operating cash flow attributable to the other member",
+        "ids": [
+         "r3-ocf-dgd-partner-9m-2026",
+         "r3-ocf-dgd-partner-9m-2025"
+        ]
+       },
+       {
+        "label": "Adjusted net cash provided by operating activities",
+        "ids": [
+         "r3-adjusted-ocf-9m-2026",
+         "r3-adjusted-ocf-9m-2025"
+        ]
+       },
+       {
+        "label": "Capital expenditures, excluding variable interest entities",
+        "ids": [
+         "r3-capex-ex-vie-9m-2026",
+         "r3-capex-ex-vie-9m-2025"
+        ]
+       },
+       {
+        "label": "Capital expenditures of variable interest entities: DGD",
+        "ids": [
+         "r3-capex-dgd-9m-2026",
+         "r3-capex-dgd-9m-2025"
+        ]
+       },
+       {
+        "label": "Capital expenditures of variable interest entities: other",
+        "ids": [
+         "r3-capex-other-vie-9m-2026",
+         "r3-capex-other-vie-9m-2025"
+        ]
+       },
+       {
+        "label": "Deferred turnaround and catalyst cost expenditures, excluding variable interest entities",
+        "ids": [
+         "r3-turnaround-ex-vie-9m-2026",
+         "r3-turnaround-ex-vie-9m-2025"
+        ]
+       },
+       {
+        "label": "Deferred turnaround and catalyst cost expenditures of DGD",
+        "ids": [
+         "r3-turnaround-dgd-9m-2026",
+         "r3-turnaround-dgd-9m-2025"
+        ]
+       },
+       {
+        "label": "Investments in nonconsolidated joint ventures",
+        "ids": [
+         "r3-investments-jv-9m-2026",
+         "r3-investments-jv-9m-2025"
+        ]
+       },
+       {
+        "label": "Capital investments",
+        "ids": [
+         "r3-capital-investments-9m-2026",
+         "r3-capital-investments-9m-2025"
+        ]
+       },
+       {
+        "label": "Adjustment: DGD's capital investments attributable to the other member",
+        "ids": [
+         "r3-capinv-dgd-partner-9m-2026",
+         "r3-capinv-dgd-partner-9m-2025"
+        ]
+       },
+       {
+        "label": "Adjustment: capital expenditures of other variable interest entities",
+        "ids": [
+         "r3-capex-other-vie-adj-9m-2026",
+         "r3-capex-other-vie-adj-9m-2025"
+        ]
+       },
+       {
+        "label": "Capital investments attributable to Valero",
+        "ids": [
+         "r3-capital-investments-attributable-9m-2026",
+         "r3-capital-investments-attributable-9m-2025"
+        ]
+       },
+       {
+        "label": "Purchases of common stock for treasury",
+        "ids": [
+         "q3-cf-buybacks-9m-2026",
+         "q3-cf-buybacks-9m-2025"
+        ]
+       },
+       {
+        "label": "Common stock dividend payments",
+        "ids": [
+         "q3-cf-dividends-9m-2026",
+         "q3-cf-dividends-9m-2025"
+        ]
+       },
+       {
+        "label": "Distributions to noncontrolling interests",
+        "ids": [
+         "q3-cf-nci-distributions-9m-2026",
+         "q3-cf-nci-distributions-9m-2025"
+        ]
+       },
+       {
+        "label": "Proceeds from debt issuances and borrowings, excluding variable interest entities",
+        "ids": [
+         "q3-cf-debt-proceeds-9m-2026",
+         "q3-cf-debt-proceeds-9m-2025"
+        ]
+       },
+       {
+        "label": "Repayments of debt and finance lease obligations, excluding variable interest entities",
+        "ids": [
+         "q3-cf-debt-repay-9m-2026",
+         "q3-cf-debt-repay-9m-2025"
+        ]
+       },
+       {
+        "label": "Cash, cash equivalents and restricted cash at the end of the period",
+        "ids": [
+         "q3-cf-cash-end-9m-2026",
+         "q3-cf-cash-end-9m-2025"
+        ]
+       },
+       {
+        "label": "Dividends per common share",
+        "ids": [
+         "r3-dividends-per-share-9m-2026",
+         "r3-dividends-per-share-9m-2025"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Bridge A: from the refining margin to refining operating income",
+      "columns": [
+       "9M 2026",
+       "9M 2025"
+      ],
+      "rows": [
+       {
+        "label": "Refining margin",
+        "ids": [
+         "r3-refining-margin-9m-2026",
+         "r3-refining-margin-9m-2025"
+        ]
+       },
+       {
+        "label": "Less: adjusted operating expenses, excluding depreciation and amortization",
+        "ids": [
+         "r3-adj-opex-9m-2026",
+         "r3-adj-opex-9m-2025"
+        ]
+       },
+       {
+        "label": "Less: depreciation and amortization",
+        "ids": [
+         "r3-rec-refining-da-9m-2026",
+         "r3-rec-refining-da-9m-2025"
+        ]
+       },
+       {
+        "label": "Adjusted refining operating income, computed from the lines above",
+        "ids": [
+         "c-bridge-a-adj-oi-9m-2026",
+         "c-bridge-a-adj-oi-9m-2025"
+        ]
+       },
+       {
+        "label": "Adjusted refining operating income, as printed",
+        "ids": [
+         "r3-adjusted-refining-oi-9m-2026",
+         "r3-adjusted-refining-oi-9m-2025"
+        ]
+       },
+       {
+        "label": "Less: LIFO liquidation adjustment",
+        "ids": [
+         "r3-rec-adj-refining-lifo-9m-2026",
+         "r3-rec-adj-refining-lifo-9m-2025"
+        ]
+       },
+       {
+        "label": "Less: employee retention and separation costs",
+        "ids": [
+         "r3-rec-adj-refining-retention-9m-2026",
+         "r3-rec-adj-refining-retention-9m-2025"
+        ]
+       },
+       {
+        "label": "Less: asset impairment loss",
+        "ids": [
+         "r3-rec-adj-refining-impairment-9m-2026",
+         "r3-rec-adj-refining-impairment-9m-2025"
+        ]
+       },
+       {
+        "label": "Less: other operating expenses",
+        "ids": [
+         "r3-rec-adj-refining-other-opex-9m-2026",
+         "r3-rec-adj-refining-other-opex-9m-2025"
+        ]
+       },
+       {
+        "label": "Refining operating income, computed from the lines above",
+        "ids": [
+         "c-bridge-a-oi-9m-2026",
+         "c-bridge-a-oi-9m-2025"
+        ]
+       },
+       {
+        "label": "Refining operating income, as printed",
+        "ids": [
+         "r3-rec-refining-oi-9m-2026",
+         "r3-rec-refining-oi-9m-2025"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Bridge B: from the segment to the group",
+      "columns": [
+       "9M 2026",
+       "9M 2025"
+      ],
+      "rows": [
+       {
+        "label": "Refining",
+        "ids": [
+         "r3-seg-op-income-ref-9m-2026",
+         "r3-seg-op-income-ref-9m-2025"
+        ]
+       },
+       {
+        "label": "Renewable Diesel",
+        "ids": [
+         "r3-seg-op-income-rd-9m-2026",
+         "r3-seg-op-income-rd-9m-2025"
+        ]
+       },
+       {
+        "label": "Ethanol",
+        "ids": [
+         "r3-seg-op-income-eth-9m-2026",
+         "r3-seg-op-income-eth-9m-2025"
+        ]
+       },
+       {
+        "label": "Corporate and Other",
+        "ids": [
+         "r3-seg-op-income-corp-9m-2026",
+         "r3-seg-op-income-corp-9m-2025"
+        ]
+       },
+       {
+        "label": "Operating income, computed from the lines above",
+        "ids": [
+         "c-bridge-b-oi-9m-2026",
+         "c-bridge-b-oi-9m-2025"
+        ]
+       },
+       {
+        "label": "Operating income, as printed",
+        "ids": [
+         "r3-operating-income-9m-2026",
+         "r3-operating-income-9m-2025"
+        ]
+       },
+       {
+        "label": "Other income, net",
+        "ids": [
+         "r3-other-income-9m-2026",
+         "r3-other-income-9m-2025"
+        ]
+       },
+       {
+        "label": "Interest and debt expense, net of capitalized interest",
+        "ids": [
+         "r3-interest-expense-9m-2026",
+         "r3-interest-expense-9m-2025"
+        ]
+       },
+       {
+        "label": "Income before income tax, computed from the lines above",
+        "ids": [
+         "c-bridge-b-pretax-9m-2026",
+         "c-bridge-b-pretax-9m-2025"
+        ]
+       },
+       {
+        "label": "Income before income tax, as printed",
+        "ids": [
+         "r3-pretax-income-9m-2026",
+         "r3-pretax-income-9m-2025"
+        ]
+       },
+       {
+        "label": "Less: income tax expense",
+        "ids": [
+         "r3-income-tax-9m-2026",
+         "r3-income-tax-9m-2025"
+        ]
+       },
+       {
+        "label": "Net income, computed from the lines above",
+        "ids": [
+         "c-bridge-b-net-9m-2026",
+         "c-bridge-b-net-9m-2025"
+        ]
+       },
+       {
+        "label": "Net income, as printed",
+        "ids": [
+         "r3-net-income-9m-2026",
+         "r3-net-income-9m-2025"
+        ]
+       },
+       {
+        "label": "Less: net income attributable to noncontrolling interests",
+        "ids": [
+         "r3-net-income-nci-9m-2026",
+         "r3-net-income-nci-9m-2025"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders, computed from the lines above",
+        "ids": [
+         "c-bridge-b-att-9m-2026",
+         "c-bridge-b-att-9m-2025"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders, as printed",
+        "ids": [
+         "r3-net-income-att-9m-2026",
+         "r3-net-income-att-9m-2025"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Bridge C: from net income to operating cash",
+      "columns": [
+       "9M 2026",
+       "9M 2025"
+      ],
+      "rows": [
+       {
+        "label": "Net income, consolidated, as the cash flow statement starts",
+        "ids": [
+         "q3-cf-net-income-9m-2026",
+         "q3-cf-net-income-9m-2025"
+        ]
+       },
+       {
+        "label": "Depreciation and amortization",
+        "ids": [
+         "q3-cf-da-9m-2026",
+         "q3-cf-da-9m-2025"
+        ]
+       },
+       {
+        "label": "Asset impairment loss",
+        "ids": [
+         "q3-cf-impairment-9m-2026",
+         "q3-cf-impairment-9m-2025"
+        ]
+       },
+       {
+        "label": "Deferred income tax",
+        "ids": [
+         "q3-cf-deferred-tax-9m-2026",
+         "q3-cf-deferred-tax-9m-2025"
+        ]
+       },
+       {
+        "label": "Changes in deferred charges and other assets",
+        "ids": [
+         "q3-cf-deferred-charges-9m-2026",
+         "q3-cf-deferred-charges-9m-2025"
+        ]
+       },
+       {
+        "label": "Changes in long-term liabilities",
+        "ids": [
+         "q3-cf-long-term-liabilities-9m-2026",
+         "q3-cf-long-term-liabilities-9m-2025"
+        ]
+       },
+       {
+        "label": "Other operating activities, net",
+        "ids": [
+         "q3-cf-other-operating-9m-2026",
+         "q3-cf-other-operating-9m-2025"
+        ]
+       },
+       {
+        "label": "Non-cash items and other operating lines, computed from the lines above",
+        "ids": [
+         "c-bridge-c-noncash-9m-2026",
+         "c-bridge-c-noncash-9m-2025"
+        ]
+       },
+       {
+        "label": "Changes in current assets and current liabilities",
+        "ids": [
+         "q3-cf-working-capital-9m-2026",
+         "q3-cf-working-capital-9m-2025"
+        ]
+       },
+       {
+        "label": "Net cash provided by operating activities, computed from the lines above",
+        "ids": [
+         "c-bridge-c-ocf-9m-2026",
+         "c-bridge-c-ocf-9m-2025"
+        ]
+       },
+       {
+        "label": "Net cash provided by operating activities, as printed",
+        "ids": [
+         "q3-cf-operating-9m-2026",
+         "q3-cf-operating-9m-2025"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "year",
+    "label": "Year",
+    "main": {
+     "title": "Refining operations",
+     "columns": [
+      "FY 2025",
+      "FY 2024"
+     ],
+     "rows": [
+      {
+       "label": "Sweet crude oil",
+       "ids": [
+        "r25-thru-sweet-fy2025",
+        "r25-thru-sweet-fy2024"
+       ]
+      },
+      {
+       "label": "Medium/light sour crude oil",
+       "ids": [
+        "r25-thru-medlight-sour-fy2025",
+        "r25-thru-medlight-sour-fy2024"
+       ]
+      },
+      {
+       "label": "Heavy sour crude oil",
+       "ids": [
+        "r25-thru-heavy-sour-fy2025",
+        "r25-thru-heavy-sour-fy2024"
+       ]
+      },
+      {
+       "label": "Residuals",
+       "ids": [
+        "r25-thru-residuals-fy2025",
+        "r25-thru-residuals-fy2024"
+       ]
+      },
+      {
+       "label": "Other feedstocks",
+       "ids": [
+        "r25-thru-other-feedstocks-fy2025",
+        "r25-thru-other-feedstocks-fy2024"
+       ]
+      },
+      {
+       "label": "Total feedstocks",
+       "ids": [
+        "r25-thru-total-feedstocks-fy2025",
+        "r25-thru-total-feedstocks-fy2024"
+       ]
+      },
+      {
+       "label": "Blendstocks and other",
+       "ids": [
+        "r25-thru-blendstocks-fy2025",
+        "r25-thru-blendstocks-fy2024"
+       ]
+      },
+      {
+       "label": "Total throughput",
+       "ids": [
+        "r25-thru-total-fy2025",
+        "r25-thru-total-fy2024"
+       ]
+      },
+      {
+       "label": "Yield: gasolines and blendstocks",
+       "ids": [
+        "r25-yield-gasolines-fy2025",
+        "r25-yield-gasolines-fy2024"
+       ]
+      },
+      {
+       "label": "Yield: distillates",
+       "ids": [
+        "r25-yield-distillates-fy2025",
+        "r25-yield-distillates-fy2024"
+       ]
+      },
+      {
+       "label": "Yield: other products",
+       "ids": [
+        "r25-yield-other-fy2025",
+        "r25-yield-other-fy2024"
+       ]
+      },
+      {
+       "label": "Total yields",
+       "ids": [
+        "r25-yield-total-fy2025",
+        "r25-yield-total-fy2024"
+       ]
+      },
+      {
+       "label": "Refining margin",
+       "ids": [
+        "r25-refining-margin-fy2025",
+        "r25-refining-margin-fy2024"
+       ]
+      },
+      {
+       "label": "Refining margin per barrel",
+       "ids": [
+        "r25-margin-per-bbl-fy2025",
+        "r25-margin-per-bbl-fy2024"
+       ]
+      },
+      {
+       "label": "Adjusted operating expenses per barrel, excluding depreciation and amortization",
+       "ids": [
+        "r25-opex-per-bbl-fy2025",
+        "r25-opex-per-bbl-fy2024"
+       ]
+      },
+      {
+       "label": "Depreciation and amortization per barrel",
+       "ids": [
+        "r25-da-per-bbl-fy2025",
+        "r25-da-per-bbl-fy2024"
+       ]
+      },
+      {
+       "label": "Adjusted refining operating income per barrel",
+       "ids": [
+        "r25-adj-refining-opinc-per-bbl-fy2025",
+        "r25-adj-refining-opinc-per-bbl-fy2024"
+       ]
+      },
+      {
+       "label": "Heavy sour crude, share of feedstocks (computed)",
+       "ids": [
+        "c-heavy-sour-share-fy2025",
+        "c-heavy-sour-share-fy2024"
+       ]
+      },
+      {
+       "label": "Other products, share of yields (computed)",
+       "ids": [
+        "c-yield-share-oth-fy2025",
+        "c-yield-share-oth-fy2024"
+       ]
+      }
+     ]
+    },
+    "more": [
+     {
+      "title": "Segments and the group",
+      "columns": [
+       "FY 2025",
+       "FY 2024"
+      ],
+      "rows": [
+       {
+        "label": "Revenues",
+        "ids": [
+         "r25-rev-fy2025",
+         "r25-rev-fy2024"
+        ]
+       },
+       {
+        "label": "Refining operating income",
+        "ids": [
+         "r25-seg-opinc-ref-fy2025",
+         "r25-seg-opinc-ref-fy2024"
+        ]
+       },
+       {
+        "label": "Renewable Diesel operating income",
+        "ids": [
+         "r25-seg-opinc-rd-fy2025",
+         "r25-seg-opinc-rd-fy2024"
+        ]
+       },
+       {
+        "label": "Ethanol operating income",
+        "ids": [
+         "r25-seg-opinc-eth-fy2025",
+         "r25-seg-opinc-eth-fy2024"
+        ]
+       },
+       {
+        "label": "Corporate and Other",
+        "ids": [
+         "r25-seg-opinc-corp-fy2025",
+         "r25-seg-opinc-corp-fy2024"
+        ]
+       },
+       {
+        "label": "Operating income",
+        "ids": [
+         "r25-opinc-fy2025",
+         "r25-opinc-fy2024"
+        ]
+       },
+       {
+        "label": "General and administrative expenses, excluding depreciation and amortization",
+        "ids": [
+         "r25-ga-fy2025",
+         "r25-ga-fy2024"
+        ]
+       },
+       {
+        "label": "Income tax expense",
+        "ids": [
+         "r25-tax-fy2025",
+         "r25-tax-fy2024"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders",
+        "ids": [
+         "r25-ni-attrib-fy2025",
+         "r25-ni-attrib-fy2024"
+        ]
+       },
+       {
+        "label": "Earnings per common share, assuming dilution",
+        "ids": [
+         "r25-eps-diluted-fy2025",
+         "r25-eps-diluted-fy2024"
+        ]
+       },
+       {
+        "label": "Refining's share of the three segments' operating income (computed)",
+        "ids": [
+         "c-refining-share-segment-oi-fy2025",
+         "c-refining-share-segment-oi-fy2024"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Cash and capital",
+      "columns": [
+       "FY 2025",
+       "FY 2024"
+      ],
+      "rows": [
+       {
+        "label": "Net cash provided by operating activities",
+        "ids": [
+         "r25-cfo-fy2025",
+         "r25-cfo-fy2024"
+        ]
+       },
+       {
+        "label": "Excluded: changes in current assets and current liabilities",
+        "ids": [
+         "r25-cfo-excl-working-capital-fy2025",
+         "r25-cfo-excl-working-capital-fy2024"
+        ]
+       },
+       {
+        "label": "Excluded: DGD's adjusted operating cash flow attributable to the other member",
+        "ids": [
+         "r25-cfo-excl-dgd-other-member-fy2025",
+         "r25-cfo-excl-dgd-other-member-fy2024"
+        ]
+       },
+       {
+        "label": "Adjusted net cash provided by operating activities",
+        "ids": [
+         "r25-adj-cfo-fy2025",
+         "r25-adj-cfo-fy2024"
+        ]
+       },
+       {
+        "label": "Capital expenditures, excluding variable interest entities",
+        "ids": [
+         "r25-capex-ex-vie-fy2025",
+         "r25-capex-ex-vie-fy2024"
+        ]
+       },
+       {
+        "label": "Capital expenditures of variable interest entities: DGD",
+        "ids": [
+         "r25-capex-dgd-fy2025",
+         "r25-capex-dgd-fy2024"
+        ]
+       },
+       {
+        "label": "Capital expenditures of variable interest entities: other",
+        "ids": [
+         "r25-capex-other-vies-fy2025",
+         "r25-capex-other-vies-fy2024"
+        ]
+       },
+       {
+        "label": "Deferred turnaround and catalyst cost expenditures, excluding variable interest entities",
+        "ids": [
+         "r25-turnaround-ex-vie-fy2025",
+         "r25-turnaround-ex-vie-fy2024"
+        ]
+       },
+       {
+        "label": "Deferred turnaround and catalyst cost expenditures of DGD",
+        "ids": [
+         "r25-turnaround-dgd-fy2025",
+         "r25-turnaround-dgd-fy2024"
+        ]
+       },
+       {
+        "label": "Investments in nonconsolidated joint ventures",
+        "ids": [
+         "r25-invest-jv-fy2025",
+         "r25-invest-jv-fy2024"
+        ]
+       },
+       {
+        "label": "Capital investments",
+        "ids": [
+         "r25-capinv-fy2025",
+         "r25-capinv-fy2024"
+        ]
+       },
+       {
+        "label": "Adjustment: DGD's capital investments attributable to the other member",
+        "ids": [
+         "r25-capinv-adj-dgd-fy2025",
+         "r25-capinv-adj-dgd-fy2024"
+        ]
+       },
+       {
+        "label": "Adjustment: capital expenditures of other variable interest entities",
+        "ids": [
+         "r25-capinv-adj-vies-fy2025",
+         "r25-capinv-adj-vies-fy2024"
+        ]
+       },
+       {
+        "label": "Capital investments attributable to Valero",
+        "ids": [
+         "r25-capinv-attrib-fy2025",
+         "r25-capinv-attrib-fy2024"
+        ]
+       },
+       {
+        "label": "Purchases of common stock for treasury",
+        "ids": [
+         "k25-cfs-buybacks-fy2025",
+         "k25-cfs-buybacks-fy2024"
+        ]
+       },
+       {
+        "label": "Common stock dividend payments",
+        "ids": [
+         "k25-cfs-dividends-fy2025",
+         "k25-cfs-dividends-fy2024"
+        ]
+       },
+       {
+        "label": "Dividends per common share",
+        "ids": [
+         "r25-dividends-per-share-fy2025",
+         "r25-dividends-per-share-fy2024"
+        ]
+       },
+       {
+        "label": "Payout ratio, of adjusted net cash provided by operating activities",
+        "ids": [
+         "r25-payout-ratio-fy2025",
+         null
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Bridge A: from the refining margin to refining operating income",
+      "columns": [
+       "FY 2025",
+       "FY 2024"
+      ],
+      "rows": [
+       {
+        "label": "Refining margin, as printed",
+        "ids": [
+         "r25-refining-margin-fy2025",
+         "r25-refining-margin-fy2024"
+        ]
+       },
+       {
+        "label": "Less: operating expenses, excluding depreciation and amortization",
+        "ids": [
+         "r25-rc-refining-opex-fy2025",
+         "r25-rc-refining-opex-fy2024"
+        ]
+       },
+       {
+        "label": "Less: depreciation and amortization",
+        "ids": [
+         "r25-rc-refining-da-fy2025",
+         "r25-rc-refining-da-fy2024"
+        ]
+       },
+       {
+        "label": "Less: LIFO liquidation adjustment",
+        "ids": [
+         "r25-rc-refining-lifo-fy2025",
+         "r25-rc-refining-lifo-fy2024"
+        ]
+       },
+       {
+        "label": "Less: asset impairment loss",
+        "ids": [
+         "r25-rc-refining-impair-fy2025",
+         "r25-rc-refining-impair-fy2024"
+        ]
+       },
+       {
+        "label": "Less: other operating expenses",
+        "ids": [
+         "r25-rc-refining-other-opex-fy2025",
+         "r25-rc-refining-other-opex-fy2024"
+        ]
+       },
+       {
+        "label": "Refining operating income, as printed",
+        "ids": [
+         "r25-rc-refining-opinc-fy2025",
+         "r25-rc-refining-opinc-fy2024"
+        ]
+       },
+       {
+        "label": "Refining margin, computed: operating income plus the lines above",
+        "ids": [
+         "c-bridge-a-margin-fy2025",
+         "c-bridge-a-margin-fy2024"
+        ]
+       },
+       {
+        "label": "Adjusted refining operating income, as printed",
+        "ids": [
+         "r25-adj-refining-opinc-fy2025",
+         "r25-adj-refining-opinc-fy2024"
+        ]
+       },
+       {
+        "label": "Less: LIFO liquidation adjustment",
+        "ids": [
+         "r25-rc-refining-lifo-2-fy2025",
+         "r25-rc-refining-lifo-2-fy2024"
+        ]
+       },
+       {
+        "label": "Less: employee retention and separation costs",
+        "ids": [
+         "r25-rc-refining-retention-fy2025",
+         "r25-rc-refining-retention-fy2024"
+        ]
+       },
+       {
+        "label": "Less: asset impairment loss",
+        "ids": [
+         "r25-rc-refining-impair-2-fy2025",
+         "r25-rc-refining-impair-2-fy2024"
+        ]
+       },
+       {
+        "label": "Less: other operating expenses",
+        "ids": [
+         "r25-rc-refining-other-opex-2-fy2025",
+         "r25-rc-refining-other-opex-2-fy2024"
+        ]
+       },
+       {
+        "label": "Refining operating income, computed from the lines above",
+        "ids": [
+         "c-bridge-a-oi-fy2025",
+         "c-bridge-a-oi-fy2024"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Bridge B: from the segment to the group",
+      "columns": [
+       "FY 2025",
+       "FY 2024"
+      ],
+      "rows": [
+       {
+        "label": "Refining",
+        "ids": [
+         "r25-seg-opinc-ref-fy2025",
+         "r25-seg-opinc-ref-fy2024"
+        ]
+       },
+       {
+        "label": "Renewable Diesel",
+        "ids": [
+         "r25-seg-opinc-rd-fy2025",
+         "r25-seg-opinc-rd-fy2024"
+        ]
+       },
+       {
+        "label": "Ethanol",
+        "ids": [
+         "r25-seg-opinc-eth-fy2025",
+         "r25-seg-opinc-eth-fy2024"
+        ]
+       },
+       {
+        "label": "Corporate and Other",
+        "ids": [
+         "r25-seg-opinc-corp-fy2025",
+         "r25-seg-opinc-corp-fy2024"
+        ]
+       },
+       {
+        "label": "Operating income, computed from the lines above",
+        "ids": [
+         "c-bridge-b-oi-fy2025",
+         "c-bridge-b-oi-fy2024"
+        ]
+       },
+       {
+        "label": "Operating income, as printed",
+        "ids": [
+         "r25-opinc-fy2025",
+         "r25-opinc-fy2024"
+        ]
+       },
+       {
+        "label": "Other income, net",
+        "ids": [
+         "r25-other-income-fy2025",
+         "r25-other-income-fy2024"
+        ]
+       },
+       {
+        "label": "Interest and debt expense, net of capitalized interest",
+        "ids": [
+         "r25-interest-fy2025",
+         "r25-interest-fy2024"
+        ]
+       },
+       {
+        "label": "Income before income tax, computed from the lines above",
+        "ids": [
+         "c-bridge-b-pretax-fy2025",
+         "c-bridge-b-pretax-fy2024"
+        ]
+       },
+       {
+        "label": "Income before income tax, as printed",
+        "ids": [
+         "r25-pretax-fy2025",
+         "r25-pretax-fy2024"
+        ]
+       },
+       {
+        "label": "Less: income tax expense",
+        "ids": [
+         "r25-tax-fy2025",
+         "r25-tax-fy2024"
+        ]
+       },
+       {
+        "label": "Net income, computed from the lines above",
+        "ids": [
+         "c-bridge-b-net-fy2025",
+         "c-bridge-b-net-fy2024"
+        ]
+       },
+       {
+        "label": "Net income, as printed",
+        "ids": [
+         "r25-ni-fy2025",
+         "r25-ni-fy2024"
+        ]
+       },
+       {
+        "label": "Less: net income attributable to noncontrolling interests",
+        "ids": [
+         "r25-ni-nci-fy2025",
+         "r25-ni-nci-fy2024"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders, computed from the lines above",
+        "ids": [
+         "c-bridge-b-att-fy2025",
+         "c-bridge-b-att-fy2024"
+        ]
+       },
+       {
+        "label": "Net income attributable to Valero stockholders, as printed",
+        "ids": [
+         "r25-ni-attrib-fy2025",
+         "r25-ni-attrib-fy2024"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "dated": [
+   {
+    "title": "Debt, cash and equity",
+    "columns": [
+     "30 Sep 2026",
+     "31 Dec 2025"
+    ],
+    "rows": [
+     {
+      "label": "Total debt",
+      "ids": [
+       "r3-debt-total-2026-09-30",
+       "r3-debt-total-2025-12-31"
+      ]
+     },
+     {
+      "label": "Total finance lease obligations",
+      "ids": [
+       "r3-lease-total-2026-09-30",
+       "r3-lease-total-2025-12-31"
+      ]
+     },
+     {
+      "label": "Total debt and finance lease obligations",
+      "ids": [
+       "r3-debt-and-lease-total-2026-09-30",
+       "r3-debt-and-lease-total-2025-12-31"
+      ]
+     },
+     {
+      "label": "Cash and cash equivalents",
+      "ids": [
+       "r3-bs-cash-2026-09-30",
+       "r3-bs-cash-2025-12-31"
+      ]
+     },
+     {
+      "label": "Valero stockholders' equity",
+      "ids": [
+       "r3-bs-stockholders-equity-2026-09-30",
+       "r3-bs-stockholders-equity-2025-12-31"
+      ]
+     },
+     {
+      "label": "Debt to capitalization ratio, net of cash and cash equivalents",
+      "ids": [
+       "r3-text-debt-to-cap-net-of-cash-2026-09-30",
+       "r25-debt-to-cap-net-of-cash-2025-12-31"
+      ]
+     },
+     {
+      "label": "Replacement cost of LIFO inventories over their carrying amount",
+      "ids": [
+       "q3-lifo-excess-2026-09-30",
+       "q3-lifo-excess-2025-12-31"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The 2026 capital investments outlook (company estimates)",
+    "columns": [
+     "10-K (February)",
+     "10-Q (October)"
+    ],
+    "rows": [
+     {
+      "label": "Capital investments",
+      "ids": [
+       "k25-ci-total-fy2026-outlook",
+       "q3-outlook-capital-investments-2026"
+      ]
+     },
+     {
+      "label": "Capital investments attributable to Valero",
+      "ids": [
+       "k25-ci-attributable-fy2026-outlook",
+       "q3-outlook-capital-investments-attributable-2026"
+      ]
+     },
+     {
+      "label": "Of which for sustaining the business, attributable to Valero",
+      "ids": [
+       "k25-ci-attr-sustaining-fy2026-outlook",
+       "q3-outlook-capital-sustaining-2026"
+      ]
+     },
+     {
+      "label": "For the March 2026 Port Arthur incident",
+      "ids": [
+       null,
+       "q3-outlook-capital-investments-port-arthur-2026"
+      ]
+     }
+    ]
+   }
+  ],
+  "difference": [
+   {
+    "kind": "observation",
+    "text": "Depreciation and amortization per barrel for the first nine months of 2025: the release prints {{r3-da-per-bbl-9m-2025}}, and this project's formula on the printed inputs gives {{c-da-per-bbl-9m-2025}}, a difference of {{c-difference-da-per-bbl-9m-2025|signed}}."
+   },
+   {
+    "kind": "note",
+    "text": "No rounding of the printed inputs reaches the printed figure, and the documents do not explain the difference of {{c-difference-da-per-bbl-9m-2025|signed}}. Both figures are kept; the tables show the company's."
+   }
+  ]
+ },
+ "mechanisms": {
+  "steps": [
+   {
+    "id": "references",
+    "title": "Market references, as the company measures them",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "company_reason",
+      "text": "The company says its refining margin is mainly affected by the prices of the fuels it sells and the cost of the crude oil and other feedstocks it processes.",
+      "passages": [
+       "q3-p-refining-margin-affected-by"
+      ]
+     },
+     {
+      "kind": "company_reason",
+      "text": "It presents its table of market reference prices and differentials as the ones it believes affected its refining margin in the quarter.",
+      "passages": [
+       "q3-p-refining-q3-reference-table"
+      ]
+     },
+     {
+      "kind": "observation",
+      "text": "In the third quarter of 2026, Gulf Coast ULS diesel less Brent was {{r3-ref-gc-uls-less-brent-q3-2026}}, against {{r3-ref-gc-uls-less-brent-q3-2025}}; Gulf Coast CBOB gasoline less Brent was {{r3-ref-gc-cbob-less-brent-q3-2026}}, against {{r3-ref-gc-cbob-less-brent-q3-2025}}.",
+      "passages": [
+       "r3-p-rvo-adjusted-label"
+      ],
+      "caption": "Valero's published market reference. Not Valero's margin and not this project's crack."
+     },
+     {
+      "kind": "note",
+      "text": "The product margins are adjusted for the renewable fuel cost unless the company notes otherwise. No retained document says how the adjustment is applied.",
+      "passages": [
+       "r3-p-rvo-adjusted-label"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "margin",
+    "title": "Realized margin",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "The refining margin is the company's own measure: segment operating income before the LIFO liquidation adjustment, operating expenses, depreciation and amortization, impairment and other operating expenses.",
+      "passages": [
+       "r3-p-refining-margin-definition"
+      ]
+     },
+     {
+      "kind": "observation",
+      "text": "It was {{r3-refining-margin-q3-2026}} in the third quarter of 2026, against {{r3-refining-margin-q3-2025}}; per barrel, {{r3-refining-margin-per-bbl-q3-2026}} against {{r3-refining-margin-per-bbl-q3-2025}}."
+     },
+     {
+      "kind": "company_reason",
+      "text": "The company quantifies three drivers for the quarter, each approximately: distillate margins {{q3-driver-ref-distillate-margin-chg-q3-2026}}, gasoline margins {{q3-driver-ref-gasoline-margin-chg-q3-2026}}, and lower throughput, an unfavorable {{q3-driver-ref-throughput-impact-chg-q3-2026}}.",
+      "passages": [
+       "q3-p-refining-q3-distillate",
+       "q3-p-refining-q3-gasoline",
+       "q3-p-refining-q3-throughput"
+      ]
+     },
+     {
+      "kind": "reading",
+      "text": "Lost barrels show here as margin dollars: the company's throughput driver. The margin per barrel is defined before operating costs, so costs per barrel do not move it."
+     },
+     {
+      "kind": "observation",
+      "text": "The crudes Valero ran and everything it made sit inside the margin: heavy sour crude was {{c-heavy-sour-share-q3-2026}} of feedstocks in the quarter, and other products {{c-yield-share-oth-q3-2026}} of yields."
+     }
+    ]
+   },
+   {
+    "id": "bridge-a",
+    "title": "Bridge A: from the margin to operating income",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "The margin, less adjusted operating expenses and depreciation and amortization, gives adjusted refining operating income: {{c-bridge-a-adj-oi-q3-2026}} in the quarter, the figure the company prints.",
+      "passages": [
+       "r3-p-adjusted-refining-opex-definition"
+      ]
+     },
+     {
+      "kind": "observation",
+      "text": "Less the items the adjusted measure leaves out, it gives refining operating income: {{c-bridge-a-oi-q3-2026}}.",
+      "passages": [
+       "r3-p-adjusted-refining-oi-definition"
+      ]
+     },
+     {
+      "kind": "reading",
+      "text": "Fixed-cost dilution acts here. Fewer barrels carry the same fixed operating costs and depreciation, which raises costs per barrel and lowers operating income per barrel. The split between fixed and variable costs is not disclosed."
+     }
+    ]
+   },
+   {
+    "id": "segment",
+    "title": "Segment income",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "Refining operating income was {{r3-rec-refining-oi-q3-2026}} in the quarter. The four regions add to {{c-oi-regions-q3-2026}}."
+     },
+     {
+      "kind": "note",
+      "text": "Region and segment splits are the company's allocation."
+     }
+    ]
+   },
+   {
+    "id": "bridge-b",
+    "title": "Bridge B: from the segment to the group",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "Refining, Renewable Diesel, Ethanol and Corporate and Other add to operating income of {{c-bridge-b-oi-q3-2026}}. Other income and interest give income before tax of {{c-bridge-b-pretax-q3-2026}}, and income tax leaves net income of {{c-bridge-b-net-q3-2026}}."
+     }
+    ]
+   },
+   {
+    "id": "net-income",
+    "title": "Net income and the partner's share",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "company_reason",
+      "text": "Of consolidated net income, {{r3-net-income-nci-q3-2026}} was attributable to noncontrolling interests, leaving {{c-bridge-b-att-q3-2026}} attributable to Valero's stockholders. The company ties the rise in the noncontrolling share to DGD's earnings.",
+      "passages": [
+       "q3-p-nci-q3"
+      ]
+     },
+     {
+      "kind": "company_reason",
+      "text": "Net income attributable to Valero's stockholders rose by {{q3-driver-ni-increase-chg-q3-2026}}. The company names higher operating income, partly offset by higher income tax expense.",
+      "passages": [
+       "q3-p-overview-q3-net-income"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Bridge C starts from consolidated net income, before the partner's share, as the cash flow statement does."
+     }
+    ]
+   },
+   {
+    "id": "bridge-c",
+    "title": "Bridge C: from net income to operating cash",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "For the first nine months of 2026, net income of {{q3-cf-net-income-9m-2026}}, the non-cash items and other operating lines, {{c-bridge-c-noncash-9m-2026|signed}}, and the change in working capital, {{q3-cf-working-capital-9m-2026|signed}}, give net cash provided by operating activities of {{c-bridge-c-ocf-9m-2026}}."
+     },
+     {
+      "kind": "company_reason",
+      "text": "Receivables rose with refined product prices, and accounts payable with crude oil and feedstock prices.",
+      "passages": [
+       "q3-p-wc-receivables-2026",
+       "q3-p-wc-payables-2026"
+      ]
+     },
+     {
+      "kind": "observation",
+      "text": "The company's adjusted measure removes working capital and the other member's share of DGD: {{r3-adjusted-ocf-9m-2026}} for the nine months.",
+      "passages": [
+       "r3-p-adjusted-ocf-definition"
+      ]
+     },
+     {
+      "kind": "reading",
+      "text": "The 10-Q prints cash flows for nine months only, and nine months are steadier than a quarter."
+     }
+    ]
+   },
+   {
+    "id": "uses",
+    "title": "Uses of cash",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "company_reason",
+      "text": "The company used the cash from its operations and from debt issued and borrowed for investments, debt repaid and stockholder returns.",
+      "passages": [
+       "q3-p-cash-flows-2026-uses",
+       "q3-p-cash-flows-2026-returns"
+      ]
+     },
+     {
+      "kind": "observation",
+      "text": "Over the nine months: capital investments attributable to Valero {{r3-capital-investments-attributable-9m-2026}}, buybacks {{q3-cf-buybacks-9m-2026|size}} and dividends {{q3-cf-dividends-9m-2026|size}}. Cash, cash equivalents and restricted cash ended at {{q3-cf-cash-end-9m-2026}}."
+     },
+     {
+      "kind": "estimate",
+      "text": "The company's 2026 outlook for capital investments attributable to Valero went from {{k25-ci-attributable-fy2026-outlook}} in February to about {{q3-outlook-capital-investments-attributable-2026}} in October.",
+      "passages": [
+       "q3-p-capital-investments-outlook-2026"
+      ]
+     },
+     {
+      "kind": "estimate",
+      "text": "The Houston acquisition is a plan, not a result. It is under Business.",
+      "passages": [
+       "nr-p-restart-plan"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sensitivity",
+    "title": "Sensitivity to market prices",
+    "link": "not_measured",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "The 10-K's market risk test of its commodity derivatives finds the effect of the price change it tests not material.",
+      "passages": [
+       "k25-p-7a-commodity-sensitivity"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "No document gives the margin's sensitivity to a crack or a crude price, and this page offers none of its own."
+     }
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "id": "crude-slate",
+    "title": "Crude slate and differentials",
+    "link": "conditional",
+    "blocks": [
+     {
+      "kind": "reading",
+      "text": "Discounts on heavy and sour crude can lift the margin of a refinery that runs them while a benchmark crack narrows, and the reverse. Valero does not disclose its crude costs by grade."
+     },
+     {
+      "kind": "observation",
+      "text": "In the company's references, Brent less Maya was {{r3-ref-brent-less-maya-q3-2026}} in the quarter, against {{r3-ref-brent-less-maya-q3-2025}}.",
+      "caption": "Valero's published market reference. Not Valero's margin and not this project's crack."
+     },
+     {
+      "kind": "company_reason",
+      "text": "For 2025 the 10-K puts a decline in crude oil differentials at {{k25-drv-ref-crude-diff-fy2025}} against the margin. The 10-Q quantifies no such effect for 2026.",
+      "passages": [
+       "k25-p-results-refining-offsets",
+       "q3-p-refining-q3-distillate",
+       "q3-p-refining-q3-gasoline",
+       "q3-p-refining-q3-throughput",
+       "q3-p-refining-9m-distillate",
+       "q3-p-refining-9m-gasoline",
+       "q3-p-refining-9m-other-products"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "yields",
+    "title": "Yields and secondary products",
+    "link": "conditional",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "Other products, such as petrochemicals, gas oils, fuel oil, petroleum coke, sulfur and asphalt, were {{c-yield-share-oth-q3-2026}} of yields in the quarter.",
+      "passages": [
+       "r3-p-other-products-definition"
+      ]
+     },
+     {
+      "kind": "reading",
+      "text": "These products often sell below crude, so their effect on the margin grows when crude rises fast."
+     },
+     {
+      "kind": "company_reason",
+      "text": "For the first nine months the company puts lower margins on products other than gasoline and distillate at an unfavorable impact of approximately {{q3-driver-ref-other-products-margin-chg-9m-2026}}.",
+      "passages": [
+       "q3-p-refining-9m-other-products"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "compliance",
+    "title": "Compliance costs",
+    "link": "conditional",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "The renewable volume obligation cost per barrel, one of the company's references, was {{r3-ref-rvo-q3-2026}} in the quarter, against {{r3-ref-rvo-q3-2025}}.",
+      "passages": [
+       "r3-p-rvo-cost-definition"
+      ],
+      "caption": "Valero's published market reference. Not Valero's margin and not this project's crack."
+     },
+     {
+      "kind": "reading",
+      "text": "How much of it Valero bears depends on its own blending and its purchases of credits.",
+      "passages": [
+       "q3-p-rins-purchase"
+      ]
+     },
+     {
+      "kind": "observation",
+      "text": "The 10-Q gives the cost of meeting Valero's credit obligations under the renewable and low-carbon fuel programs together, {{q3-credit-obligation-cost-q3-2026}} in the quarter, but neither the split by program nor Valero's share of the per-barrel reference cost. It does not list the cost as a driver for 2026.",
+      "passages": [
+       "q3-p-rins-purchase",
+       "q3-p-refining-q3-distillate",
+       "q3-p-refining-q3-gasoline",
+       "q3-p-refining-q3-throughput",
+       "q3-p-refining-9m-distillate",
+       "q3-p-refining-9m-gasoline",
+       "q3-p-refining-9m-other-products"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "timing",
+    "title": "Timing, inventories and hedging",
+    "link": "conditional",
+    "blocks": [
+     {
+      "kind": "observation",
+      "text": "The cost of Valero's inventories is set under LIFO. Their replacement cost exceeded their carrying amount by {{q3-lifo-excess-2026-09-30}} at the end of September 2026, against {{q3-lifo-excess-2025-12-31}} at the end of 2025.",
+      "passages": [
+       "k25-p-lifo-policy",
+       "q3-p-lifo-replacement-cost"
+      ]
+     },
+     {
+      "kind": "reading",
+      "text": "Under LIFO, cost of materials carries recent purchase costs, so the margin tracks current spreads more closely than under FIFO. The holding gain on older layers stays out of profit unless layers are liquidated."
+     },
+     {
+      "kind": "observation",
+      "text": "One liquidation is reported in 2026: a benefit of {{q3-lifo-liquidation-benefit-9m-2026}} in the first nine months, which the refining margin's definition leaves out.",
+      "passages": [
+       "q3-p-lifo-liquidation-benefit",
+       "r3-p-refining-margin-definition"
+      ]
+     },
+     {
+      "kind": "observation",
+      "text": "Valero uses commodity derivatives to manage price volatility on inventories and on forecasted purchases and sales.",
+      "passages": [
+       "q3-p-hedging-commodity-instruments",
+       "q3-p-hedging-economic-hedges"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "volume",
+    "title": "Volume",
+    "link": "stated",
+    "blocks": [
+     {
+      "kind": "company_reason",
+      "text": "Outages, turnarounds and closures change throughput. The company puts the third-quarter decrease at an unfavorable impact of approximately {{q3-driver-ref-throughput-impact-chg-q3-2026}} on the margin.",
+      "passages": [
+       "q3-p-refining-q3-throughput"
+      ]
+     },
+     {
+      "kind": "reading",
+      "text": "Lost barrels lose their margin dollars. The margin per barrel can still change through mix: which regions, crudes and units ran."
+     },
+     {
+      "kind": "reading",
+      "text": "Fixed operating costs and depreciation spread over fewer barrels raise costs per barrel. That belongs to Bridge A, after the margin."
+     }
+    ]
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "differences",
+   "title": "Differences recorded",
+   "items": [
+    {
+     "kind": "note",
+     "text": "Depreciation and amortization per barrel for the first nine months of 2025: the release prints {{r3-da-per-bbl-9m-2025}}, and this project's formula on the printed inputs gives {{c-da-per-bbl-9m-2025}}. The difference is {{c-difference-da-per-bbl-9m-2025|signed}}; no rounding of the printed inputs reaches the printed figure."
+    },
+    {
+     "kind": "note",
+     "text": "The change in the refining margin in the third quarter of 2026, {{c-margin-change-q3-2026|signed}}, less the two favorable drivers the 10-Q quantifies, distillate margins {{q3-driver-ref-distillate-margin-chg-q3-2026}} and gasoline margins {{q3-driver-ref-gasoline-margin-chg-q3-2026}}, plus the unfavorable one, throughput {{q3-driver-ref-throughput-impact-chg-q3-2026}}, leaves {{c-margin-drivers-unexplained-q3-2026|signed}}. The 10-Q prints each driver as an approximate amount, so the remainder is arithmetic against approximate figures. The documents do not say what \"approximately\" covers; the record's note states a rounding assumption and the range it gives.",
+     "passages": [
+      "q3-p-refining-q3-distillate",
+      "q3-p-refining-q3-gasoline",
+      "q3-p-refining-q3-throughput"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "For the first nine months of 2026: the change, {{c-margin-change-9m-2026|signed}}, less the two favorable drivers, distillate margins {{q3-driver-ref-distillate-margin-chg-9m-2026}} and gasoline margins {{q3-driver-ref-gasoline-margin-chg-9m-2026}}, plus the unfavorable one, margins on other products {{q3-driver-ref-other-products-margin-chg-9m-2026}}, leaves {{c-margin-drivers-unexplained-9m-2026|signed}}. The 10-Q prints each of these drivers as an approximate amount, so the remainder is arithmetic against approximate figures. The documents do not say what \"approximately\" covers; under the record's stated rounding assumption its range includes zero.",
+     "passages": [
+      "q3-p-refining-9m-distillate",
+      "q3-p-refining-9m-gasoline",
+      "q3-p-refining-9m-other-products"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "For 2025 against 2024: the change, {{c-margin-change-fy2025|signed}}, less the four favorable drivers the 10-K quantifies, distillate margins {{k25-drv-ref-distillate-fy2025}}, margins on other products {{k25-drv-ref-other-products-fy2025}}, gasoline margins {{k25-drv-ref-gasoline-fy2025}} and throughput {{k25-drv-ref-throughput-fy2025}}, plus the two unfavorable ones, crude oil differentials {{k25-drv-ref-crude-diff-fy2025}} and differentials for other feedstocks {{k25-drv-ref-feedstock-diff-fy2025}}, leaves {{c-margin-drivers-unexplained-fy2025|signed}}. The 10-K prints each of these drivers as an approximate amount, so the remainder is arithmetic against approximate figures. The documents do not say what \"approximately\" covers; under the record's stated rounding assumption its range includes zero.",
+     "passages": [
+      "k25-p-ref-margin-drivers-intro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "title": "Open questions",
+   "items": [
+    {
+     "kind": "note",
+     "text": "What makes up the remainder of {{c-margin-drivers-unexplained-q3-2026|signed}} between the third-quarter margin change and the three drivers the 10-Q quantifies. Its computation and limitation are under Differences recorded.",
+     "passages": [
+      "q3-p-refining-q3-distillate",
+      "q3-p-refining-q3-gasoline",
+      "q3-p-refining-q3-throughput"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "A crude oil differential effect for 2026. For 2025 the 10-K puts a decline in crude oil differentials at {{k25-drv-ref-crude-diff-fy2025}} against the margin; the drivers the 10-Q quantifies for the quarter and the nine months of 2026 include none. The company's crude references are under From prices to cash and Numbers, with their caption.",
+     "passages": [
+      "k25-p-results-refining-offsets",
+      "q3-p-refining-q3-distillate",
+      "q3-p-refining-q3-gasoline",
+      "q3-p-refining-q3-throughput",
+      "q3-p-refining-9m-distillate",
+      "q3-p-refining-9m-gasoline",
+      "q3-p-refining-9m-other-products"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "How much of the renewable volume obligation cost Valero bears, and how the company's adjusted references apply it. The release defines the cost as an average market cost per barrel; the 10-Q gives the cost of meeting Valero's credit obligations under the renewable and low-carbon fuel programs together, {{q3-credit-obligation-cost-q3-2026}} in the quarter, with no split by program and no amount per barrel.",
+     "passages": [
+      "r3-p-rvo-cost-definition",
+      "r3-p-rvo-adjusted-label"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "What \"Brent\" and \"Dated Brent\" each stand for in the company's market references, which are under Numbers with their caption. A definition is still to be found."
+    },
+    {
+     "kind": "note",
+     "text": "The payout ratio's definition. The third-quarter and full-year releases each state its basis in one sentence, stockholder cash returns against adjusted net cash provided by operating activities, and define it no further.",
+     "passages": [
+      "r3-p-payout-ratio",
+      "r25-p-payout-q4",
+      "r25-p-payout-fy"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "The split of operating costs into fixed and variable is still to be found. Without it, the volume effect on costs per barrel is a direction, not a size."
+    },
+    {
+     "kind": "note",
+     "text": "A sensitivity of results to a crack, a crude price or a differential is still to be found. The 10-K's market risk tests of its commodity derivatives and of its compliance credit contracts find the effect of the price change tested not material.",
+     "passages": [
+      "k25-p-7a-commodity-sensitivity",
+      "k25-p-7a-compliance-sensitivity"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "The refinery count. The third-quarter release says {{r3-text-refinery-count-2026-10-22}} refineries and {{r3-text-refining-capacity-2026-10-22}}, the Houston release {{nr-refinery-count}} and {{nr-refining-capacity-mbpd}}, and the 10-K {{k25-refineries-count-2025-12-31}} and {{k25-capacity-combined-text-2025-12-31}}. Neither October release reconciles them with the 10-K."
+    },
+    {
+     "kind": "note",
+     "text": "Quarterly cash flow. The 10-Q's cash flow statement covers the nine months only: {{q3-cf-operating-9m-2026}} of net cash provided by operating activities. For the quarter, the release's reconciliations give net cash provided by operating activities, {{r3-ocf-q3-2026}}, the change in current assets and current liabilities, {{r3-ocf-working-capital-q3-2026|signed}}, and capital investments, {{r3-capital-investments-q3-2026}}; a full cash flow statement for the quarter is still to be found."
+    },
+    {
+     "kind": "note",
+     "text": "Why the release's depreciation and amortization per barrel for the first nine months of 2025, {{r3-da-per-bbl-9m-2025}}, lies outside the range its printed inputs allow: this project's formula on them gives {{c-da-per-bbl-9m-2025}}. The release does not say."
+    },
+    {
+     "kind": "note",
+     "text": "Houston: the restart cost, the capacity beyond the initial restart and the return. The Houston release gives no figure for any of them. It mentions a transaction presentation, not retained here; whether that gives them is still to be found.",
+     "passages": [
+      "nr-p-restart-plan",
+      "nr-p-quote-riggs-return",
+      "nr-p-presentation"
+     ]
+    }
+   ]
+  }
+ ],
+ "method": {
+  "checks": [
+   {
+    "kind": "note",
+    "text": "Every figure is a record with its source, page, period, unit and basis. Published figures are quoted from the retained documents; computed figures are recomputed with exact decimals and rounded half to even at their stated places."
+   },
+   {
+    "kind": "note",
+    "text": "Each retained document is checked against its acquisition record on every read. A figure, quote or line that rests on a document that is missing or changed is not shown."
+   },
+   {
+    "kind": "note",
+    "text": "The page's own sentences hold no typed numbers: each number is filled from its record."
+   },
+   {
+    "kind": "note",
+    "text": "The release gives the per-barrel formula: each per-barrel amount is the dollar amount divided by the throughput volumes for the period, the volumes being throughput per day times the days in the period.",
+    "passages": [
+     "r3-p-per-barrel-note",
+     "r3-p-per-barrel-note-volumes"
+    ]
+   },
+   {
+    "kind": "note",
+    "text": "This project computes them the same way, with the dollar amount in millions and throughput in thousand barrels a day, over the days of the record's own period."
+   },
+   {
+    "kind": "note",
+    "text": "The company's internal precision and rounding rules are unknown. A published per-barrel figure is checked only as consistent with the rounding of its printed inputs: a possible agreement, not a reproduction."
+   },
+   {
+    "kind": "note",
+    "text": "A figure carries the non-GAAP mark when the documents list its measure as non-GAAP, also per barrel. A per-barrel amount of a GAAP figure carries none."
+   },
+   {
+    "kind": "note",
+    "text": "Each bridge uses the company's own lines from one document and one period. A computed line beside the printed one shows that they agree; a difference would be shown, never absorbed."
+   }
+  ],
+  "not_doing": [
+   {
+    "kind": "note",
+    "text": "No price for the shares, no target or advice, no projection of this project's own and no live prices."
+   },
+   {
+    "kind": "note",
+    "text": "No utilization ratio, no ratio of Valero's margin to any crack and no scenarios."
+   },
+   {
+    "kind": "note",
+    "text": "This project's crack appears only as a definition and a link to the fuels page."
+   }
+  ]
+ },
+ "sections": {
+  "regions": {
+   "note": {
+    "kind": "note",
+    "text": "North Atlantic: Pembroke (United Kingdom) and Quebec City (Canada)."
+   },
+   "tables": [
+    {
+     "view": "q",
+     "title": "Regions in the third quarter of 2026",
+     "columns": [
+      "Throughput",
+      "Refining margin",
+      "Refining margin per barrel",
+      "Refining operating income"
+     ],
+     "rows": [
+      {
+       "label": "U.S. Gulf Coast",
+       "ids": [
+        "r3-stat-throughput-gc-q3-2026",
+        "r3-refining-margin-gc-q3-2026",
+        "r3-refining-margin-per-bbl-gc-q3-2026",
+        "r3-rec-gc-oi-q3-2026"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent",
+       "ids": [
+        "r3-stat-throughput-mc-q3-2026",
+        "r3-refining-margin-mc-q3-2026",
+        "r3-refining-margin-per-bbl-mc-q3-2026",
+        "r3-rec-mc-oi-q3-2026"
+       ]
+      },
+      {
+       "label": "North Atlantic (United Kingdom and Canada)",
+       "ids": [
+        "r3-stat-throughput-na-q3-2026",
+        "r3-refining-margin-na-q3-2026",
+        "r3-refining-margin-per-bbl-na-q3-2026",
+        "r3-rec-na-oi-q3-2026"
+       ]
+      },
+      {
+       "label": "U.S. West Coast",
+       "ids": [
+        "r3-stat-throughput-wc-q3-2026",
+        "r3-refining-margin-wc-q3-2026",
+        "r3-refining-margin-per-bbl-wc-q3-2026",
+        "r3-rec-wc-oi-q3-2026"
+       ]
+      },
+      {
+       "label": "Refining segment, as printed",
+       "ids": [
+        "r3-throughput-total-q3-2026",
+        "r3-refining-margin-q3-2026",
+        "r3-refining-margin-per-bbl-q3-2026",
+        "r3-rec-refining-oi-q3-2026"
+       ]
+      },
+      {
+       "label": "The four regions added (computed)",
+       "ids": [
+        "c-throughput-regions-q3-2026",
+        "c-margin-regions-q3-2026",
+        null,
+        "c-oi-regions-q3-2026"
+       ],
+       "note": {
+        "kind": "note",
+        "text": "Per-barrel figures do not add across regions; each is checked against its own inputs."
+       }
+      }
+     ]
+    },
+    {
+     "view": "q",
+     "title": "Regions in the third quarter of 2025",
+     "columns": [
+      "Throughput",
+      "Refining margin",
+      "Refining margin per barrel",
+      "Refining operating income"
+     ],
+     "rows": [
+      {
+       "label": "U.S. Gulf Coast",
+       "ids": [
+        "r3-stat-throughput-gc-q3-2025",
+        "r3-refining-margin-gc-q3-2025",
+        "r3-refining-margin-per-bbl-gc-q3-2025",
+        "r3-rec-gc-oi-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent",
+       "ids": [
+        "r3-stat-throughput-mc-q3-2025",
+        "r3-refining-margin-mc-q3-2025",
+        "r3-refining-margin-per-bbl-mc-q3-2025",
+        "r3-rec-mc-oi-q3-2025"
+       ]
+      },
+      {
+       "label": "North Atlantic (United Kingdom and Canada)",
+       "ids": [
+        "r3-stat-throughput-na-q3-2025",
+        "r3-refining-margin-na-q3-2025",
+        "r3-refining-margin-per-bbl-na-q3-2025",
+        "r3-rec-na-oi-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. West Coast",
+       "ids": [
+        "r3-stat-throughput-wc-q3-2025",
+        "r3-refining-margin-wc-q3-2025",
+        "r3-refining-margin-per-bbl-wc-q3-2025",
+        "r3-rec-wc-oi-q3-2025"
+       ]
+      },
+      {
+       "label": "Refining segment, as printed",
+       "ids": [
+        "r3-throughput-total-q3-2025",
+        "r3-refining-margin-q3-2025",
+        "r3-refining-margin-per-bbl-q3-2025",
+        "r3-rec-refining-oi-q3-2025"
+       ]
+      },
+      {
+       "label": "The four regions added (computed)",
+       "ids": [
+        "c-throughput-regions-q3-2025",
+        "c-margin-regions-q3-2025",
+        null,
+        "c-oi-regions-q3-2025"
+       ],
+       "note": {
+        "kind": "note",
+        "text": "Per-barrel figures do not add across regions; each is checked against its own inputs."
+       }
+      }
+     ]
+    },
+    {
+     "view": "9m",
+     "title": "Regions in the first nine months of 2026",
+     "columns": [
+      "Throughput",
+      "Refining margin",
+      "Refining margin per barrel",
+      "Refining operating income"
+     ],
+     "rows": [
+      {
+       "label": "U.S. Gulf Coast",
+       "ids": [
+        "r3-stat-throughput-gc-9m-2026",
+        "r3-refining-margin-gc-9m-2026",
+        "r3-refining-margin-per-bbl-gc-9m-2026",
+        "r3-rec-gc-oi-9m-2026"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent",
+       "ids": [
+        "r3-stat-throughput-mc-9m-2026",
+        "r3-refining-margin-mc-9m-2026",
+        "r3-refining-margin-per-bbl-mc-9m-2026",
+        "r3-rec-mc-oi-9m-2026"
+       ]
+      },
+      {
+       "label": "North Atlantic (United Kingdom and Canada)",
+       "ids": [
+        "r3-stat-throughput-na-9m-2026",
+        "r3-refining-margin-na-9m-2026",
+        "r3-refining-margin-per-bbl-na-9m-2026",
+        "r3-rec-na-oi-9m-2026"
+       ]
+      },
+      {
+       "label": "U.S. West Coast",
+       "ids": [
+        "r3-stat-throughput-wc-9m-2026",
+        "r3-refining-margin-wc-9m-2026",
+        "r3-refining-margin-per-bbl-wc-9m-2026",
+        "r3-rec-wc-oi-9m-2026"
+       ]
+      },
+      {
+       "label": "Refining segment, as printed",
+       "ids": [
+        "r3-throughput-total-9m-2026",
+        "r3-refining-margin-9m-2026",
+        "r3-refining-margin-per-bbl-9m-2026",
+        "r3-rec-refining-oi-9m-2026"
+       ]
+      },
+      {
+       "label": "The four regions added (computed)",
+       "ids": [
+        "c-throughput-regions-9m-2026",
+        "c-margin-regions-9m-2026",
+        null,
+        "c-oi-regions-9m-2026"
+       ],
+       "note": {
+        "kind": "note",
+        "text": "Per-barrel figures do not add across regions; each is checked against its own inputs."
+       }
+      }
+     ]
+    },
+    {
+     "view": "9m",
+     "title": "Regions in the first nine months of 2025",
+     "columns": [
+      "Throughput",
+      "Refining margin",
+      "Refining margin per barrel",
+      "Refining operating income"
+     ],
+     "rows": [
+      {
+       "label": "U.S. Gulf Coast",
+       "ids": [
+        "r3-stat-throughput-gc-9m-2025",
+        "r3-refining-margin-gc-9m-2025",
+        "r3-refining-margin-per-bbl-gc-9m-2025",
+        "r3-rec-gc-oi-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent",
+       "ids": [
+        "r3-stat-throughput-mc-9m-2025",
+        "r3-refining-margin-mc-9m-2025",
+        "r3-refining-margin-per-bbl-mc-9m-2025",
+        "r3-rec-mc-oi-9m-2025"
+       ]
+      },
+      {
+       "label": "North Atlantic (United Kingdom and Canada)",
+       "ids": [
+        "r3-stat-throughput-na-9m-2025",
+        "r3-refining-margin-na-9m-2025",
+        "r3-refining-margin-per-bbl-na-9m-2025",
+        "r3-rec-na-oi-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. West Coast",
+       "ids": [
+        "r3-stat-throughput-wc-9m-2025",
+        "r3-refining-margin-wc-9m-2025",
+        "r3-refining-margin-per-bbl-wc-9m-2025",
+        "r3-rec-wc-oi-9m-2025"
+       ]
+      },
+      {
+       "label": "Refining segment, as printed",
+       "ids": [
+        "r3-throughput-total-9m-2025",
+        "r3-refining-margin-9m-2025",
+        "r3-refining-margin-per-bbl-9m-2025",
+        "r3-rec-refining-oi-9m-2025"
+       ]
+      },
+      {
+       "label": "The four regions added (computed)",
+       "ids": [
+        "c-throughput-regions-9m-2025",
+        "c-margin-regions-9m-2025",
+        null,
+        "c-oi-regions-9m-2025"
+       ],
+       "note": {
+        "kind": "note",
+        "text": "Per-barrel figures do not add across regions; each is checked against its own inputs."
+       }
+      }
+     ]
+    },
+    {
+     "view": "year",
+     "title": "Regions in 2025",
+     "columns": [
+      "Throughput",
+      "Refining margin",
+      "Refining margin per barrel",
+      "Refining operating income"
+     ],
+     "rows": [
+      {
+       "label": "U.S. Gulf Coast",
+       "ids": [
+        "r25-thru-opstat-gc-fy2025",
+        "r25-refining-margin-gc-fy2025",
+        "r25-margin-per-bbl-gc-fy2025",
+        "r25-rc-opinc-gc-fy2025"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent",
+       "ids": [
+        "r25-thru-opstat-mc-fy2025",
+        "r25-refining-margin-mc-fy2025",
+        "r25-margin-per-bbl-mc-fy2025",
+        "r25-rc-opinc-mc-fy2025"
+       ]
+      },
+      {
+       "label": "North Atlantic (United Kingdom and Canada)",
+       "ids": [
+        "r25-thru-opstat-na-fy2025",
+        "r25-refining-margin-na-fy2025",
+        "r25-margin-per-bbl-na-fy2025",
+        "r25-rc-opinc-na-fy2025"
+       ]
+      },
+      {
+       "label": "U.S. West Coast",
+       "ids": [
+        "r25-thru-opstat-wc-fy2025",
+        "r25-refining-margin-wc-fy2025",
+        "r25-margin-per-bbl-wc-fy2025",
+        "r25-rc-opinc-wc-fy2025"
+       ]
+      },
+      {
+       "label": "Refining segment, as printed",
+       "ids": [
+        "r25-thru-total-fy2025",
+        "r25-refining-margin-fy2025",
+        "r25-margin-per-bbl-fy2025",
+        "r25-rc-refining-opinc-fy2025"
+       ]
+      },
+      {
+       "label": "The four regions added (computed)",
+       "ids": [
+        "c-throughput-regions-fy2025",
+        "c-margin-regions-fy2025",
+        null,
+        "c-oi-regions-fy2025"
+       ],
+       "note": {
+        "kind": "note",
+        "text": "Per-barrel figures do not add across regions; each is checked against its own inputs."
+       }
+      }
+     ]
+    },
+    {
+     "view": "year",
+     "title": "Regions in 2024",
+     "columns": [
+      "Throughput",
+      "Refining margin",
+      "Refining margin per barrel",
+      "Refining operating income"
+     ],
+     "rows": [
+      {
+       "label": "U.S. Gulf Coast",
+       "ids": [
+        "r25-thru-opstat-gc-fy2024",
+        "r25-refining-margin-gc-fy2024",
+        "r25-margin-per-bbl-gc-fy2024",
+        "r25-rc-opinc-gc-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent",
+       "ids": [
+        "r25-thru-opstat-mc-fy2024",
+        "r25-refining-margin-mc-fy2024",
+        "r25-margin-per-bbl-mc-fy2024",
+        "r25-rc-opinc-mc-fy2024"
+       ]
+      },
+      {
+       "label": "North Atlantic (United Kingdom and Canada)",
+       "ids": [
+        "r25-thru-opstat-na-fy2024",
+        "r25-refining-margin-na-fy2024",
+        "r25-margin-per-bbl-na-fy2024",
+        "r25-rc-opinc-na-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. West Coast",
+       "ids": [
+        "r25-thru-opstat-wc-fy2024",
+        "r25-refining-margin-wc-fy2024",
+        "r25-margin-per-bbl-wc-fy2024",
+        "r25-rc-opinc-wc-fy2024"
+       ]
+      },
+      {
+       "label": "Refining segment, as printed",
+       "ids": [
+        "r25-thru-total-fy2024",
+        "r25-refining-margin-fy2024",
+        "r25-margin-per-bbl-fy2024",
+        "r25-rc-refining-opinc-fy2024"
+       ]
+      },
+      {
+       "label": "The four regions added (computed)",
+       "ids": [
+        "c-throughput-regions-fy2024",
+        "c-margin-regions-fy2024",
+        null,
+        "c-oi-regions-fy2024"
+       ],
+       "note": {
+        "kind": "note",
+        "text": "Per-barrel figures do not add across regions; each is checked against its own inputs."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "references": {
+   "caption": "Valero's published market reference. Not Valero's margin and not this project's crack.",
+   "tables": [
+    {
+     "title": "Market references: refining feedstocks and product margins",
+     "columns": [
+      "Q3 2026",
+      "Q3 2025"
+     ],
+     "rows": [
+      {
+       "label": "Brent crude oil",
+       "ids": [
+        "r3-ref-brent-q3-2026",
+        "r3-ref-brent-q3-2025"
+       ]
+      },
+      {
+       "label": "Brent less WTI",
+       "ids": [
+        "r3-ref-brent-less-wti-q3-2026",
+        "r3-ref-brent-less-wti-q3-2025"
+       ]
+      },
+      {
+       "label": "Brent less WTI Houston",
+       "ids": [
+        "r3-ref-brent-less-wti-houston-q3-2026",
+        "r3-ref-brent-less-wti-houston-q3-2025"
+       ]
+      },
+      {
+       "label": "Brent less Dated Brent",
+       "ids": [
+        "r3-ref-brent-less-dated-brent-q3-2026",
+        "r3-ref-brent-less-dated-brent-q3-2025"
+       ]
+      },
+      {
+       "label": "Brent less Argus Sour Crude Index",
+       "ids": [
+        "r3-ref-brent-less-asci-q3-2026",
+        "r3-ref-brent-less-asci-q3-2025"
+       ]
+      },
+      {
+       "label": "Brent less Maya",
+       "ids": [
+        "r3-ref-brent-less-maya-q3-2026",
+        "r3-ref-brent-less-maya-q3-2025"
+       ]
+      },
+      {
+       "label": "Brent less Western Canadian Select Houston",
+       "ids": [
+        "r3-ref-brent-less-wcs-houston-q3-2026",
+        "r3-ref-brent-less-wcs-houston-q3-2025"
+       ]
+      },
+      {
+       "label": "WTI crude oil",
+       "ids": [
+        "r3-ref-wti-q3-2026",
+        "r3-ref-wti-q3-2025"
+       ]
+      },
+      {
+       "label": "Natural gas, per million British thermal units",
+       "ids": [
+        "r3-ref-natural-gas-q3-2026",
+        "r3-ref-natural-gas-q3-2025"
+       ]
+      },
+      {
+       "label": "Renewable volume obligation cost",
+       "ids": [
+        "r3-ref-rvo-q3-2026",
+        "r3-ref-rvo-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: CBOB gasoline less Brent",
+       "ids": [
+        "r3-ref-gc-cbob-less-brent-q3-2026",
+        "r3-ref-gc-cbob-less-brent-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: ULS diesel less Brent",
+       "ids": [
+        "r3-ref-gc-uls-less-brent-q3-2026",
+        "r3-ref-gc-uls-less-brent-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: polymer grade propylene less Brent, not adjusted for the renewable fuel cost",
+       "ids": [
+        "r3-ref-gc-propylene-less-brent-q3-2026",
+        "r3-ref-gc-propylene-less-brent-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent: CBOB gasoline less WTI",
+       "ids": [
+        "r3-ref-mc-cbob-less-wti-q3-2026",
+        "r3-ref-mc-cbob-less-wti-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent: ULS diesel less WTI",
+       "ids": [
+        "r3-ref-mc-uls-less-wti-q3-2026",
+        "r3-ref-mc-uls-less-wti-q3-2025"
+       ]
+      },
+      {
+       "label": "North Atlantic: CBOB gasoline less Brent",
+       "ids": [
+        "r3-ref-na-cbob-less-brent-q3-2026",
+        "r3-ref-na-cbob-less-brent-q3-2025"
+       ]
+      },
+      {
+       "label": "North Atlantic: ULS diesel less Brent",
+       "ids": [
+        "r3-ref-na-uls-less-brent-q3-2026",
+        "r3-ref-na-uls-less-brent-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. West Coast: CARBOB gasoline less Brent",
+       "ids": [
+        "r3-ref-wc-carbob-less-brent-q3-2026",
+        "r3-ref-wc-carbob-less-brent-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. West Coast: CARB diesel less Brent",
+       "ids": [
+        "r3-ref-wc-carb-diesel-less-brent-q3-2026",
+        "r3-ref-wc-carb-diesel-less-brent-q3-2025"
+       ]
+      }
+     ],
+     "view": "q"
+    },
+    {
+     "title": "Market references: renewable diesel and ethanol",
+     "columns": [
+      "Q3 2026",
+      "Q3 2025"
+     ],
+     "rows": [
+      {
+       "label": "NYMEX ULS diesel, per gallon",
+       "ids": [
+        "r3-ref-nymex-uls-q3-2026",
+        "r3-ref-nymex-uls-q3-2025"
+       ]
+      },
+      {
+       "label": "Biodiesel RIN, per RIN",
+       "ids": [
+        "r3-ref-biodiesel-rin-q3-2026",
+        "r3-ref-biodiesel-rin-q3-2025"
+       ]
+      },
+      {
+       "label": "California Low-Carbon Fuel Standard credit, per metric ton",
+       "ids": [
+        "r3-ref-lcfs-q3-2026",
+        "r3-ref-lcfs-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast used cooking oil, per pound",
+       "ids": [
+        "r3-ref-uco-q3-2026",
+        "r3-ref-uco-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast distillers corn oil, per pound",
+       "ids": [
+        "r3-ref-dco-q3-2026",
+        "r3-ref-dco-q3-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast fancy bleachable tallow, per pound",
+       "ids": [
+        "r3-ref-tallow-q3-2026",
+        "r3-ref-tallow-q3-2025"
+       ]
+      },
+      {
+       "label": "Chicago Board of Trade corn, per bushel",
+       "ids": [
+        "r3-ref-cbot-corn-q3-2026",
+        "r3-ref-cbot-corn-q3-2025"
+       ]
+      },
+      {
+       "label": "New York Harbor ethanol, per gallon",
+       "ids": [
+        "r3-ref-nyh-ethanol-q3-2026",
+        "r3-ref-nyh-ethanol-q3-2025"
+       ]
+      }
+     ],
+     "view": "q"
+    },
+    {
+     "title": "Market references: refining feedstocks and product margins",
+     "columns": [
+      "9M 2026",
+      "9M 2025"
+     ],
+     "rows": [
+      {
+       "label": "Brent crude oil",
+       "ids": [
+        "r3-ref-brent-9m-2026",
+        "r3-ref-brent-9m-2025"
+       ]
+      },
+      {
+       "label": "Brent less WTI",
+       "ids": [
+        "r3-ref-brent-less-wti-9m-2026",
+        "r3-ref-brent-less-wti-9m-2025"
+       ]
+      },
+      {
+       "label": "Brent less WTI Houston",
+       "ids": [
+        "r3-ref-brent-less-wti-houston-9m-2026",
+        "r3-ref-brent-less-wti-houston-9m-2025"
+       ]
+      },
+      {
+       "label": "Brent less Dated Brent",
+       "ids": [
+        "r3-ref-brent-less-dated-brent-9m-2026",
+        "r3-ref-brent-less-dated-brent-9m-2025"
+       ]
+      },
+      {
+       "label": "Brent less Argus Sour Crude Index",
+       "ids": [
+        "r3-ref-brent-less-asci-9m-2026",
+        "r3-ref-brent-less-asci-9m-2025"
+       ]
+      },
+      {
+       "label": "Brent less Maya",
+       "ids": [
+        "r3-ref-brent-less-maya-9m-2026",
+        "r3-ref-brent-less-maya-9m-2025"
+       ]
+      },
+      {
+       "label": "Brent less Western Canadian Select Houston",
+       "ids": [
+        "r3-ref-brent-less-wcs-houston-9m-2026",
+        "r3-ref-brent-less-wcs-houston-9m-2025"
+       ]
+      },
+      {
+       "label": "WTI crude oil",
+       "ids": [
+        "r3-ref-wti-9m-2026",
+        "r3-ref-wti-9m-2025"
+       ]
+      },
+      {
+       "label": "Natural gas, per million British thermal units",
+       "ids": [
+        "r3-ref-natural-gas-9m-2026",
+        "r3-ref-natural-gas-9m-2025"
+       ]
+      },
+      {
+       "label": "Renewable volume obligation cost",
+       "ids": [
+        "r3-ref-rvo-9m-2026",
+        "r3-ref-rvo-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: CBOB gasoline less Brent",
+       "ids": [
+        "r3-ref-gc-cbob-less-brent-9m-2026",
+        "r3-ref-gc-cbob-less-brent-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: ULS diesel less Brent",
+       "ids": [
+        "r3-ref-gc-uls-less-brent-9m-2026",
+        "r3-ref-gc-uls-less-brent-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: polymer grade propylene less Brent, not adjusted for the renewable fuel cost",
+       "ids": [
+        "r3-ref-gc-propylene-less-brent-9m-2026",
+        "r3-ref-gc-propylene-less-brent-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent: CBOB gasoline less WTI",
+       "ids": [
+        "r3-ref-mc-cbob-less-wti-9m-2026",
+        "r3-ref-mc-cbob-less-wti-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent: ULS diesel less WTI",
+       "ids": [
+        "r3-ref-mc-uls-less-wti-9m-2026",
+        "r3-ref-mc-uls-less-wti-9m-2025"
+       ]
+      },
+      {
+       "label": "North Atlantic: CBOB gasoline less Brent",
+       "ids": [
+        "r3-ref-na-cbob-less-brent-9m-2026",
+        "r3-ref-na-cbob-less-brent-9m-2025"
+       ]
+      },
+      {
+       "label": "North Atlantic: ULS diesel less Brent",
+       "ids": [
+        "r3-ref-na-uls-less-brent-9m-2026",
+        "r3-ref-na-uls-less-brent-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. West Coast: CARBOB gasoline less Brent",
+       "ids": [
+        "r3-ref-wc-carbob-less-brent-9m-2026",
+        "r3-ref-wc-carbob-less-brent-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. West Coast: CARB diesel less Brent",
+       "ids": [
+        "r3-ref-wc-carb-diesel-less-brent-9m-2026",
+        "r3-ref-wc-carb-diesel-less-brent-9m-2025"
+       ]
+      }
+     ],
+     "view": "9m"
+    },
+    {
+     "title": "Market references: renewable diesel and ethanol",
+     "columns": [
+      "9M 2026",
+      "9M 2025"
+     ],
+     "rows": [
+      {
+       "label": "NYMEX ULS diesel, per gallon",
+       "ids": [
+        "r3-ref-nymex-uls-9m-2026",
+        "r3-ref-nymex-uls-9m-2025"
+       ]
+      },
+      {
+       "label": "Biodiesel RIN, per RIN",
+       "ids": [
+        "r3-ref-biodiesel-rin-9m-2026",
+        "r3-ref-biodiesel-rin-9m-2025"
+       ]
+      },
+      {
+       "label": "California Low-Carbon Fuel Standard credit, per metric ton",
+       "ids": [
+        "r3-ref-lcfs-9m-2026",
+        "r3-ref-lcfs-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast used cooking oil, per pound",
+       "ids": [
+        "r3-ref-uco-9m-2026",
+        "r3-ref-uco-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast distillers corn oil, per pound",
+       "ids": [
+        "r3-ref-dco-9m-2026",
+        "r3-ref-dco-9m-2025"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast fancy bleachable tallow, per pound",
+       "ids": [
+        "r3-ref-tallow-9m-2026",
+        "r3-ref-tallow-9m-2025"
+       ]
+      },
+      {
+       "label": "Chicago Board of Trade corn, per bushel",
+       "ids": [
+        "r3-ref-cbot-corn-9m-2026",
+        "r3-ref-cbot-corn-9m-2025"
+       ]
+      },
+      {
+       "label": "New York Harbor ethanol, per gallon",
+       "ids": [
+        "r3-ref-nyh-ethanol-9m-2026",
+        "r3-ref-nyh-ethanol-9m-2025"
+       ]
+      }
+     ],
+     "view": "9m"
+    },
+    {
+     "title": "Market references: refining feedstocks and product margins",
+     "columns": [
+      "FY 2025",
+      "FY 2024"
+     ],
+     "rows": [
+      {
+       "label": "Brent crude oil",
+       "ids": [
+        "r25-ref-brent-fy2025",
+        "r25-ref-brent-fy2024"
+       ]
+      },
+      {
+       "label": "Brent less WTI",
+       "ids": [
+        "r25-ref-brent-less-wti-fy2025",
+        "r25-ref-brent-less-wti-fy2024"
+       ]
+      },
+      {
+       "label": "Brent less WTI Houston",
+       "ids": [
+        "r25-ref-brent-less-wti-houston-fy2025",
+        "r25-ref-brent-less-wti-houston-fy2024"
+       ]
+      },
+      {
+       "label": "Brent less Dated Brent",
+       "ids": [
+        "r25-ref-brent-less-dated-brent-fy2025",
+        "r25-ref-brent-less-dated-brent-fy2024"
+       ]
+      },
+      {
+       "label": "Brent less Argus Sour Crude Index",
+       "ids": [
+        "r25-ref-brent-less-asci-fy2025",
+        "r25-ref-brent-less-asci-fy2024"
+       ]
+      },
+      {
+       "label": "Brent less Maya",
+       "ids": [
+        "r25-ref-brent-less-maya-fy2025",
+        "r25-ref-brent-less-maya-fy2024"
+       ]
+      },
+      {
+       "label": "Brent less Western Canadian Select Houston",
+       "ids": [
+        "r25-ref-brent-less-wcs-houston-fy2025",
+        "r25-ref-brent-less-wcs-houston-fy2024"
+       ]
+      },
+      {
+       "label": "WTI crude oil",
+       "ids": [
+        "r25-ref-wti-fy2025",
+        "r25-ref-wti-fy2024"
+       ]
+      },
+      {
+       "label": "Natural gas, per million British thermal units",
+       "ids": [
+        "r25-ref-natural-gas-fy2025",
+        "r25-ref-natural-gas-fy2024"
+       ]
+      },
+      {
+       "label": "Renewable volume obligation cost",
+       "ids": [
+        "r25-ref-rvo-fy2025",
+        "r25-ref-rvo-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: CBOB gasoline less Brent",
+       "ids": [
+        "r25-ref-gc-cbob-less-brent-fy2025",
+        "r25-ref-gc-cbob-less-brent-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: ULS diesel less Brent",
+       "ids": [
+        "r25-ref-gc-uls-less-brent-fy2025",
+        "r25-ref-gc-uls-less-brent-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast: polymer grade propylene less Brent, not adjusted for the renewable fuel cost",
+       "ids": [
+        "r25-ref-gc-propylene-less-brent-fy2025",
+        "r25-ref-gc-propylene-less-brent-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent: CBOB gasoline less WTI",
+       "ids": [
+        "r25-ref-mc-cbob-less-wti-fy2025",
+        "r25-ref-mc-cbob-less-wti-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Mid-Continent: ULS diesel less WTI",
+       "ids": [
+        "r25-ref-mc-uls-less-wti-fy2025",
+        "r25-ref-mc-uls-less-wti-fy2024"
+       ]
+      },
+      {
+       "label": "North Atlantic: CBOB gasoline less Brent",
+       "ids": [
+        "r25-ref-na-cbob-less-brent-fy2025",
+        "r25-ref-na-cbob-less-brent-fy2024"
+       ]
+      },
+      {
+       "label": "North Atlantic: ULS diesel less Brent",
+       "ids": [
+        "r25-ref-na-uls-less-brent-fy2025",
+        "r25-ref-na-uls-less-brent-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. West Coast: CARBOB gasoline less Brent",
+       "ids": [
+        "r25-ref-wc-carbob-less-brent-fy2025",
+        "r25-ref-wc-carbob-less-brent-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. West Coast: CARB diesel less Brent",
+       "ids": [
+        "r25-ref-wc-carb-diesel-less-brent-fy2025",
+        "r25-ref-wc-carb-diesel-less-brent-fy2024"
+       ]
+      }
+     ],
+     "view": "year"
+    },
+    {
+     "title": "Market references: renewable diesel and ethanol",
+     "columns": [
+      "FY 2025",
+      "FY 2024"
+     ],
+     "rows": [
+      {
+       "label": "NYMEX ULS diesel, per gallon",
+       "ids": [
+        "r25-ref-nymex-uls-fy2025",
+        "r25-ref-nymex-uls-fy2024"
+       ]
+      },
+      {
+       "label": "Biodiesel RIN, per RIN",
+       "ids": [
+        "r25-ref-biodiesel-rin-fy2025",
+        "r25-ref-biodiesel-rin-fy2024"
+       ]
+      },
+      {
+       "label": "California Low-Carbon Fuel Standard credit, per metric ton",
+       "ids": [
+        "r25-ref-lcfs-fy2025",
+        "r25-ref-lcfs-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast used cooking oil, per pound",
+       "ids": [
+        "r25-ref-uco-fy2025",
+        "r25-ref-uco-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast distillers corn oil, per pound",
+       "ids": [
+        "r25-ref-dco-fy2025",
+        "r25-ref-dco-fy2024"
+       ]
+      },
+      {
+       "label": "U.S. Gulf Coast fancy bleachable tallow, per pound",
+       "ids": [
+        "r25-ref-tallow-fy2025",
+        "r25-ref-tallow-fy2024"
+       ]
+      },
+      {
+       "label": "Chicago Board of Trade corn, per bushel",
+       "ids": [
+        "r25-ref-corn-fy2025",
+        "r25-ref-corn-fy2024"
+       ]
+      },
+      {
+       "label": "New York Harbor ethanol, per gallon",
+       "ids": [
+        "r25-ref-nyh-ethanol-fy2025",
+        "r25-ref-nyh-ethanol-fy2024"
+       ]
+      }
+     ],
+     "view": "year"
+    }
+   ]
+  },
+  "measures": {
+   "title": "Three measures that are not the same",
+   "link": "/fuels",
+   "items": [
+    {
+     "id": "crack",
+     "title": "This project's crack",
+     "blocks": [
+      {
+       "kind": "note",
+       "text": "This project's crack is a benchmark on the fuels page: New York Harbor gasoline and diesel, two to one, against EIA's Brent spot, before every cost. It is not shown here, and it is not Valero's margin."
+      }
+     ]
+    },
+    {
+     "id": "references",
+     "title": "Valero's market references",
+     "blocks": [
+      {
+       "kind": "note",
+       "text": "Regional product prices less crude, per product, published by Valero each quarter and adjusted for the renewable fuel cost unless noted. They are in Numbers, with their caption."
+      }
+     ]
+    },
+    {
+     "id": "margin",
+     "title": "Valero's refining margin",
+     "blocks": [
+      {
+       "kind": "note",
+       "text": "What its refineries earned, as the company defines it: across the crudes it ran and everything it produced, after the cost of crude and other materials and before operating costs and depreciation."
+      }
+     ]
+    }
+   ],
+   "aspects": [
+    {
+     "label": "What",
+     "crack": "A benchmark of gasoline and diesel, two to one, against crude",
+     "references": "Regional product prices less crude, per product",
+     "margin": "What Valero's refineries earned, before operating costs and depreciation"
+    },
+    {
+     "label": "Kind",
+     "crack": "Computed by this project on the fuels page",
+     "references": "Reported: a company disclosure",
+     "margin": "Reported: the company's own definition, non-GAAP"
+    },
+    {
+     "label": "Location",
+     "crack": "New York Harbor products",
+     "references": "Gulf Coast, Mid-Continent, North Atlantic and West Coast, each with its own products",
+     "margin": "Valero's operating refineries, by region"
+    },
+    {
+     "label": "Crude",
+     "crack": "EIA's Brent spot price",
+     "references": "Valero's \"Brent\" or WTI; the table also shows Brent less Dated Brent, so the two differ",
+     "margin": "The crudes and feedstocks Valero ran"
+    },
+    {
+     "label": "Products",
+     "crack": "New York Harbor gasoline and ultra-low-sulfur diesel, two to one",
+     "references": "CBOB, ULS diesel, CARBOB, CARB diesel and propylene, each on its own",
+     "margin": "Everything produced, other products included"
+    },
+    {
+     "label": "Compliance cost",
+     "crack": "Not deducted",
+     "references": "Adjusted for the renewable fuel cost unless noted",
+     "margin": "Inside the cost of materials"
+    },
+    {
+     "label": "Costs",
+     "crack": "Gross, before every cost",
+     "references": "Gross",
+     "margin": "After crude, credits and other materials; before operating costs and depreciation"
+    },
+    {
+     "label": "Time",
+     "crack": "Daily",
+     "references": "Quarterly averages",
+     "margin": "Quarterly totals"
+    },
+    {
+     "label": "Where on the site",
+     "crack": "The fuels page",
+     "references": "This page, in Numbers and in From prices to cash",
+     "margin": "This page"
+    }
+   ],
+   "rule": {
+    "kind": "note",
+    "text": "No figure on this page subtracts one of these from another or divides one by another."
+   }
+  },
+  "deal": {
+   "title": "The Houston acquisition",
+   "decided": [
+    {
+     "kind": "observation",
+     "text": "In October 2026 Valero agreed to buy LYB Houston Hub Holdings LLC from a subsidiary of LyondellBasell for {{nr-purchase-price}}, subject to closing adjustments.",
+     "passages": [
+      "nr-p-agreement-parties",
+      "nr-p-agreement-price"
+     ]
+    },
+    {
+     "kind": "observation",
+     "text": "The site is a facility of approximately {{nr-site-acreage}} beside Valero's Houston refinery on the Houston Ship Channel that operated as a petroleum refinery.",
+     "passages": [
+      "nr-p-site"
+     ]
+    }
+   ],
+   "estimates": [
+    {
+     "label": "Light sweet crude processing capacity to restart first",
+     "record": "nr-restart-capacity",
+     "stated": "2026-10-30"
+    },
+    {
+     "label": "Initial restart by the end of",
+     "record": "nr-restart-year",
+     "stated": "2026-10-30"
+    },
+    {
+     "label": "Closing by the end of",
+     "record": "nr-closing-year",
+     "stated": "2026-10-30"
+    }
+   ],
+   "estimate_notes": [
+    {
+     "kind": "estimate",
+     "text": "Closing is subject to customary conditions, including the Hart-Scott-Rodino waiting period.",
+     "passages": [
+      "nr-p-closing-conditions"
+     ]
+    },
+    {
+     "kind": "estimate",
+     "text": "The company names a later opportunity to invest in heavy sour crude processing, with no figure.",
+     "passages": [
+      "nr-p-heavy-sour-opportunity"
+     ]
+    },
+    {
+     "kind": "note",
+     "text": "The Houston release gives no restart cost, no capacity beyond the initial restart and no return figure. It mentions a transaction presentation, which is not retained here; the question is under Open questions.",
+     "passages": [
+      "nr-p-restart-plan",
+      "nr-p-quote-riggs-return",
+      "nr-p-presentation"
+     ]
+    }
+   ],
+   "computed": []
+  }
+ }
+}

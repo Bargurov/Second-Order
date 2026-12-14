@@ -1,4 +1,4 @@
-"""The copper research view (copper-research-view-0.1), and the subject a note is saved on (subject).
+"""The copper research view (copper-research-view-0.2), and the subject a note is saved on (subject).
 
 One read serves the copper desk, the publication comparisons and the owner's research notes:
 
@@ -10,10 +10,11 @@ One read serves the copper desk, the publication comparisons and the owner's res
   document does not verify or its record changed, and the assistant's note on a row, which says what each line
   states, is withheld with it. The fixed sentence of a row says whether the two lines are the same measure. No change
   is computed between two lines (the owner's clarification of 2026-11-10). Beside the rows, the retained price
-  figures: FCX's
-  realized-price records as company_research_view.resolved() serves them now, and the last two years of the USGS
-  annual series (event_chain_price.series), each with the period it covers, then the last covered day and that no
-  retained price covers a later date.
+  figures: FCX's realized-price records as company_research_view.resolved() serves them now, and the last two years of
+  the USGS annual series (event_chain_price.series), each with the period it covers, then the last covered day and that
+  no retained price covers a later date. basis_documents (0.2): each document of the latest version verified through
+  its pinned acquisition, as a note's basis documents are, so a later acquisition (the comparison's "superseded") is
+  told apart from a pinned copy that is changed or missing; the Desk reads it.
 - subjects: what a note can be about now (the thesis, each chain, each comparison), with the version and SHA-256 a
   save binds and the state that decides whether a save is accepted.
 - notes: the saved notes, oldest first, each with its state now (current, or earlier_basis with what differs), its
@@ -38,14 +39,23 @@ from .event_chain_records import RecordRefused
 from .event_chain_schema import THESIS, ChainRefused
 from .thesis_rules import ThesisRefused
 
-VIEW_VERSION = "copper-research-view-0.1"
+VIEW_VERSION = "copper-research-view-0.2"
 PAGES = (
-    ("thesis", "Copper thesis", "/theses/copper", "The physical balance, its reasons and risks, with their sources."),
-    ("tools", "Copper tools", "/theses/copper/tools", "The coverage calculator and the producer comparison."),
-    ("fcx", "FCX company page", "/companies/fcx", "How the copper price reaches Freeport-McMoRan's cash flow."),
-    ("metals", "Metals comparison", "/metals", "Production, reserves and their concentration, metal by metal."),
+    ("thesis", "Copper thesis", "/theses/copper",
+     "Expanding power grids and electric vehicle production can raise copper demand. New mines and recycling can "
+     "help meet it."),
+    ("tools", "Copper tools", "/theses/copper/tools",
+     "Test how much demand mine supply could cover under different assumptions. Compare producers’ costs after "
+     "by-product credits."),
+    ("fcx", "Freeport-McMoRan (FCX)", "/companies/fcx",
+     "Lower sales volumes can offset a higher copper price. Trace both through Freeport-McMoRan’s revenue and "
+     "cash flow."),
+    ("metals", "Metals comparison", "/metals",
+     "A country’s share of annual production can differ from its share of reserves. Compare how concentrated "
+     "each is across metals."),
     ("events", "Event chains", "/theses/copper/events",
-     "Past events, the sources' own words, and your reviews and readings."),
+     "A disruption at one mine can reduce local output. Check whether the sources show how much other mines "
+     "made up for the loss."),
 )
 NO_LINE = "This page's line could not be read on this machine."
 # A chain's review state (None: its records cannot be verified) and how the desk counts it, with no verb to agree.
@@ -259,7 +269,8 @@ class _Read:
                 "ai_assisted": latest["provenance"]["ai_assisted"], "state": compared["state"],
                 "reasons": compared["reasons"], **publications, "rows": rows, "prices": self._prices(latest),
                 "documents": [{"ref": item["ref"], "name": self.name(item["ref"]), "state": item["state"]}
-                              for item in compared["documents"]]}
+                              for item in compared["documents"]],
+                "basis_documents": [self.verified(item) for item in latest["evidence"]["documents"]]}
 
     # ------------------------------------------------------------ subjects
 

@@ -10,8 +10,7 @@ import unittest
 from pathlib import Path
 
 import thesis_fakes
-from second_order import thesis_schema, thesis_sources, thesis_view
-from second_order.thesis_rules import ThesisRefused
+from second_order import thesis_sources, thesis_view
 from second_order.thesis_sources import Unreadable
 from test_thesis_schema import Theses, find
 
