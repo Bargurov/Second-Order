@@ -1,18 +1,62 @@
 # Second Order
 
-An economic research project by Bar Gurov. Follow a market event through supply chains and company reports, check the evidence for each link, and compare the result with earlier episodes.
+Second Order is a local research application by Bar Gurov for studying how economic events affect industries and individual companies.
+
+When a mine shuts down, the immediate effect is lost production. A rival with spare capacity might win new orders. That change in another company's sales is a **second-order effect**, and it depends on whether the rival can supply the right material in time.
+
+The application brings together economic releases, supply data and company filings. You can trace a figure to its source, compare it with similar periods and see which parts of an explanation still need evidence.
 
 [Run locally](docs/DEVELOPMENT.md) · [Research guide](docs/research-guide.md) · [Data sources](DATA_PROVENANCE.md) · [Specification](SPEC.md)
 
-## Would a shipping delay leave a mill short of metal?
+**Explore the examples** &nbsp; [Fuel inventories](#from-fuel-inventories-to-refinery-profits) · [Company reports](#company-reports) · [Israel](#inflation-in-israel) · [Copper](#copper-supply-chains)
 
-A shipping bulletin can tell you a cargo is late. To assess the effect on a mill, you also need to know how much metal it had on hand. Select the link to see the missing evidence.
+## From fuel inventories to refinery profits
 
-![A fictional port delay connects to mill inventories, freight rates and metal prices. The selected inventory link explains why the bulletin is insufficient.](docs/images/demo-connections.png)
+Suppose a weekly report shows US inventories of distillate fuels, including diesel and heating oil, rising faster than usual. One possible explanation is that customers bought less fuel. Another is that refineries produced more, or that exporters shipped less abroad.
 
-**All five screenshots use synthetic data.** The examples below illustrate how the tools work. The historical studies at the end report separate research results.
+**All five screenshots use synthetic data.** The historical studies at the end report separate research results.
 
-## Four questions to explore
+### What accounts for the extra fuel?
+
+Inventories rose by 2,894,000 barrels in the example week. The average increase for the same week in four earlier years was 1,903,500. The chart breaks down the **990,500 barrels above average**. Higher production and lower exports made the largest contributions. Lower imports partly offset them.
+
+![Weekly inventory balance showing how production, imports, exports and product supplied contributed to the difference from the seasonal average.](docs/images/demo-balances.png)
+
+The striped bar deserves a closer look. The US Energy Information Administration calculates *product supplied* from the other flows and the change in stocks. Fuel leaving primary storage can go into a distributor’s tank or straight to a customer. The balance alone cannot tell us how much people actually used.
+
+### Would a refiner earn less per barrel?
+
+If inventories keep building, refiners may have to cut selling prices. Their cost of crude oil could fall too. To test the effect on a company like Valero, compare the prices it received for fuel with what it paid for crude over the same period.
+
+The map shows the **weekly totals** for the same example in thousands of barrels (kb). The solid lines on the left show the inventory calculation. The dashed line to Valero marks a hypothesis to check against company reports.
+
+![The weekly fuel balance connects a 2.89 million barrel inventory increase to a question about refining profitability at Valero.](docs/images/demo-connections.png)
+
+## Company reports
+
+Can a refinery earn more while processing less crude? The company view puts operating figures next to financial results for the same quarter a year apart. Each row points back to the relevant cells in the original filing.
+
+The fictional Example Refining Co. processed 55,000 fewer barrels per day. Its refining margin rose by $2.20 per barrel and segment operating income increased by $50 million.
+
+![Fictional quarterly results showing a higher refining margin, lower throughput and higher segment income. The throughput row is open.](docs/images/demo-filings.png)
+
+## Inflation in Israel
+
+A rise in fuel prices can push up the cost of living even when other prices barely move. The Israel monitor compares the overall Consumer Price Index (CPI), vehicle fuel prices and the CPI excluding energy, all from Israel's Central Bureau of Statistics. With local exchange-rate data, it also shows how changes in the shekel affect the cost of Brent crude in local currency.
+
+The historical comparison looks for months since 1999 with a similar annual inflation rate and a similar change in that rate over the previous three months. Each row shows how much prices then changed over **3, 6 and 12 months**.
+
+![Israel inflation comparison with eight simulated episodes and cumulative changes in consumer prices over three, six and twelve months.](docs/images/demo-inflation.png)
+
+In this simulation, 49 matching months yielded eight separate episodes. The following year's price increases ranged from 2.1% to 4.5%, with a median of 3.2%. The spread shows how differently similar starting points can play out.
+
+## Copper supply chains
+
+The copper overview follows the metal from mine to refinery to wire. Start with a disruption at a mine, then check which producers have spare capacity, what it costs them to produce copper and how changes in sales volumes show up in their reports.
+
+![Copper overview with a mine, a refinery and a wire spool above five research summaries.](docs/images/demo-copper.png)
+
+## Research tools and methods
 
 | Question | What to check |
 | --- | --- |
@@ -22,39 +66,6 @@ A shipping bulletin can tell you a cargo is late. To assess the effect on a mill
 | [When has inflation in Israel looked similar?](spec/sections/4385-israel-inflation-analogues.md) | Match months by the annual CPI rate and its three-month change. Compare cumulative price changes over the following 3, 6 and 12 months. |
 
 The links open the methods. Interactive views run locally with an administrator account. The repository includes code and synthetic tests. Downloaded records, the private Hormuz graph and personal reviews stay outside this checkout. Some views require local source files.
-
-### From refinery flows to inventories
-
-In this example, stocks rose by 2,894 thousand barrels. The seasonal average was 1,903.5 thousand barrels. The bars explain the extra 990.5 thousand barrels. EIA calculates product supplied as a residual, so the stock change alone cannot establish how much fuel consumers used.
-
-![Weekly inventory waterfall comparing production, imports, exports and product supplied with four matched years.](docs/images/demo-balances.png)
-
-<details>
-<summary><strong>Company reports · Can profit rise while throughput falls?</strong></summary>
-
-Example Refining Co. processed 55,000 fewer barrels per day, yet its operating income rose by $50 million. Open a row to check the source columns and consider other explanations.
-
-![Fictional quarterly results showing a higher refining margin, lower throughput and higher segment income. The throughput row is open.](docs/images/demo-filings.png)
-
-</details>
-
-<details>
-<summary><strong>Inflation · What happened after similar months?</strong></summary>
-
-Eight episodes met both conditions in the simulated CPI series. Select a month to inspect its path. The 12-month changes range from 2.1% to 4.5%, even though the starting conditions were similar.
-
-![Eight synthetic inflation episodes with cumulative price changes after three, six and twelve months.](docs/images/demo-inflation.png)
-
-</details>
-
-<details>
-<summary><strong>Copper · Where does the metal go after the mine?</strong></summary>
-
-Follow copper from the mine through refining to wire. The overview links to supply scenarios, costs, company reports and event chains. Comparisons, questions and notes sit below the overview.
-
-![Copper overview with a mine, a refinery and a wire spool above five research summaries.](docs/images/demo-copper.png)
-
-</details>
 
 ## Historical event studies (v1)
 
