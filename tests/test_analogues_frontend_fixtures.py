@@ -87,7 +87,10 @@ def captured() -> dict:
     write_long(stored.weekly, revised, retrieved_on="0055-12-08")
     assert stored.post()[0] == 201
     served["analogues-view-stored.json"] = stored.view()
-    record = next(path for path in stored.folders.records.iterdir() if not path.name.startswith("."))
+    # The refusal names the damaged report. Corrupt the current one regardless of directory order.
+    reports = served["analogues-view-stored.json"]["stored"]
+    current, = (item for item in reports if item["standing"] == "current")
+    record = stored.folders.records / (current["record_id"] + ".json")
     os.chmod(record, stat.S_IREAD | stat.S_IWRITE)
     record.write_bytes(record.read_bytes().replace(b'"verdict":"', b'"verdict":"x', 1))
     served["analogues-view-stored-problem.json"] = stored.view()
