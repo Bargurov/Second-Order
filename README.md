@@ -1,12 +1,26 @@
 # Second Order
 
-Second Order is a local research application by Bar Gurov for studying how economic events affect industries and individual companies.
+Economic research by **Bar Gurov** · [Research note and data](docs/fomc-surprise-kre.md) · [Run locally](docs/DEVELOPMENT.md)
+
+## Did bigger Fed surprises mean bigger moves in regional bank stocks?
+
+What caught my eye was that I could drop any one year and still get the same result. Regional bank stocks tended to move more on days with bigger Fed surprises. But 10 of the 16 biggest surprises came from 2022 and 2023. Drop either year and the other is still in the sample. Drop both and the result flips. I’d want to see it hold up in another rate cycle before I’d rely on it.
+
+![The gap in median KRE move ranks was positive in the full sample and after dropping any one year. Dropping 2022 and 2023 together reversed it.](docs/images/kre-year-check.svg)
+
+**Across 48 Fed decisions, the gap was +31.47 percentile points. Without 2022 and 2023, it was −11.51.** The second comparison was exploratory. Its 32 decisions fall short of the 46 required by the amended protocol.
+
+The study ranks the size of each day's move in KRE, a US regional bank ETF, against 1,816 ordinary trading windows. It compares the median ranks for the largest and smallest policy surprises. A larger move can be up or down. The daily return includes trading before the announcement.
+
+[Results and limitations](#historical-event-studies-v1) · [Published observations](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_RESULTS.csv)
+
+## How Second Order works
 
 When a mine shuts down, the immediate effect is lost production. A rival with spare capacity might win new orders. That change in another company's sales is a **second-order effect**, and it depends on whether the rival can supply the right material in time.
 
 The application brings together economic releases, supply data and company filings. You can trace a figure to its source, compare it with similar periods and see which parts of an explanation still need evidence.
 
-[Run locally](docs/DEVELOPMENT.md) · [Research guide](docs/research-guide.md) · [Data sources](DATA_PROVENANCE.md) · [Specification](SPEC.md)
+[Research guide](docs/research-guide.md) · [Data sources](DATA_PROVENANCE.md) · [Specification](SPEC.md)
 
 **Explore the examples** &nbsp; [Fuel inventories](#from-fuel-inventories-to-refinery-profits) · [Company reports](#company-reports) · [Israel](#inflation-in-israel) · [Copper](#copper-supply-chains)
 
@@ -14,7 +28,7 @@ The application brings together economic releases, supply data and company filin
 
 Suppose a weekly report shows US inventories of distillate fuels, including diesel and heating oil, rising faster than usual. One possible explanation is that customers bought less fuel. Another is that refineries produced more, or that exporters shipped less abroad.
 
-**All five screenshots use synthetic data.** The historical studies at the end report separate research results.
+The five application screenshots below use synthetic data. The chart above uses the published historical study.
 
 ### What accounts for the extra fuel?
 
@@ -91,4 +105,4 @@ The decision-day rank correlation was 0.21. In an exploratory check that dropped
 
 [Study summary and checks](docs/fomc-surprise-kre.md) · [Full results](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_RESULTS.md) · [Chart](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_CHART.svg) · [Protocol](https://github.com/Bargurov/Second-Order/blob/c0b7c2123651e60cc3c0a5df7d6a713949d1d28c/stats/IF1_FOMC_SURPRISE_KRE_PROTOCOL.md)
 
-Built with AI coding assistants. The application labels AI-drafted analysis and distinguishes it from source evidence.
+AI assistants helped write the software, draft the commentary and reproduce the published calculations. The application records source checks separately from the author's judgments.

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="479" viewBox="0 0 990 479" role="img" aria-labelledby="title desc">
+<title id="title">Regional bank stocks on Fed decision days</title>
+<desc id="desc">Difference in median absolute KRE move ranks, largest versus smallest surprise third. Plus 31.47 percentile points across 48 decisions. All six single-year omissions stay positive. Dropping 2022 and 2023 together gives minus 11.51, an exploratory comparison on 32 decisions.</desc>
+<rect width="990" height="479" rx="7" fill="#f9f7f0"/>
+<g font-family="Arial, sans-serif" fill="#282821">
+<text x="28" y="40" text-anchor="start" font-size="29" font-weight="700" fill="#292922">How much larger were the moves on big surprise days?</text>
+<text x="28" y="72" text-anchor="start" font-size="19" font-weight="400" fill="#292922">Median rank of the absolute KRE move. Largest surprise third minus smallest, in percentile points.</text>
+<path d="M367.0 119V412" stroke="#dfdbd0" stroke-width="1"/>
+<text x="367.0" y="108" text-anchor="middle" font-size="17" font-weight="400" fill="#575448">−10</text>
+<path d="M476.0 119V412" stroke="#797568" stroke-width="2"/>
+<text x="476.0" y="108" text-anchor="middle" font-size="17" font-weight="400" fill="#575448">0</text>
+<path d="M585.0 119V412" stroke="#dfdbd0" stroke-width="1"/>
+<text x="585.0" y="108" text-anchor="middle" font-size="17" font-weight="400" fill="#575448">+10</text>
+<path d="M694.0 119V412" stroke="#dfdbd0" stroke-width="1"/>
+<text x="694.0" y="108" text-anchor="middle" font-size="17" font-weight="400" fill="#575448">+20</text>
+<path d="M803.0 119V412" stroke="#dfdbd0" stroke-width="1"/>
+<text x="803.0" y="108" text-anchor="middle" font-size="17" font-weight="400" fill="#575448">+30</text>
+<path d="M912.0 119V412" stroke="#dfdbd0" stroke-width="1"/>
+<text x="912.0" y="108" text-anchor="middle" font-size="17" font-weight="400" fill="#575448">+40</text>
+<text x="286" y="108" text-anchor="end" font-size="16" font-weight="400" fill="#625d50">Decisions</text>
+<text x="28" y="145" text-anchor="start" font-size="19" font-weight="700" fill="#292922">2018–2023</text>
+<text x="286" y="145" text-anchor="end" font-size="18" font-weight="400" fill="#625d50">48</text>
+<rect x="476.0" y="128.0" width="343.023" height="22" fill="#3e4d37"/>
+<text x="831.023" y="145" text-anchor="start" font-size="19" font-weight="700" fill="#283421">+31.47</text>
+<text x="28" y="184" text-anchor="start" font-size="19" font-weight="400" fill="#292922">Without 2018</text>
+<text x="286" y="184" text-anchor="end" font-size="18" font-weight="400" fill="#625d50">40</text>
+<rect x="476.0" y="171.0" width="261.709" height="14" fill="#808a73"/>
+<text x="749.7090000000001" y="184" text-anchor="start" font-size="19" font-weight="400" fill="#283421">+24.01</text>
+<text x="28" y="217" text-anchor="start" font-size="19" font-weight="400" fill="#292922">Without 2019</text>
+<text x="286" y="217" text-anchor="end" font-size="18" font-weight="400" fill="#625d50">40</text>
+<rect x="476.0" y="204.0" width="382.372" height="14" fill="#808a73"/>
+<text x="870.3720000000001" y="217" text-anchor="start" font-size="19" font-weight="400" fill="#283421">+35.08</text>
+<text x="28" y="250" text-anchor="start" font-size="19" font-weight="400" fill="#292922">Without 2020</text>
+<text x="286" y="250" text-anchor="end" font-size="18" font-weight="400" fill="#625d50">40</text>
+<rect x="476.0" y="237.0" width="309.66900000000004" height="14" fill="#808a73"/>
+<text x="797.6690000000001" y="250" text-anchor="start" font-size="19" font-weight="400" fill="#283421">+28.41</text>
+<text x="28" y="283" text-anchor="start" font-size="19" font-weight="400" fill="#292922">Without 2021</text>
+<text x="286" y="283" text-anchor="end" font-size="18" font-weight="400" fill="#625d50">40</text>
+<rect x="476.0" y="270.0" width="271.301" height="14" fill="#808a73"/>
+<text x="759.3009999999999" y="283" text-anchor="start" font-size="19" font-weight="400" fill="#283421">+24.89</text>
+<text x="28" y="316" text-anchor="start" font-size="19" font-weight="400" fill="#292922">Without 2022</text>
+<text x="286" y="316" text-anchor="end" font-size="18" font-weight="400" fill="#625d50">40</text>
+<rect x="476.0" y="303.0" width="322.967" height="14" fill="#808a73"/>
+<text x="810.967" y="316" text-anchor="start" font-size="19" font-weight="400" fill="#283421">+29.63</text>
+<text x="28" y="349" text-anchor="start" font-size="19" font-weight="400" fill="#292922">Without 2023</text>
+<text x="286" y="349" text-anchor="end" font-size="18" font-weight="400" fill="#625d50">40</text>
+<rect x="476.0" y="336.0" width="236.53" height="14" fill="#808a73"/>
+<text x="724.53" y="349" text-anchor="start" font-size="19" font-weight="400" fill="#283421">+21.70</text>
+<text x="28" y="395" text-anchor="start" font-size="19" font-weight="700" fill="#292922">Without 2022 and 2023</text>
+<text x="286" y="395" text-anchor="end" font-size="18" font-weight="400" fill="#625d50">32</text>
+<rect x="350.541" y="378.0" width="125.459" height="22" fill="#94401d"/>
+<text x="488.0" y="395" text-anchor="start" font-size="19" font-weight="700" fill="#823418">−11.51</text>
+<text x="28" y="448" text-anchor="start" font-size="18" font-weight="400" fill="#625d50">The two-year omission was exploratory. The remaining 32 decisions fall below the study minimum of 46.</text>
+</g></svg>
